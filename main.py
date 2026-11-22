@@ -150,3 +150,10 @@ class UltimateWallStreetFootballAI:
 if __name__ == "__main__":
     bot = UltimateWallStreetFootballAI()
     bot.run()
+    # إرسال رسالة تأكيد أن الدورة تمت بنجاح
+    ping_url = f"https://telegram.org{TG_TOKEN}/sendMessage"
+    requests.post(ping_url, json={
+        "chat_id": TG_CHAT_ID,
+        "text": f"✅ اكتملت دورة الفحص السحابي بنجاح ({datetime.now().strftime('%H:%M')} UTC)."
+    })
+
