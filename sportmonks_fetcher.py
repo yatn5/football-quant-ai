@@ -6,17 +6,14 @@ class SportmonksDataFetcher:
         self.api_token = api_token
 
     def get_upcoming_fixtures(self, min_minutes=5, max_minutes=1440):
-        """يسحب مباريات اليوم والغد مباشرة من خوادم ESPN المفتوحة (بدون مفتاح API)"""
         ready_fixtures = []
         now_utc = datetime.now(timezone.utc)
         
-        # فحص تاريخ اليوم وتاريخ الغد بصيغة YYYYMMDD
         dates_list = [
             now_utc.strftime("%Y%m%d"),
             (now_utc + timedelta(days=1)).strftime("%Y%m%d")
         ]
 
-        # قائمة الدوريات النشطة على ESPN
         leagues = [
             "eng.1", "esp.1", "ita.1", "ger.1", "fra.1",
             "ned.1", "por.1", "bel.1", "tur.1", "eng.2",
@@ -24,24 +21,26 @@ class SportmonksDataFetcher:
             "uefa.europa", "mex.1", "bra.1", "arg.1", "usa.1"
         ]
 
-        headers = {"User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)"}
+        headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
 
         for d_str in dates_list:
             for lg in leagues:
                 try:
                     url = f"https://espn.com{lg}/scoreboard?dates={d_str}"
-                    r = requests.get(url, headers=headers, timeout=6)
+                    r = requests.get(url, headers=headers, timeout=8)
                     if r.status_code != 200:
                         continue
                     data = r.json()
-                    league_title = data.get("leagues", [{}]).get("name", lg.upper())
+                    
+                    leagues_data = data.get("leagues") or []
+                    league_title = leagues_data[0].get("name", lg.upper()) if len(leagues_data) > 0 else lg.upper()
 
-                    for ev in data.get("events", []):
+                    for ev in data.get("events") or []:
                         state = ev.get("status", {}).get("type", {}).get("state", "")
                         if state != "pre":
                             continue
 
-                        date_raw = ev.get("date", "") # مثال: 2026-11-22T20:00Z
+                        date_raw = ev.get("date", "")
                         if len(date_raw) < 16:
                             continue
 
@@ -51,16 +50,22 @@ class SportmonksDataFetcher:
                         if not (min_minutes <= mins_left <= max_minutes):
                             continue
 
-                        comp = ev.get("competitions", [{}])
-                        competitors = comp.get("competitors", [])
-                        home = next((c for c in competitors if c.get("homeAway") == "home"), {})
-                        away = next((c for c in competitors if c.get("homeAway") == "away"), {})
+                        comps = ev.get("competitions") or []
+                        if len(comps) == 0:
+                            continue
+                        competitors = comps[0].get("competitors") or []
+                        
+                        home = next((c for c in competitors if c.get("homeAway") == "home"), None)
+                        away = next((c for c in competitors if c.get("homeAway") == "away"), None)
 
                         if not home or not away:
                             continue
 
-                        h_name = home["team"]["displayName"]
-                        a_name = away["team"]["displayName"]
+                        h_name = home.get("team", {}).get("displayName", "")
+                        a_name = away.get("team", {}).get("displayName", "")
+                        if not h_name or not a_name:
+                            continue
+
                         local_time = (kickoff_utc + timedelta(hours=1)).strftime("%d/%m %H:%M") + " (المغرب)"
 
                         ready_fixtures.append({
@@ -74,12 +79,13 @@ class SportmonksDataFetcher:
                             "home_prob": 0.45,
                             "away_prob": 0.35
                         })
-                except Exception:
+                except Exception as e:
+                    print(f"Error in {lg}: {e}")
                     continue
-            if len(ready_fixtures) >= 12:
+            if len(ready_fixtures) >= 15:
                 break
 
-        ready_fixtures = ready_fixtures[:12]
+        ready_fixtures = ready_fixtures[:15]
         print(f"ESPN Fixtures Found: {len(ready_fixtures)}")
         return ready_fixtures
 
