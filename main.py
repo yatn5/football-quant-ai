@@ -86,7 +86,7 @@ class UltimateWallStreetFootballAI:
 
     def run(self):
         print(f"[{datetime.now().strftime('%H:%M')}] بدء المسح الكمي والفيزيائي...")
-        fixtures = self.scraper.get_upcoming_fixtures(min_minutes=45, max_minutes=95)
+        fixtures = self.scraper.get_upcoming_fixtures(min_minutes=5, max_minutes=720)
         batches_by_kickoff = {}
 
         for f in fixtures:
