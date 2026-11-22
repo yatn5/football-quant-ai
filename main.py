@@ -5,10 +5,11 @@ from datetime import datetime
 from sportmonks_fetcher import SportmonksDataFetcher
 from advanced_markets import AdvancedMarketsEngine
 from wallstreet_quant import WallStreetSportsQuant
+from odds_comparator import LiveBookieComparator
 from ai_agents import AIAgentPipeline
 
-# قراءة المفاتيح السرية من خزنة GitHub
 SPORTMONKS_KEY = os.environ.get("SPORTMONKS_KEY")
+ODDS_API_KEY = os.environ.get("ODDS_API_KEY")
 GEMINI_KEY = os.environ.get("GEMINI_KEY")
 TG_TOKEN = os.environ.get("TG_TOKEN")
 TG_CHAT_ID = os.environ.get("TG_CHAT_ID")
@@ -18,6 +19,7 @@ SESSION_BUDGET_MAD = 200.0
 class UltimateWallStreetFootballAI:
     def __init__(self):
         self.scraper = SportmonksDataFetcher(SPORTMONKS_KEY)
+        self.odds_comp = LiveBookieComparator(ODDS_API_KEY)
         self.markets_engine = AdvancedMarketsEngine(safety_margin=1.05, min_target_odds=1.50)
         self.ws_quant = WallStreetSportsQuant(simulations=10000)
         self.ai = AIAgentPipeline(GEMINI_KEY)
@@ -59,6 +61,8 @@ class UltimateWallStreetFootballAI:
             msg += f"⚽ **{opp['home']} 🆚 {opp['away']}**\n"
             msg += f"🎯 **السوق:** {opp['market_ar']}\n"
             msg += f"📊 **الاحتمال:** `{opp['prob']}%` | **العبها إذا السعر ≥ `{opp['min_odds']}`**\n"
+            if opp.get("live_odds_info"):
+                msg += f"💹 **السوق الحي:** {opp['live_odds_info']}\n"
             msg += f"💵 **المبلغ المقترح (ماركويتز):** **`{opp['allocated_mad']} درهم`**\n"
             msg += f"📱 **Linebet:** `{opp['linebet_name']}` | 🇲🇦 **Côté Sport:** `{opp['cotesport_name']}`\n"
             msg += f"🧠 **التحقق:** {opp['ai_note']}\n\n"
@@ -67,7 +71,7 @@ class UltimateWallStreetFootballAI:
         requests.post(url, json={"chat_id": TG_CHAT_ID, "text": msg, "parse_mode": "Markdown"})
 
     def run(self):
-        print(f"[{datetime.now().strftime('%H:%M')}] بدء فحص المباريات عبر Sportmonks...")
+        print(f"[{datetime.now().strftime('%H:%M')}] بدء المسح الكمي ومقارنة الأسعار الحية...")
         fixtures = self.scraper.get_upcoming_fixtures(min_minutes=45, max_minutes=95)
         batches_by_kickoff = {}
 
@@ -99,6 +103,13 @@ class UltimateWallStreetFootballAI:
 
             best_market = max(strong_markets, key=lambda x: x["prob"])
 
+            # سحب السعر الحي من شركات المراهنات ومقارنته بالسعر العادل
+            live_odds, bookie_name = self.odds_comp.get_live_bookie_odds(f["home_name"], f["away_name"], 2.5)
+            live_info = ""
+            if live_odds:
+                ev_pct = round(((best_market["prob"] / 100.0) * live_odds - 1.0) * 100, 1)
+                live_info = f"`{live_odds}` في {bookie_name} (قيمة متوقعة: `+{ev_pct}%`)" if ev_pct > 0 else f"`{live_odds}` في {bookie_name}"
+
             news = self.ai.search_match_news(f["home_name"], f["away_name"], f["league"])
             payload = {
                 "home": f["home_name"],
@@ -125,6 +136,7 @@ class UltimateWallStreetFootballAI:
                 "cotesport_name": best_market["cotesport_name"],
                 "prob": best_market["prob"],
                 "min_odds": best_market["min_odds"],
+                "live_odds_info": live_info,
                 "ai_note": verdict
             }
             batches_by_kickoff.setdefault(f["kickoff"], []).append(opportunity_entry)
