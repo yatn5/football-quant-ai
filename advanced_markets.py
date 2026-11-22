@@ -45,8 +45,8 @@ class AdvancedMarketsEngine:
     def analyze_all_markets(self, stats):
         results = []
         exp_goals = stats["home_xg"] + stats["away_xg"]
-        exp_1h = exp_goals * 0.44
-        exp_2h = exp_goals * 0.56
+        exp_1h = (exp_goals * 0.44) * stats.get("boost_1h", 1.0)
+        exp_2h = (exp_goals * 0.56) * stats.get("boost_2h", 1.0)
         exp_cards = ((stats["home_cards"] + stats["away_cards"]) * 0.60) + (stats["ref_cards"] * 0.40)
         exp_corners = stats["home_corners"] + stats["away_corners"]
 
