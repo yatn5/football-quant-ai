@@ -9,6 +9,7 @@ from wallstreet_quant import WallStreetSportsQuant
 from odds_comparator import LiveBookieComparator
 from elite_physics_quant import ElitePhysicsAndStealthEngine
 from ai_agents import AIAgentPipeline
+from quantum_edge_engine import QuantumEdgeEngine
 
 def clean_secret(key_name):
     val = os.environ.get(key_name) or ""
