@@ -1,0 +1,6 @@
+requests
+pandas
+scipy
+numpy
+google-genai
+duckduckgo-search
