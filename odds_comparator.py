@@ -7,17 +7,15 @@ class LiveBookieComparator:
         self.cached_odds = None
 
     def _fetch_live_market(self):
-        """يسحب الأسعار الحية للمباريات القادمة دفعة واحدة لتوفير رصيد الطلبات"""
         if self.cached_odds is not None:
             return self.cached_odds
-
         if not self.api_key:
             return []
 
         params = {
             "apiKey": self.api_key,
             "regions": "eu",
-            "markets": "totals",
+            "markets": "h2h,totals",
             "oddsFormat": "decimal"
         }
         try:
@@ -31,27 +29,57 @@ class LiveBookieComparator:
 
     def get_live_bookie_odds(self, home_team, away_team, target_line=2.5):
         """
-        يبحث عن سعر المباراة الحي في الشركات العالمية ويقارنه بخط النظام
+        يكتشف تدفق الأموال الذكية (Smart Money Flow) عبر مقارنة سعر الشركة المرجعية (Pinnacle)
+        بأعلى سعر متاح في السوق العالمي
         """
         games = self._fetch_live_market()
-        home_key = home_team.lower().split()[0]
-        away_key = away_team.lower().split()[0]
-
-        best_odds = None
-        best_bookie = "السوق العالمي"
+        home_key = home_team.lower().split()
+        away_key = away_team.lower().split()
 
         for g in games:
             g_home = g.get("home_team", "").lower()
             g_away = g.get("away_team", "").lower()
 
             if home_key in g_home or away_key in g_away:
-                for bookie in g.get("bookmakers", []):
-                    for m in bookie.get("markets", []):
-                        if m["key"] == "totals":
-                            for out in m.get("outcomes", []):
-                                if out["name"] == "Over" and out.get("point") == target_line:
+                money_flows = []
+
+                for m_key in ["totals", "h2h"]:
+                    sharp_prices = {}
+                    soft_best = {}
+
+                    for bookie in g.get("bookmakers", []):
+                        b_key = bookie["key"]
+                        for m in bookie.get("markets", []):
+                            if m["key"] == m_key:
+                                for out in m.get("outcomes", []):
+                                    label = f"{out['name']} {out.get('point', '')}".strip()
                                     price = float(out["price"])
-                                    if best_odds is None or price > best_odds:
-                                        best_odds = price
-                                        best_bookie = bookie["title"]
-        return best_odds, best_bookie
+                                    if b_key == "pinnacle":
+                                        sharp_prices[label] = price
+                                    else:
+                                        if label not in soft_best or price > soft_best[label]["price"]:
+                                            soft_best[label] = {"price": price, "bookie": bookie["title"]}
+
+                    # قياس أين دخلت الأموال الذكية (هبوط سعر Pinnacle مقارنة بالسوق)
+                    for label, s_price in sharp_prices.items():
+                        if label in soft_best:
+                            b_price = soft_best[label]["price"]
+                            b_name = soft_best[label]["bookie"]
+                            if b_price > s_price and b_price >= 1.50:
+                                flow_edge = round(((b_price / s_price) - 1.0) * 100, 1)
+                                if flow_edge >= 4.0:
+                                    money_flows.append({
+                                        "market": label,
+                                        "sharp": s_price,
+                                        "best": b_price,
+                                        "bookie": b_name,
+                                        "edge": flow_edge
+                                    })
+
+                if money_flows:
+                    # ترتيب الأسواق حسب الأكثر جذباً للأموال الذكية
+                    top_flow = max(money_flows, key=lambda x: x["edge"])
+                    summary = f"تدفق أموال على [{top_flow['market']}] | سعر البورصة المرجعي {top_flow['sharp']} ومتاح بـ {top_flow['best']} في {top_flow['bookie']} (فجوة +{top_flow['edge']}%)"
+                    return top_flow["best"], summary
+
+        return None, ""
