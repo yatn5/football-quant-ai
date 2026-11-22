@@ -1,80 +1,93 @@
+import os
+import re
 import requests
 from datetime import datetime, timezone, timedelta
 
 class SportmonksDataFetcher:
     def __init__(self, api_token):
         self.api_token = api_token
+        raw_odds_key = os.environ.get("ODDS_API_KEY") or ""
+        self.odds_key = re.sub(r'[\s\u200b-\u200f\u202a-\u202e]', '', raw_odds_key)
 
     def get_upcoming_fixtures(self, min_minutes=5, max_minutes=720):
-        """يمسح جميع مباريات اليوم التي لم تبدأ بعد على طول الساعات (حتى 12 ساعة قادمة)"""
+        """يسحب جميع مباريات كرة القدم القادمة عالمياً عبر مسار upcoming الرسمي"""
         ready_fixtures = []
         now_utc = datetime.now(timezone.utc)
-        today_espn = now_utc.strftime("%Y%m%d")
 
-        # قائمة شاملة للدوريات الأوروبية والعالمية التي تُلعب عصراً ومساءً (19:00 / 19:45 / 20:45)
-        leagues = [
-            "eng.1", "esp.1", "ita.1", "ger.1", "fra.1",
-            "ned.1", "por.1", "bel.1", "tur.1", "gre.1", "sui.1", "aut.1", "den.1", "sco.1",
-            "eng.2", "esp.2", "ita.2", "ger.2", "fra.2",
-            "uefa.champions", "uefa.europa", "mex.1", "bra.1", "arg.1"
-        ]
+        if not self.odds_key:
+            print("تنبيه: مفتاح ODDS_API_KEY غير موجود")
+            return []
 
-        for lg in leagues:
-            try:
-                url = f"https://espn.com{lg}/scoreboard?dates={today_espn}"
-                res = requests.get(url, timeout=8).json()
-                for ev in res.get("events", []):
-                    # تجاهل المباريات التي بدأت أو انتهت بالفعل
-                    status_state = ev.get("status", {}).get("type", {}).get("state", "")
-                    if status_state != "pre":
-                        continue
+        url = "https://the-odds-api.com"
+        params = {
+            "apiKey": self.odds_key,
+            "regions": "eu",
+            "markets": "h2h,totals",
+            "oddsFormat": "decimal"
+        }
 
-                    date_str = ev.get("date")
-                    if not date_str:
-                        continue
+        try:
+            res = requests.get(url, params=params, timeout=15)
+            if res.status_code != 200:
+                print("خطأ The Odds API:", res.status_code, res.text)
+                return []
 
-                    kickoff_utc = datetime.strptime(date_str[:16], "%Y-%m-%dT%H:%M").replace(tzinfo=timezone.utc)
-                    mins_left = (kickoff_utc - now_utc).total_seconds() / 60.0
+            events = res.json()
+            for ev in events:
+                # فلترة مباريات كرة القدم فقط (soccer_)
+                sport_key = ev.get("sport_key", "")
+                if not sport_key.startswith("soccer_"):
+                    continue
 
-                    # يقبل أي مباراة لم تبدأ بعد (من بعد 5 دقائق وحتى 12 ساعة قادمة)
-                    if not (min_minutes <= mins_left <= max_minutes):
-                        continue
+                commence = ev.get("commence_time")
+                if not commence:
+                    continue
 
-                    comp = ev.get("competitions", [{}])
-                    competitors = comp.get("competitors", [])
-                    home = next((c for c in competitors if c.get("homeAway") == "home"), {})
-                    away = next((c for c in competitors if c.get("homeAway") == "away"), {})
+                kickoff_utc = datetime.strptime(commence[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc)
+                mins_left = (kickoff_utc - now_utc).total_seconds() / 60.0
 
-                    if not home or not away:
-                        continue
+                if not (min_minutes <= mins_left <= max_minutes):
+                    continue
 
-                    local_time = (kickoff_utc + timedelta(hours=1)).strftime("%H:%M") + " (بتوقيت المغرب)"
-                    ready_fixtures.append({
-                        "id": f"espn_{ev['id']}",
-                        "kickoff": local_time,
-                        "league": res.get("leagues", [{}]).get("name", lg.upper()),
-                        "home_id": home["team"]["id"],
-                        "home_name": home["team"]["displayName"],
-                        "away_id": away["team"]["id"],
-                        "away_name": away["team"]["displayName"],
-                        "home_form": home.get("form", "WLDWW"),
-                        "away_form": away.get("form", "LDWLL")
-                    })
-            except Exception:
-                continue
+                home_name = ev.get("home_team", "")
+                away_name = ev.get("away_team", "")
+                league_name = ev.get("sport_title", "Soccer")
 
-        print(f"إجمالي المباريات المتبقية اليوم التي تم مسحها: {len(ready_fixtures)}")
+                home_prob, away_prob = 0.40, 0.35
+                for b in ev.get("bookmakers", [])[:1]:
+                    for m in b.get("markets", []):
+                        if m["key"] == "h2h":
+                            for out in m.get("outcomes", []):
+                                if out["name"] == home_name and float(out["price"]) > 1:
+                                    home_prob = 1.0 / float(out["price"])
+                                elif out["name"] == away_name and float(out["price"]) > 1:
+                                    away_prob = 1.0 / float(out["price"])
+
+                local_time = (kickoff_utc + timedelta(hours=1)).strftime("%H:%M") + " (بتوقيت المغرب)"
+                ready_fixtures.append({
+                    "id": f"odds_{ev['id']}",
+                    "kickoff": local_time,
+                    "league": league_name,
+                    "home_id": home_name,
+                    "home_name": home_name,
+                    "away_id": away_name,
+                    "away_name": away_name,
+                    "home_prob": home_prob,
+                    "away_prob": away_prob
+                })
+        except Exception as e:
+            print("Exception:", e)
+
+        print(f"إجمالي مباريات كرة القدم القادمة المكتشفة: {len(ready_fixtures)}")
         return ready_fixtures
 
-    def get_team_metrics(self, team_id, form_str="WLDWW"):
-        wins = form_str.count("W")
-        losses = form_str.count("L")
-        xg = round(1.15 + (wins * 0.18) - (losses * 0.05), 2)
-        corners = round(4.6 + (wins * 0.35), 2)
-        cards = round(2.1 + (losses * 0.25), 2)
+    def get_team_metrics(self, team_id, prob_hint=0.40):
+        xg = round(0.95 + (prob_hint * 1.45), 2)
+        corners = round(4.2 + (prob_hint * 3.2), 2)
+        cards = round(2.4 - (prob_hint * 0.4), 2)
         return {
-            "xg": max(0.8, xg),
+            "xg": max(0.75, xg),
             "corners": corners,
-            "cards": cards,
+            "cards": max(1.5, cards),
             "hours_rest": 96.0
         }
