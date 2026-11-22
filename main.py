@@ -1,4 +1,5 @@
 import os
+import re
 import sqlite3
 import requests
 from datetime import datetime
@@ -8,11 +9,16 @@ from wallstreet_quant import WallStreetSportsQuant
 from odds_comparator import LiveBookieComparator
 from ai_agents import AIAgentPipeline
 
-SPORTMONKS_KEY = os.environ.get("SPORTMONKS_KEY")
-ODDS_API_KEY = os.environ.get("ODDS_API_KEY")
-GEMINI_KEY = os.environ.get("GEMINI_KEY")
-TG_TOKEN = os.environ.get("TG_TOKEN")
-TG_CHAT_ID = os.environ.get("TG_CHAT_ID")
+def clean_secret(key_name):
+    """ينظف المفتاح من أي حروف خفية (\u200f) أو أسطر جديدة تسللت من الكيبورد"""
+    val = os.environ.get(key_name) or ""
+    return re.sub(r'[\s\u200b-\u200f\u202a-\u202e]', '', val)
+
+SPORTMONKS_KEY = clean_secret("SPORTMONKS_KEY")
+ODDS_API_KEY = clean_secret("ODDS_API_KEY")
+GEMINI_KEY = clean_secret("GEMINI_KEY")
+TG_TOKEN = clean_secret("TG_TOKEN")
+TG_CHAT_ID = clean_secret("TG_CHAT_ID")
 
 SESSION_BUDGET_MAD = 200.0
 
@@ -43,6 +49,11 @@ class UltimateWallStreetFootballAI:
         conn.commit()
         conn.close()
 
+    def send_telegram_msg(self, text):
+        url = f"https://telegram.org{TG_TOKEN}/sendMessage"
+        r = requests.post(url, json={"chat_id": TG_CHAT_ID, "text": text, "parse_mode": "Markdown"})
+        print("Telegram Status:", r.status_code)
+
     def send_portfolio_batch_to_telegram(self, kickoff_time, batch_opportunities):
         if not batch_opportunities:
             return
@@ -67,8 +78,7 @@ class UltimateWallStreetFootballAI:
             msg += f"📱 **Linebet:** `{opp['linebet_name']}` | 🇲🇦 **Côté Sport:** `{opp['cotesport_name']}`\n"
             msg += f"🧠 **التحقق:** {opp['ai_note']}\n\n"
 
-        url = f"https://telegram.org{TG_TOKEN}/sendMessage"
-        requests.post(url, json={"chat_id": TG_CHAT_ID, "text": msg, "parse_mode": "Markdown"})
+        self.send_telegram_msg(msg)
 
     def run(self):
         print(f"[{datetime.now().strftime('%H:%M')}] بدء المسح الكمي ومقارنة الأسعار الحية...")
@@ -103,7 +113,6 @@ class UltimateWallStreetFootballAI:
 
             best_market = max(strong_markets, key=lambda x: x["prob"])
 
-            # سحب السعر الحي من شركات المراهنات ومقارنته بالسعر العادل
             live_odds, bookie_name = self.odds_comp.get_live_bookie_odds(f["home_name"], f["away_name"], 2.5)
             live_info = ""
             if live_odds:
@@ -150,10 +159,4 @@ class UltimateWallStreetFootballAI:
 if __name__ == "__main__":
     bot = UltimateWallStreetFootballAI()
     bot.run()
-    # إرسال رسالة تأكيد أن الدورة تمت بنجاح
-    ping_url = f"https://telegram.org{TG_TOKEN}/sendMessage"
-    requests.post(ping_url, json={
-        "chat_id": TG_CHAT_ID,
-        "text": f"✅ اكتملت دورة الفحص السحابي بنجاح ({datetime.now().strftime('%H:%M')} UTC)."
-    })
-
+    bot.send_telegram_msg(f"✅ النظام يعمل ومتصل بنجاح! ({datetime.now().strftime('%H:%M')} UTC)")
