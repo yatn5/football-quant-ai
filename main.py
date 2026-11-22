@@ -8,8 +8,8 @@ from advanced_markets import AdvancedMarketsEngine
 from wallstreet_quant import WallStreetSportsQuant
 from odds_comparator import LiveBookieComparator
 from elite_physics_quant import ElitePhysicsAndStealthEngine
-from ai_agents import AIAgentPipeline
 from quantum_edge_engine import QuantumEdgeEngine
+from ai_agents import AIAgentPipeline
 
 def clean_secret(key_name):
     val = os.environ.get(key_name) or ""
@@ -28,6 +28,7 @@ class UltimateWallStreetFootballAI:
         self.markets_engine = AdvancedMarketsEngine(safety_margin=1.05, min_target_odds=1.50)
         self.ws_quant = WallStreetSportsQuant(simulations=10000)
         self.physics = ElitePhysicsAndStealthEngine()
+        self.quantum = QuantumEdgeEngine(kelly_fraction=0.25)
         self.ai = AIAgentPipeline(GEMINI_KEY)
         self.init_db()
 
@@ -52,28 +53,35 @@ class UltimateWallStreetFootballAI:
     def send_telegram_msg(self, text):
         base = "".join(["https://", "api.", "telegram.", "org/", "bot"])
         url = base + TG_TOKEN + "/sendMessage"
-        r = requests.post(url, json={"chat_id": TG_CHAT_ID, "text": text})
-        print("Telegram Status:", r.status_code)
+        # تقسيم الرسالة تلقائياً إذا كانت طويلة بسبب التحليل السردي العميق
+        max_len = 3800
+        for i in range(0, len(text), max_len):
+            chunk = text[i:i + max_len]
+            r = requests.post(url, json={"chat_id": TG_CHAT_ID, "text": chunk})
+            print("Telegram Status:", r.status_code)
 
     def send_portfolio_batch_to_telegram(self, kickoff_time, batch_opportunities):
         if not batch_opportunities:
             return
 
-        batch_opportunities.sort(key=lambda x: x["prob"], reverse=True)
+        # الترتيب الصارم بناءً على أعلى درجة تفوق كمي (alpha_score) ثم الاحتمال البايزي (posterior_prob)
+        batch_opportunities.sort(key=lambda x: (x["alpha_score"], x["prob"]), reverse=True)
 
-        msg = f"تقرير الفرص الكمية | دفعة {kickoff_time}\n"
-        msg += f"عدد الفرص المؤهلة: {len(batch_opportunities)}\n"
-        msg += "--------------------\n\n"
+        msg = f"تقرير النخبة الكمي | دفعة {kickoff_time}\n"
+        msg += f"عدد الفرص المؤهلة: {len(batch_opportunities)} (مرتبة حسب درجة التفوق Alpha)\n"
+        msg += "==============================\n\n"
 
         for idx, opp in enumerate(batch_opportunities, 1):
             msg += f"{idx}. [{opp['league']}]\n"
             msg += f"{opp['home']} vs {opp['away']}\n"
             msg += f"السوق: {opp['market_ar']}\n"
-            msg += f"الاحتمال: {opp['prob']}% | العبها إذا السعر >= {opp['min_odds']}\n"
+            msg += f"درجة التفوق (Alpha Score): {opp['alpha_score']} | الاحتمال البايزي: {opp['prob']}%\n"
+            msg += f"العبها إذا السعر >= {opp['min_odds']}\n"
             if opp.get("live_odds_info"):
                 msg += f"السوق الحي: {opp['live_odds_info']}\n"
             msg += f"Linebet: {opp['linebet_name']} | Cote Sport: {opp['cotesport_name']}\n"
-            msg += f"التحقق: {opp['ai_note']}\n\n"
+            msg += f"التحليل العميق:\n{opp['ai_note']}\n"
+            msg += "------------------------------\n\n"
 
         self.send_telegram_msg(msg)
 
@@ -86,8 +94,8 @@ class UltimateWallStreetFootballAI:
             if self.is_sent(f["id"]):
                 continue
 
-            home_stats = self.scraper.get_team_metrics(f["home_id"], f.get("home_form", "WLDWW"))
-            away_stats = self.scraper.get_team_metrics(f["away_id"], f.get("away_form", "LDWLL"))
+            home_stats = self.scraper.get_team_metrics(f["home_id"], f.get("home_prob", 0.40))
+            away_stats = self.scraper.get_team_metrics(f["away_id"], f.get("away_prob", 0.35))
 
             phys = self.physics.calculate_fatigue_and_markov_boost(
                 home_stats["hours_rest"], away_stats["hours_rest"]
@@ -114,10 +122,29 @@ class UltimateWallStreetFootballAI:
                 self.mark_sent(f["id"])
                 continue
 
-            best_market = max(strong_markets, key=lambda x: x["prob"])
+            # تقييم كل سوق مؤهل عبر التحديث البايزي وحساب درجة التفوق (Alpha Score) لاختيار الأفضل
+            best_candidate = None
+            for mkt in strong_markets:
+                live_odds, bookie_info = self.odds_comp.get_live_bookie_odds(f["home_name"], f["away_name"], 2.5)
+                eval_odds = live_odds if (live_odds and live_odds >= 1.50) else mkt["min_odds"]
+                
+                posterior_prob = self.quantum.bayesian_posterior_probability(mkt["prob"], live_odds)
+                alpha_score = self.quantum.compute_alpha_score(posterior_prob, eval_odds, 0.45, 0.08)
 
-            live_odds, bookie_name = self.odds_comp.get_live_bookie_odds(f["home_name"], f["away_name"], 2.5)
-            live_info = f"{live_odds} ({bookie_name})" if live_odds else ""
+                if best_candidate is None or (alpha_score, posterior_prob) > (best_candidate["alpha_score"], best_candidate["posterior_prob"]):
+                    best_candidate = {
+                        "market": mkt,
+                        "posterior_prob": posterior_prob,
+                        "alpha_score": alpha_score,
+                        "live_odds": live_odds,
+                        "bookie_info": bookie_info
+                    }
+
+            best_market = best_candidate["market"]
+            posterior_prob = best_candidate["posterior_prob"]
+            alpha_score = best_candidate["alpha_score"]
+            live_odds = best_candidate["live_odds"]
+            bookie_info = best_candidate["bookie_info"]
 
             news = self.ai.search_match_news(f["home_name"], f["away_name"], f["league"])
             payload = {
@@ -126,8 +153,13 @@ class UltimateWallStreetFootballAI:
                 "league": f["league"],
                 "market": best_market["market_ar"],
                 "odds": best_market["min_odds"],
-                "ev": f"Over 2.5: {mc_sim['prob_over_2_5']}%",
-                "stats_summary": f"ركنيات: {home_stats['corners']+away_stats['corners']:.1f} | بطاقات: {home_stats['cards']+away_stats['cards']:.1f}"
+                "ev": f"الاحتمال البايزي المنقح: {posterior_prob}% | درجة Alpha: {alpha_score} | مونت كارلو Over 2.5: {mc_sim['prob_over_2_5']}%",
+                "stats_summary": (
+                    f"أهداف متوقعة: {home_stats['xg']+away_stats['xg']:.2f} | "
+                    f"ركنيات: {home_stats['corners']+away_stats['corners']:.1f} | "
+                    f"بطاقات: {home_stats['cards']+away_stats['cards']:.1f} | "
+                    f"الفيزياء: {phys['physics_note']}"
+                )
             }
 
             verdict = self.ai.analyze_and_verify(payload, news)
@@ -143,9 +175,10 @@ class UltimateWallStreetFootballAI:
                 "market_ar": best_market["market_ar"],
                 "linebet_name": best_market["linebet_name"],
                 "cotesport_name": best_market["cotesport_name"],
-                "prob": best_market["prob"],
+                "prob": posterior_prob,
+                "alpha_score": alpha_score,
                 "min_odds": best_market["min_odds"],
-                "live_odds_info": live_info,
+                "live_odds_info": bookie_info if bookie_info else (f"{live_odds}" if live_odds else ""),
                 "ai_note": verdict
             }
             batches_by_kickoff.setdefault(f["kickoff"], []).append(opportunity_entry)
@@ -156,9 +189,8 @@ class UltimateWallStreetFootballAI:
             for o in opps:
                 self.mark_sent(o["id"])
 
-        # يرسل ملخص الفحص فقط إذا لم تُرسل فرص، أو لتأكيد عدد المباريات المفحوصة
         if total_sent == 0:
-            self.send_telegram_msg(f"رادار المسح: تم فحص {len(fixtures)} مباراة متبقية اليوم، ولم تتجاوز أي مباراة شروط القيمة (>= 1.50) حالياً.")
+            self.send_telegram_msg(f"رادار النخبة: تم فحص {len(fixtures)} مباراة متبقية اليوم، ولم تتجاوز أي مباراة شروط القيمة (>= 1.50) حالياً.")
 
 if __name__ == "__main__":
     bot = UltimateWallStreetFootballAI()
