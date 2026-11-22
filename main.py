@@ -20,8 +20,6 @@ GEMINI_KEY = clean_secret("GEMINI_KEY")
 TG_TOKEN = clean_secret("TG_TOKEN")
 TG_CHAT_ID = clean_secret("TG_CHAT_ID")
 
-SESSION_BUDGET_MAD = 200.0
-
 class UltimateWallStreetFootballAI:
     def __init__(self):
         self.scraper = SportmonksDataFetcher(SPORTMONKS_KEY)
@@ -60,43 +58,36 @@ class UltimateWallStreetFootballAI:
         if not batch_opportunities:
             return
 
-        optimized_opps = self.ws_quant.optimize_batch_portfolio(
-            batch_opportunities, total_session_budget=SESSION_BUDGET_MAD
-        )
-        optimized_opps.sort(key=lambda x: x["allocated_mad"], reverse=True)
+        batch_opportunities.sort(key=lambda x: x["prob"], reverse=True)
 
-        msg = f"تقرير المحفظة الكمية | دفعة {kickoff_time}\n"
-        msg += f"ميزانية الدفعة: {SESSION_BUDGET_MAD} MAD على {len(optimized_opps)} فرص\n"
+        msg = f"تقرير الفرص الكمية | دفعة {kickoff_time}\n"
+        msg += f"عدد الفرص المؤهلة: {len(batch_opportunities)}\n"
         msg += "--------------------\n\n"
 
-        for idx, opp in enumerate(optimized_opps, 1):
-            stealth_mad = self.physics.humanize_stake_anti_ban(opp["allocated_mad"])
+        for idx, opp in enumerate(batch_opportunities, 1):
             msg += f"{idx}. [{opp['league']}]\n"
             msg += f"{opp['home']} vs {opp['away']}\n"
             msg += f"السوق: {opp['market_ar']}\n"
             msg += f"الاحتمال: {opp['prob']}% | العبها إذا السعر >= {opp['min_odds']}\n"
             if opp.get("live_odds_info"):
                 msg += f"السوق الحي: {opp['live_odds_info']}\n"
-            msg += f"الفيزياء واللياقة: {opp['physics_note']}\n"
-            msg += f"المبلغ المقترح (مموّه): {stealth_mad} درهم\n"
             msg += f"Linebet: {opp['linebet_name']} | Cote Sport: {opp['cotesport_name']}\n"
             msg += f"التحقق: {opp['ai_note']}\n\n"
 
         self.send_telegram_msg(msg)
 
     def run(self):
-        print(f"[{datetime.now().strftime('%H:%M')}] بدء المسح الكمي والفيزيائي...")
         fixtures = self.scraper.get_upcoming_fixtures(min_minutes=5, max_minutes=720)
         batches_by_kickoff = {}
+        total_sent = 0
 
         for f in fixtures:
             if self.is_sent(f["id"]):
                 continue
 
-            home_stats = self.scraper.get_team_metrics(f["home_id"])
-            away_stats = self.scraper.get_team_metrics(f["away_id"])
+            home_stats = self.scraper.get_team_metrics(f["home_id"], f.get("home_form", "WLDWW"))
+            away_stats = self.scraper.get_team_metrics(f["away_id"], f.get("away_form", "LDWLL"))
 
-            # حساب معاملات الفيزياء والإرهاق للشوط الأول والثاني والبطاقات
             phys = self.physics.calculate_fatigue_and_markov_boost(
                 home_stats["hours_rest"], away_stats["hours_rest"]
             )
@@ -125,10 +116,7 @@ class UltimateWallStreetFootballAI:
             best_market = max(strong_markets, key=lambda x: x["prob"])
 
             live_odds, bookie_name = self.odds_comp.get_live_bookie_odds(f["home_name"], f["away_name"], 2.5)
-            live_info = ""
-            if live_odds:
-                ev_pct = round(((best_market["prob"] / 100.0) * live_odds - 1.0) * 100, 1)
-                live_info = f"{live_odds} ({bookie_name})"
+            live_info = f"{live_odds} ({bookie_name})" if live_odds else ""
 
             news = self.ai.search_match_news(f["home_name"], f["away_name"], f["league"])
             payload = {
@@ -138,7 +126,7 @@ class UltimateWallStreetFootballAI:
                 "market": best_market["market_ar"],
                 "odds": best_market["min_odds"],
                 "ev": f"Over 2.5: {mc_sim['prob_over_2_5']}%",
-                "stats_summary": f"ركنيات: {home_stats['corners']+away_stats['corners']:.1f} | بطاقات: {home_stats['cards']+away_stats['cards']:.1f} | {phys['physics_note']}"
+                "stats_summary": f"ركنيات: {home_stats['corners']+away_stats['corners']:.1f} | بطاقات: {home_stats['cards']+away_stats['cards']:.1f}"
             }
 
             verdict = self.ai.analyze_and_verify(payload, news)
@@ -157,17 +145,20 @@ class UltimateWallStreetFootballAI:
                 "prob": best_market["prob"],
                 "min_odds": best_market["min_odds"],
                 "live_odds_info": live_info,
-                "physics_note": phys["physics_note"],
                 "ai_note": verdict
             }
             batches_by_kickoff.setdefault(f["kickoff"], []).append(opportunity_entry)
+            total_sent += 1
 
         for kickoff, opps in batches_by_kickoff.items():
             self.send_portfolio_batch_to_telegram(kickoff, opps)
             for o in opps:
                 self.mark_sent(o["id"])
 
+        # يرسل ملخص الفحص فقط إذا لم تُرسل فرص، أو لتأكيد عدد المباريات المفحوصة
+        if total_sent == 0:
+            self.send_telegram_msg(f"رادار المسح: تم فحص {len(fixtures)} مباراة متبقية اليوم، ولم تتجاوز أي مباراة شروط القيمة (>= 1.50) حالياً.")
+
 if __name__ == "__main__":
     bot = UltimateWallStreetFootballAI()
     bot.run()
-    bot.send_telegram_msg("النظام يعمل ومتصل بنجاح!")
