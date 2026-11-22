@@ -49,10 +49,11 @@ class UltimateWallStreetFootballAI:
         conn.commit()
         conn.close()
 
-    def send_telegram_msg(self, text):
+        def send_telegram_msg(self, text):
         url = f"https://telegram.org{TG_TOKEN}/sendMessage"
         r = requests.post(url, json={"chat_id": TG_CHAT_ID, "text": text, "parse_mode": "Markdown"})
         print("Telegram Status:", r.status_code)
+
 
     def send_portfolio_batch_to_telegram(self, kickoff_time, batch_opportunities):
         if not batch_opportunities:
