@@ -10,7 +10,6 @@ from odds_comparator import LiveBookieComparator
 from ai_agents import AIAgentPipeline
 
 def clean_secret(key_name):
-    """ينظف المفتاح من أي حروف خفية (\u200f) أو أسطر جديدة تسللت من الكيبورد"""
     val = os.environ.get(key_name) or ""
     return re.sub(r'[\s\u200b-\u200f\u202a-\u202e]', '', val)
 
@@ -49,11 +48,10 @@ class UltimateWallStreetFootballAI:
         conn.commit()
         conn.close()
 
-        def send_telegram_msg(self, text):
+    def send_telegram_msg(self, text):
         url = f"https://telegram.org{TG_TOKEN}/sendMessage"
         r = requests.post(url, json={"chat_id": TG_CHAT_ID, "text": text, "parse_mode": "Markdown"})
-        print("Telegram Status:", r.status_code)
-
+        print("Telegram Status:", r.status_code, r.text)
 
     def send_portfolio_batch_to_telegram(self, kickoff_time, batch_opportunities):
         if not batch_opportunities:
