@@ -21,7 +21,7 @@ class DailyQuantAuditor:
             "bel.1", "tur.1", "eng.2", "esp.2", "ita.2", "ger.2", "fra.2",
             "uefa.champions", "uefa.europa", "mex.1", "bra.1", "arg.1", "usa.1",
             "afc.champions", "afc.cup", "caf.champions", "caf.confed",
-            "ksa.1", "egy.1", "alg.1", "mar.1", "fifa.world.u17"
+            "ksa.1", "egy.1", "alg.1", "mar.1", "fifa.world.u17","den.1", "swe.1", "nor.1", "sco.1", "sui.1"
         ]
         self._init_tables()
 
@@ -120,11 +120,11 @@ class DailyQuantAuditor:
         for (day_str,) in days:
             if conn.execute("SELECT 1 FROM daily_reports WHERE day_str = ?", (day_str,)).fetchone():
                 continue
-            rem = conn.execute("SELECT COUNT(*) FROM audit_log WHERE day_str = ? AND status = 'PENDING'", (day_str,)).fetchone()
+            rem = conn.execute("SELECT COUNT(*) FROM audit_log WHERE day_str = ? AND status = 'PENDING'", (day_str,)).fetchone()[0]
             rows = conn.execute("SELECT home, away, market_ar, status FROM audit_log WHERE day_str = ? AND status != 'VOID'", (day_str,)).fetchall()
             if rem == 0 and len(rows) > 0:
-                won = sum(1 for r in rows if r == "WON")
-                lost = sum(1 for r in rows if r == "LOST")
+                won = sum(1 for r in rows if r[3] == "WON")
+                lost = sum(1 for r in rows if r[3] == "LOST")
                 total = won + lost
                 if total == 0:
                     continue
