@@ -270,12 +270,12 @@ class UltimateWallStreetFootballAI:
                 }, status_summary)
             except Exception as img_err:
                 print("Status card warning:", img_err)
+            if __name__ == "__main__":
+                bot = UltimateWallStreetFootballAI()
+                bot.run()
+                live_bot = AdaptiveLiveQuantEngine()
+                live_bot.run_live_scan()
 
-if __name__ == "__main__":
-    bot = UltimateWallStreetFootballAI()
-    bot.run()
-        live_bot = AdaptiveLiveQuantEngine()
-    live_bot.run_live_scan()
 
 
             
