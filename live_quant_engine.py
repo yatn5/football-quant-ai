@@ -192,8 +192,97 @@ class AdaptiveLiveQuantEngine:
 
                     h_stats = home.get("statistics") or []
                     a_stats = away.get("statistics") or []
-                    stats = {
+                                        stats = {
                         "h_shots": self._extract_stat(h_stats, "totalShots"),
                         "a_shots": self._extract_stat(a_stats, "totalShots"),
                         "h_sot": self._extract_stat(h_stats, "shotsOnTarget"),
                         "a_sot": self._extract_stat(a_stats, "shotsOnTarget"),
+                        "h_corners": self._extract_stat(h_stats, "wonCorners"),
+                        "a_corners": self._extract_stat(a_stats, "wonCorners"),
+                        "h_fouls": self._extract_stat(h_stats, "foulsCommitted"),
+                        "a_fouls": self._extract_stat(a_stats, "foulsCommitted"),
+                        "h_yellow": self._extract_stat(h_stats, "yellowCards"),
+                        "a_yellow": self._extract_stat(a_stats, "yellowCards"),
+                    }
+
+                    formations, red_cards = self._fetch_match_lineups_and_events(lg, ev.get("id"))
+                    quant = self.compute_dynamic_live_probabilities(minute, h_score, a_score, stats, red_cards)
+
+                    if quant["best_prob"] < 64.0:
+                        continue
+
+                    match_info = {
+                        "league": league_name,
+                        "home": h_name,
+                        "away": a_name,
+                        "h_score": h_score,
+                        "a_score": a_score,
+                        "minute": minute,
+                        "formations": formations,
+                        "red_cards": red_cards,
+                        "shots": int(stats["h_shots"] + stats["a_shots"]),
+                        "sot": int(stats["h_sot"] + stats["a_sot"]),
+                        "corners": int(stats["h_corners"] + stats["a_corners"]),
+                        "fouls": int(stats["h_fouls"] + stats["a_fouls"]),
+                        "yellows": int(stats["h_yellow"] + stats["a_yellow"])
+                    }
+                    ai_analysis = self.get_ai_tactical_verdict(match_info, quant)
+                    analyzed_matches.append({"info": match_info, "quant": quant, "ai": ai_analysis})
+            except Exception as e:
+                print(f"Live scan warning in {lg}: {e}")
+                continue
+
+        if not analyzed_matches:
+            print("No live high-edge matches currently.")
+            return
+
+        analyzed_matches.sort(key=lambda x: x["quant"]["alpha_live"], reverse=True)
+
+        msg = f"⚡ رادار البث المباشر الكمي (LIVE IN-PLAY)\n"
+        msg += f"📊 الفرص الحية المؤهلة الآن: {len(analyzed_matches)}\n"
+        msg += "━━━━━━━━━━━━━━━━━━━━\n\n"
+
+        for idx, item in enumerate(analyzed_matches, 1):
+            inf = item["info"]
+            q = item["quant"]
+            msg += f"🔴 مباشر #{idx} | 🏆 {inf['league']} (الدقيقة {inf['minute']}')\n"
+            msg += f"⚽ {inf['home']} ({inf['h_score']})  🆚  ({inf['a_score']}) {inf['away']}\n"
+            msg += f"📐 الخطط: {inf['formations']} | 🟥 طرد: {inf['red_cards']}\n"
+            msg += f"📊 الملعب: تسديدات {inf['shots']} (على المرمى {inf['sot']}) | ركنيات {inf['corners']} | بطاقات {inf['yellows']}\n"
+            msg += "┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
+            msg += f"🎯 التوصية الحية: {q['best_mkt_ar']}\n"
+            msg += f"📈 الاحتمال الديناميكي: {q['best_prob']}%  |  ⚡ Alpha: {q['alpha_live']}\n"
+            msg += f"🔮 سيناريو ما تبقى: هدف قادم ({q['prob_next_goal']}%) | بقاء النتيجة ({q['prob_0_more']}%)\n"
+            msg += f"💰 شرط الدخول: العبها إذا السعر المباشر >= 1.50\n"
+            msg += f"🧠 التحليل التكتيكي:\n{item['ai']}\n"
+            msg += "━━━━━━━━━━━━━━━━━━━━\n\n"
+
+        top = next(iter(analyzed_matches))
+        t_inf, t_q = top["info"], top["quant"]
+        live_summary = (
+            f"⚡ أقوى فرصة حية (Min {t_inf['minute']}'): {t_inf['home']} {t_inf['h_score']}-{t_inf['a_score']} {t_inf['away']}\n"
+            f"🎯 السوق: {t_q['best_mkt_ar']} ({t_q['best_prob']}%)\n"
+            f"⚠️ الدخول الفوري فقط إذا السعر >= 1.50"
+        )
+        msg += live_summary
+        self.send_telegram_msg(msg)
+
+        try:
+            self.card_gen.create_and_send_card({
+                "league": f"LIVE {t_inf['minute']}' | {t_inf['league']}",
+                "kickoff": f"SCORE {t_inf['h_score']}-{t_inf['a_score']}",
+                "home": t_inf["home"],
+                "away": t_inf["away"],
+                "top_market": {
+                    "linebet_name": t_q["best_mkt_en"],
+                    "posterior_prob": t_q["best_prob"],
+                    "alpha_score": t_q["alpha_live"],
+                    "min_odds": 1.50,
+                    "cotesport_name": "LIVE IN-PLAY"
+                }
+            }, live_summary)
+        except Exception as card_err:
+            print("Live card warning:", card_err)
+
+                    
+                    
