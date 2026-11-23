@@ -1,4 +1,5 @@
 import os
+import sqlite3
 import re
 import requests
 from scipy.stats import poisson
@@ -257,32 +258,39 @@ class AdaptiveLiveQuantEngine:
             msg += f"🧠 التحليل التكتيكي:\n{item['ai']}\n"
             msg += "━━━━━━━━━━━━━━━━━━━━\n\n"
 
-        top = next(iter(analyzed_matches))
-        t_inf, t_q = top["info"], top["quant"]
-        live_summary = (
-            f"⚡ أقوى فرصة حية (Min {t_inf['minute']}'): {t_inf['home']} {t_inf['h_score']}-{t_inf['a_score']} {t_inf['away']}\n"
-            f"🎯 السوق: {t_q['best_mkt_ar']} ({t_q['best_prob']}%)\n"
-            f"⚠️ الدخول الفوري فقط إذا السعر >= 1.50"
-        )
-        msg += live_summary
-        self.send_telegram_msg(msg)
+        conn = sqlite3.connect("sent_matches.db")
+        conn.execute("CREATE TABLE IF NOT EXISTS sent (match_id TEXT PRIMARY KEY, sent_at TEXT)")
 
-        try:
-            self.card_gen.create_and_send_card({
-                "league": f"LIVE {t_inf['minute']}' | {t_inf['league']}",
-                "kickoff": f"SCORE {t_inf['h_score']}-{t_inf['a_score']}",
-                "home": t_inf["home"],
-                "away": t_inf["away"],
-                "top_market": {
-                    "linebet_name": t_q["best_mkt_en"],
-                    "posterior_prob": t_q["best_prob"],
-                    "alpha_score": t_q["alpha_live"],
-                    "min_odds": 1.50,
-                    "cotesport_name": "LIVE IN-PLAY"
-                }
-            }, live_summary)
-        except Exception as card_err:
-            print("Live card warning:", card_err)
+        for item in analyzed_matches:
+            t_inf, t_q = item["info"], item["quant"]
+            live_key = f"LIVE_{t_inf['home']}_{t_inf['away']}_{t_q['best_mkt_en']}"
+            if conn.execute("SELECT 1 FROM sent WHERE match_id = ?", (live_key,)).fetchone():
+                continue
 
-                    
-                    
+            live_summary = (
+                f"⚡ اقتناص ثغرة مباشرة (الدقيقة {t_inf['minute']}')\n"
+                f"🏆 {t_inf['league']}\n"
+                f"⚽ {t_inf['home']} ({t_inf['h_score']}) 🆚 ({t_inf['a_score']}) {t_inf['away']}\n"
+                f"🎯 السوق: {t_q['best_mkt_ar']} (احتمال {t_q['best_prob']}%)\n"
+                f"🧠 {item['ai']}\n"
+                f"⚠️ شرط الدخول: العبها إذا السعر المباشر >= 1.50"
+            )
+            try:
+                self.card_gen.create_and_send_card({
+                    "league": f"LIVE {t_inf['minute']}' | {t_inf['league']}",
+                    "kickoff": f"SCORE {t_inf['h_score']}-{t_inf['a_score']}",
+                    "home": t_inf["home"],
+                    "away": t_inf["away"],
+                    "top_market": {
+                        "linebet_name": t_q["best_mkt_en"],
+                        "posterior_prob": t_q["best_prob"],
+                        "alpha_score": t_q["alpha_live"],
+                        "min_odds": 1.50,
+                        "cotesport_name": "LIVE IN-PLAY"
+                    }
+                }, live_summary)
+                conn.execute("INSERT OR IGNORE INTO sent VALUES (?, datetime('now'))", (live_key,))
+                conn.commit()
+            except Exception as card_err:
+                print("Live card warning:", card_err)
+        conn.close()
