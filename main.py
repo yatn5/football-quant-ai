@@ -232,22 +232,39 @@ class UltimateWallStreetFootballAI:
             except Exception as match_err:
                 print(f"Error processing match {f.get('home_name')}: {match_err}")
 
-        if batches_by_kickoff:
+                if batches_by_kickoff:
             print(f"Found {total_qualified} qualified matches. Sending to Telegram...")
             for kickoff_time, batch_opps in sorted(batches_by_kickoff.items()):
                 self.send_portfolio_batch_to_telegram(kickoff_time, batch_opps)
                 for opp in batch_opps:
                     self.mark_sent(opp["id"])
-                    else:
-            print("No qualified matches found.")
-            status_msg = (
-                f"📡 تقرير حالة النظام الكمي\n"
-                f"⏰ التوقيت: {datetime.now().strftime('%Y-%m-%d %H:%M')}\n"
-                f"🔍 المباريات المفحوصة: {len(fixtures)}\n"
+        else:
+            print("No qualified matches found. Sending visual status card...")
+            status_summary = (
+                f"📌 تقرير مراقبة البورصة الرياضية\n"
+                f"🔍 تم فحص {len(fixtures)} مباريات قادمة\n"
                 f"📊 الفرص المؤهلة (أودز >= 1.50): 0\n"
-                f"💡 الحالة: البوت يعمل بنجاح، ولا توجد فرص مطابقة حالياً."
+                f"🛡️ التوصية: السوق لا يوفر قيمة رياضية حالياً، الانتظار هو القرار الأربح."
             )
-            self.send_telegram_msg(status_msg)
+            self.send_telegram_msg(status_summary)
+            try:
+                sample_match = fixtures[0] if fixtures else {"league": "مراقبة السوق", "kickoff": datetime.now().strftime('%H:%M'), "home_name": "النظام الكمي", "away_name": "سوق المباريات"}
+                self.card_gen.create_and_send_card({
+                    "league": sample_match.get("league", "مراقبة السوق"),
+                    "kickoff": sample_match.get("kickoff", datetime.now().strftime('%H:%M')),
+                    "home": sample_match.get("home_name", "النظام الكمي"),
+                    "away": sample_match.get("away_name", "سوق المباريات"),
+                    "top_market": {
+                        "market_ar": "مراقبة السوق (لا توجد فرصة >= 1.50)",
+                        "posterior_prob": 0,
+                        "alpha_score": 0,
+                        "min_odds": 1.50,
+                        "linebet_name": "No Value Edge",
+                        "cotesport_name": "Standby"
+                    }
+                }, status_summary)
+            except Exception as img_err:
+                print("Status card warning:", img_err)
 
 if __name__ == "__main__":
     bot = UltimateWallStreetFootballAI()
