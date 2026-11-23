@@ -238,7 +238,7 @@ class UltimateWallStreetFootballAI:
                 self.send_portfolio_batch_to_telegram(kickoff_time, batch_opps)
                 for opp in batch_opps:
                     self.mark_sent(opp["id"])
-        else:
+                    else:
             print("No qualified matches found.")
             status_msg = (
                 f"📡 تقرير حالة النظام الكمي\n"
@@ -252,3 +252,5 @@ class UltimateWallStreetFootballAI:
 if __name__ == "__main__":
     bot = UltimateWallStreetFootballAI()
     bot.run()
+
+        
