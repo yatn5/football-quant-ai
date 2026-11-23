@@ -190,7 +190,17 @@ class UltimateWallStreetFootballAI:
                 self.mark_sent(o["id"])
 
         if total_sent == 0:
-            self.send_telegram_msg(f"رادار النخبة: تم فحص {len(fixtures)} مباراة قادمة (اليوم/الغد)، ولم تتجاوز أي مباراة شروط القيمة (>= 1.50) حالياً.")
+            import requests as req
+            r1 = req.get(f"https://the-odds-api.com{ODDS_API_KEY}", timeout=8)
+            r2 = req.get(f"https://sportmonks.com{SPORTMONKS_KEY}", timeout=8)
+            debug_msg = (
+                f"تشخيص السحابة:\n"
+                f"1. عدد المباريات: {len(fixtures)}\n"
+                f"2. حالة Odds API: {r1.status_code} | {r1.text[:120]}\n"
+                f"3. حالة Sportmonks: {r2.status_code} | {r2.text[:120]}"
+            )
+            self.send_telegram_msg(debug_msg)
+
 
 if __name__ == "__main__":
     bot = UltimateWallStreetFootballAI()
