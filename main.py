@@ -54,7 +54,7 @@ class UltimateWallStreetFootballAI:
 
     def send_telegram_msg(self, text):
         if not TG_TOKEN or not TG_CHAT_ID:
-            print("❌ خطأ: مفاتيح تيليغرام (TG_TOKEN أو TG_CHAT_ID) فارغة!")
+            print("Missing TG_TOKEN or TG_CHAT_ID")
             return
         base = "".join(["https://", "api.", "telegram.", "org/", "bot"])
         url = base + TG_TOKEN + "/sendMessage"
@@ -65,7 +65,7 @@ class UltimateWallStreetFootballAI:
                 r = requests.post(url, json={"chat_id": TG_CHAT_ID, "text": chunk}, timeout=15)
                 print(f"Telegram Status: {r.status_code}")
                 if r.status_code != 200:
-                    print(f"Telegram Error Response: {r.text}")
+                    print(f"Telegram Error: {r.text}")
             except Exception as e:
                 print(f"Telegram Connection Error: {e}")
 
@@ -132,9 +132,9 @@ class UltimateWallStreetFootballAI:
             print("Card generation warning:", img_err)
 
     def run(self):
-        print("🚀 جاري بدء فحص المباريات القادمة...")
+        print("Starting scan...")
         fixtures = self.scraper.get_upcoming_fixtures(min_minutes=5, max_minutes=1440)
-        print(f"📅 إجمالي المباريات المسترجعة من Sportmonks: {len(fixtures)}")
+        print(f"Fixtures fetched: {len(fixtures)}")
 
         batches_by_kickoff = {}
         total_qualified = 0
@@ -211,7 +211,7 @@ class UltimateWallStreetFootballAI:
 
                 verdict = self.ai.analyze_and_verify(payload, news)
                 if verdict.startswith("REJECTED"):
-                    print(f"❌ استبعاد الذكاء الاصطناعي لمباراة {f['home_name']} vs {f['away_name']}")
+                    print(f"Rejected by AI: {f['home_name']} vs {f['away_name']}")
                     self.mark_sent(f["id"])
                     continue
 
@@ -219,3 +219,5 @@ class UltimateWallStreetFootballAI:
                     "id": f["id"],
                     "league": f["league"],
                     "home": f["home_name"],
+                    "away": f["away_name"],
+                    "qualified_markets": qualified_list,
