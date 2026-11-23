@@ -23,8 +23,12 @@ class AdaptiveLiveQuantEngine:
             "eng.1", "esp.1", "ita.1", "ger.1", "fra.1",
             "ned.1", "por.1", "bel.1", "tur.1", "eng.2",
             "esp.2", "ita.2", "ger.2", "fra.2", "uefa.champions",
-            "uefa.europa", "mex.1", "bra.1", "arg.1", "usa.1"
+            "uefa.europa", "mex.1", "bra.1", "arg.1", "usa.1",
+            "afc.champions", "afc.cup", "caf.champions", "caf.confed",
+            "ksa.1", "egy.1", "alg.1", "mar.1", "fifa.world.u17"
         ]
+
+        
 
     def send_telegram_msg(self, text):
         if not TG_TOKEN or not TG_CHAT_ID:
