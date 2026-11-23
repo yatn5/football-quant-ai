@@ -53,13 +53,21 @@ class UltimateWallStreetFootballAI:
         conn.close()
 
     def send_telegram_msg(self, text):
+        if not TG_TOKEN or not TG_CHAT_ID:
+            print("❌ خطأ: مفاتيح تيليغرام (TG_TOKEN أو TG_CHAT_ID) فارغة!")
+            return
         base = "".join(["https://", "api.", "telegram.", "org/", "bot"])
         url = base + TG_TOKEN + "/sendMessage"
         max_len = 3800
         for i in range(0, len(text), max_len):
             chunk = text[i:i + max_len]
-            r = requests.post(url, json={"chat_id": TG_CHAT_ID, "text": chunk})
-            print("Telegram Status:", r.status_code)
+            try:
+                r = requests.post(url, json={"chat_id": TG_CHAT_ID, "text": chunk}, timeout=15)
+                print(f"Telegram Status: {r.status_code}")
+                if r.status_code != 200:
+                    print(f"Telegram Error Response: {r.text}")
+            except Exception as e:
+                print(f"Telegram Connection Error: {e}")
 
     def _recommend_platform(self, market_obj, has_live_edge):
         lb = market_obj.get("linebet_name", "")
@@ -124,9 +132,12 @@ class UltimateWallStreetFootballAI:
             print("Card generation warning:", img_err)
 
     def run(self):
+        print("🚀 جاري بدء فحص المباريات القادمة...")
         fixtures = self.scraper.get_upcoming_fixtures(min_minutes=5, max_minutes=1440)
+        print(f"📅 إجمالي المباريات المسترجعة من Sportmonks: {len(fixtures)}")
+
         batches_by_kickoff = {}
-        total_sent = 0
+        total_qualified = 0
 
         for f in fixtures:
             try:
@@ -200,6 +211,7 @@ class UltimateWallStreetFootballAI:
 
                 verdict = self.ai.analyze_and_verify(payload, news)
                 if verdict.startswith("REJECTED"):
+                    print(f"❌ استبعاد الذكاء الاصطناعي لمباراة {f['home_name']} vs {f['away_name']}")
                     self.mark_sent(f["id"])
                     continue
 
@@ -207,15 +219,3 @@ class UltimateWallStreetFootballAI:
                     "id": f["id"],
                     "league": f["league"],
                     "home": f["home_name"],
-                    "away": f["away_name"],
-                    "qualified_markets": qualified_list,
-                    "top_alpha": top_mkt["alpha_score"],
-                    "top_prob": top_mkt["posterior_prob"],
-                    "live_odds_info": bookie_info if bookie_info else (f"{live_odds}" if live_odds else ""),
-                    "ai_note": verdict
-                }
-                batches_by_kickoff.setdefault(f["kickoff"], []).append(opportunity_entry)
-                total_sent += 1
-            except Exception as match_err:
-                print(f"Error processing match {f.get('home_name')}: {match_err}")
-                
