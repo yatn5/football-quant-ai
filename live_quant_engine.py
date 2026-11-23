@@ -192,7 +192,7 @@ class AdaptiveLiveQuantEngine:
 
                     h_stats = home.get("statistics") or []
                     a_stats = away.get("statistics") or []
-                                        stats = {
+                    stats = {
                         "h_shots": self._extract_stat(h_stats, "totalShots"),
                         "a_shots": self._extract_stat(a_stats, "totalShots"),
                         "h_sot": self._extract_stat(h_stats, "shotsOnTarget"),
