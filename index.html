@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quant AI Sports Terminal</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafd;
+      --surface: #ffffff;
+      --surface-variant: #f1f5f9;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --primary: #1a73e8;
+      --primary-soft: #e8f0fe;
+      --green: #188038;
+      --green-soft: #e6f4ea;
+      --red: #d93025;
+      --red-soft: #fce8e6;
+      --amber: #b06000;
+      --amber-soft: #fef7e0;
+      --border: #e2e8f0;
+      --shadow: 0 1px 3px rgba(15,23,42,0.06), 0 4px 12px rgba(15,23,42,0.04);
+    }
+    body.dark {
+      --bg: #0b0f19;
+      --surface: #131a2a;
+      --surface-variant: #1c253b;
+      --text-main: #f1f5f9;
+      --text-sub: #94a3b8;
+      --primary: #8ab4f8;
+      --primary-soft: rgba(138,180,248,0.14);
+      --green: #81c995;
+      --green-soft: rgba(129,201,149,0.14);
+      --red: #f28b82;
+      --red-soft: rgba(242,139,130,0.14);
+      --amber: #fdd663;
+      --amber-soft: rgba(253,214,99,0.14);
+      --border: #232f48;
+      --shadow: 0 4px 20px rgba(0,0,0,0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      transition: background 0.25s, color 0.25s;
+      padding-bottom: 40px;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo-dot {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, #1a73e8, #34a853);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 800; font-family: 'Inter', sans-serif;
+    }
+    .brand h1 { font-size: 1.15rem; font-weight: 800; }
+    .brand span { font-size: 0.78rem; color: var(--text-sub); display: block; }
+    .theme-btn {
+      background: var(--surface-variant); border: 1px solid var(--border);
+      color: var(--text-main); padding: 8px 14px; border-radius: 20px;
+      cursor: pointer; font-family: 'Cairo', sans-serif; font-weight: 600; font-size: 0.85rem;
+    }
+    .container { max-width: 1120px; margin: 24px auto; padding: 0 16px; }
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px; margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 20px; box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 0.85rem; color: var(--text-sub); font-weight: 600; }
+    .kpi-val { font-size: 2rem; font-weight: 800; font-family: 'Inter', sans-serif; margin: 6px 0; }
+    .kpi-sub { font-size: 0.78rem; color: var(--text-sub); }
+    .progress-wrap { background: var(--surface-variant); height: 8px; border-radius: 10px; overflow: hidden; margin-top: 10px; }
+    .progress-bar { height: 100%; background: var(--green); border-radius: 10px; transition: width 0.6s ease; }
+    .toolbar {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 18px;
+    }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      padding: 7px 16px; border-radius: 20px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text-sub); cursor: pointer;
+      font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 0.85rem;
+    }
+    .chip.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+    .matches-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
+    .match-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 18px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .m-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: var(--text-sub); }
+    .badge { padding: 4px 12px; border-radius: 12px; font-weight: 700; font-size: 0.78rem; }
+    .badge.WON { background: var(--green-soft); color: var(--green); }
+    .badge.LOST { background: var(--red-soft); color: var(--red); }
+    .badge.PENDING { background: var(--amber-soft); color: var(--amber); }
+    .teams { font-size: 1.08rem; font-weight: 800; display: flex; align-items: center; justify-content: space-between; }
+    .vs { font-size: 0.75rem; background: var(--surface-variant); padding: 3px 8px; border-radius: 8px; color: var(--text-sub); }
+    .market-box {
+      background: var(--surface-variant); padding: 12px 14px; border-radius: 14px;
+      border-right: 4px solid var(--primary);
+    }
+    .market-ar { font-weight: 700; font-size: 0.92rem; margin-bottom: 4px; }
+    .market-en { font-family: 'Inter', sans-serif; font-size: 0.78rem; color: var(--text-sub); }
+    .empty-state { text-align: center; padding: 50px 20px; color: var(--text-sub); background: var(--surface); border-radius: 20px; border: 1px solid var(--border); }
+  </style>
+</head>
+<body class="dark">
+  <header>
+    <div class="brand">
+      <div class="logo-dot">Q</div>
+      <div>
+        <h1>Quant AI Sports Terminal</h1>
+        <span id="last-updated">جاري مزامنة البيانات...</span>
+      </div>
+    </div>
+    <button class="theme-btn" onclick="document.body.classList.toggle('dark')">🌓 تبديل المظهر</button>
+  </header>
+
+  <div class="container">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">نسبة النجاح الإجمالية (Win Rate)</div>
+        <div class="kpi-val" id="kpi-rate" style="color: var(--green);">0%</div>
+        <div class="progress-wrap"><div class="progress-bar" id="rate-bar" style="width: 0%;"></div></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">الصفقات الناجحة (WON)</div>
+        <div class="kpi-val" id="kpi-won" style="color: var(--green);">0</div>
+        <div class="kpi-sub">صفقات حققت الهدف الرياضي</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">الصفقات الخاسرة (LOST)</div>
+        <div class="kpi-val" id="kpi-lost" style="color: var(--red);">0</div>
+        <div class="kpi-sub">تقلبات السوق الطبيعية</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">قيد المراقبة والتنفيذ</div>
+        <div class="kpi-val" id="kpi-pending" style="color: var(--amber);">0</div>
+        <div class="kpi-sub">مباريات جارية أو قادمة</div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="chips">
+        <button class="chip active" onclick="filterPicks('ALL', this)">الكل</button>
+        <button class="chip" onclick="filterPicks('WON', this)">✅ الناجحة</button>
+        <button class="chip" onclick="filterPicks('PENDING', this)">⏳ قيد اللعب</button>
+        <button class="chip" onclick="filterPicks('LOST', this)">❌ الخاسرة</button>
+      </div>
+    </div>
+
+    <div class="matches-grid" id="matches-container"></div>
+  </div>
+
+  <script>
+    let allPicks = [];
+    async function loadDashboard() {
+      try {
+        const res = await fetch('dashboard_data.json?t=' + Date.now());
+        const data = await res.json();
+        document.getElementById('last-updated').innerText = 'آخر تحديث: ' + data.updated_at;
+        document.getElementById('kpi-rate').innerText = data.kpis.win_rate + '%';
+        document.getElementById('rate-bar').style.width = data.kpis.win_rate + '%';
+        document.getElementById('kpi-won').innerText = data.kpis.won;
+        document.getElementById('kpi-lost').innerText = data.kpis.lost;
+        document.getElementById('kpi-pending').innerText = data.kpis.pending;
+        allPicks = data.picks || [];
+        renderPicks(allPicks);
+      } catch (e) {
+        document.getElementById('matches-container').innerHTML =
+          '<div class="empty-state">بانتظار أول دورة تحديث للبيانات من البوت...</div>';
+      }
+    }
+
+    function filterPicks(status, btn) {
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      if (status === 'ALL') return renderPicks(allPicks);
+      renderPicks(allPicks.filter(p => p.status === status));
+    }
+
+    function renderPicks(list) {
+      const box = document.getElementById('matches-container');
+      if (!list.length) {
+        box.innerHTML = '<div class="empty-state">لا توجد مباريات في هذا القسم حالياً.</div>';
+        return;
+      }
+      const labels = { WON: 'ناجحة ✅', LOST: 'خاسرة ❌', PENDING: 'قيد المراقبة ⏳' };
+      box.innerHTML = list.map(p => `
+        <div class="match-card">
+          <div class="m-top">
+            <span>🏆 ${p.league} • ${p.date}</span>
+            <span class="badge ${p.status}">${labels[p.status] || p.status}</span>
+          </div>
+          <div class="teams">
+            <span>${p.home}</span>
+            <span class="vs">VS</span>
+            <span>${p.away}</span>
+          </div>
+          <div class="market-box">
+            <div class="market-ar">${p.market_ar}</div>
+            <div class="market-en">Linebet / Côté Sport: ${p.market_en}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+    loadDashboard();
+  </script>
+</body>
+</html>
