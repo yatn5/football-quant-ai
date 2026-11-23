@@ -130,8 +130,7 @@ class UltimateWallStreetFootballAI:
             }, exec_summary)
         except Exception as img_err:
             print("Card generation warning:", img_err)
-
-    def run(self):
+                def run(self):
         print("Starting scan...")
         fixtures = self.scraper.get_upcoming_fixtures(min_minutes=5, max_minutes=1440)
         print(f"Fixtures fetched: {len(fixtures)}")
@@ -232,7 +231,7 @@ class UltimateWallStreetFootballAI:
             except Exception as match_err:
                 print(f"Error processing match {f.get('home_name')}: {match_err}")
 
-                if batches_by_kickoff:
+        if batches_by_kickoff:
             print(f"Found {total_qualified} qualified matches. Sending to Telegram...")
             for kickoff_time, batch_opps in sorted(batches_by_kickoff.items()):
                 self.send_portfolio_batch_to_telegram(kickoff_time, batch_opps)
@@ -248,7 +247,7 @@ class UltimateWallStreetFootballAI:
             )
             self.send_telegram_msg(status_summary)
             try:
-                sample_match = fixtures[0] if fixtures else {"league": "مراقبة السوق", "kickoff": datetime.now().strftime('%H:%M'), "home_name": "النظام الكمي", "away_name": "سوق المباريات"}
+                sample_match = fixtures if fixtures else {"league": "مراقبة السوق", "kickoff": datetime.now().strftime('%H:%M'), "home_name": "النظام الكمي", "away_name": "سوق المباريات"}
                 self.card_gen.create_and_send_card({
                     "league": sample_match.get("league", "مراقبة السوق"),
                     "kickoff": sample_match.get("kickoff", datetime.now().strftime('%H:%M')),
@@ -270,4 +269,4 @@ if __name__ == "__main__":
     bot = UltimateWallStreetFootballAI()
     bot.run()
 
-        
+            
