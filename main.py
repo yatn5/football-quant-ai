@@ -12,6 +12,7 @@ from quantum_edge_engine import QuantumEdgeEngine
 from visual_card_generator import QuantVisualCardGenerator
 from ai_agents import AIAgentPipeline
 from live_quant_engine import AdaptiveLiveQuantEngine
+from daily_auditor import DailyQuantAuditor
 
 
 def clean_secret(key_name):
@@ -233,6 +234,8 @@ class UltimateWallStreetFootballAI:
                 }
                 batches_by_kickoff.setdefault(f["kickoff"], []).append(opportunity_entry)
                 total_qualified += 1
+                DailyQuantAuditor().log_pick(f["id"], f["home_name"], f["away_name"], f["league"], top_mkt["market_ar"], top_mkt["linebet_name"])
+
 
             except Exception as match_err:
                 print(f"Error processing match {f.get('home_name')}: {match_err}")
@@ -275,6 +278,8 @@ class UltimateWallStreetFootballAI:
                 bot.run()
                 live_bot = AdaptiveLiveQuantEngine()
                 live_bot.run_live_scan()
+                DailyQuantAuditor().run_audit_and_report()
+
 
 
 
