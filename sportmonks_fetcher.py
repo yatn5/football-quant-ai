@@ -86,7 +86,7 @@ class SportmonksDataFetcher:
                 print(f"Error in {s_key}: {e}")
 
         print(f"Total Official Matches Found: {len(ready_fixtures)}")
-        return ready_fixtures[:25]
+        return ready_fixtures[:15]
 
     def get_team_metrics(self, team_id, prob_hint=0.40):
         xg = round(0.95 + (prob_hint * 1.65), 2)
