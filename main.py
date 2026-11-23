@@ -97,7 +97,6 @@ class UltimateWallStreetFootballAI:
             msg += f"🧠 التحليل العميق:\n{opp['ai_note']}\n"
             msg += "━━━━━━━━━━━━━━━━━━━━\n\n"
 
-        # إضافة الخلاصة التنفيذية في أسفل التقرير
         top_opp = next(iter(batch_opportunities))
         top_m = next(iter(top_opp["qualified_markets"]))
         best_platform = self._recommend_platform(top_m, bool(top_opp.get("live_odds_info")))
@@ -111,10 +110,8 @@ class UltimateWallStreetFootballAI:
         )
         msg += exec_summary
 
-        # 1. إرسال التقرير النصي الكامل
         self.send_telegram_msg(msg)
 
-        # 2. توليد وإرسال البطاقة البصرية الاحترافية (PNG) لأقوى فرصة
         try:
             self.card_gen.create_and_send_card({
                 "league": top_opp["league"],
@@ -218,3 +215,6 @@ class UltimateWallStreetFootballAI:
                     "ai_note": verdict
                 }
                 batches_by_kickoff.setdefault(f["kickoff"], []).append(opportunity_entry)
+                total_sent += 1
+            except Exception as match_err:
+                print(f"Error processing match {f.get('home_name')}: {match_err}")
