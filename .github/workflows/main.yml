@@ -35,7 +35,7 @@ jobs:
       - name: Save sent_matches database
         run: |
           git config --local user.email "action@github.com"
-          git config --local user.name "GitHub Action"
-          git add sent_matches.db
+          git config --local user.name "GitHub Actions"
+          git add sent_matches.db dashboard_data.json
           git commit -m "Update sent matches log" || exit 0
           git push
