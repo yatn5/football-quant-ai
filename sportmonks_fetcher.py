@@ -30,7 +30,7 @@ class SportmonksDataFetcher:
         except Exception as e:
             print("Sports fetch exception:", e)
 
-        for s_key in active_soccer_keys[:8]:
+        for s_key in active_soccer_keys[:15]:
             try:
                 o_url = self.api_host + "/" + s_key + "/odds"
                 params = {
@@ -86,7 +86,7 @@ class SportmonksDataFetcher:
                 print(f"Error in {s_key}: {e}")
 
         print(f"Total Official Matches Found: {len(ready_fixtures)}")
-        return ready_fixtures[:15]
+        return ready_fixtures[:25]
 
     def get_team_metrics(self, team_id, prob_hint=0.40):
         xg = round(0.95 + (prob_hint * 1.65), 2)
