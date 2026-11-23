@@ -2,6 +2,7 @@ import os
 import sqlite3
 import re
 import requests
+from daily_auditor import DailyQuantAuditor
 from scipy.stats import poisson
 from google import genai
 from visual_card_generator import QuantVisualCardGenerator
@@ -295,6 +296,8 @@ class AdaptiveLiveQuantEngine:
                 }, live_summary)
                 conn.execute("INSERT OR IGNORE INTO sent VALUES (?, datetime('now'))", (live_key,))
                 conn.commit()
+                DailyQuantAuditor().log_pick(live_key, t_inf["home"], t_inf["away"], t_inf["league"], t_q["best_mkt_ar"], t_q["best_mkt_en"])
             except Exception as card_err:
                 print("Live card warning:", card_err)
         conn.close()
+
