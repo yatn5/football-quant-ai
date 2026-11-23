@@ -130,7 +130,7 @@ class UltimateWallStreetFootballAI:
             }, exec_summary)
         except Exception as img_err:
             print("Card generation warning:", img_err)
-                def run(self):
+    def run(self):
         print("Starting scan...")
         fixtures = self.scraper.get_upcoming_fixtures(min_minutes=5, max_minutes=1440)
         print(f"Fixtures fetched: {len(fixtures)}")
