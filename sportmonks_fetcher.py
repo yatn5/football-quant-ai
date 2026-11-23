@@ -7,6 +7,7 @@ class SportmonksDataFetcher:
     def __init__(self, api_token=None):
         raw_odds_key = os.environ.get("ODDS_API_KEY") or ""
         self.odds_key = re.sub(r'[\s\u200b-\u200f\u202a-\u202e]', '', raw_odds_key)
+        self.api_host = "".join(["https://", "api.", "the-odds-api.", "com/v4/sports"])
 
     def get_upcoming_fixtures(self, min_minutes=5, max_minutes=1440):
         ready_fixtures = []
@@ -16,8 +17,7 @@ class SportmonksDataFetcher:
             print("ODDS_API_KEY is missing!")
             return []
 
-        # 1. جلب قائمة بطولات كرة القدم النشطة حالياً عبر مفتاحك الرسمي
-        sports_url = f"https://the-odds-api.com{self.odds_key}"
+        sports_url = self.api_host + "/?apiKey=" + self.odds_key
         active_soccer_keys = []
         try:
             s_res = requests.get(sports_url, timeout=10)
@@ -30,10 +30,9 @@ class SportmonksDataFetcher:
         except Exception as e:
             print("Sports fetch exception:", e)
 
-        # 2. سحب المباريات والأسعار الحية من البطولات النشطة (أهم 8 بطولات لتوفير رصيدك)
         for s_key in active_soccer_keys[:8]:
             try:
-                o_url = f"https://the-odds-api.com{s_key}/odds"
+                o_url = self.api_host + "/" + s_key + "/odds"
                 params = {
                     "apiKey": self.odds_key,
                     "regions": "eu",
@@ -60,7 +59,6 @@ class SportmonksDataFetcher:
                     if not h_name or not a_name:
                         continue
 
-                    # استخراج احتمالات السوق الحقيقية للفريقين
                     h_prob, a_prob = 0.42, 0.35
                     first_bookie = next(iter(ev.get("bookmakers") or []), {})
                     first_mkt = next(iter(first_bookie.get("markets") or []), {})
