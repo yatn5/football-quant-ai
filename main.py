@@ -218,3 +218,4 @@ class UltimateWallStreetFootballAI:
                 total_sent += 1
             except Exception as match_err:
                 print(f"Error processing match {f.get('home_name')}: {match_err}")
+                
