@@ -221,3 +221,34 @@ class UltimateWallStreetFootballAI:
                     "home": f["home_name"],
                     "away": f["away_name"],
                     "qualified_markets": qualified_list,
+                    "top_alpha": top_mkt["alpha_score"],
+                    "top_prob": top_mkt["posterior_prob"],
+                    "live_odds_info": bookie_info if bookie_info else (f"{live_odds}" if live_odds else ""),
+                    "ai_note": verdict
+                }
+                batches_by_kickoff.setdefault(f["kickoff"], []).append(opportunity_entry)
+                total_qualified += 1
+
+            except Exception as match_err:
+                print(f"Error processing match {f.get('home_name')}: {match_err}")
+
+        if batches_by_kickoff:
+            print(f"Found {total_qualified} qualified matches. Sending to Telegram...")
+            for kickoff_time, batch_opps in sorted(batches_by_kickoff.items()):
+                self.send_portfolio_batch_to_telegram(kickoff_time, batch_opps)
+                for opp in batch_opps:
+                    self.mark_sent(opp["id"])
+        else:
+            print("No qualified matches found.")
+            status_msg = (
+                f"📡 تقرير حالة النظام الكمي\n"
+                f"⏰ التوقيت: {datetime.now().strftime('%Y-%m-%d %H:%M')}\n"
+                f"🔍 المباريات المفحوصة: {len(fixtures)}\n"
+                f"📊 الفرص المؤهلة (أودز >= 1.50): 0\n"
+                f"💡 الحالة: البوت يعمل بنجاح، ولا توجد فرص مطابقة حالياً."
+            )
+            self.send_telegram_msg(status_msg)
+
+if __name__ == "__main__":
+    bot = UltimateWallStreetFootballAI()
+    bot.run()
