@@ -63,23 +63,31 @@ class UltimateWallStreetFootballAI:
         if not batch_opportunities:
             return
 
-        batch_opportunities.sort(key=lambda x: (x["alpha_score"], x["prob"]), reverse=True)
+        batch_opportunities.sort(key=lambda x: (x["top_alpha"], x["top_prob"]), reverse=True)
 
-        msg = f"تقرير النخبة الكمي | دفعة {kickoff_time}\n"
-        msg += f"عدد الفرص المؤهلة: {len(batch_opportunities)} (مرتبة حسب درجة التفوق Alpha)\n"
-        msg += "==============================\n\n"
+        msg = f"🏛️ تقرير النخبة الكمي | دفعة {kickoff_time}\n"
+        msg += f"📊 إجمالي المباريات المؤهلة: {len(batch_opportunities)}\n"
+        msg += "━━━━━━━━━━━━━━━━━━━━\n\n"
 
         for idx, opp in enumerate(batch_opportunities, 1):
-            msg += f"{idx}. [{opp['league']}]\n"
-            msg += f"{opp['home']} vs {opp['away']}\n"
-            msg += f"السوق: {opp['market_ar']}\n"
-            msg += f"درجة التفوق (Alpha Score): {opp['alpha_score']} | الاحتمال البايزي: {opp['prob']}%\n"
-            msg += f"العبها إذا السعر >= {opp['min_odds']}\n"
+            msg += f"🔹 الفرصة #{idx} | 🏆 {opp['league']}\n"
+            msg += f"⚽ {opp['home']}  🆚  {opp['away']}\n"
+            msg += f"⏰ التوقيت: {kickoff_time}\n"
+            msg += "┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
+
+            for m_idx, m in enumerate(opp["qualified_markets"], 1):
+                msg += f"🎯 السوق ({m_idx}): {m['market_ar']}\n"
+                msg += f"📈 الاحتمال البايزي: {m['posterior_prob']}%  |  ⚡ درجة Alpha: {m['alpha_score']}\n"
+                msg += f"💰 السعر المطلوب: العبها إذا السعر >= {m['min_odds']}\n"
+                msg += f"📱 Linebet: {m['linebet_name']}\n"
+                msg += f"🇲🇦 Côté Sport: {m['cotesport_name']}\n\n"
+
             if opp.get("live_odds_info"):
-                msg += f"السوق الحي: {opp['live_odds_info']}\n"
-            msg += f"Linebet: {opp['linebet_name']} | Cote Sport: {opp['cotesport_name']}\n"
-            msg += f"التحليل العميق:\n{opp['ai_note']}\n"
-            msg += "------------------------------\n\n"
+                msg += f"💹 حركة البورصة: {opp['live_odds_info']}\n"
+
+            msg += "┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
+            msg += f"🧠 التحليل العميق:\n{opp['ai_note']}\n"
+            msg += "━━━━━━━━━━━━━━━━━━━━\n\n"
 
         self.send_telegram_msg(msg)
 
@@ -121,41 +129,40 @@ class UltimateWallStreetFootballAI:
                     self.mark_sent(f["id"])
                     continue
 
-                best_candidate = None
+                live_odds, bookie_info = self.odds_comp.get_live_bookie_odds(f["home_name"], f["away_name"], 2.5)
+                qualified_list = []
+
                 for mkt in strong_markets:
-                    live_odds, bookie_info = self.odds_comp.get_live_bookie_odds(f["home_name"], f["away_name"], 2.5)
                     eval_odds = live_odds if (live_odds and live_odds >= 1.50) else mkt["min_odds"]
-                    
                     posterior_prob = self.quantum.bayesian_posterior_probability(mkt["prob"], live_odds)
                     alpha_score = self.quantum.compute_alpha_score(posterior_prob, eval_odds, 0.45, 0.08)
 
-                    if best_candidate is None or (alpha_score, posterior_prob) > (best_candidate["alpha_score"], best_candidate["posterior_prob"]):
-                        best_candidate = {
-                            "market": mkt,
-                            "posterior_prob": posterior_prob,
-                            "alpha_score": alpha_score,
-                            "live_odds": live_odds,
-                            "bookie_info": bookie_info
-                        }
+                    qualified_list.append({
+                        "market_ar": mkt["market_ar"],
+                        "linebet_name": mkt["linebet_name"],
+                        "cotesport_name": mkt["cotesport_name"],
+                        "posterior_prob": posterior_prob,
+                        "alpha_score": alpha_score,
+                        "min_odds": mkt["min_odds"]
+                    })
 
-                best_market = best_candidate["market"]
-                posterior_prob = best_candidate["posterior_prob"]
-                alpha_score = best_candidate["alpha_score"]
-                live_odds = best_candidate["live_odds"]
-                bookie_info = best_candidate["bookie_info"]
+                qualified_list.sort(key=lambda x: (x["alpha_score"], x["posterior_prob"]), reverse=True)
+                top_mkt = qualified_list[0]
 
                 news = self.ai.search_match_news(f["home_name"], f["away_name"], f["league"])
+                markets_summary = " + ".join([m["market_ar"] for m in qualified_list])
                 payload = {
                     "home": f["home_name"],
                     "away": f["away_name"],
                     "league": f["league"],
-                    "market": best_market["market_ar"],
-                    "odds": best_market["min_odds"],
-                    "ev": f"الاحتمال البايزي: {posterior_prob}% | درجة Alpha: {alpha_score} | مونت كارلو Over 2.5: {mc_sim['prob_over_2_5']}%",
+                    "market": markets_summary,
+                    "odds": top_mkt["min_odds"],
+                    "ev": f"الاحتمال البايزي: {top_mkt['posterior_prob']}% | درجة Alpha: {top_mkt['alpha_score']} | مونت كارلو Over 2.5: {mc_sim['prob_over_2_5']}%",
                     "stats_summary": (
                         f"أهداف متوقعة: {home_stats['xg']+away_stats['xg']:.2f} | "
                         f"ركنيات: {home_stats['corners']+away_stats['corners']:.1f} | "
-                        f"بطاقات: {home_stats['cards']+away_stats['cards']:.1f}"
+                        f"بطاقات: {home_stats['cards']+away_stats['cards']:.1f} | "
+                        f"اللياقة: {phys['physics_note']}"
                     )
                 }
 
@@ -169,12 +176,9 @@ class UltimateWallStreetFootballAI:
                     "league": f["league"],
                     "home": f["home_name"],
                     "away": f["away_name"],
-                    "market_ar": best_market["market_ar"],
-                    "linebet_name": best_market["linebet_name"],
-                    "cotesport_name": best_market["cotesport_name"],
-                    "prob": posterior_prob,
-                    "alpha_score": alpha_score,
-                    "min_odds": best_market["min_odds"],
+                    "qualified_markets": qualified_list,
+                    "top_alpha": top_mkt["alpha_score"],
+                    "top_prob": top_mkt["posterior_prob"],
                     "live_odds_info": bookie_info if bookie_info else (f"{live_odds}" if live_odds else ""),
                     "ai_note": verdict
                 }
@@ -190,7 +194,7 @@ class UltimateWallStreetFootballAI:
                 self.mark_sent(o["id"])
 
         if total_sent == 0:
-            self.send_telegram_msg(f"رادار النخبة: تم فحص {len(fixtures)} مباراة قادمة، ولم تتجاوز أي مباراة شروط القيمة (>= 1.50) حالياً.")
+            self.send_telegram_msg(f"📡 رادار النخبة: تم فحص {len(fixtures)} مباراة قادمة، ولم تتجاوز أي مباراة شروط القيمة (>= 1.50) حالياً.")
 
 if __name__ == "__main__":
     bot = UltimateWallStreetFootballAI()
