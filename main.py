@@ -13,6 +13,7 @@ from visual_card_generator import QuantVisualCardGenerator
 from ai_agents import AIAgentPipeline
 from live_quant_engine import AdaptiveLiveQuantEngine
 from daily_auditor import DailyQuantAuditor
+from web_dashboard_exporter import export_dashboard_json
 
 
 def clean_secret(key_name):
@@ -279,6 +280,7 @@ class UltimateWallStreetFootballAI:
                 live_bot = AdaptiveLiveQuantEngine()
                 live_bot.run_live_scan()
                 DailyQuantAuditor().run_audit_and_report()
+                export_dashboard_json()
 
 
 
