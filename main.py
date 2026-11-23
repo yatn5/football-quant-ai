@@ -153,18 +153,22 @@ class UltimateWallStreetFootballAI:
                 mc_sim = self.ws_quant.monte_carlo_correlated_match(
                     home_stats["xg"], away_stats["xg"], correlation_factor=0.15
                 )
-
                 combined_stats = {
-                    "home_xg": home_stats["xg"],
-                    "away_xg": away_stats["xg"],
-                    "boost_1h": phys["1h_boost"],
-                    "boost_2h": phys["2h_boost"],
-                    "home_corners": home_stats["corners"],
-                    "away_corners": away_stats["corners"],
-                    "home_cards": home_stats["cards"] * phys["cards_boost"],
-                    "away_cards": away_stats["cards"] * phys["cards_boost"],
+                    "home_xg": home_stats.get("xg", 1.35),
+                    "away_xg": away_stats.get("xg", 1.15),
+                    "boost_1h": phys.get("1h_boost", phys.get("first_half_boost", 1.0)),
+                    "boost_2h": phys.get("2h_boost", phys.get("second_half_boost", 1.0)),
+                    "home_corners": home_stats.get("corners", 5.0),
+                    "away_corners": away_stats.get("corners", 4.5),
+                    "home_cards": home_stats.get("cards", 2.0) * phys.get("cards_boost", 1.0),
+                    "away_cards": away_stats.get("cards", 2.0) * phys.get("cards_boost", 1.0),
                     "ref_cards": 4.5
                 }
+
+                
+                
+
+       
 
                 strong_markets = self.markets_engine.analyze_all_markets(combined_stats)
                 if not strong_markets:
@@ -247,7 +251,7 @@ class UltimateWallStreetFootballAI:
             )
             self.send_telegram_msg(status_summary)
             try:
-                sample_match = fixtures if fixtures else {"league": "مراقبة السوق", "kickoff": datetime.now().strftime('%H:%M'), "home_name": "النظام الكمي", "away_name": "سوق المباريات"}
+                sample_match = fixtures[0] if len(fixtures) > 0 else {"league": "MARKET SCAN", "kickoff": datetime.now().strftime('%H:%M'), "home_name": "QUANT AI", "away_name": "FOOTBALL MARKET"}
                 self.card_gen.create_and_send_card({
                     "league": sample_match.get("league", "مراقبة السوق"),
                     "kickoff": sample_match.get("kickoff", datetime.now().strftime('%H:%M')),
