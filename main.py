@@ -9,6 +9,7 @@ from wallstreet_quant import WallStreetSportsQuant
 from odds_comparator import LiveBookieComparator
 from elite_physics_quant import ElitePhysicsAndStealthEngine
 from quantum_edge_engine import QuantumEdgeEngine
+from visual_card_generator import QuantVisualCardGenerator
 from ai_agents import AIAgentPipeline
 
 def clean_secret(key_name):
@@ -29,6 +30,7 @@ class UltimateWallStreetFootballAI:
         self.ws_quant = WallStreetSportsQuant(simulations=10000)
         self.physics = ElitePhysicsAndStealthEngine()
         self.quantum = QuantumEdgeEngine(kelly_fraction=0.25)
+        self.card_gen = QuantVisualCardGenerator(TG_TOKEN, TG_CHAT_ID)
         self.ai = AIAgentPipeline(GEMINI_KEY)
         self.init_db()
 
@@ -58,6 +60,12 @@ class UltimateWallStreetFootballAI:
             chunk = text[i:i + max_len]
             r = requests.post(url, json={"chat_id": TG_CHAT_ID, "text": chunk})
             print("Telegram Status:", r.status_code)
+
+    def _recommend_platform(self, market_obj, has_live_edge):
+        lb = market_obj.get("linebet_name", "")
+        if any(k in lb for k in ["Corners", "Cards", "1.0", "2.0", "3.0"]) or has_live_edge:
+            return "Linebet (أسعار أعلى وتغطية شاملة للخطوط الآسيوية والركنيات والبطاقات)"
+        return "Linebet أو Côté Sport (متوفر في كلا المنصتين بنفس الخط القياسي)"
 
     def send_portfolio_batch_to_telegram(self, kickoff_time, batch_opportunities):
         if not batch_opportunities:
@@ -89,7 +97,34 @@ class UltimateWallStreetFootballAI:
             msg += f"🧠 التحليل العميق:\n{opp['ai_note']}\n"
             msg += "━━━━━━━━━━━━━━━━━━━━\n\n"
 
+        # إضافة الخلاصة التنفيذية في أسفل التقرير
+        top_opp = next(iter(batch_opportunities))
+        top_m = next(iter(top_opp["qualified_markets"]))
+        best_platform = self._recommend_platform(top_m, bool(top_opp.get("live_odds_info")))
+
+        exec_summary = (
+            f"📌 الخلاصة التنفيذية للدفعة:\n"
+            f"⭐ أقوى فرصة: {top_opp['home']} 🆚 {top_opp['away']}\n"
+            f"🎯 السوق الأقوى: {top_m['market_ar']} (احتمال {top_m['posterior_prob']}%)\n"
+            f"🏦 المنصة المفضلة للتنفيذ: {best_platform}\n"
+            f"⚠️ قاعدة الدخول: رهان فردي (Single) فقط إذا كان السعر >= {top_m['min_odds']}"
+        )
+        msg += exec_summary
+
+        # 1. إرسال التقرير النصي الكامل
         self.send_telegram_msg(msg)
+
+        # 2. توليد وإرسال البطاقة البصرية الاحترافية (PNG) لأقوى فرصة
+        try:
+            self.card_gen.create_and_send_card({
+                "league": top_opp["league"],
+                "kickoff": kickoff_time,
+                "home": top_opp["home"],
+                "away": top_opp["away"],
+                "top_market": top_m
+            }, exec_summary)
+        except Exception as img_err:
+            print("Card generation warning:", img_err)
 
     def run(self):
         fixtures = self.scraper.get_upcoming_fixtures(min_minutes=5, max_minutes=1440)
@@ -147,7 +182,7 @@ class UltimateWallStreetFootballAI:
                     })
 
                 qualified_list.sort(key=lambda x: (x["alpha_score"], x["posterior_prob"]), reverse=True)
-                top_mkt = qualified_list[0]
+                top_mkt = next(iter(qualified_list))
 
                 news = self.ai.search_match_news(f["home_name"], f["away_name"], f["league"])
                 markets_summary = " + ".join([m["market_ar"] for m in qualified_list])
@@ -183,19 +218,3 @@ class UltimateWallStreetFootballAI:
                     "ai_note": verdict
                 }
                 batches_by_kickoff.setdefault(f["kickoff"], []).append(opportunity_entry)
-                total_sent += 1
-            except Exception as match_err:
-                print(f"Error processing match {f.get('home_name')}: {match_err}")
-                continue
-
-        for kickoff, opps in batches_by_kickoff.items():
-            self.send_portfolio_batch_to_telegram(kickoff, opps)
-            for o in opps:
-                self.mark_sent(o["id"])
-
-        if total_sent == 0:
-            self.send_telegram_msg(f"📡 رادار النخبة: تم فحص {len(fixtures)} مباراة قادمة، ولم تتجاوز أي مباراة شروط القيمة (>= 1.50) حالياً.")
-
-if __name__ == "__main__":
-    bot = UltimateWallStreetFootballAI()
-    bot.run()
