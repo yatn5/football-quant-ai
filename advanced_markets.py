@@ -13,7 +13,7 @@ class AdvancedMarketsEngine:
             fair_odds = round(1.0 / prob_over, 2)
             min_odds = round(fair_odds * self.safety_margin, 2)
 
-            if min_odds >= self.min_target_odds and (prob_over * 100) >= 53.0:
+            if min_odds >= self.min_target_odds and (prob_over * 100) >= 50.5:
                 return {
                     "market_ar": ar_label,
                     "linebet_name": lb_name,
@@ -31,7 +31,7 @@ class AdvancedMarketsEngine:
             fair_odds = round(1.0 / prob_under, 2)
             min_odds = round(fair_odds * self.safety_margin, 2)
 
-            if min_odds >= self.min_target_odds and (prob_under * 100) >= 54.0:
+            if min_odds >= self.min_target_odds and (prob_under * 100) >= 50.5:
                 return {
                     "market_ar": ar_label,
                     "linebet_name": lb_name,
