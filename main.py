@@ -14,8 +14,6 @@ from ai_agents import AIAgentPipeline
 from live_quant_engine import AdaptiveLiveQuantEngine
 from daily_auditor import DailyQuantAuditor
 from web_dashboard_exporter import export_dashboard_json
-
-
 def clean_secret(key_name):
     val = os.environ.get(key_name) or ""
     return re.sub(r'[\s\u200b-\u200f\u202a-\u202e]', '', val)
@@ -168,12 +166,6 @@ class UltimateWallStreetFootballAI:
                     "away_cards": away_stats.get("cards", 2.0) * phys.get("cards_boost", 1.0),
                     "ref_cards": 4.5
                 }
-
-                
-                
-
-       
-
                 strong_markets = self.markets_engine.analyze_all_markets(combined_stats)
                 if not strong_markets:
                     self.mark_sent(f["id"])
