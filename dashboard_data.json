@@ -1,23 +1,1302 @@
 {
-  "updated_at": "2026-11-24 02:55 UTC",
+  "updated_at": "2026-11-24 17:26 UTC",
   "kpis": {
-    "total": 1,
+    "total": 21,
     "won": 1,
-    "lost": 0,
+    "lost": 5,
     "pending": 0,
-    "win_rate": 100.0
+    "win_rate": 16.7
   },
   "picks": [
     {
-      "id": "brondby_midtjylland_2311",
+      "id": [
+        "odds_12ce41dcb341e09499662f8451e9df46",
+        "2026-11-24",
+        "Bromley FC",
+        "Wycombe Wanderers",
+        "League 1",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "date": [
+        "odds_12ce41dcb341e09499662f8451e9df46",
+        "2026-11-24",
+        "Bromley FC",
+        "Wycombe Wanderers",
+        "League 1",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "home": [
+        "odds_12ce41dcb341e09499662f8451e9df46",
+        "2026-11-24",
+        "Bromley FC",
+        "Wycombe Wanderers",
+        "League 1",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "away": [
+        "odds_12ce41dcb341e09499662f8451e9df46",
+        "2026-11-24",
+        "Bromley FC",
+        "Wycombe Wanderers",
+        "League 1",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "league": [
+        "odds_12ce41dcb341e09499662f8451e9df46",
+        "2026-11-24",
+        "Bromley FC",
+        "Wycombe Wanderers",
+        "League 1",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "market_ar": [
+        "odds_12ce41dcb341e09499662f8451e9df46",
+        "2026-11-24",
+        "Bromley FC",
+        "Wycombe Wanderers",
+        "League 1",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "market_en": [
+        "odds_12ce41dcb341e09499662f8451e9df46",
+        "2026-11-24",
+        "Bromley FC",
+        "Wycombe Wanderers",
+        "League 1",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "status": [
+        "odds_12ce41dcb341e09499662f8451e9df46",
+        "2026-11-24",
+        "Bromley FC",
+        "Wycombe Wanderers",
+        "League 1",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ]
+    },
+    {
+      "id": [
+        "odds_58d85828fe483e5c7f813b2c068b05ac",
+        "2026-11-24",
+        "Blackpool",
+        "Leicester City",
+        "League 1",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "date": [
+        "odds_58d85828fe483e5c7f813b2c068b05ac",
+        "2026-11-24",
+        "Blackpool",
+        "Leicester City",
+        "League 1",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "home": [
+        "odds_58d85828fe483e5c7f813b2c068b05ac",
+        "2026-11-24",
+        "Blackpool",
+        "Leicester City",
+        "League 1",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "away": [
+        "odds_58d85828fe483e5c7f813b2c068b05ac",
+        "2026-11-24",
+        "Blackpool",
+        "Leicester City",
+        "League 1",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "league": [
+        "odds_58d85828fe483e5c7f813b2c068b05ac",
+        "2026-11-24",
+        "Blackpool",
+        "Leicester City",
+        "League 1",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "market_ar": [
+        "odds_58d85828fe483e5c7f813b2c068b05ac",
+        "2026-11-24",
+        "Blackpool",
+        "Leicester City",
+        "League 1",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "market_en": [
+        "odds_58d85828fe483e5c7f813b2c068b05ac",
+        "2026-11-24",
+        "Blackpool",
+        "Leicester City",
+        "League 1",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "status": [
+        "odds_58d85828fe483e5c7f813b2c068b05ac",
+        "2026-11-24",
+        "Blackpool",
+        "Leicester City",
+        "League 1",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ]
+    },
+    {
+      "id": [
+        "odds_2a6af7917f12fd0d77b65b69901b976d",
+        "2026-11-24",
+        "Bradford City",
+        "Barnsley",
+        "League 1",
+        "🔥 الشوط الثاني: أكثر من 1.5 هدف",
+        "2nd Half - Total Over 1.5",
+        "PENDING"
+      ],
+      "date": [
+        "odds_2a6af7917f12fd0d77b65b69901b976d",
+        "2026-11-24",
+        "Bradford City",
+        "Barnsley",
+        "League 1",
+        "🔥 الشوط الثاني: أكثر من 1.5 هدف",
+        "2nd Half - Total Over 1.5",
+        "PENDING"
+      ],
+      "home": [
+        "odds_2a6af7917f12fd0d77b65b69901b976d",
+        "2026-11-24",
+        "Bradford City",
+        "Barnsley",
+        "League 1",
+        "🔥 الشوط الثاني: أكثر من 1.5 هدف",
+        "2nd Half - Total Over 1.5",
+        "PENDING"
+      ],
+      "away": [
+        "odds_2a6af7917f12fd0d77b65b69901b976d",
+        "2026-11-24",
+        "Bradford City",
+        "Barnsley",
+        "League 1",
+        "🔥 الشوط الثاني: أكثر من 1.5 هدف",
+        "2nd Half - Total Over 1.5",
+        "PENDING"
+      ],
+      "league": [
+        "odds_2a6af7917f12fd0d77b65b69901b976d",
+        "2026-11-24",
+        "Bradford City",
+        "Barnsley",
+        "League 1",
+        "🔥 الشوط الثاني: أكثر من 1.5 هدف",
+        "2nd Half - Total Over 1.5",
+        "PENDING"
+      ],
+      "market_ar": [
+        "odds_2a6af7917f12fd0d77b65b69901b976d",
+        "2026-11-24",
+        "Bradford City",
+        "Barnsley",
+        "League 1",
+        "🔥 الشوط الثاني: أكثر من 1.5 هدف",
+        "2nd Half - Total Over 1.5",
+        "PENDING"
+      ],
+      "market_en": [
+        "odds_2a6af7917f12fd0d77b65b69901b976d",
+        "2026-11-24",
+        "Bradford City",
+        "Barnsley",
+        "League 1",
+        "🔥 الشوط الثاني: أكثر من 1.5 هدف",
+        "2nd Half - Total Over 1.5",
+        "PENDING"
+      ],
+      "status": [
+        "odds_2a6af7917f12fd0d77b65b69901b976d",
+        "2026-11-24",
+        "Bradford City",
+        "Barnsley",
+        "League 1",
+        "🔥 الشوط الثاني: أكثر من 1.5 هدف",
+        "2nd Half - Total Over 1.5",
+        "PENDING"
+      ]
+    },
+    {
+      "id": [
+        "odds_c13a95e2bd35d799ec3353d68918367f",
+        "2026-11-24",
+        "Salford City",
+        "Sunderland U21",
+        "EFL Trophy",
+        "⚽ المباراة: أكثر من 2.5 هدف",
+        "Total Over 2.5",
+        "PENDING"
+      ],
+      "date": [
+        "odds_c13a95e2bd35d799ec3353d68918367f",
+        "2026-11-24",
+        "Salford City",
+        "Sunderland U21",
+        "EFL Trophy",
+        "⚽ المباراة: أكثر من 2.5 هدف",
+        "Total Over 2.5",
+        "PENDING"
+      ],
+      "home": [
+        "odds_c13a95e2bd35d799ec3353d68918367f",
+        "2026-11-24",
+        "Salford City",
+        "Sunderland U21",
+        "EFL Trophy",
+        "⚽ المباراة: أكثر من 2.5 هدف",
+        "Total Over 2.5",
+        "PENDING"
+      ],
+      "away": [
+        "odds_c13a95e2bd35d799ec3353d68918367f",
+        "2026-11-24",
+        "Salford City",
+        "Sunderland U21",
+        "EFL Trophy",
+        "⚽ المباراة: أكثر من 2.5 هدف",
+        "Total Over 2.5",
+        "PENDING"
+      ],
+      "league": [
+        "odds_c13a95e2bd35d799ec3353d68918367f",
+        "2026-11-24",
+        "Salford City",
+        "Sunderland U21",
+        "EFL Trophy",
+        "⚽ المباراة: أكثر من 2.5 هدف",
+        "Total Over 2.5",
+        "PENDING"
+      ],
+      "market_ar": [
+        "odds_c13a95e2bd35d799ec3353d68918367f",
+        "2026-11-24",
+        "Salford City",
+        "Sunderland U21",
+        "EFL Trophy",
+        "⚽ المباراة: أكثر من 2.5 هدف",
+        "Total Over 2.5",
+        "PENDING"
+      ],
+      "market_en": [
+        "odds_c13a95e2bd35d799ec3353d68918367f",
+        "2026-11-24",
+        "Salford City",
+        "Sunderland U21",
+        "EFL Trophy",
+        "⚽ المباراة: أكثر من 2.5 هدف",
+        "Total Over 2.5",
+        "PENDING"
+      ],
+      "status": [
+        "odds_c13a95e2bd35d799ec3353d68918367f",
+        "2026-11-24",
+        "Salford City",
+        "Sunderland U21",
+        "EFL Trophy",
+        "⚽ المباراة: أكثر من 2.5 هدف",
+        "Total Over 2.5",
+        "PENDING"
+      ]
+    },
+    {
+      "id": [
+        "odds_ebb970ce5fe011c2e59339a4203273d6",
+        "2026-11-24",
+        "Oxford United",
+        "Tottenham Hotspur U21",
+        "EFL Trophy",
+        "🔥 الشوط الثاني: أكثر من 1.5 هدف",
+        "2nd Half - Total Over 1.5",
+        "PENDING"
+      ],
+      "date": [
+        "odds_ebb970ce5fe011c2e59339a4203273d6",
+        "2026-11-24",
+        "Oxford United",
+        "Tottenham Hotspur U21",
+        "EFL Trophy",
+        "🔥 الشوط الثاني: أكثر من 1.5 هدف",
+        "2nd Half - Total Over 1.5",
+        "PENDING"
+      ],
+      "home": [
+        "odds_ebb970ce5fe011c2e59339a4203273d6",
+        "2026-11-24",
+        "Oxford United",
+        "Tottenham Hotspur U21",
+        "EFL Trophy",
+        "🔥 الشوط الثاني: أكثر من 1.5 هدف",
+        "2nd Half - Total Over 1.5",
+        "PENDING"
+      ],
+      "away": [
+        "odds_ebb970ce5fe011c2e59339a4203273d6",
+        "2026-11-24",
+        "Oxford United",
+        "Tottenham Hotspur U21",
+        "EFL Trophy",
+        "🔥 الشوط الثاني: أكثر من 1.5 هدف",
+        "2nd Half - Total Over 1.5",
+        "PENDING"
+      ],
+      "league": [
+        "odds_ebb970ce5fe011c2e59339a4203273d6",
+        "2026-11-24",
+        "Oxford United",
+        "Tottenham Hotspur U21",
+        "EFL Trophy",
+        "🔥 الشوط الثاني: أكثر من 1.5 هدف",
+        "2nd Half - Total Over 1.5",
+        "PENDING"
+      ],
+      "market_ar": [
+        "odds_ebb970ce5fe011c2e59339a4203273d6",
+        "2026-11-24",
+        "Oxford United",
+        "Tottenham Hotspur U21",
+        "EFL Trophy",
+        "🔥 الشوط الثاني: أكثر من 1.5 هدف",
+        "2nd Half - Total Over 1.5",
+        "PENDING"
+      ],
+      "market_en": [
+        "odds_ebb970ce5fe011c2e59339a4203273d6",
+        "2026-11-24",
+        "Oxford United",
+        "Tottenham Hotspur U21",
+        "EFL Trophy",
+        "🔥 الشوط الثاني: أكثر من 1.5 هدف",
+        "2nd Half - Total Over 1.5",
+        "PENDING"
+      ],
+      "status": [
+        "odds_ebb970ce5fe011c2e59339a4203273d6",
+        "2026-11-24",
+        "Oxford United",
+        "Tottenham Hotspur U21",
+        "EFL Trophy",
+        "🔥 الشوط الثاني: أكثر من 1.5 هدف",
+        "2nd Half - Total Over 1.5",
+        "PENDING"
+      ]
+    },
+    {
+      "id": [
+        "odds_657f41ff337242ed3792e5516710e0de",
+        "2026-11-24",
+        "Tranmere Rovers",
+        "Everton U21",
+        "EFL Trophy",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "date": [
+        "odds_657f41ff337242ed3792e5516710e0de",
+        "2026-11-24",
+        "Tranmere Rovers",
+        "Everton U21",
+        "EFL Trophy",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "home": [
+        "odds_657f41ff337242ed3792e5516710e0de",
+        "2026-11-24",
+        "Tranmere Rovers",
+        "Everton U21",
+        "EFL Trophy",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "away": [
+        "odds_657f41ff337242ed3792e5516710e0de",
+        "2026-11-24",
+        "Tranmere Rovers",
+        "Everton U21",
+        "EFL Trophy",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "league": [
+        "odds_657f41ff337242ed3792e5516710e0de",
+        "2026-11-24",
+        "Tranmere Rovers",
+        "Everton U21",
+        "EFL Trophy",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "market_ar": [
+        "odds_657f41ff337242ed3792e5516710e0de",
+        "2026-11-24",
+        "Tranmere Rovers",
+        "Everton U21",
+        "EFL Trophy",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "market_en": [
+        "odds_657f41ff337242ed3792e5516710e0de",
+        "2026-11-24",
+        "Tranmere Rovers",
+        "Everton U21",
+        "EFL Trophy",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "status": [
+        "odds_657f41ff337242ed3792e5516710e0de",
+        "2026-11-24",
+        "Tranmere Rovers",
+        "Everton U21",
+        "EFL Trophy",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ]
+    },
+    {
+      "id": [
+        "odds_018856cb75135463eb1972d978339023",
+        "2026-11-24",
+        "Wolverhampton Wanderers",
+        "Derby County",
+        "Championship",
+        "🔥 الشوط الثاني: أكثر من 1.5 هدف",
+        "2nd Half - Total Over 1.5",
+        "PENDING"
+      ],
+      "date": [
+        "odds_018856cb75135463eb1972d978339023",
+        "2026-11-24",
+        "Wolverhampton Wanderers",
+        "Derby County",
+        "Championship",
+        "🔥 الشوط الثاني: أكثر من 1.5 هدف",
+        "2nd Half - Total Over 1.5",
+        "PENDING"
+      ],
+      "home": [
+        "odds_018856cb75135463eb1972d978339023",
+        "2026-11-24",
+        "Wolverhampton Wanderers",
+        "Derby County",
+        "Championship",
+        "🔥 الشوط الثاني: أكثر من 1.5 هدف",
+        "2nd Half - Total Over 1.5",
+        "PENDING"
+      ],
+      "away": [
+        "odds_018856cb75135463eb1972d978339023",
+        "2026-11-24",
+        "Wolverhampton Wanderers",
+        "Derby County",
+        "Championship",
+        "🔥 الشوط الثاني: أكثر من 1.5 هدف",
+        "2nd Half - Total Over 1.5",
+        "PENDING"
+      ],
+      "league": [
+        "odds_018856cb75135463eb1972d978339023",
+        "2026-11-24",
+        "Wolverhampton Wanderers",
+        "Derby County",
+        "Championship",
+        "🔥 الشوط الثاني: أكثر من 1.5 هدف",
+        "2nd Half - Total Over 1.5",
+        "PENDING"
+      ],
+      "market_ar": [
+        "odds_018856cb75135463eb1972d978339023",
+        "2026-11-24",
+        "Wolverhampton Wanderers",
+        "Derby County",
+        "Championship",
+        "🔥 الشوط الثاني: أكثر من 1.5 هدف",
+        "2nd Half - Total Over 1.5",
+        "PENDING"
+      ],
+      "market_en": [
+        "odds_018856cb75135463eb1972d978339023",
+        "2026-11-24",
+        "Wolverhampton Wanderers",
+        "Derby County",
+        "Championship",
+        "🔥 الشوط الثاني: أكثر من 1.5 هدف",
+        "2nd Half - Total Over 1.5",
+        "PENDING"
+      ],
+      "status": [
+        "odds_018856cb75135463eb1972d978339023",
+        "2026-11-24",
+        "Wolverhampton Wanderers",
+        "Derby County",
+        "Championship",
+        "🔥 الشوط الثاني: أكثر من 1.5 هدف",
+        "2nd Half - Total Over 1.5",
+        "PENDING"
+      ]
+    },
+    {
+      "id": [
+        "odds_031162fd89aa3c1fd39e523b3c82d35a",
+        "2026-11-24",
+        "Sheffield United",
+        "Southampton",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "date": [
+        "odds_031162fd89aa3c1fd39e523b3c82d35a",
+        "2026-11-24",
+        "Sheffield United",
+        "Southampton",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "home": [
+        "odds_031162fd89aa3c1fd39e523b3c82d35a",
+        "2026-11-24",
+        "Sheffield United",
+        "Southampton",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "away": [
+        "odds_031162fd89aa3c1fd39e523b3c82d35a",
+        "2026-11-24",
+        "Sheffield United",
+        "Southampton",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "league": [
+        "odds_031162fd89aa3c1fd39e523b3c82d35a",
+        "2026-11-24",
+        "Sheffield United",
+        "Southampton",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "market_ar": [
+        "odds_031162fd89aa3c1fd39e523b3c82d35a",
+        "2026-11-24",
+        "Sheffield United",
+        "Southampton",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "market_en": [
+        "odds_031162fd89aa3c1fd39e523b3c82d35a",
+        "2026-11-24",
+        "Sheffield United",
+        "Southampton",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "status": [
+        "odds_031162fd89aa3c1fd39e523b3c82d35a",
+        "2026-11-24",
+        "Sheffield United",
+        "Southampton",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ]
+    },
+    {
+      "id": [
+        "odds_c2ca2ce56eb3bccf1a5de2d0ccc2207f",
+        "2026-11-24",
+        "Portsmouth",
+        "West Ham United",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "date": [
+        "odds_c2ca2ce56eb3bccf1a5de2d0ccc2207f",
+        "2026-11-24",
+        "Portsmouth",
+        "West Ham United",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "home": [
+        "odds_c2ca2ce56eb3bccf1a5de2d0ccc2207f",
+        "2026-11-24",
+        "Portsmouth",
+        "West Ham United",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "away": [
+        "odds_c2ca2ce56eb3bccf1a5de2d0ccc2207f",
+        "2026-11-24",
+        "Portsmouth",
+        "West Ham United",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "league": [
+        "odds_c2ca2ce56eb3bccf1a5de2d0ccc2207f",
+        "2026-11-24",
+        "Portsmouth",
+        "West Ham United",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "market_ar": [
+        "odds_c2ca2ce56eb3bccf1a5de2d0ccc2207f",
+        "2026-11-24",
+        "Portsmouth",
+        "West Ham United",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "market_en": [
+        "odds_c2ca2ce56eb3bccf1a5de2d0ccc2207f",
+        "2026-11-24",
+        "Portsmouth",
+        "West Ham United",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "status": [
+        "odds_c2ca2ce56eb3bccf1a5de2d0ccc2207f",
+        "2026-11-24",
+        "Portsmouth",
+        "West Ham United",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ]
+    },
+    {
+      "id": [
+        "odds_cbb9284b5d072d869a395ba3ffb8bbff",
+        "2026-11-24",
+        "Norwich City",
+        "Queens Park Rangers",
+        "Championship",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "date": [
+        "odds_cbb9284b5d072d869a395ba3ffb8bbff",
+        "2026-11-24",
+        "Norwich City",
+        "Queens Park Rangers",
+        "Championship",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "home": [
+        "odds_cbb9284b5d072d869a395ba3ffb8bbff",
+        "2026-11-24",
+        "Norwich City",
+        "Queens Park Rangers",
+        "Championship",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "away": [
+        "odds_cbb9284b5d072d869a395ba3ffb8bbff",
+        "2026-11-24",
+        "Norwich City",
+        "Queens Park Rangers",
+        "Championship",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "league": [
+        "odds_cbb9284b5d072d869a395ba3ffb8bbff",
+        "2026-11-24",
+        "Norwich City",
+        "Queens Park Rangers",
+        "Championship",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "market_ar": [
+        "odds_cbb9284b5d072d869a395ba3ffb8bbff",
+        "2026-11-24",
+        "Norwich City",
+        "Queens Park Rangers",
+        "Championship",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "market_en": [
+        "odds_cbb9284b5d072d869a395ba3ffb8bbff",
+        "2026-11-24",
+        "Norwich City",
+        "Queens Park Rangers",
+        "Championship",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "status": [
+        "odds_cbb9284b5d072d869a395ba3ffb8bbff",
+        "2026-11-24",
+        "Norwich City",
+        "Queens Park Rangers",
+        "Championship",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ]
+    },
+    {
+      "id": [
+        "odds_e239a6d57b2cf15091f673c2448fbf4f",
+        "2026-11-24",
+        "Middlesbrough",
+        "Swansea City",
+        "Championship",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "date": [
+        "odds_e239a6d57b2cf15091f673c2448fbf4f",
+        "2026-11-24",
+        "Middlesbrough",
+        "Swansea City",
+        "Championship",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "home": [
+        "odds_e239a6d57b2cf15091f673c2448fbf4f",
+        "2026-11-24",
+        "Middlesbrough",
+        "Swansea City",
+        "Championship",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "away": [
+        "odds_e239a6d57b2cf15091f673c2448fbf4f",
+        "2026-11-24",
+        "Middlesbrough",
+        "Swansea City",
+        "Championship",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "league": [
+        "odds_e239a6d57b2cf15091f673c2448fbf4f",
+        "2026-11-24",
+        "Middlesbrough",
+        "Swansea City",
+        "Championship",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "market_ar": [
+        "odds_e239a6d57b2cf15091f673c2448fbf4f",
+        "2026-11-24",
+        "Middlesbrough",
+        "Swansea City",
+        "Championship",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "market_en": [
+        "odds_e239a6d57b2cf15091f673c2448fbf4f",
+        "2026-11-24",
+        "Middlesbrough",
+        "Swansea City",
+        "Championship",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "status": [
+        "odds_e239a6d57b2cf15091f673c2448fbf4f",
+        "2026-11-24",
+        "Middlesbrough",
+        "Swansea City",
+        "Championship",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ]
+    },
+    {
+      "id": [
+        "odds_6d21b6408d1f1c42def270b7f1ae5b21",
+        "2026-11-24",
+        "Charlton Athletic",
+        "Lincoln City",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "date": [
+        "odds_6d21b6408d1f1c42def270b7f1ae5b21",
+        "2026-11-24",
+        "Charlton Athletic",
+        "Lincoln City",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "home": [
+        "odds_6d21b6408d1f1c42def270b7f1ae5b21",
+        "2026-11-24",
+        "Charlton Athletic",
+        "Lincoln City",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "away": [
+        "odds_6d21b6408d1f1c42def270b7f1ae5b21",
+        "2026-11-24",
+        "Charlton Athletic",
+        "Lincoln City",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "league": [
+        "odds_6d21b6408d1f1c42def270b7f1ae5b21",
+        "2026-11-24",
+        "Charlton Athletic",
+        "Lincoln City",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "market_ar": [
+        "odds_6d21b6408d1f1c42def270b7f1ae5b21",
+        "2026-11-24",
+        "Charlton Athletic",
+        "Lincoln City",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "market_en": [
+        "odds_6d21b6408d1f1c42def270b7f1ae5b21",
+        "2026-11-24",
+        "Charlton Athletic",
+        "Lincoln City",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "status": [
+        "odds_6d21b6408d1f1c42def270b7f1ae5b21",
+        "2026-11-24",
+        "Charlton Athletic",
+        "Lincoln City",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ]
+    },
+    {
+      "id": [
+        "odds_ae887a08eef3ff58053488dbddde28a3",
+        "2026-11-24",
+        "Cardiff City",
+        "Preston North End",
+        "Championship",
+        "🔥 الشوط الثاني: أكثر من 1.5 هدف",
+        "2nd Half - Total Over 1.5",
+        "PENDING"
+      ],
+      "date": [
+        "odds_ae887a08eef3ff58053488dbddde28a3",
+        "2026-11-24",
+        "Cardiff City",
+        "Preston North End",
+        "Championship",
+        "🔥 الشوط الثاني: أكثر من 1.5 هدف",
+        "2nd Half - Total Over 1.5",
+        "PENDING"
+      ],
+      "home": [
+        "odds_ae887a08eef3ff58053488dbddde28a3",
+        "2026-11-24",
+        "Cardiff City",
+        "Preston North End",
+        "Championship",
+        "🔥 الشوط الثاني: أكثر من 1.5 هدف",
+        "2nd Half - Total Over 1.5",
+        "PENDING"
+      ],
+      "away": [
+        "odds_ae887a08eef3ff58053488dbddde28a3",
+        "2026-11-24",
+        "Cardiff City",
+        "Preston North End",
+        "Championship",
+        "🔥 الشوط الثاني: أكثر من 1.5 هدف",
+        "2nd Half - Total Over 1.5",
+        "PENDING"
+      ],
+      "league": [
+        "odds_ae887a08eef3ff58053488dbddde28a3",
+        "2026-11-24",
+        "Cardiff City",
+        "Preston North End",
+        "Championship",
+        "🔥 الشوط الثاني: أكثر من 1.5 هدف",
+        "2nd Half - Total Over 1.5",
+        "PENDING"
+      ],
+      "market_ar": [
+        "odds_ae887a08eef3ff58053488dbddde28a3",
+        "2026-11-24",
+        "Cardiff City",
+        "Preston North End",
+        "Championship",
+        "🔥 الشوط الثاني: أكثر من 1.5 هدف",
+        "2nd Half - Total Over 1.5",
+        "PENDING"
+      ],
+      "market_en": [
+        "odds_ae887a08eef3ff58053488dbddde28a3",
+        "2026-11-24",
+        "Cardiff City",
+        "Preston North End",
+        "Championship",
+        "🔥 الشوط الثاني: أكثر من 1.5 هدف",
+        "2nd Half - Total Over 1.5",
+        "PENDING"
+      ],
+      "status": [
+        "odds_ae887a08eef3ff58053488dbddde28a3",
+        "2026-11-24",
+        "Cardiff City",
+        "Preston North End",
+        "Championship",
+        "🔥 الشوط الثاني: أكثر من 1.5 هدف",
+        "2nd Half - Total Over 1.5",
+        "PENDING"
+      ]
+    },
+    {
+      "id": [
+        "odds_92c74d2f4a4275568feff8072ed15e73",
+        "2026-11-24",
+        "Bristol City",
+        "Wrexham AFC",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "date": [
+        "odds_92c74d2f4a4275568feff8072ed15e73",
+        "2026-11-24",
+        "Bristol City",
+        "Wrexham AFC",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "home": [
+        "odds_92c74d2f4a4275568feff8072ed15e73",
+        "2026-11-24",
+        "Bristol City",
+        "Wrexham AFC",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "away": [
+        "odds_92c74d2f4a4275568feff8072ed15e73",
+        "2026-11-24",
+        "Bristol City",
+        "Wrexham AFC",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "league": [
+        "odds_92c74d2f4a4275568feff8072ed15e73",
+        "2026-11-24",
+        "Bristol City",
+        "Wrexham AFC",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "market_ar": [
+        "odds_92c74d2f4a4275568feff8072ed15e73",
+        "2026-11-24",
+        "Bristol City",
+        "Wrexham AFC",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "market_en": [
+        "odds_92c74d2f4a4275568feff8072ed15e73",
+        "2026-11-24",
+        "Bristol City",
+        "Wrexham AFC",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "status": [
+        "odds_92c74d2f4a4275568feff8072ed15e73",
+        "2026-11-24",
+        "Bristol City",
+        "Wrexham AFC",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ]
+    },
+    {
+      "id": [
+        "odds_0c21d6b1fcc860152966888ac7ac9d9a",
+        "2026-11-24",
+        "Chapecoense",
+        "Palmeiras",
+        "Brazil Série A",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "date": [
+        "odds_0c21d6b1fcc860152966888ac7ac9d9a",
+        "2026-11-24",
+        "Chapecoense",
+        "Palmeiras",
+        "Brazil Série A",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "home": [
+        "odds_0c21d6b1fcc860152966888ac7ac9d9a",
+        "2026-11-24",
+        "Chapecoense",
+        "Palmeiras",
+        "Brazil Série A",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "away": [
+        "odds_0c21d6b1fcc860152966888ac7ac9d9a",
+        "2026-11-24",
+        "Chapecoense",
+        "Palmeiras",
+        "Brazil Série A",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "league": [
+        "odds_0c21d6b1fcc860152966888ac7ac9d9a",
+        "2026-11-24",
+        "Chapecoense",
+        "Palmeiras",
+        "Brazil Série A",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "market_ar": [
+        "odds_0c21d6b1fcc860152966888ac7ac9d9a",
+        "2026-11-24",
+        "Chapecoense",
+        "Palmeiras",
+        "Brazil Série A",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "market_en": [
+        "odds_0c21d6b1fcc860152966888ac7ac9d9a",
+        "2026-11-24",
+        "Chapecoense",
+        "Palmeiras",
+        "Brazil Série A",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "status": [
+        "odds_0c21d6b1fcc860152966888ac7ac9d9a",
+        "2026-11-24",
+        "Chapecoense",
+        "Palmeiras",
+        "Brazil Série A",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ]
+    },
+    {
+      "id": "arch_brondby_2311",
       "date": "2026-11-23",
       "home": "Brondby IF",
       "away": "FC Midtjylland",
       "league": "Denmark Superliga",
       "market_ar": "🟨 البطاقات: أكثر من 3.5 بطاقة",
       "market_en": "Yellow Cards - Total Over 3.5",
+      "status": "LOST"
+    },
+    {
+      "id": "arch_gimnasia_2311",
+      "date": "2026-11-23",
+      "home": "Gimnasia La Plata",
+      "away": "Newells Old Boys",
+      "league": "Primera División - Argentina",
+      "market_ar": "🚩 الركنيات: أكثر من 9.5 ركنية",
+      "market_en": "Corners - Total Over 9.5",
+      "status": "LOST"
+    },
+    {
+      "id": "arch_brentford_2311",
+      "date": "2026-11-23",
+      "home": "Brentford",
+      "away": "Everton",
+      "league": "EPL",
+      "market_ar": "🟨 البطاقات: أكثر من 3.5 بطاقة",
+      "market_en": "Yellow Cards - Total Over 3.5",
+      "status": "LOST"
+    },
+    {
+      "id": "arch_internacional_2311",
+      "date": "2026-11-23",
+      "home": "Internacional",
+      "away": "Vitoria",
+      "league": "Brazil Série A",
+      "market_ar": "🚩 الركنيات: أكثر من 9.5 ركنية",
+      "market_en": "Corners - Total Over 9.5",
+      "status": "LOST"
+    },
+    {
+      "id": "arch_botafogo_2411",
+      "date": "2026-11-24",
+      "home": "Botafogo",
+      "away": "Sao Paulo",
+      "league": "Brazil Série A",
+      "market_ar": "🚩 الركنيات: أكثر من 9.5 ركنية",
+      "market_en": "Corners - Total Over 9.5",
+      "status": "LOST"
+    },
+    {
+      "id": "arch_santos_2411",
+      "date": "2026-11-24",
+      "home": "Santos",
+      "away": "Grêmio",
+      "league": "Brazil Série A",
+      "market_ar": "🚩 الركنيات: أكثر من 9.5 ركنية",
+      "market_en": "Corners - Total Over 9.5",
       "status": "WON"
     }
   ]
 }
-
