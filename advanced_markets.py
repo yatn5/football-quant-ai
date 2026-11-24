@@ -106,7 +106,7 @@ class AdvancedMarketsEngine:
                 ("🛡️ البطاقات: أقل من 3.5 بطاقة", "Yellow Cards - Total Under 3.5", "Total Cartons -3.5")
             ])
         if pick_cards: results.append(pick_cards)
-
+        exp_corners = round(exp_corners * 0.90, 2)
         # --- 5. الركنيات (تشمل 7.5 و 8.5 و 9.5 و 10.5 و 11.5 في Over و Under) ---
         if exp_corners >= 8.6:
             pick_corn = self._evaluate_over_lines(exp_corners, [7.5, 8.5, 9.5, 10.5, 11.5], [
