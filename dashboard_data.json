@@ -1,1 +1,23 @@
-{}
+{
+  "updated_at": "2026-11-24 02:55 UTC",
+  "kpis": {
+    "total": 1,
+    "won": 1,
+    "lost": 0,
+    "pending": 0,
+    "win_rate": 100.0
+  },
+  "picks": [
+    {
+      "id": "brondby_midtjylland_2311",
+      "date": "2026-11-23",
+      "home": "Brondby IF",
+      "away": "FC Midtjylland",
+      "league": "Denmark Superliga",
+      "market_ar": "🟨 البطاقات: أكثر من 3.5 بطاقة",
+      "market_en": "Yellow Cards - Total Over 3.5",
+      "status": "WON"
+    }
+  ]
+}
+
