@@ -1,13 +1,505 @@
 {
-  "updated_at": "2026-11-24 17:26 UTC",
+  "updated_at": "2026-11-24 23:52 UTC",
   "kpis": {
-    "total": 21,
+    "total": 27,
     "won": 1,
     "lost": 5,
     "pending": 0,
     "win_rate": 16.7
   },
   "picks": [
+    {
+      "id": [
+        "odds_90c0a4987902faa29ed0ff10b21c9bd2",
+        "2026-11-24",
+        "Fleetwood Town",
+        "Leeds United U21",
+        "EFL Trophy",
+        "⚽ المباراة: أكثر من 2.5 هدف",
+        "Total Over 2.5",
+        "PENDING"
+      ],
+      "date": [
+        "odds_90c0a4987902faa29ed0ff10b21c9bd2",
+        "2026-11-24",
+        "Fleetwood Town",
+        "Leeds United U21",
+        "EFL Trophy",
+        "⚽ المباراة: أكثر من 2.5 هدف",
+        "Total Over 2.5",
+        "PENDING"
+      ],
+      "home": [
+        "odds_90c0a4987902faa29ed0ff10b21c9bd2",
+        "2026-11-24",
+        "Fleetwood Town",
+        "Leeds United U21",
+        "EFL Trophy",
+        "⚽ المباراة: أكثر من 2.5 هدف",
+        "Total Over 2.5",
+        "PENDING"
+      ],
+      "away": [
+        "odds_90c0a4987902faa29ed0ff10b21c9bd2",
+        "2026-11-24",
+        "Fleetwood Town",
+        "Leeds United U21",
+        "EFL Trophy",
+        "⚽ المباراة: أكثر من 2.5 هدف",
+        "Total Over 2.5",
+        "PENDING"
+      ],
+      "league": [
+        "odds_90c0a4987902faa29ed0ff10b21c9bd2",
+        "2026-11-24",
+        "Fleetwood Town",
+        "Leeds United U21",
+        "EFL Trophy",
+        "⚽ المباراة: أكثر من 2.5 هدف",
+        "Total Over 2.5",
+        "PENDING"
+      ],
+      "market_ar": [
+        "odds_90c0a4987902faa29ed0ff10b21c9bd2",
+        "2026-11-24",
+        "Fleetwood Town",
+        "Leeds United U21",
+        "EFL Trophy",
+        "⚽ المباراة: أكثر من 2.5 هدف",
+        "Total Over 2.5",
+        "PENDING"
+      ],
+      "market_en": [
+        "odds_90c0a4987902faa29ed0ff10b21c9bd2",
+        "2026-11-24",
+        "Fleetwood Town",
+        "Leeds United U21",
+        "EFL Trophy",
+        "⚽ المباراة: أكثر من 2.5 هدف",
+        "Total Over 2.5",
+        "PENDING"
+      ],
+      "status": [
+        "odds_90c0a4987902faa29ed0ff10b21c9bd2",
+        "2026-11-24",
+        "Fleetwood Town",
+        "Leeds United U21",
+        "EFL Trophy",
+        "⚽ المباراة: أكثر من 2.5 هدف",
+        "Total Over 2.5",
+        "PENDING"
+      ]
+    },
+    {
+      "id": [
+        "odds_77dfddf6dea97d5ecb5e2463b29fe67e",
+        "2026-11-24",
+        "Stoke City",
+        "Millwall",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "date": [
+        "odds_77dfddf6dea97d5ecb5e2463b29fe67e",
+        "2026-11-24",
+        "Stoke City",
+        "Millwall",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "home": [
+        "odds_77dfddf6dea97d5ecb5e2463b29fe67e",
+        "2026-11-24",
+        "Stoke City",
+        "Millwall",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "away": [
+        "odds_77dfddf6dea97d5ecb5e2463b29fe67e",
+        "2026-11-24",
+        "Stoke City",
+        "Millwall",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "league": [
+        "odds_77dfddf6dea97d5ecb5e2463b29fe67e",
+        "2026-11-24",
+        "Stoke City",
+        "Millwall",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "market_ar": [
+        "odds_77dfddf6dea97d5ecb5e2463b29fe67e",
+        "2026-11-24",
+        "Stoke City",
+        "Millwall",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "market_en": [
+        "odds_77dfddf6dea97d5ecb5e2463b29fe67e",
+        "2026-11-24",
+        "Stoke City",
+        "Millwall",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "status": [
+        "odds_77dfddf6dea97d5ecb5e2463b29fe67e",
+        "2026-11-24",
+        "Stoke City",
+        "Millwall",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ]
+    },
+    {
+      "id": [
+        "odds_9dfe9df3ad88c453e3572872bf500488",
+        "2026-11-24",
+        "Bolton Wanderers",
+        "West Bromwich Albion",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "date": [
+        "odds_9dfe9df3ad88c453e3572872bf500488",
+        "2026-11-24",
+        "Bolton Wanderers",
+        "West Bromwich Albion",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "home": [
+        "odds_9dfe9df3ad88c453e3572872bf500488",
+        "2026-11-24",
+        "Bolton Wanderers",
+        "West Bromwich Albion",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "away": [
+        "odds_9dfe9df3ad88c453e3572872bf500488",
+        "2026-11-24",
+        "Bolton Wanderers",
+        "West Bromwich Albion",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "league": [
+        "odds_9dfe9df3ad88c453e3572872bf500488",
+        "2026-11-24",
+        "Bolton Wanderers",
+        "West Bromwich Albion",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "market_ar": [
+        "odds_9dfe9df3ad88c453e3572872bf500488",
+        "2026-11-24",
+        "Bolton Wanderers",
+        "West Bromwich Albion",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "market_en": [
+        "odds_9dfe9df3ad88c453e3572872bf500488",
+        "2026-11-24",
+        "Bolton Wanderers",
+        "West Bromwich Albion",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "status": [
+        "odds_9dfe9df3ad88c453e3572872bf500488",
+        "2026-11-24",
+        "Bolton Wanderers",
+        "West Bromwich Albion",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ]
+    },
+    {
+      "id": [
+        "odds_0eb7f35d744c1cebeb53be32f50e1e2d",
+        "2026-11-24",
+        "Watford",
+        "Blackburn Rovers",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "date": [
+        "odds_0eb7f35d744c1cebeb53be32f50e1e2d",
+        "2026-11-24",
+        "Watford",
+        "Blackburn Rovers",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "home": [
+        "odds_0eb7f35d744c1cebeb53be32f50e1e2d",
+        "2026-11-24",
+        "Watford",
+        "Blackburn Rovers",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "away": [
+        "odds_0eb7f35d744c1cebeb53be32f50e1e2d",
+        "2026-11-24",
+        "Watford",
+        "Blackburn Rovers",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "league": [
+        "odds_0eb7f35d744c1cebeb53be32f50e1e2d",
+        "2026-11-24",
+        "Watford",
+        "Blackburn Rovers",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "market_ar": [
+        "odds_0eb7f35d744c1cebeb53be32f50e1e2d",
+        "2026-11-24",
+        "Watford",
+        "Blackburn Rovers",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "market_en": [
+        "odds_0eb7f35d744c1cebeb53be32f50e1e2d",
+        "2026-11-24",
+        "Watford",
+        "Blackburn Rovers",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "status": [
+        "odds_0eb7f35d744c1cebeb53be32f50e1e2d",
+        "2026-11-24",
+        "Watford",
+        "Blackburn Rovers",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ]
+    },
+    {
+      "id": [
+        "odds_61d1126751ba67227ac2819624e98342",
+        "2026-11-24",
+        "Burnley",
+        "Birmingham City",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "date": [
+        "odds_61d1126751ba67227ac2819624e98342",
+        "2026-11-24",
+        "Burnley",
+        "Birmingham City",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "home": [
+        "odds_61d1126751ba67227ac2819624e98342",
+        "2026-11-24",
+        "Burnley",
+        "Birmingham City",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "away": [
+        "odds_61d1126751ba67227ac2819624e98342",
+        "2026-11-24",
+        "Burnley",
+        "Birmingham City",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "league": [
+        "odds_61d1126751ba67227ac2819624e98342",
+        "2026-11-24",
+        "Burnley",
+        "Birmingham City",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "market_ar": [
+        "odds_61d1126751ba67227ac2819624e98342",
+        "2026-11-24",
+        "Burnley",
+        "Birmingham City",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "market_en": [
+        "odds_61d1126751ba67227ac2819624e98342",
+        "2026-11-24",
+        "Burnley",
+        "Birmingham City",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "status": [
+        "odds_61d1126751ba67227ac2819624e98342",
+        "2026-11-24",
+        "Burnley",
+        "Birmingham City",
+        "Championship",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ]
+    },
+    {
+      "id": [
+        "odds_786625491d1c7b42ec2eb6bb5f903f4f",
+        "2026-11-24",
+        "Atletico Mineiro",
+        "Corinthians",
+        "Brazil Série A",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "date": [
+        "odds_786625491d1c7b42ec2eb6bb5f903f4f",
+        "2026-11-24",
+        "Atletico Mineiro",
+        "Corinthians",
+        "Brazil Série A",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "home": [
+        "odds_786625491d1c7b42ec2eb6bb5f903f4f",
+        "2026-11-24",
+        "Atletico Mineiro",
+        "Corinthians",
+        "Brazil Série A",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "away": [
+        "odds_786625491d1c7b42ec2eb6bb5f903f4f",
+        "2026-11-24",
+        "Atletico Mineiro",
+        "Corinthians",
+        "Brazil Série A",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "league": [
+        "odds_786625491d1c7b42ec2eb6bb5f903f4f",
+        "2026-11-24",
+        "Atletico Mineiro",
+        "Corinthians",
+        "Brazil Série A",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "market_ar": [
+        "odds_786625491d1c7b42ec2eb6bb5f903f4f",
+        "2026-11-24",
+        "Atletico Mineiro",
+        "Corinthians",
+        "Brazil Série A",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "market_en": [
+        "odds_786625491d1c7b42ec2eb6bb5f903f4f",
+        "2026-11-24",
+        "Atletico Mineiro",
+        "Corinthians",
+        "Brazil Série A",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ],
+      "status": [
+        "odds_786625491d1c7b42ec2eb6bb5f903f4f",
+        "2026-11-24",
+        "Atletico Mineiro",
+        "Corinthians",
+        "Brazil Série A",
+        "🟨 البطاقات: أكثر من 3.5 بطاقة",
+        "Yellow Cards - Total Over 3.5",
+        "PENDING"
+      ]
+    },
     {
       "id": [
         "odds_12ce41dcb341e09499662f8451e9df46",
