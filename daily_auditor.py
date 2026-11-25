@@ -17,11 +17,13 @@ class DailyQuantAuditor:
         self.card_gen = QuantVisualCardGenerator(TG_TOKEN, TG_CHAT_ID)
         self.headers = {"User-Agent": "Mozilla/5.0"}
         self.leagues = [
-            "eng.1", "esp.1", "ita.1", "ger.1", "fra.1", "ned.1", "por.1",
-            "bel.1", "tur.1", "eng.2", "esp.2", "ita.2", "ger.2", "fra.2",
-            "uefa.champions", "uefa.europa", "mex.1", "bra.1", "arg.1", "usa.1",
+            "eng.1", "eng.2", "eng.3", "eng.4", "eng.fa", "eng.league_cup", "eng.trophy",
+            "esp.1", "esp.2", "ita.1", "ita.2", "ger.1", "ger.2", "fra.1", "fra.2",
+            "ned.1", "por.1", "bel.1", "tur.1", "den.1", "swe.1", "nor.1", "sco.1",
+            "uefa.champions", "uefa.europa", "uefa.europa.conf",
+            "mex.1", "bra.1", "bra.2", "arg.1", "usa.1",
             "afc.champions", "afc.cup", "caf.champions", "caf.confed",
-            "ksa.1", "egy.1", "alg.1", "mar.1", "fifa.world.u17","den.1", "swe.1", "nor.1", "sco.1", "sui.1"
+            "ksa.1", "egy.1", "alg.1", "mar.1", "fifa.world.u17"
         ]
         self._init_tables()
 
@@ -109,7 +111,8 @@ class DailyQuantAuditor:
         if pending:
             results = self._fetch_finished_results()
             for rec_id, home, away, mkt_en in pending:
-                h_key, a_key = home.lower()[:6], away.lower()[:6]
+                h_key = home.lower().split()[0][:5]
+                a_key = away.lower().split()[0][:5]
                 matched = next((v for k, v in results.items() if h_key in k and a_key in k), None)
                 if matched:
                     outcome = self._evaluate_market(mkt_en, matched)
