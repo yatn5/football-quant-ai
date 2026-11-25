@@ -156,7 +156,7 @@ class AdaptiveLiveQuantEngine:
                         "h_corners": self._extract_stat(h_stats, "wonCorners"),
                         "a_corners": self._extract_stat(a_stats, "wonCorners"),
                     }
-
+                    odds_list = comp.get("odds") or []
                     first_odds = next(iter(odds_list), {})
                     h_fav = True if not first_odds else ("-" in str((first_odds.get("homeTeamOdds") or {}).get("moneyLine", "")))
 
