@@ -1,13 +1,23 @@
 {
-  "updated_at": "2026-11-25 16:22 UTC",
+  "updated_at": "2026-11-25 20:33 UTC",
   "kpis": {
-    "total": 20,
+    "total": 21,
     "won": 14,
     "lost": 6,
-    "pending": 1,
+    "pending": 2,
     "win_rate": 70.0
   },
   "today_picks": [
+    {
+      "id": "odds_4da46315b5b1d5305eea1a58a8167213",
+      "date": "2026-11-25",
+      "home": "Doncaster Rovers",
+      "away": "Huddersfield Town",
+      "league": "League 1",
+      "market_ar": "🟨 البطاقات: أكثر من 3.5 بطاقة",
+      "market_en": "Yellow Cards - Total Over 3.5",
+      "status": "PENDING"
+    },
     {
       "id": "odds_7279ffbe34b0e6508621ddd96ee9f58f",
       "date": "2026-11-25",
@@ -20,6 +30,19 @@
     }
   ],
   "history_picks": [
+    {
+      "id": "odds_4da46315b5b1d5305eea1a58a8167213_CARDS",
+      "date": "2026-11-25",
+      "home": "Doncaster Rovers",
+      "away": "Huddersfield Town",
+      "league": "League 1",
+      "cat": "CARDS",
+      "market_ar": "🟨 البطاقات: أكثر من 3.5 بطاقة",
+      "market_en": "Yellow Cards - Total Over 3.5",
+      "status": "PENDING",
+      "prob": 69.3,
+      "odds": 1.51
+    },
     {
       "id": "a1",
       "date": "2026-11-23",
