@@ -1,23 +1,25 @@
 {
-  "updated_at": "2026-11-25 03:44 UTC",
+  "updated_at": "2026-11-25 04:12 UTC",
   "kpis": {
-    "total": 7,
+    "total": 6,
     "won": 4,
     "lost": 2,
-    "pending": 1,
+    "pending": 0,
     "win_rate": 66.7
   },
-  "picks": [
+  "today_picks": [
     {
-      "id": "odds_7279ffbe34b0e6508621ddd96ee9f58f",
-      "date": "2026-11-25",
-      "home": "Boca Juniors",
-      "away": "Independiente Rivadavia",
-      "league": "Primera División - Argentina",
-      "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية",
-      "market_en": "Corners - Total Over 8.5",
-      "status": "PENDING"
-    },
+      "id": "('odds_7279ffbe34b0e6508621ddd96ee9f58f', '2026-11-25', 'Boca Juniors', 'Independiente Rivadavia', 'Primera División - Argentina', '🚩 الركنيات: أكثر من 8.5 ركنية', 'Corners - Total Over 8.5', 'PENDING')",
+      "date": "('odds_7279ffbe34b0e6508621ddd96ee9f58f', '2026-11-25', 'Boca Juniors', 'Independiente Rivadavia', 'Primera División - Argentina', '🚩 الركنيات: أكثر من 8.5 ركنية', 'Corners - Total Over 8.5', 'PENDING')",
+      "home": "('odds_7279ffbe34b0e6508621ddd96ee9f58f', '2026-11-25', 'Boca Juniors', 'Independiente Rivadavia', 'Primera División - Argentina', '🚩 الركنيات: أكثر من 8.5 ركنية', 'Corners - Total Over 8.5', 'PENDING')",
+      "away": "('odds_7279ffbe34b0e6508621ddd96ee9f58f', '2026-11-25', 'Boca Juniors', 'Independiente Rivadavia', 'Primera División - Argentina', '🚩 الركنيات: أكثر من 8.5 ركنية', 'Corners - Total Over 8.5', 'PENDING')",
+      "league": "('odds_7279ffbe34b0e6508621ddd96ee9f58f', '2026-11-25', 'Boca Juniors', 'Independiente Rivadavia', 'Primera División - Argentina', '🚩 الركنيات: أكثر من 8.5 ركنية', 'Corners - Total Over 8.5', 'PENDING')",
+      "market_ar": "('odds_7279ffbe34b0e6508621ddd96ee9f58f', '2026-11-25', 'Boca Juniors', 'Independiente Rivadavia', 'Primera División - Argentina', '🚩 الركنيات: أكثر من 8.5 ركنية', 'Corners - Total Over 8.5', 'PENDING')",
+      "market_en": "('odds_7279ffbe34b0e6508621ddd96ee9f58f', '2026-11-25', 'Boca Juniors', 'Independiente Rivadavia', 'Primera División - Argentina', '🚩 الركنيات: أكثر من 8.5 ركنية', 'Corners - Total Over 8.5', 'PENDING')",
+      "status": "('odds_7279ffbe34b0e6508621ddd96ee9f58f', '2026-11-25', 'Boca Juniors', 'Independiente Rivadavia', 'Primera División - Argentina', '🚩 الركنيات: أكثر من 8.5 ركنية', 'Corners - Total Over 8.5', 'PENDING')"
+    }
+  ],
+  "history_picks": [
     {
       "id": "a1",
       "date": "2026-11-23",
@@ -26,7 +28,9 @@
       "league": "Denmark Superliga",
       "market_ar": "🟨 البطاقات: أكثر من 3.5 بطاقة",
       "market_en": "Yellow Cards - Total Over 3.5",
-      "status": "WON"
+      "status": "WON",
+      "prob": 69.5,
+      "odds": 1.51
     },
     {
       "id": "a2",
@@ -36,7 +40,9 @@
       "league": "Primera División",
       "market_ar": "🚩 الركنيات: أكثر من 9.5 ركنية",
       "market_en": "Corners - Total Over 9.5",
-      "status": "WON"
+      "status": "WON",
+      "prob": 69.6,
+      "odds": 1.51
     },
     {
       "id": "a3",
@@ -46,7 +52,9 @@
       "league": "EPL",
       "market_ar": "🟨 البطاقات: أكثر من 3.5 بطاقة",
       "market_en": "Yellow Cards - Total Over 3.5",
-      "status": "LOST"
+      "status": "LOST",
+      "prob": 69.5,
+      "odds": 1.51
     },
     {
       "id": "a4",
@@ -56,7 +64,9 @@
       "league": "Brazil Série A",
       "market_ar": "🚩 الركنيات: أكثر من 9.5 ركنية",
       "market_en": "Corners - Total Over 9.5",
-      "status": "WON"
+      "status": "WON",
+      "prob": 69.6,
+      "odds": 1.51
     },
     {
       "id": "a5",
@@ -66,7 +76,9 @@
       "league": "Brazil Série A",
       "market_ar": "🚩 الركنيات: أكثر من 9.5 ركنية",
       "market_en": "Corners - Total Over 9.5",
-      "status": "LOST"
+      "status": "LOST",
+      "prob": 69.4,
+      "odds": 1.51
     },
     {
       "id": "a6",
@@ -76,7 +88,10 @@
       "league": "Brazil Série A",
       "market_ar": "🚩 الركنيات: أكثر من 9.5 ركنية",
       "market_en": "Corners - Total Over 9.5",
-      "status": "WON"
+      "status": "WON",
+      "prob": 70.0,
+      "odds": 1.5
     }
-  ]
+  ],
+  "learned": {}
 }
