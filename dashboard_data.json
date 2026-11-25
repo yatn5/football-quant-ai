@@ -1,13 +1,95 @@
 {
-  "updated_at": "2026-11-24 23:52 UTC",
+  "updated_at": "2026-11-25 02:33 UTC",
   "kpis": {
-    "total": 27,
+    "total": 28,
     "won": 1,
     "lost": 5,
     "pending": 0,
     "win_rate": 16.7
   },
   "picks": [
+    {
+      "id": [
+        "odds_7279ffbe34b0e6508621ddd96ee9f58f",
+        "2026-11-25",
+        "Boca Juniors",
+        "Independiente Rivadavia",
+        "Primera División - Argentina",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "date": [
+        "odds_7279ffbe34b0e6508621ddd96ee9f58f",
+        "2026-11-25",
+        "Boca Juniors",
+        "Independiente Rivadavia",
+        "Primera División - Argentina",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "home": [
+        "odds_7279ffbe34b0e6508621ddd96ee9f58f",
+        "2026-11-25",
+        "Boca Juniors",
+        "Independiente Rivadavia",
+        "Primera División - Argentina",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "away": [
+        "odds_7279ffbe34b0e6508621ddd96ee9f58f",
+        "2026-11-25",
+        "Boca Juniors",
+        "Independiente Rivadavia",
+        "Primera División - Argentina",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "league": [
+        "odds_7279ffbe34b0e6508621ddd96ee9f58f",
+        "2026-11-25",
+        "Boca Juniors",
+        "Independiente Rivadavia",
+        "Primera División - Argentina",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "market_ar": [
+        "odds_7279ffbe34b0e6508621ddd96ee9f58f",
+        "2026-11-25",
+        "Boca Juniors",
+        "Independiente Rivadavia",
+        "Primera División - Argentina",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "market_en": [
+        "odds_7279ffbe34b0e6508621ddd96ee9f58f",
+        "2026-11-25",
+        "Boca Juniors",
+        "Independiente Rivadavia",
+        "Primera División - Argentina",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ],
+      "status": [
+        "odds_7279ffbe34b0e6508621ddd96ee9f58f",
+        "2026-11-25",
+        "Boca Juniors",
+        "Independiente Rivadavia",
+        "Primera División - Argentina",
+        "🚩 الركنيات: أكثر من 8.5 ركنية",
+        "Corners - Total Over 8.5",
+        "PENDING"
+      ]
+    },
     {
       "id": [
         "odds_90c0a4987902faa29ed0ff10b21c9bd2",
