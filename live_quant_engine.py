@@ -157,8 +157,7 @@ class AdaptiveLiveQuantEngine:
                         "a_corners": self._extract_stat(a_stats, "wonCorners"),
                     }
 
-                    odds_list = comp.get("odds") or []
-                    first_odds = odds_list if odds_list else {}
+                    first_odds = next(iter(odds_list), {})
                     h_fav = True if not first_odds else ("-" in str((first_odds.get("homeTeamOdds") or {}).get("moneyLine", "")))
 
                     signal = self.compute_live_signal(minute, h_score, a_score, stats, h_fav)
