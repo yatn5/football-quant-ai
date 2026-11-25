@@ -231,15 +231,15 @@ class UltimateWallStreetFootballAI:
                 total_qualified += 1
                 DailyQuantAuditor().log_pick(f["id"], f["home_name"], f["away_name"], f["league"], top_mkt["market_ar"], top_mkt["linebet_name"])
                 SelfLearningQuantEngine().record_selection(
+                    f["id"], f["home_name"], f["away_name"], f["league"],
+                    top_mkt["market_ar"], top_mkt["linebet_name"],
+                    top_mkt["posterior_prob"], top_mkt["min_odds"]
+                )
                 ClosingLineValueTracker().register_opening_odds(
-                 f["id"], f"{f['home_name']} vs {f['away_name']}",
-                 top_mkt["linebet_name"], top_mkt["min_odds"], f.get("starting_at_timestamp", 0)
-             )
+                    f["id"], f"{f['home_name']} vs {f['away_name']}",
+                    top_mkt["linebet_name"], top_mkt["min_odds"], f.get("starting_at_timestamp", 0)
+                )
 
-                  f["id"], f["home_name"], f["away_name"], f["league"],
-                  top_mkt["market_ar"], top_mkt["linebet_name"],
-                  top_mkt["posterior_prob"], top_mkt["min_odds"]
-             )
 
 
             except Exception as match_err:
