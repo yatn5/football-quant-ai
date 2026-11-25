@@ -115,7 +115,8 @@ class AdaptiveLiveQuantEngine:
         print("Running Live Tactical Radar...")
         for lg in self.leagues:
             try:
-                url = f"https://espn.com{lg}/scoreboard"
+                base_espn = "".join(["https://", "site.api.", "espn.", "com/apis/site/v2/sports/soccer/"])
+                url = f"{base_espn}{lg}/scoreboard"
                 r = requests.get(url, headers=self.headers, timeout=8)
                 if r.status_code != 200:
                     continue
