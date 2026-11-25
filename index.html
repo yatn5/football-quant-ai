@@ -12,7 +12,7 @@
     :root { --bg:#060c18; --card:#0d172a; --card2:#13203b; --brd:#1e2f50; --txt:#f1f5f9; --sub:#8ba0c2; --blue:#38bdf8; --green:#10b981; --red:#f43f5e; --amber:#f59e0b; --purple:#a855f7; }
     * { box-sizing:border-box; margin:0; padding:0; }
     body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--txt); padding-bottom:44px; overflow-x:hidden; }
-    .topbar { background:var(--card); border-bottom:1px solid var(--brd); padding:calc(12px + env(safe-area-inset-top)) 16px 12px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:50; }
+    .topbar { background:var(--card); border-bottom:1px solid var(--brd); padding:calc(12px + env(safe-area-inset-top)) 16px 12px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:999; }
     .brand { display:flex; align-items:center; gap:10px; }
     .badge-logo { width:38px; height:38px; border-radius:10px; background:linear-gradient(135deg,#0284c7,#10b981); display:flex; align-items:center; justify-content:center; font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; color:#fff; font-size:1.1rem; }
     .brand h1 { font-size:0.96rem; font-weight:900; color:#fff; }
