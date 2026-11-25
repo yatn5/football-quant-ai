@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -8,121 +9,123 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    :root { --bg:#060c18; --card:#0d172a; --card2:#13203b; --brd:#1e2f50; --txt:#f1f5f9; --sub:#8ba0c2; --blue:#38bdf8; --green:#10b981; --red:#f43f5e; --amber:#f59e0b; }
+    :root { --bg:#060c18; --card:#0d172a; --card2:#13203b; --brd:#1e2f50; --txt:#f1f5f9; --sub:#8ba0c2; --blue:#38bdf8; --green:#10b981; --red:#f43f5e; --amber:#f59e0b; --purple:#a855f7; }
     * { box-sizing:border-box; margin:0; padding:0; }
     body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--txt); padding-bottom:44px; overflow-x:hidden; }
     .topbar { background:var(--card); border-bottom:1px solid var(--brd); padding:calc(12px + env(safe-area-inset-top)) 16px 12px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:50; }
     .brand { display:flex; align-items:center; gap:10px; }
     .badge-logo { width:38px; height:38px; border-radius:10px; background:linear-gradient(135deg,#0284c7,#10b981); display:flex; align-items:center; justify-content:center; font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; color:#fff; font-size:1.1rem; }
-    .brand h1 { font-size:0.98rem; font-weight:900; color:#fff; }
+    .brand h1 { font-size:0.96rem; font-weight:900; color:#fff; }
     .brand small { font-size:0.7rem; color:var(--blue); display:block; }
     .btn-ref { background:var(--card2); border:1px solid var(--brd); color:var(--blue); padding:7px 12px; border-radius:10px; font-family:'Cairo',sans-serif; font-weight:800; font-size:0.78rem; cursor:pointer; }
     .main { max-width:1180px; margin:16px auto; padding:0 14px; display:flex; flex-direction:column; gap:16px; }
-    .kpi-row { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+    .kpi-row { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
     @media(min-width:768px){ .kpi-row { grid-template-columns:repeat(4,1fr); } }
     .kpi { background:var(--card); border:1px solid var(--brd); border-radius:16px; padding:14px; display:flex; justify-content:space-between; align-items:center; }
-    .kpi-info span { font-size:0.75rem; color:var(--sub); font-weight:700; display:block; }
-    .kpi-info strong { font-family:'Plus Jakarta Sans',sans-serif; font-size:1.55rem; font-weight:800; }
-    .kpi-ico { width:40px; height:40px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.2rem; background:var(--card2); border:1px solid var(--brd); }
+    .kpi span { font-size:0.74rem; color:var(--sub); font-weight:700; display:block; }
+    .kpi strong { font-family:'Plus Jakarta Sans',sans-serif; font-size:1.5rem; font-weight:800; }
+    .nav-tabs { display:grid; grid-template-columns:1fr 1fr; gap:8px; background:var(--card); padding:6px; border-radius:14px; border:1px solid var(--brd); }
+    .nav-btn { padding:10px; border:none; border-radius:10px; background:transparent; color:var(--sub); font-family:'Cairo',sans-serif; font-weight:800; font-size:0.84rem; cursor:pointer; }
+    .nav-btn.active { background:var(--blue); color:#060c18; }
     .panel { background:var(--card); border:1px solid var(--brd); border-radius:18px; padding:15px; }
     .panel-hd { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--brd); }
-    .panel-hd h2 { font-size:0.92rem; font-weight:800; display:flex; align-items:center; gap:6px; }
+    .panel-hd h2 { font-size:0.9rem; font-weight:800; }
     .pill-live { background:rgba(16,185,129,0.15); color:var(--green); padding:3px 10px; border-radius:99px; font-size:0.72rem; font-weight:800; }
-    .filters { display:flex; gap:8px; overflow-x:auto; margin-bottom:12px; }
-    .f-btn { background:var(--card2); border:1px solid var(--brd); color:var(--sub); padding:6px 14px; border-radius:10px; font-family:'Cairo',sans-serif; font-size:0.78rem; font-weight:800; cursor:pointer; white-space:nowrap; }
-    .f-btn.active { background:var(--blue); color:#060c18; border-color:var(--blue); }
     .tbl-wrap { overflow-x:auto; }
-    table { width:100%; border-collapse:collapse; text-align:right; font-size:0.82rem; }
-    th { color:var(--sub); font-weight:700; padding:10px 8px; border-bottom:1px solid var(--brd); white-space:nowrap; }
-    td { padding:11px 8px; border-bottom:1px solid rgba(30,47,80,0.5); vertical-align:middle; }
-    .st { padding:4px 10px; border-radius:8px; font-weight:800; font-size:0.72rem; display:inline-block; white-space:nowrap; }
+    table { width:100%; border-collapse:collapse; text-align:right; font-size:0.8rem; }
+    th { color:var(--sub); font-weight:700; padding:9px 6px; border-bottom:1px solid var(--brd); white-space:nowrap; }
+    td { padding:10px 6px; border-bottom:1px solid rgba(30,47,80,0.5); }
+    .st { padding:3px 9px; border-radius:8px; font-weight:800; font-size:0.7rem; white-space:nowrap; }
     .WON { background:rgba(16,185,129,0.16); color:var(--green); }
     .LOST { background:rgba(244,63,94,0.16); color:var(--red); }
     .PENDING { background:rgba(245,158,11,0.16); color:var(--amber); }
     .cp-btn { background:rgba(56,189,248,0.15); color:var(--blue); border:1px solid rgba(56,189,248,0.3); padding:4px 8px; border-radius:7px; font-family:'Cairo',sans-serif; font-size:0.7rem; font-weight:800; cursor:pointer; }
-    .sys-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
-    @media(min-width:768px){ .sys-grid { grid-template-columns:repeat(4,1fr); } }
-    .sys-item { background:var(--card2); border:1px solid var(--brd); border-radius:12px; padding:10px 12px; display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; font-weight:700; }
-    .dot-ok { color:var(--green); font-size:0.72rem; }
-    .footer-bar { position:fixed; bottom:0; left:0; right:0; background:var(--card); border-top:1px solid var(--brd); padding:8px 16px; display:flex; justify-content:space-between; font-size:0.72rem; color:var(--sub); }
+    .learn-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+    .learn-card { background:var(--card2); border:1px solid var(--brd); border-radius:12px; padding:11px; }
+    .learn-card h4 { font-size:0.8rem; color:var(--purple); margin-bottom:4px; }
+    .learn-card p { font-size:0.74rem; color:var(--sub); }
   </style>
 </head>
 <body>
   <div class="topbar">
-    <div class="brand">
-      <div class="badge-logo">Q</div>
-      <div><h1>QUANT AI TERMINAL</h1><small id="upd">جاري المزامنة...</small></div>
-    </div>
-    <button class="btn-ref" onclick="sync()">🔄 تحديث البيانات</button>
+    <div class="brand"><div class="badge-logo">Q</div><div><h1>QUANT AI TERMINAL</h1><small id="upd">جاري المزامنة...</small></div></div>
+    <button class="btn-ref" onclick="sync()">🔄 تحديث</button>
   </div>
 
   <div class="main">
     <div class="kpi-row">
-      <div class="kpi"><div class="kpi-info"><span>دقة الإصابة (Win Rate)</span><strong id="k-rate" style="color:var(--green)">0%</strong></div><div class="kpi-ico">🎯</div></div>
-      <div class="kpi"><div class="kpi-info"><span>صفقات ناجحة</span><strong id="k-won" style="color:var(--green)">0</strong></div><div class="kpi-ico">✅</div></div>
-      <div class="kpi"><div class="kpi-info"><span>صفقات خاسرة</span><strong id="k-lost" style="color:var(--red)">0</strong></div><div class="kpi-ico">❌</div></div>
-      <div class="kpi"><div class="kpi-info"><span>عمليات قيد التنفيذ</span><strong id="k-pend" style="color:var(--amber)">0</strong></div><div class="kpi-ico">⚡</div></div>
+      <div class="kpi"><div><span>دقة الإصابة</span><strong id="k-rate" style="color:var(--green)">0%</strong></div><div>🎯</div></div>
+      <div class="kpi"><div><span>ناجحة</span><strong id="k-won" style="color:var(--green)">0</strong></div><div>✅</div></div>
+      <div class="kpi"><div><span>خاسرة</span><strong id="k-lost" style="color:var(--red)">0</strong></div><div>❌</div></div>
+      <div class="kpi"><div><span>قيد التنفيذ</span><strong id="k-pend" style="color:var(--amber)">0</strong></div><div>⚡</div></div>
     </div>
 
-    <div class="panel">
-      <div class="panel-hd"><h2>🎯 عمليات القنص وسجل الصفقات</h2><span class="pill-live" id="tot-lbl">0 عملية</span></div>
-      <div class="filters">
-        <button class="f-btn active" onclick="setF('ALL',this)">الكل</button>
-        <button class="f-btn" onclick="setF('PENDING',this)">⏳ قيد التنفيذ</button>
-        <button class="f-btn" onclick="setF('WON',this)">✅ ناجحة</button>
-        <button class="f-btn" onclick="setF('LOST',this)">❌ خاسرة</button>
-      </div>
-      <div class="tbl-wrap">
-        <table>
-          <thead><tr><th>المباراة والبطولة</th><th>السوق المقترح</th><th>الحالة</th><th>إجراء</th></tr></thead>
-          <tbody id="tbody"></tbody>
-        </table>
-      </div>
+    <div class="nav-tabs">
+      <button class="nav-btn active" id="tab-today" onclick="switchTab('today')">⚡ عمليات اليوم</button>
+      <button class="nav-btn" id="tab-hist" onclick="switchTab('hist')">🧠 الأرشيف والتعلم الذاتي</button>
     </div>
 
-    <div class="panel">
-      <div class="panel-hd"><h2>🛰️ حالة المحركات والمنصات الرقمية</h2><span class="pill-live">نشطة 🟢</span></div>
-      <div class="sys-grid">
-        <div class="sys-item"><span>SportMonks API</span><span class="dot-ok">● متصل</span></div>
-        <div class="sys-item"><span>Live Radar (29)</span><span class="dot-ok">● متصل</span></div>
-        <div class="sys-item"><span>Gemini Quant AI</span><span class="dot-ok">● متصل</span></div>
-        <div class="sys-item"><span>Auto-Cron (15m)</span><span class="dot-ok">● متصل</span></div>
+    <div id="view-today" class="panel">
+      <div class="panel-hd"><h2>⚡ الصفقات النشطة والمجدولة لليوم</h2><span class="pill-live" id="cnt-today">0</span></div>
+      <div class="tbl-wrap"><table><thead><tr><th>المباراة</th><th>السوق</th><th>الحالة</th><th>نسخ</th></tr></thead><tbody id="tb-today"></tbody></table></div>
+    </div>
+
+    <div id="view-hist" style="display:none; flex-direction:column; gap:14px;">
+      <div class="panel">
+        <div class="panel-hd"><h2>🧠 ذاكرة التعلم الذاتي ومعايرة الأسواق</h2><span class="pill-live" style="color:var(--purple)">Auto-Calibration</span></div>
+        <div class="learn-grid" id="learn-box"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-hd"><h2>📚 السجل التاريخي الشامل لكل الاختيارات</h2><span class="pill-live" id="cnt-hist">0</span></div>
+        <div class="tbl-wrap"><table><thead><tr><th>المباراة والتاريخ</th><th>السوق والاحتمال</th><th>النتيجة</th></tr></thead><tbody id="tb-hist"></tbody></table></div>
       </div>
     </div>
-  </div>
-
-  <div class="footer-bar">
-    <span>QUANT AI SPORTS ENGINE</span>
-    <span style="color:var(--green)">النظام يعمل بشكل طبيعي ●</span>
   </div>
 
   <script>
-    let list=[], flt='ALL';
+    let dataObj = { today_picks: [], history_picks: [], learned: {} };
     async function sync(){
       try{
-        const r=await fetch('dashboard_data.json?t='+Date.now());
-        const d=await r.json();
-        document.getElementById('upd').innerText='آخر تحديث: '+d.updated_at;
-        document.getElementById('k-rate').innerText=d.kpis.win_rate+'%';
-        document.getElementById('k-won').innerText=d.kpis.won;
-        document.getElementById('k-lost').innerText=d.kpis.lost;
-        document.getElementById('k-pend').innerText=d.kpis.pending;
-        document.getElementById('tot-lbl').innerText=d.kpis.total+' عملية';
-        list=d.picks||[]; render();
+        const r = await fetch('dashboard_data.json?t=' + Date.now());
+        dataObj = await r.json();
+        document.getElementById('upd').innerText = 'آخر تحديث: ' + dataObj.updated_at;
+        document.getElementById('k-rate').innerText = dataObj.kpis.win_rate + '%';
+        document.getElementById('k-won').innerText = dataObj.kpis.won;
+        document.getElementById('k-lost').innerText = dataObj.kpis.lost;
+        document.getElementById('k-pend').innerText = dataObj.kpis.pending;
+        renderAll();
       }catch(e){}
     }
-    function setF(s,b){ flt=s; document.querySelectorAll('.f-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); render(); }
-    function cp(t,b){ navigator.clipboard.writeText(t); b.innerText='تم ✓'; setTimeout(()=>b.innerText='نسخ',1200); }
-    function render(){
-      const arr=flt==='ALL'?list:list.filter(x=>x.status===flt);
-      const mp={WON:'ناجحة ✅',LOST:'خاسرة ❌',PENDING:'قيد التنفيذ ⏳'};
-      document.getElementById('tbody').innerHTML=arr.map(p=>`
-        <tr>
-          <td><strong>${p.home} vs ${p.away}</strong><br><small style="color:var(--sub)">${p.league} • ${p.date}</small></td>
-          <td><div>${p.market_ar}</div><small style="color:var(--blue);font-family:'Plus Jakarta Sans'">${p.market_en}</small></td>
-          <td><span class="st ${p.status}">${mp[p.status]||p.status}</span></td>
-          <td><button class="cp-btn" onclick="cp('${(p.market_en||'').replace(/'/g,"\\'")}',this)">نسخ</button></td>
-        </tr>`).join('');
+    function switchTab(t){
+      document.getElementById('tab-today').classList.toggle('active', t==='today');
+      document.getElementById('tab-hist').classList.toggle('active', t==='hist');
+      document.getElementById('view-today').style.display = t==='today' ? 'block' : 'none';
+      document.getElementById('view-hist').style.display = t==='hist' ? 'flex' : 'none';
+    }
+    function cp(t,b){ navigator.clipboard.writeText(t); b.innerText='✓'; setTimeout(()=>b.innerText='نسخ',1200); }
+    function renderAll(){
+      const mp = {WON:'ناجحة ✅', LOST:'خاسرة ❌', PENDING:'قيد التنفيذ ⏳'};
+      const td = dataObj.today_picks || [];
+      document.getElementById('cnt-today').innerText = td.length + ' عملية';
+      document.getElementById('tb-today').innerHTML = td.length ? td.map(p=>`
+        <tr><td><strong>${p.home} vs ${p.away}</strong><br><small style="color:var(--sub)">${p.league}</small></td>
+        <td><div>${p.market_ar}</div><small style="color:var(--blue)">${p.market_en}</small></td>
+        <td><span class="st ${p.status}">${mp[p.status]||p.status}</span></td>
+        <td><button class="cp-btn" onclick="cp('${(p.market_en||'').replace(/'/g,"\\'")}',this)">نسخ</button></td></tr>`).join('') : '<tr><td colspan="4" style="text-align:center;color:var(--sub)">بانتظار فرص اليوم الجديد...</td></tr>';
+
+      const hs = dataObj.history_picks || [];
+      document.getElementById('cnt-hist').innerText = hs.length + ' سجل';
+      document.getElementById('tb-hist').innerHTML = hs.map(p=>`
+        <tr><td><strong>${p.home} vs ${p.away}</strong><br><small style="color:var(--sub)">${p.league} • ${p.date}</small></td>
+        <td><div>${p.market_ar}</div><small style="color:var(--blue)">ثقة: ${p.prob||'-'}% | أودز: >=${p.odds||'1.5'}</small></td>
+        <td><span class="st ${p.status}">${mp[p.status]||p.status}</span></td></tr>`).join('');
+
+      const lr = dataObj.learned || {};
+      const names = {GOALS_2H:'🔥 أهداف الشوط 2', GOALS_FT:'⚽ أهداف المباراة', CORNERS:'🚩 الركنيات', CARDS:'🟨 البطاقات'};
+      const keys = Object.keys(lr);
+      document.getElementById('learn-box').innerHTML = keys.length ? keys.map(k=>`
+        <div class="learn-card"><h4>${names[k]||k} (${lr[k].win_rate}%)</h4>
+        <p>ناجحة: ${lr[k].won} | خاسرة: ${lr[k].lost}<br>المعامل: ×${lr[k].multiplier} (${lr[k].status_note})</p></div>`).join('') : '<div class="learn-card" style="grid-column:span 2"><p>يتعلم النظام تلقائياً مع اكتمال 5 صفقات لكل سوق...</p></div>';
     }
     sync();
   </script>
