@@ -20,9 +20,9 @@ def export_dashboard_json():
         )
     """)
     rows = conn.execute(
-        "SELECT rec_id, day_str, home, away, league, market_ar, market_en, status FROM audit_log ORDER BY rowid DESC LIMIT 100"
+        "SELECT rec_id, day_str, home, away, league, market_ar, market_en, status FROM audit_log WHERE status != 'VOID' ORDER BY rowid DESC LIMIT 100"
     ).fetchall()
-    conn.close()
+
 
     db_picks = []
     for r in rows:
