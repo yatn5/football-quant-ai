@@ -14,6 +14,7 @@ from ai_agents import AIAgentPipeline
 from live_quant_engine import AdaptiveLiveQuantEngine
 from daily_auditor import DailyQuantAuditor
 from web_dashboard_exporter import export_dashboard_json
+from self_learning_engine import SelfLearningQuantEngine
 def clean_secret(key_name):
     val = os.environ.get(key_name) or ""
     return re.sub(r'[\s\u200b-\u200f\u202a-\u202e]', '', val)
@@ -228,6 +229,11 @@ class UltimateWallStreetFootballAI:
                 batches_by_kickoff.setdefault(f["kickoff"], []).append(opportunity_entry)
                 total_qualified += 1
                 DailyQuantAuditor().log_pick(f["id"], f["home_name"], f["away_name"], f["league"], top_mkt["market_ar"], top_mkt["linebet_name"])
+                SelfLearningQuantEngine().record_selection(
+                  f["id"], f["home_name"], f["away_name"], f["league"],
+                  top_mkt["market_ar"], top_mkt["linebet_name"],
+                  top_mkt["posterior_prob"], top_mkt["min_odds"]
+             )
 
 
             except Exception as match_err:
@@ -272,6 +278,7 @@ if __name__ == "__main__":
         live_bot = AdaptiveLiveQuantEngine()
         live_bot.run_live_scan()
         DailyQuantAuditor().run_audit_and_report()
+        SelfLearningQuantEngine().sync_outcomes_and_learn()
         export_dashboard_json()
 
 
