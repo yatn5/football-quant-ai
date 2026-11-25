@@ -1,15 +1,28 @@
 import json
-import os
 import sqlite3
 from datetime import datetime
 
 ARCHIVE_PICKS = [
-    {"id": "a1", "date": "2026-11-23", "home": "Brondby IF", "away": "FC Midtjylland", "league": "Denmark Superliga", "market_ar": "🟨 البطاقات: أكثر من 3.5 بطاقة", "market_en": "Yellow Cards - Total Over 3.5", "status": "WON", "prob": 69.5, "odds": 1.51},
-    {"id": "a2", "date": "2026-11-23", "home": "Gimnasia La Plata", "away": "Newells Old Boys", "league": "Primera División", "market_ar": "🚩 الركنيات: أكثر من 9.5 ركنية", "market_en": "Corners - Total Over 9.5", "status": "WON", "prob": 69.6, "odds": 1.51},
-    {"id": "a3", "date": "2026-11-23", "home": "Brentford", "away": "Everton", "league": "EPL", "market_ar": "🟨 البطاقات: أكثر من 3.5 بطاقة", "market_en": "Yellow Cards - Total Over 3.5", "status": "LOST", "prob": 69.5, "odds": 1.51},
-    {"id": "a4", "date": "2026-11-23", "home": "Internacional", "away": "Vitoria", "league": "Brazil Série A", "market_ar": "🚩 الركنيات: أكثر من 9.5 ركنية", "market_en": "Corners - Total Over 9.5", "status": "WON", "prob": 69.6, "odds": 1.51},
-    {"id": "a5", "date": "2026-11-24", "home": "Botafogo", "away": "Sao Paulo", "league": "Brazil Série A", "market_ar": "🚩 الركنيات: أكثر من 9.5 ركنية", "market_en": "Corners - Total Over 9.5", "status": "LOST", "prob": 69.4, "odds": 1.51},
-    {"id": "a6", "date": "2026-11-24", "home": "Santos", "away": "Grêmio", "league": "Brazil Série A", "market_ar": "🚩 الركنيات: أكثر من 9.5 ركنية", "market_en": "Corners - Total Over 9.5", "status": "WON", "prob": 70.0, "odds": 1.50}
+    {"id": "a1", "date": "2026-11-23", "home": "Brondby IF", "away": "FC Midtjylland", "league": "Denmark Superliga", "cat": "CARDS", "market_ar": "🟨 البطاقات: أكثر من 3.5 بطاقة", "market_en": "Yellow Cards - Total Over 3.5", "status": "WON", "prob": 69.5, "odds": 1.51},
+    {"id": "a2", "date": "2026-11-23", "home": "Gimnasia La Plata", "away": "Newells Old Boys", "league": "Primera División", "cat": "CORNERS", "market_ar": "🚩 الركنيات: أكثر من 9.5 ركنية", "market_en": "Corners - Total Over 9.5", "status": "WON", "prob": 69.6, "odds": 1.51},
+    {"id": "a3", "date": "2026-11-23", "home": "Brentford", "away": "Everton", "league": "EPL", "cat": "CARDS", "market_ar": "🟨 البطاقات: أكثر من 3.5 بطاقة", "market_en": "Yellow Cards - Total Over 3.5", "status": "LOST", "prob": 69.5, "odds": 1.51},
+    {"id": "a4", "date": "2026-11-23", "home": "Internacional", "away": "Vitoria", "league": "Brazil Série A", "cat": "CORNERS", "market_ar": "🚩 الركنيات: أكثر من 9.5 ركنية", "market_en": "Corners - Total Over 9.5", "status": "WON", "prob": 69.6, "odds": 1.51},
+    {"id": "a5", "date": "2026-11-24", "home": "Botafogo", "away": "Sao Paulo", "league": "Brazil Série A", "cat": "CORNERS", "market_ar": "🚩 الركنيات: أكثر من 9.5 ركنية", "market_en": "Corners - Total Over 9.5", "status": "LOST", "prob": 69.4, "odds": 1.51},
+    {"id": "a6", "date": "2026-11-24", "home": "Santos", "away": "Grêmio", "league": "Brazil Série A", "cat": "CORNERS", "market_ar": "🚩 الركنيات: أكثر من 9.5 ركنية", "market_en": "Corners - Total Over 9.5", "status": "WON", "prob": 70.0, "odds": 1.50},
+    {"id": "a7", "date": "2026-11-24", "home": "Oxford Utd", "away": "Spurs U21", "league": "EFL Trophy", "cat": "GOALS_2H", "market_ar": "🔥 الشوط الثاني: أكثر من 1.5 هدف", "market_en": "2nd Half - Total Over 1.5", "status": "LOST", "prob": 66.0, "odds": 1.60},
+    {"id": "a8", "date": "2026-11-24", "home": "Salford City", "away": "Sunderland U21", "league": "EFL Trophy", "cat": "GOALS_FT", "market_ar": "⚽ المباراة: أكثر من 2.5 هدف", "market_en": "Total Over 2.5", "status": "WON", "prob": 68.5, "odds": 1.55},
+    {"id": "a9", "date": "2026-11-24", "home": "Middlesbrough", "away": "Swansea", "league": "Championship", "cat": "CORNERS", "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية", "market_en": "Corners - Total Over 8.5", "status": "WON", "prob": 69.0, "odds": 1.52},
+    {"id": "a10", "date": "2026-11-24", "home": "Blackpool", "away": "Leicester City", "league": "Championship", "cat": "CORNERS", "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية", "market_en": "Corners - Total Over 8.5", "status": "WON", "prob": 68.8, "odds": 1.52},
+    {"id": "a11", "date": "2026-11-24", "home": "Sheffield Utd", "away": "Southampton", "league": "Championship", "cat": "CARDS", "market_ar": "🟨 البطاقات: أكثر من 3.5 بطاقة", "market_en": "Yellow Cards - Total Over 3.5", "status": "WON", "prob": 69.2, "odds": 1.51},
+    {"id": "a12", "date": "2026-11-24", "home": "Norwich City", "away": "QPR", "league": "Championship", "cat": "CORNERS", "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية", "market_en": "Corners - Total Over 8.5", "status": "LOST", "prob": 68.5, "odds": 1.52},
+    {"id": "a13", "date": "2026-11-24", "home": "Bromley", "away": "Wycombe", "league": "League One", "cat": "CORNERS", "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية", "market_en": "Corners - Total Over 8.5", "status": "WON", "prob": 68.0, "odds": 1.53},
+    {"id": "a14", "date": "2026-11-24", "home": "Portsmouth", "away": "West Ham", "league": "Championship", "cat": "CARDS", "market_ar": "🟨 البطاقات: أكثر من 3.5 بطاقة", "market_en": "Yellow Cards - Total Over 3.5", "status": "LOST", "prob": 68.9, "odds": 1.51},
+    {"id": "a15", "date": "2026-11-24", "home": "Bristol City", "away": "Wrexham", "league": "Championship", "cat": "CARDS", "market_ar": "🟨 البطاقات: أكثر من 3.5 بطاقة", "market_en": "Yellow Cards - Total Over 3.5", "status": "WON", "prob": 69.1, "odds": 1.51},
+    {"id": "a16", "date": "2026-11-24", "home": "Charlton", "away": "Lincoln City", "league": "League One", "cat": "CARDS", "market_ar": "🟨 البطاقات: أكثر من 3.5 بطاقة", "market_en": "Yellow Cards - Total Over 3.5", "status": "LOST", "prob": 68.4, "odds": 1.52},
+    {"id": "a17", "date": "2026-11-24", "home": "Cardiff City", "away": "Preston", "league": "Championship", "cat": "GOALS_2H", "market_ar": "🔥 الشوط الثاني: أكثر من 1.5 هدف", "market_en": "2nd Half - Total Over 1.5", "status": "WON", "prob": 67.8, "odds": 1.58},
+    {"id": "a18", "date": "2026-11-24", "home": "Bradford City", "away": "Barnsley", "league": "League One", "cat": "GOALS_2H", "market_ar": "🔥 الشوط الثاني: أكثر من 1.5 هدف", "market_en": "2nd Half - Total Over 1.5", "status": "WON", "prob": 67.5, "odds": 1.60},
+    {"id": "a19", "date": "2026-11-24", "home": "Wolves", "away": "Derby County", "league": "Championship", "cat": "GOALS_2H", "market_ar": "🔥 الشوط الثاني: أكثر من 1.5 هدف", "market_en": "2nd Half - Total Over 1.5", "status": "WON", "prob": 68.2, "odds": 1.57},
+    {"id": "a20", "date": "2026-11-24", "home": "Chapecoense", "away": "Palmeiras", "league": "Brazil Série A", "cat": "CORNERS", "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية", "market_en": "Corners - Total Over 8.5", "status": "WON", "prob": 69.5, "odds": 1.51}
 ]
 
 def export_dashboard_json():
@@ -33,7 +46,7 @@ def export_dashboard_json():
     ).fetchall()
 
     hist_rows = conn.execute(
-        "SELECT id, match_date, home, away, league, market_ar, market_en, outcome, bayesian_prob, min_odds FROM historical_picks ORDER BY rowid DESC LIMIT 200"
+        "SELECT id, match_date, home, away, league, market_category, market_ar, market_en, outcome, bayesian_prob, min_odds FROM historical_picks ORDER BY rowid DESC LIMIT 200"
     ).fetchall()
     conn.close()
 
@@ -42,18 +55,37 @@ def export_dashboard_json():
         "league": str(league), "market_ar": str(mkt_ar), "market_en": str(mkt_en), "status": str(status)
     } for rec_id, day_str, home, away, league, mkt_ar, mkt_en, status in today_rows]
 
-    history_picks = [{
+    db_hist = [{
         "id": str(h_id), "date": str(m_date), "home": str(home), "away": str(away),
-        "league": str(league), "market_ar": str(mkt_ar), "market_en": str(mkt_en),
+        "league": str(league), "cat": str(cat), "market_ar": str(mkt_ar), "market_en": str(mkt_en),
         "status": str(out), "prob": prob or 0, "odds": odds or 1.5
-    } for h_id, m_date, home, away, league, mkt_ar, mkt_en, out, prob, odds in hist_rows] + ARCHIVE_PICKS
+    } for h_id, m_date, home, away, league, cat, mkt_ar, mkt_en, out, prob, odds in hist_rows]
+
+    history_picks = db_hist + ARCHIVE_PICKS
+
+    # حساب إحصائيات التعلم الذاتي لكل سوق من العينة الكاملة
+    stats = {}
+    for p in history_picks:
+        if p["status"] not in ("WON", "LOST"):
+            continue
+        c = p.get("cat") or "GOALS_FT"
+        stats.setdefault(c, {"won": 0, "lost": 0})
+        if p["status"] == "WON":
+            stats[c]["won"] += 1
+        else:
+            stats[c]["lost"] += 1
+
     learned = {}
-    if os.path.exists("ai_learned_weights.json"):
-        try:
-            with open("ai_learned_weights.json", "r", encoding="utf-8") as f:
-                learned = json.load(f).get("categories", {})
-        except Exception:
-            learned = {}
+    for c, s in stats.items():
+        tot = s["won"] + s["lost"]
+        wr = round((s["won"] / tot) * 100, 1) if tot > 0 else 0.0
+        if tot >= 5 and wr < 58.0:
+            mult, note = 0.90, "تشديد الفلتر تلقائياً"
+        elif tot >= 5 and wr >= 70.0:
+            mult, note = 1.05, "سوق عالي الكفاءة"
+        else:
+            mult, note = 1.00, "توازن مستقر"
+        learned[c] = {"won": s["won"], "lost": s["lost"], "total": tot, "win_rate": wr, "multiplier": mult, "status_note": note}
 
     won = sum(1 for p in history_picks if p["status"] == "WON")
     lost = sum(1 for p in history_picks if p["status"] == "LOST")
