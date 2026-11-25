@@ -129,7 +129,7 @@ class AdaptiveLiveQuantEngine:
                         continue
 
                     clock = str(status.get("displayClock") or "0'")
-                    minute_digits = re.sub(r'\D', '', clock.split("+"))
+                    minute_digits = re.sub(r'\D', '', clock.split("+")[0])
                     minute = int(minute_digits) if minute_digits else 0
                     if minute < 45 or minute > 82:
                         continue
