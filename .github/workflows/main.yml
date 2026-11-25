@@ -36,6 +36,6 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Actions"
-          git add sent_matches.db dashboard_data.json
+          git add sent_matches.db dashboard_data.json ai_learned_weights.json
           git commit -m "Update sent matches log" || exit 0
           git push
