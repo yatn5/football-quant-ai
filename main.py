@@ -15,6 +15,7 @@ from live_quant_engine import AdaptiveLiveQuantEngine
 from daily_auditor import DailyQuantAuditor
 from web_dashboard_exporter import export_dashboard_json
 from self_learning_engine import SelfLearningQuantEngine
+from clv_tracker import ClosingLineValueTracker
 def clean_secret(key_name):
     val = os.environ.get(key_name) or ""
     return re.sub(r'[\s\u200b-\u200f\u202a-\u202e]', '', val)
@@ -230,6 +231,11 @@ class UltimateWallStreetFootballAI:
                 total_qualified += 1
                 DailyQuantAuditor().log_pick(f["id"], f["home_name"], f["away_name"], f["league"], top_mkt["market_ar"], top_mkt["linebet_name"])
                 SelfLearningQuantEngine().record_selection(
+                ClosingLineValueTracker().register_opening_odds(
+                 f["id"], f"{f['home_name']} vs {f['away_name']}",
+                 top_mkt["linebet_name"], top_mkt["min_odds"], f.get("starting_at_timestamp", 0)
+             )
+
                   f["id"], f["home_name"], f["away_name"], f["league"],
                   top_mkt["market_ar"], top_mkt["linebet_name"],
                   top_mkt["posterior_prob"], top_mkt["min_odds"]
@@ -279,6 +285,7 @@ if __name__ == "__main__":
         live_bot.run_live_scan()
         DailyQuantAuditor().run_audit_and_report()
         SelfLearningQuantEngine().sync_outcomes_and_learn()
+        ClosingLineValueTracker().update_closing_lines()
         export_dashboard_json()
 
 
