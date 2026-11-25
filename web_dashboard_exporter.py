@@ -27,15 +27,16 @@ def export_dashboard_json():
     db_picks = []
     for r in rows:
         db_picks.append({
-            "id": str(r or ""),
-            "date": str(r or ""),
-            "home": str(r or "Team A"),
-            "away": str(r or "Team B"),
-            "league": str(r or "League"),
-            "market_ar": str(r or "سوق كمي"),
-            "market_en": str(r or "Quant Market"),
-            "status": str(r or "PENDING")
+            "id": str(r[0] or ""),
+            "date": str(r[1] or ""),
+            "home": str(r[2] or "Team A"),
+            "away": str(r[3] or "Team B"),
+            "league": str(r[4] or "League"),
+            "market_ar": str(r[5] or "سوق كمي"),
+            "market_en": str(r[6] or "Quant Market"),
+            "status": str(r[7] or "PENDING")
         })
+
 
     all_picks = db_picks + ARCHIVE_PICKS
     won = sum(1 for p in all_picks if p["status"] == "WON")
