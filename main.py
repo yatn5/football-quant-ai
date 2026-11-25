@@ -134,7 +134,7 @@ class UltimateWallStreetFootballAI:
                 qualified_list.sort(key=lambda x: (x["alpha_score"], x["posterior_prob"]), reverse=True)
                 top_mkt = next(iter(qualified_list))
 
-                if top_mkt["posterior_prob"] < 65.0 or top_mkt["alpha_score"] < 2.05:
+                if top_mkt["posterior_prob"] < 62.5 or top_mkt["alpha_score"] < 1.85:
                     self.mark_sent(f["id"])
                     continue
 
