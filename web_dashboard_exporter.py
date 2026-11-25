@@ -38,16 +38,15 @@ def export_dashboard_json():
     conn.close()
 
     today_picks = [{
-        "id": str(r), "date": str(r), "home": str(r), "away": str(r),
-        "league": str(r), "market_ar": str(r), "market_en": str(r), "status": str(r)
-    } for r in today_rows]
+        "id": str(rec_id), "date": str(day_str), "home": str(home), "away": str(away),
+        "league": str(league), "market_ar": str(mkt_ar), "market_en": str(mkt_en), "status": str(status)
+    } for rec_id, day_str, home, away, league, mkt_ar, mkt_en, status in today_rows]
 
     history_picks = [{
-        "id": str(r), "date": str(r), "home": str(r), "away": str(r),
-        "league": str(r), "market_ar": str(r), "market_en": str(r),
-        "status": str(r), "prob": r or 0, "odds": r or 1.5
-    } for r in hist_rows] + ARCHIVE_PICKS
-
+        "id": str(h_id), "date": str(m_date), "home": str(home), "away": str(away),
+        "league": str(league), "market_ar": str(mkt_ar), "market_en": str(mkt_en),
+        "status": str(out), "prob": prob or 0, "odds": odds or 1.5
+    } for h_id, m_date, home, away, league, mkt_ar, mkt_en, out, prob, odds in hist_rows] + ARCHIVE_PICKS
     learned = {}
     if os.path.exists("ai_learned_weights.json"):
         try:
