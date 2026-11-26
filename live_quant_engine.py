@@ -94,7 +94,7 @@ class AdaptiveLiveQuantEngine:
     def _fetch_match_lineups_and_events(self, league_code, event_id):
         """جلب التشكيلات والبطاقات الحمراء من بيانات المباراة الحية"""
         try:
-            url = f"https://espn.com{league_code}/summary?event={event_id}"
+            url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{league_code}/summary?event={event_id}"
             r = requests.get(url, headers=self.headers, timeout=6)
             if r.status_code != 200:
                 return "التشكيلة القياسية نشطة", 0
@@ -207,3 +207,127 @@ class AdaptiveLiveQuantEngine:
         analyzed_matches = []
         for lg in self.leagues:
             try:
+                url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{lg}/scoreboard"
+                r = requests.get(url, headers=self.headers, timeout=8)
+                if r.status_code != 200:
+                    continue
+                data = r.json()
+                league_name = next(iter(data.get("leagues") or []), {}).get("name", lg.upper())
+
+                for ev in data.get("events") or []:
+                    status = ev.get("status", {})
+                    if status.get("type", {}).get("state") != "in":
+                        continue
+
+                    clock = status.get("displayClock", "0'")
+                    minute_digits = re.sub(r'\D', '', clock.split("+")[0])
+                    minute = int(minute_digits) if minute_digits else 0
+                    if minute < 15 or minute > 84:
+                        continue
+
+                    comp = next(iter(ev.get("competitions") or []), {})
+                    competitors = comp.get("competitors") or []
+                    home = next((c for c in competitors if c.get("homeAway") == "home"), {})
+                    away = next((c for c in competitors if c.get("homeAway") == "away"), {})
+                    if not home or not away:
+                        continue
+
+                    h_name = home.get("team", {}).get("displayName", "")
+                    a_name = away.get("team", {}).get("displayName", "")
+                    h_score = int(home.get("score", 0))
+                    a_score = int(away.get("score", 0))
+
+                    h_stats = home.get("statistics") or []
+                    a_stats = away.get("statistics") or []
+                    stats = {
+                        "h_shots": self._extract_stat(h_stats, "totalShots"),
+                        "a_shots": self._extract_stat(a_stats, "totalShots"),
+                        "h_sot": self._extract_stat(h_stats, "shotsOnTarget"),
+                        "a_sot": self._extract_stat(a_stats, "shotsOnTarget"),
+                        "h_corners": self._extract_stat(h_stats, "wonCorners"),
+                        "a_corners": self._extract_stat(a_stats, "wonCorners"),
+                        "h_fouls": self._extract_stat(h_stats, "foulsCommitted"),
+                        "a_fouls": self._extract_stat(a_stats, "foulsCommitted"),
+                        "h_yellow": self._extract_stat(h_stats, "yellowCards"),
+                        "a_yellow": self._extract_stat(a_stats, "yellowCards"),
+                    }
+
+                    tot_sh = stats["h_shots"] + stats["a_shots"]
+                    tot_sot = stats["h_sot"] + stats["a_sot"]
+                    tot_cor = stats["h_corners"] + stats["a_corners"]
+                    mom_boost, mom_note = self._measure_10min_momentum(ev.get("id"), minute, tot_sh, tot_sot, tot_cor)
+
+                    formations, red_cards = self._fetch_match_lineups_and_events(lg, ev.get("id"))
+                    quant = self.compute_dynamic_live_probabilities(minute, h_score, a_score, stats, red_cards, mom_boost)
+
+                    if quant["best_prob"] < 64.0:
+                        continue
+
+                    match_info = {
+                        "league": league_name,
+                        "home": h_name,
+                        "away": a_name,
+                        "h_score": h_score,
+                        "a_score": a_score,
+                        "minute": minute,
+                        "formations": formations,
+                        "red_cards": red_cards,
+                        "momentum_note": mom_note,
+                        "shots": int(tot_sh),
+                        "sot": int(tot_sot),
+                        "corners": int(tot_cor),
+                        "fouls": int(stats["h_fouls"] + stats["a_fouls"]),
+                        "yellows": int(stats["h_yellow"] + stats["a_yellow"])
+                    }
+                    ai_analysis = self.get_ai_tactical_verdict(match_info, quant)
+                    analyzed_matches.append({"info": match_info, "quant": quant, "ai": ai_analysis})
+            except Exception as e:
+                print(f"Live scan warning in {lg}: {e}")
+                continue
+
+        if not analyzed_matches:
+            print("No live high-edge matches currently.")
+            return
+
+        analyzed_matches.sort(key=lambda x: x["quant"]["alpha_live"], reverse=True)
+
+        conn = sqlite3.connect("sent_matches.db")
+        conn.execute("CREATE TABLE IF NOT EXISTS sent (match_id TEXT PRIMARY KEY, sent_at TEXT)")
+
+        for item in analyzed_matches:
+            t_inf, t_q = item["info"], item["quant"]
+            live_key = f"LIVE_{t_inf['home']}_{t_inf['away']}_{t_q['best_mkt_en']}"
+            if conn.execute("SELECT 1 FROM sent WHERE match_id = ?", (live_key,)).fetchone():
+                continue
+
+            mom_line = f"{t_inf['momentum_note']}\n" if t_inf["momentum_note"] else ""
+            live_summary = (
+                f"⚡ اقتناص ثغرة مباشرة (الدقيقة {t_inf['minute']}')\n"
+                f"🏆 {t_inf['league']}\n"
+                f"⚽ {t_inf['home']} ({t_inf['h_score']}) 🆚 ({t_inf['a_score']}) {t_inf['away']}\n"
+                f"{mom_line}"
+                f"🎯 السوق: {t_q['best_mkt_ar']} (احتمال {t_q['best_prob']}%)\n"
+                f"🧠 {item['ai']}\n"
+                f"⚠️ شرط الدخول: العبها إذا السعر المباشر >= 1.50"
+            )
+            try:
+                self.card_gen.create_and_send_card({
+                    "league": f"LIVE {t_inf['minute']}' | {t_inf['league']}",
+                    "kickoff": f"SCORE {t_inf['h_score']}-{t_inf['a_score']}",
+                    "home": t_inf["home"],
+                    "away": t_inf["away"],
+                    "top_market": {
+                        "linebet_name": t_q["best_mkt_en"],
+                        "posterior_prob": t_q["best_prob"],
+                        "alpha_score": t_q["alpha_live"],
+                        "min_odds": 1.50,
+                        "cotesport_name": "LIVE IN-PLAY"
+                    }
+                }, live_summary)
+                conn.execute("INSERT OR IGNORE INTO sent VALUES (?, datetime('now'))", (live_key,))
+                conn.commit()
+                DailyQuantAuditor().log_pick(live_key, t_inf["home"], t_inf["away"], t_inf["league"], t_q["best_mkt_ar"], t_q["best_mkt_en"])
+            except Exception as card_err:
+                print("Live card warning:", card_err)
+        conn.close()
+
