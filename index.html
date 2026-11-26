@@ -4,25 +4,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Quant AI Command Center</title>
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <style>
     :root { --bg:#060c18; --card:#0d172a; --card2:#13203b; --brd:#1e2f50; --txt:#f1f5f9; --sub:#8ba0c2; --blue:#38bdf8; --green:#10b981; --red:#f43f5e; --amber:#f59e0b; --purple:#a855f7; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:-apple-system,BlinkMacSystemFont,sans-serif; background:var(--bg); color:var(--txt); padding-bottom:44px; }
-    .topbar { background:var(--card); border-bottom:1px solid var(--brd); padding:14px 16px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:999; }
+    body { font-family:sans-serif; background:var(--bg); color:var(--txt); padding-bottom:44px; overflow-x:hidden; }
+    .topbar { background:var(--card); border-bottom:1px solid var(--brd); padding:calc(12px + env(safe-area-inset-top)) 16px 12px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:999; }
     .brand { display:flex; align-items:center; gap:10px; }
     .badge-logo { width:38px; height:38px; border-radius:10px; background:linear-gradient(135deg,#0284c7,#10b981); display:flex; align-items:center; justify-content:center; font-weight:800; color:#fff; font-size:1.1rem; }
     .brand h1 { font-size:0.96rem; font-weight:900; color:#fff; }
     .brand small { font-size:0.7rem; color:var(--blue); display:block; }
-    .btn-ref { background:var(--card2); border:1px solid var(--brd); color:var(--blue); padding:8px 14px; border-radius:10px; font-weight:800; font-size:0.8rem; cursor:pointer; }
+    .btn-ref { background:var(--card2); border:1px solid var(--brd); color:var(--blue); padding:7px 12px; border-radius:10px; font-weight:800; font-size:0.78rem; cursor:pointer; }
     .main { max-width:1180px; margin:16px auto; padding:0 14px; display:flex; flex-direction:column; gap:16px; }
     .kpi-row { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+    @media(min-width:768px){ .kpi-row { grid-template-columns:repeat(4,1fr); } }
     .kpi { background:var(--card); border:1px solid var(--brd); border-radius:16px; padding:14px; display:flex; justify-content:space-between; align-items:center; }
     .kpi span { font-size:0.74rem; color:var(--sub); font-weight:700; display:block; }
     .kpi strong { font-size:1.5rem; font-weight:800; }
-    .nav-tabs { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:var(--card); padding:6px; border-radius:14px; border:1px solid var(--brd); }
-    .nav-btn { padding:11px 6px; border:none; border-radius:10px; background:transparent; color:var(--sub); font-weight:800; font-size:0.78rem; cursor:pointer; }
+    .nav-tabs { display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; background:var(--card); padding:6px; border-radius:14px; border:1px solid var(--brd); }
+    .nav-btn { padding:10px 4px; border:none; border-radius:10px; background:transparent; color:var(--sub); font-weight:800; font-size:0.76rem; cursor:pointer; }
     .nav-btn.active { background:var(--blue); color:#060c18; }
-    .nav-btn.live-tab.active { background:var(--red); color:#fff; }
+    .nav-btn.live-active { background:var(--red); color:#fff; }
     .panel { background:var(--card); border:1px solid var(--brd); border-radius:18px; padding:15px; }
     .panel-hd { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--brd); }
     .panel-hd h2 { font-size:0.9rem; font-weight:800; }
@@ -36,7 +40,7 @@
     .WON { background:rgba(16,185,129,0.16); color:var(--green); }
     .LOST { background:rgba(244,63,94,0.16); color:var(--red); }
     .PENDING { background:rgba(245,158,11,0.16); color:var(--amber); }
-    .cp-btn { background:rgba(56,189,248,0.15); color:var(--blue); border:1px solid rgba(56,189,248,0.3); padding:5px 10px; border-radius:7px; font-size:0.72rem; font-weight:800; cursor:pointer; }
+    .cp-btn { background:rgba(56,189,248,0.15); color:var(--blue); border:1px solid rgba(56,189,248,0.3); padding:4px 8px; border-radius:7px; font-size:0.7rem; font-weight:800; cursor:pointer; }
     .learn-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
     .learn-card { background:var(--card2); border:1px solid var(--brd); border-radius:12px; padding:11px; }
     .learn-card h4 { font-size:0.8rem; color:var(--purple); margin-bottom:4px; }
@@ -45,8 +49,8 @@
 </head>
 <body>
   <div class="topbar">
-    <div class="brand"><div class="badge-logo">Q</div><div><h1>QUANT AI TERMINAL</h1><small id="upd">جاري الاتصال...</small></div></div>
-    <button type="button" class="btn-ref" id="btn-sync">🔄 تحديث</button>
+    <div class="brand"><div class="badge-logo">Q</div><div><h1>QUANT AI TERMINAL</h1><small id="upd">جاري المزامنة...</small></div></div>
+    <button class="btn-ref" onclick="sync()">🔄 تحديث</button>
   </div>
 
   <div class="main">
@@ -58,9 +62,9 @@
     </div>
 
     <div class="nav-tabs">
-      <button type="button" class="nav-btn active" id="tab-today">⚡ عمليات اليوم</button>
-      <button type="button" class="nav-btn live-tab" id="tab-live">🚨 رادار البث المباشر</button>
-      <button type="button" class="nav-btn" id="tab-hist">🧠 الأرشيف والتعلم</button>
+      <button class="nav-btn active" id="tab-today" onclick="switchTab('today')">⚡ عمليات اليوم</button>
+      <button class="nav-btn" id="tab-live" onclick="switchTab('live')">🚨 رادار البث المباشر</button>
+      <button class="nav-btn" id="tab-hist" onclick="switchTab('hist')">🧠 الأرشيف والتعلم</button>
     </div>
 
     <div id="view-today" class="panel">
@@ -86,56 +90,47 @@
   </div>
 
   <script>
-    var statusMap = { WON: "ناجحة ✅", LOST: "خاسرة ❌", PENDING: "قيد التنفيذ ⏳" };
-    var marketNames = { GOALS_2H: "🔥 أهداف الشوط 2", GOALS_FT: "⚽ أهداف المباراة", CORNERS: "🚩 الركنيات", CARDS: "🟨 البطاقات" };
-
-    function switchTab(t) {
-      document.getElementById("tab-today").className = "nav-btn" + (t === "today" ? " active" : "");
-      document.getElementById("tab-live").className = "nav-btn live-tab" + (t === "live" ? " active" : "");
-      document.getElementById("tab-hist").className = "nav-btn" + (t === "hist" ? " active" : "");
-      document.getElementById("view-today").style.display = (t === "today") ? "block" : "none";
-      document.getElementById("view-live").style.display = (t === "live") ? "block" : "none";
-      document.getElementById("view-hist").style.display = (t === "hist") ? "flex" : "none";
+    var dataObj = { today_picks: [], live_picks: [], history_picks: [], learned: {} };
+    async function sync(){
+      try{
+        var r = await fetch('dashboard_data.json?t=' + Date.now());
+        dataObj = await r.json();
+        document.getElementById('upd').innerText = 'آخر تحديث: ' + dataObj.updated_at;
+        document.getElementById('k-rate').innerText = dataObj.kpis.win_rate + '%';
+        document.getElementById('k-won').innerText = dataObj.kpis.won;
+        document.getElementById('k-lost').innerText = dataObj.kpis.lost;
+        document.getElementById('k-pend').innerText = dataObj.kpis.pending;
+        renderAll();
+      }catch(e){}
     }
-
-    document.getElementById("tab-today").onclick = function() { switchTab("today"); };
-    document.getElementById("tab-live").onclick = function() { switchTab("live"); };
-    document.getElementById("tab-hist").onclick = function() { switchTab("hist"); };
-    document.getElementById("btn-sync").onclick = function() { sync(); };
-
-    function addRow(tbody, p, isLive) {
-      var tr = document.createElement("tr");
-      var td1 = document.createElement("td");
-      td1.innerHTML = "<strong>" + p.home + " vs " + p.away + "</strong><br><small style=\"color:var(--sub)\">" + (isLive ? (p.league + " • " + p.date) : p.league) + "</small>";
-      var td2 = document.createElement("td");
-      td2.innerHTML = "<div>" + p.market_ar + "</div><small style=\"color:" + (isLive ? "var(--red)" : "var(--blue)") + "\">" + p.market_en + "</small>";
-      var td3 = document.createElement("td");
-      td3.innerHTML = "<span class=\"st " + p.status + "\">" + (statusMap[p.status] || p.status) + "</span>";
-      var td4 = document.createElement("td");
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "cp-btn";
-      btn.innerText = "نسخ";
-      btn.onclick = function() {
-        if (navigator.clipboard) navigator.clipboard.writeText(p.market_en || "");
-        btn.innerText = "✓";
-        setTimeout(function() { btn.innerText = "نسخ"; }, 1200);
-      };
-      td4.appendChild(btn);
-      tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tr.appendChild(td4);
-      tbody.appendChild(tr);
+    function switchTab(t){
+      document.getElementById('tab-today').className = 'nav-btn' + (t==='today' ? ' active' : '');
+      document.getElementById('tab-live').className = 'nav-btn' + (t==='live' ? ' live-active' : '');
+      document.getElementById('tab-hist').className = 'nav-btn' + (t==='hist' ? ' active' : '');
+      document.getElementById('view-today').style.display = t==='today' ? 'block' : 'none';
+      document.getElementById('view-live').style.display = t==='live' ? 'block' : 'none';
+      document.getElementById('view-hist').style.display = t==='hist' ? 'flex' : 'none';
     }
+    function cp(t,b){ navigator.clipboard.writeText(t); b.innerText='✓'; setTimeout(function(){b.innerText='نسخ';},1200); }
+    function renderAll(){
+      var mp = {WON:'ناجحة ✅', LOST:'خاسرة ❌', PENDING:'قيد التنفيذ ⏳'};
+      var td = dataObj.today_picks || [];
+      document.getElementById('cnt-today').innerText = td.length + ' عملية';
+      var h1 = '';
+      for(var i=0; i<td.length; i++){
+        var p = td[i];
+        h1 += '<tr><td><strong>'+p.home+' vs '+p.away+'</strong><br><small style="color:var(--sub)">'+p.league+'</small></td>' +
+              '<td><div>'+p.market_ar+'</div><small style="color:var(--blue)">'+p.market_en+'</small></td>' +
+              '<td><span class="st '+p.status+'">'+(mp[p.status]||p.status)+'</span></td>' +
+              '<td><button class="cp-btn" onclick="cp(this.parentElement.previousElementSibling.previousElementSibling.lastElementChild.innerText,this)">نسخ</button></td></tr>';
+      }
+      document.getElementById('tb-today').innerHTML = h1 || '<tr><td colspan="4" style="text-align:center;color:var(--sub)">بانتظار فرص اليوم الجديد...</td></tr>';
 
-    function renderAll(data) {
-      var td = data.today_picks || [];
-      document.getElementById("cnt-today").innerText = td.length + " عملية";
-      var tbToday = document.getElementById("tb-today");
-      tbToday.innerHTML = "";
-      if (td.length) { td.forEach(function(p) { addRow(tbToday, p, false); }); }
-      else { tbToday.innerHTML = "<tr><td colspan=\"4\" style=\"text-align:center;color:var(--sub)\">بانتظار فرص اليوم الجديد...</td></tr>"; }
-
-      var lv = data.live_picks || [];
-      document.getElementById("cnt-live").innerText = lv.length + " إشارة حية";
-      var tbLive = document.getElementById("tb-live");
-      tbLive.innerHTML = "";
-      if (lv.length) { lv.forEach(function(p) { addRow(tbLive, p, true); }); }
+      var lv = dataObj.live_picks || [];
+      document.getElementById('cnt-live').innerText = lv.length + ' إشارة';
+      var h2 = '';
+      for(var j=0; j<lv.length; j++){
+        var lp = lv[j];
+        h2 += '<tr><td><strong>'+lp.home+' vs '+lp.away+'</strong><br><small style="color:var(--sub)">'+lp.league+' • '+lp.date+'</small></td>' +
+              '<td><div>'+lp.market_ar+'</div><small style="color:var(--red)">'+lp.market_en+'</small></td>' +
+              '<td><span class="st '+lp.status+'">'+(mp[lp.status]||lp.status)+'</span></td>' +
