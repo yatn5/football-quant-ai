@@ -131,8 +131,8 @@ class UltimateWallStreetFootballAI:
                     continue
 
 
-                home_stats = self.scraper.get_team_metrics(f["home_id"], f.get("home_prob", 0.42))
-                away_stats = self.scraper.get_team_metrics(f["away_id"], f.get("away_prob", 0.36))
+                 home_stats = self.scraper.get_team_metrics(f["home_id"], f.get("home_prob", 0.42))
+                 away_stats = self.scraper.get_team_metrics(f["away_id"], f.get("away_prob", 0.36))
 
                 phys = self.physics.calculate_fatigue_and_markov_boost(
                     home_stats["hours_rest"], away_stats["hours_rest"]
