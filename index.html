@@ -93,10 +93,11 @@
   </div>
 
   <script>
-    let dataObj = { today_picks: [], live_picks: [], history_picks: [], learned: {} };
+    var dataObj = { today_picks: [], live_picks: [], history_picks: [], learned: {} };
     async function sync(){
       try{
-        const r = await fetch('dashboard_data.json?t=' + Date.now());
+        var r = await fetch('dashboard_data.json?t=' + Date.now());
+        if(!r.ok) throw new Error('HTTP ' + r.status);
         dataObj = await r.json();
         document.getElementById('upd').innerText = 'آخر تحديث: ' + dataObj.updated_at;
         document.getElementById('k-rate').innerText = dataObj.kpis.win_rate + '%';
@@ -104,7 +105,9 @@
         document.getElementById('k-lost').innerText = dataObj.kpis.lost;
         document.getElementById('k-pend').innerText = dataObj.kpis.pending;
         renderAll();
-      }catch(e){}
+      }catch(e){
+        document.getElementById('upd').innerText = 'خطأ في الاتصال بالبيانات';
+      }
     }
     function switchTab(t){
       document.getElementById('tab-today').classList.toggle('active', t==='today');
@@ -114,16 +117,18 @@
       document.getElementById('view-live').style.display = t==='live' ? 'block' : 'none';
       document.getElementById('view-hist').style.display = t==='hist' ? 'flex' : 'none';
     }
-    function cp(t,b){ navigator.clipboard.writeText(t); b.innerText='✓'; setTimeout(()=>b.innerText='نسخ',1200); }
+    function cp(b){
+      var t = b.getAttribute('data-mkt') || '';
+      if(navigator.clipboard) navigator.clipboard.writeText(t);
+      b.innerText = '✓';
+      setTimeout(function(){ b.innerText = 'نسخ'; }, 1200);
+    }
     function renderAll(){
-      const mp = {WON:'ناجحة ✅', LOST:'خاسرة ❌', PENDING:'قيد التنفيذ ⏳'};
+      var mp = {WON:'ناجحة ✅', LOST:'خاسرة ❌', PENDING:'قيد التنفيذ ⏳'};
       
-      const td = dataObj.today_picks || [];
+      var td = dataObj.today_picks || [];
       document.getElementById('cnt-today').innerText = td.length + ' عملية';
-      document.getElementById('tb-today').innerHTML = td.length ? td.map(p=>`
-        <tr><td><strong>${p.home} vs ${p.away}</strong><br><small style="color:var(--sub)">${p.league}</small></td>
-        <td><div>${p.market_ar}</div><small style="color:var(--blue)">${p.market_en}</small></td>
-        <td><span class="st ${p.status}">${mp[p.status]||p.status}</span></td>
-        <td><button class="cp-btn" onclick="cp('${(p.market_en||'').replace(/'/g,"\\'")}',this)">نسخ</button></td></tr>`).join('') : '<tr><td colspan="4" style="text-align:center;color:var(--sub)">بانتظار فرص اليوم الجديد...</td></tr>';
-
-      const lv = dataObj.live_picks || [];
+      document.getElementById('tb-today').innerHTML = td.length ? td.map(function(p){
+        return '<tr><td><strong>' + p.home + ' vs ' + p.away + '</strong><br><small style="color:var(--sub)">' + p.league + '</small></td>' +
+        '<td><div>' + p.market_ar + '</div><small style="color:var(--blue)">' + p.market_en + '</small></td>' +
+        '<td><span class="st ' + p.status + '">' + (mp[p.status]||p.status) + '</span></td>' +
