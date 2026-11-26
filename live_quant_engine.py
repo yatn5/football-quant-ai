@@ -149,7 +149,7 @@ class AdaptiveLiveQuantEngine:
 
         rem_xg = max(0.05, (live_xg_per_min * 90.0) * time_fraction * state_boost)
         if h_score == 0 and a_score == 0 and minute >= 45:
-            rem_xg *= 0.78
+            rem_xg *= 0.86
 
 
         prob_0_more = round(poisson.pmf(0, rem_xg) * 100, 1)
@@ -160,7 +160,7 @@ class AdaptiveLiveQuantEngine:
         rem_corners = round((corners / max(1.0, float(minute))) * mins_left * (1.20 if goal_diff == 1 else 1.0) * momentum_boost, 1)
         rem_cards = round((fouls / max(1.0, float(minute))) * mins_left * 0.17 * (1.30 if minute >= 60 else 1.0), 1)
 
-        if prob_next_goal >= 70.0 and 55 <= minute <= 78:
+        if prob_next_goal >= 66.0 and 50 <= minute <= 78:
             best_mkt_ar = f"⚽ هدف قادم في المباراة (Next Goal / Over {h_score + a_score + 0.5})"
             best_mkt_en = f"Live Over {h_score + a_score + 0.5} Goals"
             best_prob = min ( 84.0,prob_next_goal)
