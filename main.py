@@ -127,8 +127,9 @@ class UltimateWallStreetFootballAI:
 
         for f in fixtures:
             try:
-                if not strong_markets:
-                    continue
+                 if self.is_sent(f["id"]):
+                 continue
+
 
                 home_stats = self.scraper.get_team_metrics(f["home_id"], f.get("home_prob", 0.42))
                 away_stats = self.scraper.get_team_metrics(f["away_id"], f.get("away_prob", 0.36))
@@ -152,7 +153,6 @@ class UltimateWallStreetFootballAI:
                 )
 
                 if not strong_markets:
-                    self.mark_sent(f["id"])
                     continue
 
                 live_odds, bookie_info = self.odds_comp.get_live_bookie_odds(f["home_name"], f["away_name"], 2.5)
