@@ -134,3 +134,34 @@
         h2 += '<tr><td><strong>'+lp.home+' vs '+lp.away+'</strong><br><small style="color:var(--sub)">'+lp.league+' • '+lp.date+'</small></td>' +
               '<td><div>'+lp.market_ar+'</div><small style="color:var(--red)">'+lp.market_en+'</small></td>' +
               '<td><span class="st '+lp.status+'">'+(mp[lp.status]||lp.status)+'</span></td>' +
+                        '<td><button class="cp-btn" onclick="cp(this.parentElement.previousElementSibling.previousElementSibling.lastElementChild.innerText,this)">نسخ</button></td></tr>';
+      }
+      document.getElementById('tb-live').innerHTML = h2 || '<tr><td colspan="4" style="text-align:center;color:var(--sub)">لا توجد إشارات بث مباشر مسجلة حالياً...</td></tr>';
+
+      var hs = dataObj.history_picks || [];
+      document.getElementById('cnt-hist').innerText = hs.length + ' سجل';
+      var h3 = '';
+      for(var k=0; k<hs.length; k++){
+        var hp = hs[k];
+        h3 += '<tr><td><strong>'+hp.home+' vs '+hp.away+'</strong><br><small style="color:var(--sub)">'+hp.league+' • '+hp.date+'</small></td>' +
+              '<td><div>'+hp.market_ar+'</div><small style="color:var(--blue)">ثقة: '+(hp.prob||'-')+'% | أودز: >='+(hp.odds||'1.5')+'</small></td>' +
+              '<td><span class="st '+hp.status+'">'+(mp[hp.status]||hp.status)+'</span></td></tr>';
+      }
+      document.getElementById('tb-hist').innerHTML = h3;
+
+      var lr = dataObj.learned || {};
+      var names = {GOALS_2H:'🔥 أهداف الشوط 2', GOALS_FT:'⚽ أهداف المباراة', CORNERS:'🚩 الركنيات', CARDS:'🟨 البطاقات'};
+      var keys = Object.keys(lr);
+      var h4 = '';
+      for(var m=0; m<keys.length; m++){
+        var key = keys[m];
+        h4 += '<div class="learn-card"><h4>'+(names[key]||key)+' ('+lr[key].win_rate+'%)</h4>' +
+              '<p>ناجحة: '+lr[key].won+' | خاسرة: '+lr[key].lost+'<br>المعامل: ×'+lr[key].multiplier+' ('+lr[key].status_note+')</p></div>';
+      }
+      document.getElementById('learn-box').innerHTML = h4 || '<div class="learn-card" style="grid-column:span 2"><p>يتعلم النظام تلقائياً مع اكتمال 5 صفقات لكل سوق...</p></div>';
+    }
+    sync();
+  </script>
+</body>
+</html>
+
