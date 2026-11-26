@@ -7,7 +7,7 @@
   <style>
     :root { --bg:#060c18; --card:#0d172a; --card2:#13203b; --brd:#1e2f50; --txt:#f1f5f9; --sub:#8ba0c2; --blue:#38bdf8; --green:#10b981; --red:#f43f5e; --amber:#f59e0b; --purple:#a855f7; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--txt); padding-bottom:44px; }
+    body { font-family:-apple-system,BlinkMacSystemFont,sans-serif; background:var(--bg); color:var(--txt); padding-bottom:44px; }
     .topbar { background:var(--card); border-bottom:1px solid var(--brd); padding:14px 16px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:999; }
     .brand { display:flex; align-items:center; gap:10px; }
     .badge-logo { width:38px; height:38px; border-radius:10px; background:linear-gradient(135deg,#0284c7,#10b981); display:flex; align-items:center; justify-content:center; font-weight:800; color:#fff; font-size:1.1rem; }
@@ -86,67 +86,56 @@
   </div>
 
   <script>
-    var statusMap = { WON: 'ناجحة ✅', LOST: 'خاسرة ❌', PENDING: 'قيد التنفيذ ⏳' };
-    var marketNames = { GOALS_2H: '🔥 أهداف الشوط 2', GOALS_FT: '⚽ أهداف المباراة', CORNERS: '🚩 الركنيات', CARDS: '🟨 البطاقات' };
+    var statusMap = { WON: "ناجحة ✅", LOST: "خاسرة ❌", PENDING: "قيد التنفيذ ⏳" };
+    var marketNames = { GOALS_2H: "🔥 أهداف الشوط 2", GOALS_FT: "⚽ أهداف المباراة", CORNERS: "🚩 الركنيات", CARDS: "🟨 البطاقات" };
 
     function switchTab(t) {
-      document.getElementById('tab-today').className = 'nav-btn' + (t === 'today' ? ' active' : '');
-      document.getElementById('tab-live').className = 'nav-btn live-tab' + (t === 'live' ? ' active' : '');
-      document.getElementById('tab-hist').className = 'nav-btn' + (t === 'hist' ? ' active' : '');
-      document.getElementById('view-today').style.display = (t === 'today') ? 'block' : 'none';
-      document.getElementById('view-live').style.display = (t === 'live') ? 'block' : 'none';
-      document.getElementById('view-hist').style.display = (t === 'hist') ? 'flex' : 'none';
+      document.getElementById("tab-today").className = "nav-btn" + (t === "today" ? " active" : "");
+      document.getElementById("tab-live").className = "nav-btn live-tab" + (t === "live" ? " active" : "");
+      document.getElementById("tab-hist").className = "nav-btn" + (t === "hist" ? " active" : "");
+      document.getElementById("view-today").style.display = (t === "today") ? "block" : "none";
+      document.getElementById("view-live").style.display = (t === "live") ? "block" : "none";
+      document.getElementById("view-hist").style.display = (t === "hist") ? "flex" : "none";
     }
 
-    document.getElementById('tab-today').addEventListener('click', function() { switchTab('today'); });
-    document.getElementById('tab-live').addEventListener('click', function() { switchTab('live'); });
-    document.getElementById('tab-hist').addEventListener('click', function() { switchTab('hist'); });
-    document.getElementById('btn-sync').addEventListener('click', function() { sync(); });
-
-    function copyMarket(btn) {
-      var txt = btn.getAttribute('data-mkt') || '';
-      if (navigator.clipboard) { navigator.clipboard.writeText(txt); }
-      btn.innerText = '✓';
-      setTimeout(function() { btn.innerText = 'نسخ'; }, 1200);
-    }
+    document.getElementById("tab-today").onclick = function() { switchTab("today"); };
+    document.getElementById("tab-live").onclick = function() { switchTab("live"); };
+    document.getElementById("tab-hist").onclick = function() { switchTab("hist"); };
+    document.getElementById("btn-sync").onclick = function() { sync(); };
 
     function addRow(tbody, p, isLive) {
-      var tr = document.createElement('tr');
-      var td1 = document.createElement('td');
-      td1.innerHTML = '<strong>' + p.home + ' vs ' + p.away + '</strong><br><small style="color:var(--sub)">' + (isLive ? (p.league + ' • ' + p.date) : p.league) + '</small>';
-      
-      var td2 = document.createElement('td');
-      td2.innerHTML = '<div>' + p.market_ar + '</div><small style="color:' + (isLive ? 'var(--red)' : 'var(--blue)') + '">' + p.market_en + '</small>';
-      
-      var td3 = document.createElement('td');
-      td3.innerHTML = '<span class="st ' + p.status + '">' + (statusMap[p.status] || p.status) + '</span>';
-      
-      var td4 = document.createElement('td');
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'cp-btn';
-      btn.innerText = 'نسخ';
-      btn.setAttribute('data-mkt', p.market_en || '');
-      btn.addEventListener('click', function() { copyMarket(btn); });
+      var tr = document.createElement("tr");
+      var td1 = document.createElement("td");
+      td1.innerHTML = "<strong>" + p.home + " vs " + p.away + "</strong><br><small style=\"color:var(--sub)\">" + (isLive ? (p.league + " • " + p.date) : p.league) + "</small>";
+      var td2 = document.createElement("td");
+      td2.innerHTML = "<div>" + p.market_ar + "</div><small style=\"color:" + (isLive ? "var(--red)" : "var(--blue)") + "\">" + p.market_en + "</small>";
+      var td3 = document.createElement("td");
+      td3.innerHTML = "<span class=\"st " + p.status + "\">" + (statusMap[p.status] || p.status) + "</span>";
+      var td4 = document.createElement("td");
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cp-btn";
+      btn.innerText = "نسخ";
+      btn.onclick = function() {
+        if (navigator.clipboard) navigator.clipboard.writeText(p.market_en || "");
+        btn.innerText = "✓";
+        setTimeout(function() { btn.innerText = "نسخ"; }, 1200);
+      };
       td4.appendChild(btn);
-
-      tr.appendChild(td1);
-      tr.appendChild(td2);
-      tr.appendChild(td3);
-      tr.appendChild(td4);
+      tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tr.appendChild(td4);
       tbody.appendChild(tr);
     }
 
     function renderAll(data) {
       var td = data.today_picks || [];
-      document.getElementById('cnt-today').innerText = td.length + ' عملية';
-      var tbToday = document.getElementById('tb-today');
-      tbToday.innerHTML = '';
-      if (td.length) {
-        td.forEach(function(p) { addRow(tbToday, p, false); });
-      } else {
-        tbToday.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--sub)">بانتظار فرص اليوم الجديد...</td></tr>';
-      }
+      document.getElementById("cnt-today").innerText = td.length + " عملية";
+      var tbToday = document.getElementById("tb-today");
+      tbToday.innerHTML = "";
+      if (td.length) { td.forEach(function(p) { addRow(tbToday, p, false); }); }
+      else { tbToday.innerHTML = "<tr><td colspan=\"4\" style=\"text-align:center;color:var(--sub)\">بانتظار فرص اليوم الجديد...</td></tr>"; }
 
       var lv = data.live_picks || [];
-      document.getElementById('cnt-live').innerText = lv.length + ' إشارة حية';
+      document.getElementById("cnt-live").innerText = lv.length + " إشارة حية";
+      var tbLive = document.getElementById("tb-live");
+      tbLive.innerHTML = "";
+      if (lv.length) { lv.forEach(function(p) { addRow(tbLive, p, true); }); }
