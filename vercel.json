@@ -1,0 +1,8 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "index.html", "use": "@vercel/static" },
+    { "src": "dashboard_data.json", "use": "@vercel/static" },
+    { "src": "manifest.json", "use": "@vercel/static" }
+  ]
+}
