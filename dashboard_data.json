@@ -1,14 +1,144 @@
 {
-  "updated_at": "2026-11-26 18:17 UTC",
+  "updated_at": "2026-11-26 18:27 UTC",
   "kpis": {
     "total": 21,
     "won": 14,
     "lost": 6,
-    "pending": 19,
+    "pending": 32,
     "win_rate": 70.0
   },
   "today_picks": [],
   "live_picks": [
+    {
+      "id": "LIVE_Heart of Midlothian_AS Monaco_Live Cards Over 1.5",
+      "date": "2026-11-26",
+      "home": "Heart of Midlothian",
+      "away": "AS Monaco",
+      "league": "UEFA Conference League",
+      "market_ar": "🟨 بطاقات حية: أكثر من 1.5 بطاقة",
+      "market_en": "Live Cards Over 1.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Jablonec_FC Lugano_Live Cards Over 2.5",
+      "date": "2026-11-26",
+      "home": "Jablonec",
+      "away": "FC Lugano",
+      "league": "UEFA Conference League",
+      "market_ar": "🟨 بطاقات حية: أكثر من 2.5 بطاقة",
+      "market_en": "Live Cards Over 2.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Pafos_FC Midtjylland_Live Corners Over 6.5",
+      "date": "2026-11-26",
+      "home": "Pafos",
+      "away": "FC Midtjylland",
+      "league": "UEFA Conference League",
+      "market_ar": "🚩 ركنيات حية: أكثر من 6.5 ركنية",
+      "market_en": "Live Corners Over 6.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Olympiacos_AC Milan_Live Corners Over 7.5",
+      "date": "2026-11-26",
+      "home": "Olympiacos",
+      "away": "AC Milan",
+      "league": "UEFA Europa League",
+      "market_ar": "🚩 ركنيات حية: أكثر من 7.5 ركنية",
+      "market_en": "Live Corners Over 7.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Marseille_Levski Sofia_Live Corners Over 7.5",
+      "date": "2026-11-26",
+      "home": "Marseille",
+      "away": "Levski Sofia",
+      "league": "UEFA Europa League",
+      "market_ar": "🚩 ركنيات حية: أكثر من 7.5 ركنية",
+      "market_en": "Live Corners Over 7.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Iberia 1999_Getafe_Live Corners Over 7.5",
+      "date": "2026-11-26",
+      "home": "Iberia 1999",
+      "away": "Getafe",
+      "league": "UEFA Conference League",
+      "market_ar": "🚩 ركنيات حية: أكثر من 7.5 ركنية",
+      "market_en": "Live Corners Over 7.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_SK Brann_AGF_Live Corners Over 10.5",
+      "date": "2026-11-26",
+      "home": "SK Brann",
+      "away": "AGF",
+      "league": "UEFA Conference League",
+      "market_ar": "🚩 ركنيات حية: أكثر من 10.5 ركنية",
+      "market_en": "Live Corners Over 10.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Egnatia_Lincoln Red Imps_Live Corners Over 13.5",
+      "date": "2026-11-26",
+      "home": "Egnatia",
+      "away": "Lincoln Red Imps",
+      "league": "UEFA Conference League",
+      "market_ar": "🚩 ركنيات حية: أكثر من 13.5 ركنية",
+      "market_en": "Live Corners Over 13.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Ajax Amsterdam_FC Thun_Live Corners Over 13.5",
+      "date": "2026-11-26",
+      "home": "Ajax Amsterdam",
+      "away": "FC Thun",
+      "league": "UEFA Conference League",
+      "market_ar": "🚩 ركنيات حية: أكثر من 13.5 ركنية",
+      "market_en": "Live Corners Over 13.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Viktoria Plzen_Benfica_Live Corners Over 13.5",
+      "date": "2026-11-26",
+      "home": "Viktoria Plzen",
+      "away": "Benfica",
+      "league": "UEFA Europa League",
+      "market_ar": "🚩 ركنيات حية: أكثر من 13.5 ركنية",
+      "market_en": "Live Corners Over 13.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_RB Salzburg_Ararat-Armenia_Live Corners Over 13.5",
+      "date": "2026-11-26",
+      "home": "RB Salzburg",
+      "away": "Ararat-Armenia",
+      "league": "UEFA Europa League",
+      "market_ar": "🚩 ركنيات حية: أكثر من 13.5 ركنية",
+      "market_en": "Live Corners Over 13.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Dinamo Zagreb_Bayer Leverkusen_Live Corners Over 13.5",
+      "date": "2026-11-26",
+      "home": "Dinamo Zagreb",
+      "away": "Bayer Leverkusen",
+      "league": "UEFA Europa League",
+      "market_ar": "🚩 ركنيات حية: أكثر من 13.5 ركنية",
+      "market_en": "Live Corners Over 13.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Celta Vigo_AFC Bournemouth_Live Corners Over 11.5",
+      "date": "2026-11-26",
+      "home": "Celta Vigo",
+      "away": "AFC Bournemouth",
+      "league": "UEFA Europa League",
+      "market_ar": "🚩 ركنيات حية: أكثر من 11.5 ركنية",
+      "market_en": "Live Corners Over 11.5",
+      "status": "PENDING"
+    },
     {
       "id": "LIVE_Kauno Zalgiris_Riga FC_Live Cards Over 2.5",
       "date": "2026-11-26",
