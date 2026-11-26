@@ -114,7 +114,13 @@ class AdaptiveLiveQuantEngine:
             return form_str, red_cards
         except Exception:
             return "تكتيك متوازن في الملعب", 0
-
+    def _estimate_optimal_entry_minute(self, current_min, best_prob, current_score_sum):
+        implied_fair_odds = round(100.0 / max(1.0, best_prob), 2)
+        if implied_fair_odds >= 1.48 or current_min >= 66:
+            return "✅ السعر جاهز للدخول الفوري الآن (>= 1.50)"
+        mins_to_wait = int(min(22, max(5, round(((1.52 - implied_fair_odds) / 0.09) * 5))))
+        target_min = min(78, current_min + mins_to_wait)
+        return f"⏱️ الدقيقة الذهبية للسعر: انتظر حتى الدقيقة {target_min}' ليصل السعر إلى >= 1.50"
     def compute_dynamic_live_probabilities(self, minute, h_score, a_score, stats, red_cards=0, momentum_boost=1.0):
         mins_left = max(1.0, 94.0 - minute)
         time_fraction = mins_left / 90.0
@@ -138,6 +144,8 @@ class AdaptiveLiveQuantEngine:
             state_boost *= 1.18
         elif minute >= 65 and goal_diff == 0 and live_xg_per_min < 0.012:
             state_boost *= 0.70
+        if 78 <= minute <= 86 and goal_diff == 1:
+            state_boost *= 1.30
 
         rem_xg = max(0.05, (live_xg_per_min * 90.0) * time_fraction * state_boost)
 
@@ -301,11 +309,13 @@ class AdaptiveLiveQuantEngine:
                 continue
 
             mom_line = f"{t_inf['momentum_note']}\n" if t_inf["momentum_note"] else ""
+            entry_timing = self._estimate_optimal_entry_minute(t_inf["minute"], t_q["best_prob"], t_inf["h_score"] + t_inf["a_score"])
             live_summary = (
                 f"⚡ اقتناص ثغرة مباشرة (الدقيقة {t_inf['minute']}')\n"
                 f"🏆 {t_inf['league']}\n"
                 f"⚽ {t_inf['home']} ({t_inf['h_score']}) 🆚 ({t_inf['a_score']}) {t_inf['away']}\n"
                 f"{mom_line}"
+                f"{entry_timing}\n"
                 f"🎯 السوق: {t_q['best_mkt_ar']} (احتمال {t_q['best_prob']}%)\n"
                 f"🧠 {item['ai']}\n"
                 f"⚠️ شرط الدخول: العبها إذا السعر المباشر >= 1.50"
