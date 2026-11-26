@@ -72,7 +72,6 @@ class ClosingLineValueTracker:
                 continue
             close_odds = self._fetch_closing_odds_sm(fid)
             if close_odds and close_odds > 1.0 and det_odds > 1.0:
-                # معادلة CLV القياسية: ((السعر المرصود - سعر الإغلاق) / سعر الإغلاق) × 100
                 clv_pct = round(((det_odds - close_odds) / close_odds) * 100, 2)
                 conn.execute(
                     "UPDATE clv_records SET closing_odds = ?, clv_pct = ?, status = 'CLOSED' WHERE fixture_id = ?",
@@ -83,3 +82,14 @@ class ClosingLineValueTracker:
 
         conn.commit()
         conn.close()
+
+    def get_clv_summary(self):
+        conn = sqlite3.connect(self.db_path)
+        rows = conn.execute("SELECT clv_pct FROM clv_records WHERE status = 'CLOSED'").fetchall()
+        conn.close()
+        if not rows:
+            return {"avg_clv": 0.0, "beat_rate": 0.0, "count": 0}
+        vals = [r for r in rows]
+        avg_clv = round(sum(vals) / len(vals), 2)
+        beat_rate = round((sum(1 for v in vals if v > 0) / len(vals)) * 100, 1)
+        return {"avg_clv": avg_clv, "beat_rate": beat_rate, "count": len(vals)}
