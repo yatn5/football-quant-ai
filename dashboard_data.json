@@ -1,14 +1,24 @@
 {
-  "updated_at": "2026-11-26 18:40 UTC",
+  "updated_at": "2026-11-26 18:45 UTC",
   "kpis": {
     "total": 21,
     "won": 14,
     "lost": 6,
-    "pending": 40,
+    "pending": 41,
     "win_rate": 70.0
   },
   "today_picks": [],
   "live_picks": [
+    {
+      "id": "LIVE_Kauno Zalgiris_Riga FC_Live Corners Over 7.5",
+      "date": "2026-11-26",
+      "home": "Kauno Zalgiris",
+      "away": "Riga FC",
+      "league": "UEFA Conference League",
+      "market_ar": "🚩 ركنيات حية: أكثر من 7.5 ركنية",
+      "market_en": "Live Corners Over 7.5",
+      "status": "PENDING"
+    },
     {
       "id": "LIVE_Brighton & Hove Albion_CSU Craiova_Live Cards Over 1.5",
       "date": "2026-11-26",
