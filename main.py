@@ -128,7 +128,7 @@ class UltimateWallStreetFootballAI:
         for f in fixtures:
             try:
                  if self.is_sent(f["id"]):
-                 continue
+                    continue
 
 
                 home_stats = self.scraper.get_team_metrics(f["home_id"], f.get("home_prob", 0.42))
