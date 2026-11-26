@@ -127,7 +127,7 @@ class UltimateWallStreetFootballAI:
 
         for f in fixtures:
             try:
-                if self.is_sent(f["id"]):
+                if not strong_markets:
                     continue
 
                 home_stats = self.scraper.get_team_metrics(f["home_id"], f.get("home_prob", 0.42))
@@ -181,11 +181,9 @@ class UltimateWallStreetFootballAI:
                 # فلترة الصفقات العادية مقابل صفقات القناص (3.00+)
                 if not top_mkt.get("is_sniper", False):
                     if top_mkt["posterior_prob"] < 62.5 or top_mkt["alpha_score"] < 1.20:
-                        self.mark_sent(f["id"])
                         continue
                 else:
                     if top_mkt["posterior_prob"] < 38.0 or top_mkt["min_odds"] < 3.00:
-                        self.mark_sent(f["id"])
                         continue
 
                 # استشارة مجلس العملاء الثلاثة (الاستخبارات + السيولة و Côté Sport + المخاطر)
