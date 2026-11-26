@@ -163,7 +163,7 @@ class AdaptiveLiveQuantEngine:
         if prob_next_goal >= 70.0 and 55 <= minute <= 78:
             best_mkt_ar = f"⚽ هدف قادم في المباراة (Next Goal / Over {h_score + a_score + 0.5})"
             best_mkt_en = f"Live Over {h_score + a_score + 0.5} Goals"
-            best_prob = min ( 84.0,prob_next_goal
+            best_prob = min ( 84.0,prob_next_goal)
         elif prob_0_more >= 66.0 and minute >= 68:
             best_mkt_ar = f"🔒 بقاء النتيجة / أقل من {h_score + a_score + 0.5} هدف"
             best_mkt_en = f"Live Under {h_score + a_score + 0.5} Goals"
