@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-26 21:07 UTC",
+  "updated_at": "2026-11-26 21:36 UTC",
   "kpis": {
     "total": 53,
     "won": 14,
@@ -330,6 +330,36 @@
     }
   ],
   "live_picks": [
+    {
+      "id": "LIVE_NEC Nijmegen_Stade Rennais_Live Over 2.5 Goals",
+      "date": "2026-11-26",
+      "home": "NEC Nijmegen",
+      "away": "Stade Rennais",
+      "league": "UEFA Europa League",
+      "market_ar": "⚽ هدف قادم في المباراة (Next Goal / Over 2.5)",
+      "market_en": "Live Over 2.5 Goals",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_KAA Gent_Red Star Belgrade_Live Over 1.5 Goals",
+      "date": "2026-11-26",
+      "home": "KAA Gent",
+      "away": "Red Star Belgrade",
+      "league": "UEFA Conference League",
+      "market_ar": "⚽ هدف قادم في المباراة (Next Goal / Over 1.5)",
+      "market_en": "Live Over 1.5 Goals",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Juventus_Omonia Nicosia_Live Over 5.5 Goals",
+      "date": "2026-11-26",
+      "home": "Juventus",
+      "away": "Omonia Nicosia",
+      "league": "UEFA Europa League",
+      "market_ar": "⚽ هدف قادم في المباراة (Next Goal / Over 5.5)",
+      "market_en": "Live Over 5.5 Goals",
+      "status": "PENDING"
+    },
     {
       "id": "LIVE_NEC Nijmegen_Stade Rennais_Live Cards Over 1.5",
       "date": "2026-11-26",
@@ -778,36 +808,6 @@
       "league": "UEFA Conference League",
       "market_ar": "🟨 بطاقات حية: أكثر من 1.5 بطاقة",
       "market_en": "Live Cards Over 1.5",
-      "status": "PENDING"
-    },
-    {
-      "id": "LIVE_Jablonec_FC Lugano_Live Cards Over 2.5",
-      "date": "2026-11-26",
-      "home": "Jablonec",
-      "away": "FC Lugano",
-      "league": "UEFA Conference League",
-      "market_ar": "🟨 بطاقات حية: أكثر من 2.5 بطاقة",
-      "market_en": "Live Cards Over 2.5",
-      "status": "PENDING"
-    },
-    {
-      "id": "LIVE_Pafos_FC Midtjylland_Live Corners Over 6.5",
-      "date": "2026-11-26",
-      "home": "Pafos",
-      "away": "FC Midtjylland",
-      "league": "UEFA Conference League",
-      "market_ar": "🚩 ركنيات حية: أكثر من 6.5 ركنية",
-      "market_en": "Live Corners Over 6.5",
-      "status": "PENDING"
-    },
-    {
-      "id": "LIVE_Olympiacos_AC Milan_Live Corners Over 7.5",
-      "date": "2026-11-26",
-      "home": "Olympiacos",
-      "away": "AC Milan",
-      "league": "UEFA Europa League",
-      "market_ar": "🚩 ركنيات حية: أكثر من 7.5 ركنية",
-      "market_en": "Live Corners Over 7.5",
       "status": "PENDING"
     }
   ],
