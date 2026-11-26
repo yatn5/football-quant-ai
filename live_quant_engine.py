@@ -168,11 +168,12 @@ class AdaptiveLiveQuantEngine:
             best_mkt_ar = f"🔒 بقاء النتيجة / أقل من {h_score + a_score + 0.5} هدف"
             best_mkt_en = f"Live Under {h_score + a_score + 0.5} Goals"
             best_prob = prob_0_more
-        elif rem_corners >= 3.2:
-            target_c = int(corners + rem_corners - 0.5) + 0.5
+        elif rem_corners >= 3.2 and minute >= 40:
+            capped_total = min(13.5, corners + rem_corners)
+            target_c = int(capped_total - 0.5) + 0.5
             best_mkt_ar = f"🚩 ركنيات حية: أكثر من {target_c} ركنية"
             best_mkt_en = f"Live Corners Over {target_c}"
-            best_prob = min(78.0, round(62.0 + rem_corners * 2.5, 1))
+            best_prob = min(76.0, round(62.0 + rem_corners * 2.0, 1))
         else:
             target_y = int(yellows + rem_cards - 0.3) + 0.5
             best_mkt_ar = f"🟨 بطاقات حية: أكثر من {target_y} بطاقة"
