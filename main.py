@@ -180,7 +180,7 @@ class UltimateWallStreetFootballAI:
 
                 # فلترة الصفقات العادية مقابل صفقات القناص (3.00+)
                 if not top_mkt.get("is_sniper", False):
-                    if top_mkt["posterior_prob"] < 62.5 or top_mkt["alpha_score"] < 1.85:
+                    if top_mkt["posterior_prob"] < 62.5 or top_mkt["alpha_score"] < 1.20:
                         self.mark_sent(f["id"])
                         continue
                 else:
