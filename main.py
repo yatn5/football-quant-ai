@@ -207,7 +207,7 @@ class UltimateWallStreetFootballAI:
                     "home": f["home_name"],
                     "away": f["away_name"],
                     "top_market": top_mkt,
-                    "second_market": qualified_list if len(qualified_list) > 1 else None,
+                    "second_market": qualified_list[1] if len(qualified_list) > 1 else None,
                     "council_verdict": council_res.get("council_verdict", ""),
                     "cotesport_alert": council_res.get("cotesport_alert", "")
                 }
