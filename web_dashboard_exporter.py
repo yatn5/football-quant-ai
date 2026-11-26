@@ -42,7 +42,7 @@ def export_dashboard_json():
     """)
 
     today_rows = conn.execute(
-        "SELECT rec_id, day_str, home, away, league, market_ar, market_en, status FROM audit_log WHERE status != 'VOID' ORDER BY rowid DESC LIMIT 60"
+        "SELECT rec_id, day_str, home, away, league, market_ar, market_en, status FROM audit_log WHERE status != 'VOID' ORDER BY rowid DESC LIMIT 80"
     ).fetchall()
 
     hist_rows = conn.execute(
@@ -50,10 +50,18 @@ def export_dashboard_json():
     ).fetchall()
     conn.close()
 
-    today_picks = [{
-        "id": str(rec_id), "date": str(day_str), "home": str(home), "away": str(away),
-        "league": str(league), "market_ar": str(mkt_ar), "market_en": str(mkt_en), "status": str(status)
-    } for rec_id, day_str, home, away, league, mkt_ar, mkt_en, status in today_rows]
+    today_picks = []
+    live_picks = []
+
+    for rec_id, day_str, home, away, league, mkt_ar, mkt_en, status in today_rows:
+        item = {
+            "id": str(rec_id), "date": str(day_str), "home": str(home), "away": str(away),
+            "league": str(league), "market_ar": str(mkt_ar), "market_en": str(mkt_en), "status": str(status)
+        }
+        if str(rec_id).startswith("LIVE_"):
+            live_picks.append(item)
+        else:
+            today_picks.append(item)
 
     db_hist = [{
         "id": str(h_id), "date": str(m_date), "home": str(home), "away": str(away),
@@ -63,7 +71,6 @@ def export_dashboard_json():
 
     history_picks = db_hist + ARCHIVE_PICKS
 
-    # حساب إحصائيات التعلم الذاتي لكل سوق من العينة الكاملة
     stats = {}
     for p in history_picks:
         if p["status"] not in ("WON", "LOST"):
@@ -89,7 +96,7 @@ def export_dashboard_json():
 
     won = sum(1 for p in history_picks if p["status"] == "WON")
     lost = sum(1 for p in history_picks if p["status"] == "LOST")
-    pending = sum(1 for p in today_picks if p["status"] == "PENDING")
+    pending = sum(1 for p in (today_picks + live_picks) if p["status"] == "PENDING")
     settled = won + lost
     win_rate = round((won / settled) * 100, 1) if settled > 0 else 0.0
 
@@ -97,6 +104,7 @@ def export_dashboard_json():
         "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M UTC"),
         "kpis": {"total": len(history_picks), "won": won, "lost": lost, "pending": pending, "win_rate": win_rate},
         "today_picks": today_picks,
+        "live_picks": live_picks,
         "history_picks": history_picks,
         "learned": learned
     }
