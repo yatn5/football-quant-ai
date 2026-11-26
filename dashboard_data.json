@@ -1,31 +1,21 @@
 {
-  "updated_at": "2026-11-25 22:20 UTC",
+  "updated_at": "2026-11-26 00:20 UTC",
   "kpis": {
     "total": 21,
     "won": 14,
     "lost": 6,
-    "pending": 2,
+    "pending": 1,
     "win_rate": 70.0
   },
   "today_picks": [
     {
-      "id": "odds_4da46315b5b1d5305eea1a58a8167213",
-      "date": "2026-11-25",
-      "home": "Doncaster Rovers",
-      "away": "Huddersfield Town",
-      "league": "League 1",
-      "market_ar": "🟨 البطاقات: أكثر من 3.5 بطاقة",
-      "market_en": "Yellow Cards - Total Over 3.5",
-      "status": "PENDING"
-    },
-    {
-      "id": "odds_7279ffbe34b0e6508621ddd96ee9f58f",
-      "date": "2026-11-25",
-      "home": "Boca Juniors",
-      "away": "Independiente Rivadavia",
-      "league": "Primera División - Argentina",
-      "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية",
-      "market_en": "Corners - Total Over 8.5",
+      "id": "LIVE_401841319_Live Total",
+      "date": "2026-11-26",
+      "home": "Atlético-MG",
+      "away": "Corinthians",
+      "league": "LIVE Brazilian Serie A",
+      "market_ar": "⚽ أهداف حية: أكثر من 1.5 هدف",
+      "market_en": "Live Total Over 1.5",
       "status": "PENDING"
     }
   ],
