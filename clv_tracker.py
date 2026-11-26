@@ -46,7 +46,7 @@ class ClosingLineValueTracker:
         if not SM_KEY or not str(fixture_id).isdigit():
             return None
         try:
-            url = f"https://sportmonks.com{fixture_id}?api_token={SM_KEY}"
+            url = f"https://api.sportmonks.com/v3/football/odds/pre-match/fixtures/{fixture_id}?api_token={SM_KEY}"
             r = requests.get(url, timeout=10)
             if r.status_code != 200:
                 return None
