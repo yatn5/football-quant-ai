@@ -1,14 +1,24 @@
 {
-  "updated_at": "2026-11-26 03:23 UTC",
+  "updated_at": "2026-11-26 04:19 UTC",
   "kpis": {
     "total": 21,
     "won": 14,
     "lost": 6,
-    "pending": 1,
+    "pending": 2,
     "win_rate": 70.0
   },
   "today_picks": [],
   "live_picks": [
+    {
+      "id": "LIVE_Monterrey_América_Live Over 0.5 Goals",
+      "date": "2026-11-26",
+      "home": "Monterrey",
+      "away": "América",
+      "league": "Mexican Liga BBVA MX",
+      "market_ar": "⚽ هدف قادم في المباراة (Next Goal / Over 0.5)",
+      "market_en": "Live Over 0.5 Goals",
+      "status": "PENDING"
+    },
     {
       "id": "LIVE_401841319_Live Total",
       "date": "2026-11-26",
