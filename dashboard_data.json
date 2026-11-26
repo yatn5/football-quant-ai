@@ -1,14 +1,174 @@
 {
-  "updated_at": "2026-11-26 18:45 UTC",
+  "updated_at": "2026-11-26 18:58 UTC",
   "kpis": {
     "total": 21,
     "won": 14,
     "lost": 6,
-    "pending": 41,
+    "pending": 57,
     "win_rate": 70.0
   },
   "today_picks": [],
   "live_picks": [
+    {
+      "id": "LIVE_Jablonec_FC Lugano_Live Cards Over 1.5",
+      "date": "2026-11-26",
+      "home": "Jablonec",
+      "away": "FC Lugano",
+      "league": "UEFA Conference League",
+      "market_ar": "🟨 بطاقات حية: أكثر من 1.5 بطاقة",
+      "market_en": "Live Cards Over 1.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Besiktas_Hapoel Be'er_Live Cards Over 2.5",
+      "date": "2026-11-26",
+      "home": "Besiktas",
+      "away": "Hapoel Be'er",
+      "league": "UEFA Europa League",
+      "market_ar": "🟨 بطاقات حية: أكثر من 2.5 بطاقة",
+      "market_en": "Live Cards Over 2.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Dinamo Zagreb_Bayer Leverkusen_Live Over 2.5 Goals",
+      "date": "2026-11-26",
+      "home": "Dinamo Zagreb",
+      "away": "Bayer Leverkusen",
+      "league": "UEFA Europa League",
+      "market_ar": "⚽ هدف قادم في المباراة (Next Goal / Over 2.5)",
+      "market_en": "Live Over 2.5 Goals",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_SK Brann_AGF_Live Over 3.5 Goals",
+      "date": "2026-11-26",
+      "home": "SK Brann",
+      "away": "AGF",
+      "league": "UEFA Conference League",
+      "market_ar": "⚽ هدف قادم في المباراة (Next Goal / Over 3.5)",
+      "market_en": "Live Over 3.5 Goals",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Marseille_Levski Sofia_Live Over 1.5 Goals",
+      "date": "2026-11-26",
+      "home": "Marseille",
+      "away": "Levski Sofia",
+      "league": "UEFA Europa League",
+      "market_ar": "⚽ هدف قادم في المباراة (Next Goal / Over 1.5)",
+      "market_en": "Live Over 1.5 Goals",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Pafos_FC Midtjylland_Live Over 1.5 Goals",
+      "date": "2026-11-26",
+      "home": "Pafos",
+      "away": "FC Midtjylland",
+      "league": "UEFA Conference League",
+      "market_ar": "⚽ هدف قادم في المباراة (Next Goal / Over 1.5)",
+      "market_en": "Live Over 1.5 Goals",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Iberia 1999_Getafe_Live Over 1.5 Goals",
+      "date": "2026-11-26",
+      "home": "Iberia 1999",
+      "away": "Getafe",
+      "league": "UEFA Conference League",
+      "market_ar": "⚽ هدف قادم في المباراة (Next Goal / Over 1.5)",
+      "market_en": "Live Over 1.5 Goals",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Heart of Midlothian_AS Monaco_Live Over 4.5 Goals",
+      "date": "2026-11-26",
+      "home": "Heart of Midlothian",
+      "away": "AS Monaco",
+      "league": "UEFA Conference League",
+      "market_ar": "⚽ هدف قادم في المباراة (Next Goal / Over 4.5)",
+      "market_en": "Live Over 4.5 Goals",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Egnatia_Lincoln Red Imps_Live Over 1.5 Goals",
+      "date": "2026-11-26",
+      "home": "Egnatia",
+      "away": "Lincoln Red Imps",
+      "league": "UEFA Conference League",
+      "market_ar": "⚽ هدف قادم في المباراة (Next Goal / Over 1.5)",
+      "market_en": "Live Over 1.5 Goals",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Brighton & Hove Albion_CSU Craiova_Live Over 2.5 Goals",
+      "date": "2026-11-26",
+      "home": "Brighton & Hove Albion",
+      "away": "CSU Craiova",
+      "league": "UEFA Conference League",
+      "market_ar": "⚽ هدف قادم في المباراة (Next Goal / Over 2.5)",
+      "market_en": "Live Over 2.5 Goals",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Ajax Amsterdam_FC Thun_Live Over 2.5 Goals",
+      "date": "2026-11-26",
+      "home": "Ajax Amsterdam",
+      "away": "FC Thun",
+      "league": "UEFA Conference League",
+      "market_ar": "⚽ هدف قادم في المباراة (Next Goal / Over 2.5)",
+      "market_en": "Live Over 2.5 Goals",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Viktoria Plzen_Benfica_Live Over 4.5 Goals",
+      "date": "2026-11-26",
+      "home": "Viktoria Plzen",
+      "away": "Benfica",
+      "league": "UEFA Europa League",
+      "market_ar": "⚽ هدف قادم في المباراة (Next Goal / Over 4.5)",
+      "market_en": "Live Over 4.5 Goals",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Union St.-Gilloise_Lech Poznan_Live Over 2.5 Goals",
+      "date": "2026-11-26",
+      "home": "Union St.-Gilloise",
+      "away": "Lech Poznan",
+      "league": "UEFA Europa League",
+      "market_ar": "⚽ هدف قادم في المباراة (Next Goal / Over 2.5)",
+      "market_en": "Live Over 2.5 Goals",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_RB Salzburg_Ararat-Armenia_Live Over 2.5 Goals",
+      "date": "2026-11-26",
+      "home": "RB Salzburg",
+      "away": "Ararat-Armenia",
+      "league": "UEFA Europa League",
+      "market_ar": "⚽ هدف قادم في المباراة (Next Goal / Over 2.5)",
+      "market_en": "Live Over 2.5 Goals",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Olympiacos_AC Milan_Live Over 2.5 Goals",
+      "date": "2026-11-26",
+      "home": "Olympiacos",
+      "away": "AC Milan",
+      "league": "UEFA Europa League",
+      "market_ar": "⚽ هدف قادم في المباراة (Next Goal / Over 2.5)",
+      "market_en": "Live Over 2.5 Goals",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Celta Vigo_AFC Bournemouth_Live Over 2.5 Goals",
+      "date": "2026-11-26",
+      "home": "Celta Vigo",
+      "away": "AFC Bournemouth",
+      "league": "UEFA Europa League",
+      "market_ar": "⚽ هدف قادم في المباراة (Next Goal / Over 2.5)",
+      "market_en": "Live Over 2.5 Goals",
+      "status": "PENDING"
+    },
     {
       "id": "LIVE_Kauno Zalgiris_Riga FC_Live Corners Over 7.5",
       "date": "2026-11-26",
