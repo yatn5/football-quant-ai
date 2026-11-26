@@ -1,4 +1,5 @@
 import requests
+import statistics
 
 class LiveBookieComparator:
     def __init__(self, odds_api_key):
@@ -15,7 +16,7 @@ class LiveBookieComparator:
 
         params = {
             "apiKey": self.api_key,
-            "regions": "eu",
+            "regions": "eu,uk",
             "markets": "h2h,totals",
             "oddsFormat": "decimal"
         }
@@ -42,48 +43,59 @@ class LiveBookieComparator:
                 g_home = g.get("home_team", "").lower()
                 g_away = g.get("away_team", "").lower()
 
-                home_match = any(w in g_home for w in home_words)
-                away_match = any(w in g_away for w in away_words)
-
-                if home_match or away_match:
+                if any(w in g_home for w in home_words) or any(w in g_away for w in away_words):
                     money_flows = []
                     for m_key in ["totals", "h2h"]:
                         sharp_prices = {}
+                        all_market_prices = {}
                         soft_best = {}
 
                         for bookie in g.get("bookmakers", []):
                             b_key = bookie.get("key", "")
+                            b_title = bookie.get("title", "Bookie")
                             for m in bookie.get("markets", []):
                                 if m.get("key") == m_key:
                                     for out in m.get("outcomes", []):
                                         label = f"{out.get('name', '')} {out.get('point', '')}".strip()
                                         price = float(out.get("price", 0))
-                                        if price <= 1.0:
+                                        if price <= 1.01:
                                             continue
-                                        if b_key == "pinnacle":
+                                        all_market_prices.setdefault(label, []).append(price)
+                                        if b_key in ("pinnacle", "betfair_ex_eu", "matchbook"):
                                             sharp_prices[label] = price
                                         else:
                                             if label not in soft_best or price > soft_best[label]["price"]:
-                                                soft_best[label] = {"price": price, "bookie": bookie.get("title", "Bookie")}
+                                                soft_best[label] = {"price": price, "bookie": b_title}
 
-                        for label, s_price in sharp_prices.items():
-                            if label in soft_best:
-                                b_price = soft_best[label]["price"]
-                                b_name = soft_best[label]["bookie"]
-                                if b_price > s_price and b_price >= 1.50:
-                                    flow_edge = round(((b_price / s_price) - 1.0) * 100, 1)
-                                    if flow_edge >= 4.0:
-                                        money_flows.append({
-                                            "market": label,
-                                            "sharp": s_price,
-                                            "best": b_price,
-                                            "bookie": b_name,
-                                            "edge": flow_edge
-                                        })
+                        for label, prices_list in all_market_prices.items():
+                            if label not in soft_best or len(prices_list) < 3:
+                                continue
+                            ref_price = sharp_prices.get(label) or statistics.median(prices_list)
+                            b_price = soft_best[label]["price"]
+                            b_name = soft_best[label]["bookie"]
+
+                            if b_price > ref_price and b_price >= 1.50:
+                                flow_edge = round(((b_price / ref_price) - 1.0) * 100, 1)
+                                # كشف أخطاء التسعير المتطرفة (3.00 إلى 15.00+) أو فجوة القيمة العادية (>= 4%)
+                                is_outlier = (b_price >= 3.00 and flow_edge >= 18.0)
+                                if is_outlier or flow_edge >= 4.0:
+                                    tag = "💎 خطأ تسعير شاذ (OUTLIER)" if is_outlier else "تدفق أموال ذكية"
+                                    money_flows.append({
+                                        "market": label,
+                                        "sharp": round(ref_price, 2),
+                                        "best": b_price,
+                                        "bookie": b_name,
+                                        "edge": flow_edge,
+                                        "is_outlier": is_outlier,
+                                        "tag": tag
+                                    })
 
                     if money_flows:
                         top_flow = max(money_flows, key=lambda x: x["edge"])
-                        summary = f"تدفق أموال على [{top_flow['market']}] | المرجع {top_flow['sharp']} ومتاح بـ {top_flow['best']} في {top_flow['bookie']} (+{top_flow['edge']}%)"
+                        summary = (
+                            f"{top_flow['tag']} على [{top_flow['market']}] | "
+                            f"السعر العادل {top_flow['sharp']} ومتاح بـ {top_flow['best']} في {top_flow['bookie']} (+{top_flow['edge']}%)"
+                        )
                         return top_flow["best"], summary
         except Exception as e:
             print(f"Odds comparator warning: {e}")
