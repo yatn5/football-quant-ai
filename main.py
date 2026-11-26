@@ -10,7 +10,7 @@ from odds_comparator import LiveBookieComparator
 from elite_physics_quant import ElitePhysicsAndStealthEngine
 from quantum_edge_engine import QuantumEdgeEngine
 from visual_card_generator import QuantVisualCardGenerator
-from ai_agents import AIAgentPipeline
+from ai_agents import MultiAgentQuantCouncil
 from live_quant_engine import AdaptiveLiveQuantEngine
 from daily_auditor import DailyQuantAuditor
 from web_dashboard_exporter import export_dashboard_json
@@ -33,10 +33,10 @@ class UltimateWallStreetFootballAI:
         self.odds_comp = LiveBookieComparator(ODDS_API_KEY)
         self.markets_engine = AdvancedQuantMarketEngine()
         self.ws_quant = WallStreetSportsQuant(simulations=10000)
-        self.physics = ElitePhysicsAndStealthEngine()
+        self.physics = ElitePhysicsAndStealthEngine(bankroll_mad=1000.0)
         self.quantum = QuantumEdgeEngine(kelly_fraction=0.25)
         self.card_gen = QuantVisualCardGenerator(TG_TOKEN, TG_CHAT_ID)
-        self.ai = AIAgentPipeline(GEMINI_KEY)
+        self.council = MultiAgentQuantCouncil()
         self.init_db()
 
     def init_db(self):
@@ -57,16 +57,39 @@ class UltimateWallStreetFootballAI:
         conn.commit()
         conn.close()
 
+    def send_telegram_text(self, text):
+        if not TG_TOKEN or not TG_CHAT_ID:
+            return
+        url = f"https://api.telegram.org/bot{TG_TOKEN}/sendMessage"
+        try:
+            requests.post(url, json={"chat_id": TG_CHAT_ID, "text": text}, timeout=15)
+        except Exception as e:
+            print("Telegram text warning:", e)
+
     def send_concise_visual_card(self, kickoff_time, opp):
         top_m = opp["top_market"]
         sec_m = opp.get("second_market")
+        is_sniper = top_m.get("is_sniper", False)
+
+        stake_mad, stake_pct = self.physics.calculate_stealth_mad_stake(
+            top_m["posterior_prob"], top_m["min_odds"], is_sniper=is_sniper
+        )
+
+        header_tag = "💎 قناص أخطاء التسعير (3.00+)" if is_sniper else "🏛️ النخبة الكمي"
         backup_line = f"\n🥈 البديل: {sec_m['market_ar']} (احتمال {sec_m['posterior_prob']}%)" if sec_m else ""
+        cote_line = f"\n🇲🇦 Côté Sport: {top_m['cotesport_name']}"
+        if opp.get("cotesport_alert"):
+            cote_line += f" ({opp['cotesport_alert']})"
+        council_line = f"\n🧠 المجلس: {opp['council_verdict']}" if opp.get("council_verdict") else ""
 
         short_caption = (
-            f"🏛️ النخبة الكمي | 🏆 {opp['league']} ({kickoff_time})\n"
+            f"{header_tag} | 🏆 {opp['league']} ({kickoff_time})\n"
             f"⚽ {opp['home']} 🆚 {opp['away']}\n"
-            f"🎯 الأقوى: {top_m['market_ar']} | ثقة: {top_m['posterior_prob']}% | أودز >= {top_m['min_odds']}"
+            f"🎯 الأقوى: {top_m['market_ar']} | ثقة: {top_m['posterior_prob']}% | أودز >= {top_m['min_odds']}\n"
+            f"🛡️ التمويه البشري: {stake_mad} MAD ({stake_pct}%)"
+            f"{cote_line}"
             f"{backup_line}"
+            f"{council_line}"
         )
 
         self.card_gen.create_and_send_card({
@@ -76,6 +99,24 @@ class UltimateWallStreetFootballAI:
             "away": opp["away"],
             "top_market": top_m
         }, short_caption)
+
+    def send_cotesport_combo_digest(self, opps):
+        """يرسل تذكرة Côté Sport المجمعة لأقوى 3 اختيارات متوافقة في الدفعة"""
+        standard_opps = [o for o in opps if not o["top_market"].get("is_sniper", False)]
+        if len(standard_opps) < 2:
+            return
+        top3 = standard_opps[:3]
+        lines = ["🇲🇦 تذكرة Côté Sport & Linebet الذكية (أعلى الاحتمالات المتوافقة):"]
+        combined_odds = 1.0
+        for idx, item in enumerate(top3, 1):
+            m = item["top_market"]
+            combined_odds *= m["min_odds"]
+            lines.append(
+                f"{idx}. {item['home']} vs {item['away']}\n"
+                f"   • Côté Sport: {m['cotesport_name']} | Linebet: {m['linebet_name']} (ثقة {m['posterior_prob']}%)"
+            )
+        lines.append(f"📊 الأودز التجميعي التقديري: ~{round(combined_odds, 2)}")
+        self.send_telegram_text("\n".join(lines))
 
     def run(self):
         print("Starting Quant Scan...")
@@ -118,8 +159,10 @@ class UltimateWallStreetFootballAI:
                 qualified_list = []
 
                 for mkt in strong_markets:
-                    eval_odds = live_odds if (live_odds and live_odds >= 1.50) else mkt["min_odds"]
-                    posterior_prob = self.quantum.bayesian_posterior_probability(mkt["posterior_prob"] / 100.0, live_odds)
+                    is_sniper = mkt.get("is_sniper", False)
+                    eval_odds = live_odds if (live_odds and live_odds >= mkt["min_odds"]) else mkt["min_odds"]
+                    # تصحيح تمرير الاحتمال البايزي (0-100) مع سعر السوق المرجعي
+                    posterior_prob = self.quantum.bayesian_posterior_probability(mkt["posterior_prob"], live_odds)
                     alpha_score = self.quantum.compute_alpha_score(posterior_prob, eval_odds, 0.45, 0.08)
 
                     qualified_list.append({
@@ -128,29 +171,34 @@ class UltimateWallStreetFootballAI:
                         "cotesport_name": mkt["cotesport_name"],
                         "posterior_prob": posterior_prob,
                         "alpha_score": alpha_score,
-                        "min_odds": mkt["min_odds"]
+                        "min_odds": eval_odds if (live_odds and live_odds > mkt["min_odds"]) else mkt["min_odds"],
+                        "is_sniper": is_sniper
                     })
 
-                qualified_list.sort(key=lambda x: (x["alpha_score"], x["posterior_prob"]), reverse=True)
+                qualified_list.sort(key=lambda x: (x["is_sniper"], -x["alpha_score"], -x["posterior_prob"]))
                 top_mkt = next(iter(qualified_list))
 
-                if top_mkt["posterior_prob"] < 62.5 or top_mkt["alpha_score"] < 1.85:
-                    self.mark_sent(f["id"])
-                    continue
+                # فلترة الصفقات العادية مقابل صفقات القناص (3.00+)
+                if not top_mkt.get("is_sniper", False):
+                    if top_mkt["posterior_prob"] < 62.5 or top_mkt["alpha_score"] < 1.85:
+                        self.mark_sent(f["id"])
+                        continue
+                else:
+                    if top_mkt["posterior_prob"] < 38.0 or top_mkt["min_odds"] < 3.00:
+                        self.mark_sent(f["id"])
+                        continue
 
-                news = self.ai.search_match_news(f["home_name"], f["away_name"], f["league"])
-                payload = {
-                    "home": f["home_name"],
-                    "away": f["away_name"],
-                    "league": f["league"],
-                    "market": top_mkt["market_ar"],
-                    "odds": top_mkt["min_odds"],
-                    "ev": f"الاحتمال: {top_mkt['posterior_prob']}% | Alpha: {top_mkt['alpha_score']} | مونت كارلو: {mc_sim['prob_over_2_5']}%",
-                    "stats_summary": f"أهداف: {home_stats['xg']+away_stats['xg']:.2f} | ركنيات: {exp_corners:.1f} | {phys['physics_note']}"
-                }
+                # استشارة مجلس العملاء الثلاثة (الاستخبارات + السيولة و Côté Sport + المخاطر)
+                council_res = self.council.evaluate_match_council(
+                    {"home": f["home_name"], "away": f["away_name"], "league": f["league"]},
+                    qualified_list,
+                    bookie_note=bookie_info,
+                    physics_note=phys.get("physics_note", ""),
+                    weather_note=f"مونت كارلو +2.5: {mc_sim.get('prob_over_2_5', 55)}%"
+                )
 
-                verdict = self.ai.analyze_and_verify(payload, news)
-                if verdict.startswith("REJECTED"):
+                if not council_res.get("approved", True):
+                    print(f"Council Veto on {f['home_name']} vs {f['away_name']}: {council_res.get('veto_reason')}")
                     self.mark_sent(f["id"])
                     continue
 
@@ -161,10 +209,11 @@ class UltimateWallStreetFootballAI:
                     "home": f["home_name"],
                     "away": f["away_name"],
                     "top_market": top_mkt,
-                    "second_market": qualified_list if len(qualified_list) > 1 else None
+                    "second_market": qualified_list if len(qualified_list) > 1 else None,
+                    "council_verdict": council_res.get("council_verdict", ""),
+                    "cotesport_alert": council_res.get("cotesport_alert", "")
                 }
                 qualified_opps.append(opp_entry)
-
                 DailyQuantAuditor().log_pick(f["id"], f["home_name"], f["away_name"], f["league"], top_mkt["market_ar"], top_mkt["linebet_name"])
                 SelfLearningQuantEngine().record_selection(
                     f["id"], f["home_name"], f["away_name"], f["league"],
@@ -181,9 +230,11 @@ class UltimateWallStreetFootballAI:
 
         if qualified_opps:
             qualified_opps.sort(key=lambda x: x["top_market"]["alpha_score"], reverse=True)
-            for opp in qualified_opps[:5]:
+            top_batch = qualified_opps[:5]
+            for opp in top_batch:
                 self.send_concise_visual_card(opp["kickoff"], opp)
                 self.mark_sent(opp["id"])
+            self.send_cotesport_combo_digest(top_batch)
         else:
             print("No high-confidence opportunities in this cycle.")
 
