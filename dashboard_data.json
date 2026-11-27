@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-11-27 04:17 UTC",
+  "updated_at": "2026-11-27 05:15 UTC",
   "kpis": {
     "total": 55,
-    "won": 23,
+    "won": 24,
     "lost": 17,
-    "pending": 4,
-    "win_rate": 57.5
+    "pending": 2,
+    "win_rate": 58.5
   },
   "today_picks": [
     {
@@ -37,6 +37,16 @@
       "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية",
       "market_en": "Corners - Total Over 8.5",
       "status": "LOST"
+    },
+    {
+      "id": "espn_401931995",
+      "date": "2026-11-26",
+      "home": "León",
+      "away": "Cruz Azul",
+      "league": "Mexican Liga BBVA MX",
+      "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية",
+      "market_en": "Corners - Total Over 8.5",
+      "status": "WON"
     },
     {
       "id": "espn_401931982",
@@ -238,7 +248,7 @@
       "league": "Mexican Liga BBVA MX",
       "market_ar": "🟨 بطاقات حية: أكثر من 2.5 بطاقة",
       "market_en": "Live Cards Over 2.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_León_Cruz Azul_Live Cards Over 3.5",
@@ -248,7 +258,7 @@
       "league": "Mexican Liga BBVA MX",
       "market_ar": "🟨 بطاقات حية: أكثر من 3.5 بطاقة",
       "market_en": "Live Cards Over 3.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "LIVE_NEC Nijmegen_Stade Rennais_Live Over 2.5 Goals",
@@ -799,16 +809,6 @@
       "market_ar": "🚩 ركنيات حية: أكثر من 13.5 ركنية",
       "market_en": "Live Corners Over 13.5",
       "status": "WON"
-    },
-    {
-      "id": "LIVE_RB Salzburg_Ararat-Armenia_Live Corners Over 13.5",
-      "date": "2026-11-26",
-      "home": "RB Salzburg",
-      "away": "Ararat-Armenia",
-      "league": "UEFA Europa League",
-      "market_ar": "🚩 ركنيات حية: أكثر من 13.5 ركنية",
-      "market_en": "Live Corners Over 13.5",
-      "status": "LOST"
     }
   ],
   "history_picks": [
@@ -951,7 +951,7 @@
       "cat": "CORNERS",
       "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية",
       "market_en": "Corners - Total Over 8.5",
-      "status": "VOID",
+      "status": "WON",
       "prob": 68.8,
       "odds": 1.51
     },
@@ -1530,10 +1530,10 @@
   ],
   "learned": {
     "CORNERS": {
-      "won": 16,
+      "won": 17,
       "lost": 13,
-      "total": 29,
-      "win_rate": 55.2,
+      "total": 30,
+      "win_rate": 56.7,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
