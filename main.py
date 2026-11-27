@@ -229,10 +229,30 @@ class UltimateWallStreetFootballAI:
         if qualified_opps:
             qualified_opps.sort(key=lambda x: x["top_market"]["alpha_score"], reverse=True)
             top_batch = qualified_opps[:5]
-            for opp in top_batch:
-                self.send_concise_visual_card(opp["kickoff"], opp)
+            lines = ["🏛️ النخبة الكمي | ملخص الدفعة الموحد (ما قبل البث):"]
+            combo_items = []
+            combo_odds = 1.0
+
+            for idx, opp in enumerate(top_batch, 1):
+                m = opp["top_market"]
+                stake_mad, _ = self.physics.calculate_stealth_mad_stake(
+                    m["posterior_prob"], m["min_odds"], is_sniper=m.get("is_sniper", False)
+                )
+                opp["stake_mad"] = stake_mad
+                lines.append(
+                    f"{idx}. {opp['home']} 🆚 {opp['away']} ({opp['kickoff'].replace('(المغرب)', '').strip()})\n"
+                    f"   🎯 {m['market_ar']} | ثقة {m['posterior_prob']}% | أودز >={m['min_odds']} | 🛡️ {stake_mad} MAD"
+                )
+                if not m.get("is_sniper", False) and len(combo_items) < 3:
+                    combo_items.append(f"{opp['home']} vs {opp['away']} ({m['cotesport_name']})")
+                    combo_odds *= m["min_odds"]
                 self.mark_sent(opp["id"])
-            self.send_cotesport_combo_digest(top_batch)
+
+            if len(combo_items) >= 2:
+                lines.append(f"\n🇲🇦 تذكرة Côté Sport الذكية (~{round(combo_odds, 2)}): " + " + ".join(combo_items))
+
+            unified_caption = "\n".join(lines)
+            self.card_gen.create_and_send_batch_board(top_batch, unified_caption)
         else:
             print("No high-confidence opportunities in this cycle.")
 
