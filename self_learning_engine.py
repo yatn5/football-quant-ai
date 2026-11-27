@@ -67,7 +67,7 @@ class SelfLearningQuantEngine:
                 AND audit_log.status IN ('WON', 'LOST', 'VOID')
                 LIMIT 1
             )
-            WHERE outcome = 'PENDING'
+            WHERE outcome IN ('PENDING', 'VOID')
             AND EXISTS (
                 SELECT 1 FROM audit_log
                 WHERE (
