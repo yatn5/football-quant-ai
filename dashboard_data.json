@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-11-27 13:10 UTC",
+  "updated_at": "2026-11-27 17:39 UTC",
   "kpis": {
     "total": 58,
     "won": 24,
-    "lost": 17,
-    "pending": 5,
-    "win_rate": 58.5
+    "lost": 18,
+    "pending": 4,
+    "win_rate": 57.1
   },
   "today_picks": [
     {
@@ -26,7 +26,7 @@
       "league": "Saudi Pro League",
       "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
       "market_en": "Total Over 2.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "espn_401841337",
@@ -834,7 +834,7 @@
       "cat": "GOALS_FT",
       "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
       "market_en": "Total Over 2.5",
-      "status": "PENDING",
+      "status": "LOST",
       "prob": 67.4,
       "odds": 1.54
     },
@@ -1568,6 +1568,14 @@
     }
   ],
   "learned": {
+    "GOALS_FT": {
+      "won": 1,
+      "lost": 1,
+      "total": 2,
+      "win_rate": 50.0,
+      "multiplier": 1.0,
+      "status_note": "توازن مستقر"
+    },
     "CORNERS": {
       "won": 17,
       "lost": 13,
@@ -1589,14 +1597,6 @@
       "lost": 1,
       "total": 4,
       "win_rate": 75.0,
-      "multiplier": 1.0,
-      "status_note": "توازن مستقر"
-    },
-    "GOALS_FT": {
-      "won": 1,
-      "lost": 0,
-      "total": 1,
-      "win_rate": 100.0,
       "multiplier": 1.0,
       "status_note": "توازن مستقر"
     }

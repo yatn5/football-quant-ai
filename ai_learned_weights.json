@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-27 13:10 UTC",
+  "updated_at": "2026-11-27 17:39 UTC",
   "categories": {
     "CORNERS": {
       "won": 10,
@@ -8,6 +8,14 @@
       "win_rate": 47.6,
       "multiplier": 0.88,
       "status_note": "تشديد الصرامة تلقائياً"
+    },
+    "GOALS_FT": {
+      "won": 0,
+      "lost": 1,
+      "total": 1,
+      "win_rate": 0.0,
+      "multiplier": 1.0,
+      "status_note": "قيد المعايرة المستمرة"
     }
   }
 }
