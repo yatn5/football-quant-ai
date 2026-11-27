@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-11-27 18:33 UTC",
+  "updated_at": "2026-11-27 19:22 UTC",
   "categories": {
     "CORNERS": {
       "won": 10,
-      "lost": 11,
-      "total": 21,
-      "win_rate": 47.6,
+      "lost": 13,
+      "total": 23,
+      "win_rate": 43.5,
       "multiplier": 0.88,
       "status_note": "تشديد الصرامة تلقائياً"
     },

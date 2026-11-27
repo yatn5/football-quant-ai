@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-11-27 18:33 UTC",
+  "updated_at": "2026-11-27 19:22 UTC",
   "kpis": {
     "total": 58,
     "won": 24,
-    "lost": 18,
+    "lost": 20,
     "pending": 4,
-    "win_rate": 57.1
+    "win_rate": 54.5
   },
   "today_picks": [
     {
@@ -84,6 +84,26 @@
       "home": "Pachuca",
       "away": "Guadalajara",
       "league": "Mexican Liga BBVA MX",
+      "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية",
+      "market_en": "Corners - Total Over 8.5",
+      "status": "LOST"
+    },
+    {
+      "id": "espn_401888240",
+      "date": "2026-11-26",
+      "home": "Caykur Rizespor",
+      "away": "Kasimpasa",
+      "league": "Turkish Super Lig",
+      "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية",
+      "market_en": "Corners - Total Over 8.5",
+      "status": "LOST"
+    },
+    {
+      "id": "espn_401888241",
+      "date": "2026-11-26",
+      "home": "Alanyaspor",
+      "away": "Konyaspor",
+      "league": "Turkish Super Lig",
       "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية",
       "market_en": "Corners - Total Over 8.5",
       "status": "LOST"
@@ -789,26 +809,6 @@
       "market_ar": "🚩 ركنيات حية: أكثر من 7.5 ركنية",
       "market_en": "Live Corners Over 7.5",
       "status": "LOST"
-    },
-    {
-      "id": "LIVE_Iberia 1999_Getafe_Live Corners Over 7.5",
-      "date": "2026-11-26",
-      "home": "Iberia 1999",
-      "away": "Getafe",
-      "league": "UEFA Conference League",
-      "market_ar": "🚩 ركنيات حية: أكثر من 7.5 ركنية",
-      "market_en": "Live Corners Over 7.5",
-      "status": "WON"
-    },
-    {
-      "id": "LIVE_SK Brann_AGF_Live Corners Over 10.5",
-      "date": "2026-11-26",
-      "home": "SK Brann",
-      "away": "AGF",
-      "league": "UEFA Conference League",
-      "market_ar": "🚩 ركنيات حية: أكثر من 10.5 ركنية",
-      "market_en": "Live Corners Over 10.5",
-      "status": "LOST"
     }
   ],
   "history_picks": [
@@ -1016,7 +1016,7 @@
       "cat": "CORNERS",
       "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية",
       "market_en": "Corners - Total Over 8.5",
-      "status": "VOID",
+      "status": "LOST",
       "prob": 68.8,
       "odds": 1.51
     },
@@ -1029,7 +1029,7 @@
       "cat": "CORNERS",
       "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية",
       "market_en": "Corners - Total Over 8.5",
-      "status": "VOID",
+      "status": "LOST",
       "prob": 68.8,
       "odds": 1.51
     },
@@ -1578,9 +1578,9 @@
     },
     "CORNERS": {
       "won": 17,
-      "lost": 13,
-      "total": 30,
-      "win_rate": 56.7,
+      "lost": 15,
+      "total": 32,
+      "win_rate": 53.1,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
