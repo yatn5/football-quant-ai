@@ -208,7 +208,7 @@ class AdaptiveLiveQuantEngine:
                 best_prob = min(77.0, round(61.0 + rem_cards * 3.2, 1))
             elif yellows <= 1 and fouls <= 11 and minute >= 62:
                 under_y = int(yellows + 2.5) + 0.5
-                                best_mkt_ar = f"🕊️ بطاقات حية: أقل من {under_y} بطاقة"
+                best_mkt_ar = f"🕊️ بطاقات حية: أقل من {under_y} بطاقة"
                 best_mkt_en = f"Live Cards Under {under_y}"
                 best_prob = 70.0
 
@@ -243,7 +243,7 @@ class AdaptiveLiveQuantEngine:
             return res.text.strip()
         except Exception:
             return f"إيقاع الملعب يدعم خيار {quant['best_mkt_ar']} باحتمال {quant['best_prob']}%."
-                def run_live_scan(self):
+    def run_live_scan(self):
         print("⚡ Starting Live In-Play Quant Scan...")
         analyzed_matches = []
         for lg in self.leagues:
