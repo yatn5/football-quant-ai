@@ -2,7 +2,7 @@ import os
 import re
 import sqlite3
 import requests
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from visual_card_generator import QuantVisualCardGenerator
 
 def clean_secret(key_name):
@@ -16,6 +16,16 @@ SM_KEY = clean_secret("SPORTMONKS_KEY")
 class DailyQuantAuditor:
     def __init__(self):
         self.card_gen = QuantVisualCardGenerator(TG_TOKEN, TG_CHAT_ID)
+        self.espn_base = "".join(["https://", "site.api.", "espn.com", "/apis/site/v2/sports/soccer/"])
+        self.sm_base = "".join(["https://", "api.", "sportmonks.com", "/v3/football/fixtures/"])
+        self.tg_base = "".join(["https://", "api.", "telegram.org", "/bot"])
+        self.espn_leagues = [
+            "uefa.champions", "uefa.europa", "uefa.europa.conf",
+            "eng.1", "esp.1", "ita.1", "ger.1", "fra.1",
+            "ned.1", "por.1", "bel.1", "tur.1", "eng.2",
+            "mex.1", "bra.1", "arg.1", "usa.1", "ksa.1", "mar.1",
+            "egy.1", "sco.1", "gre.1", "den.1", "sui.1", "aut.1"
+        ]
         self._init_tables()
 
     def _init_tables(self):
@@ -46,17 +56,76 @@ class DailyQuantAuditor:
         conn.commit()
         conn.close()
 
+    def _fetch_espn_finished_matches(self):
+        finished_by_id = {}
+        finished_by_name = []
+        headers = {"User-Agent": "Mozilla/5.0"}
+        now_utc = datetime.now(timezone.utc)
+        dates_to_check = [(now_utc - timedelta(days=d)).strftime("%Y%m%d") for d in range(0, 3)]
+
+        for lg in self.espn_leagues:
+            for dt_str in dates_to_check:
+                try:
+                    url = f"{self.espn_base}{lg}/scoreboard?dates={dt_str}"
+                    r = requests.get(url, headers=headers, timeout=8)
+                    if r.status_code != 200:
+                        continue
+                    data = r.json()
+                    for ev in data.get("events") or []:
+                        state = ev.get("status", {}).get("type", {}).get("state", "")
+                        if state != "post":
+                            continue
+
+                        ev_id = str(ev.get("id", ""))
+                        comp = next(iter(ev.get("competitions") or []), {})
+                        competitors = comp.get("competitors") or []
+                        home = next((c for c in competitors if c.get("homeAway") == "home"), {})
+                        away = next((c for c in competitors if c.get("homeAway") == "away"), {})
+                        if not home or not away:
+                            continue
+
+                        h_name = home.get("team", {}).get("displayName", "").lower()
+                        a_name = away.get("team", {}).get("displayName", "").lower()
+                        ft_goals = int(home.get("score") or 0) + int(away.get("score") or 0)
+
+                        h_stats = home.get("statistics") or []
+                        a_stats = away.get("statistics") or []
+                        corners, cards = 0.0, 0.0
+                        for st_list in (h_stats, a_stats):
+                            for item in st_list:
+                                nm = item.get("name", "")
+                                val = float(item.get("displayValue") or 0)
+                                if nm == "wonCorners":
+                                    corners += val
+                                elif nm in ("yellowCards", "redCards"):
+                                    cards += val
+
+                        res_obj = {
+                            "goals": ft_goals,
+                            "sh_goals": ft_goals,
+                            "corners": corners,
+                            "cards": cards,
+                            "home": h_name,
+                            "away": a_name
+                        }
+                        if ev_id:
+                            finished_by_id[f"espn_{ev_id}"] = res_obj
+                            finished_by_id[ev_id] = res_obj
+                        finished_by_name.append(res_obj)
+                except Exception:
+                    continue
+        return finished_by_id, finished_by_name
+
     def _check_fixture_sm(self, fixture_id):
         if not SM_KEY or not str(fixture_id).isdigit():
             return None
         try:
-            url = f"https://sportmonks.com{fixture_id}?api_token={SM_KEY}&include=scores;statistics.type"
+            url = f"{self.sm_base}{fixture_id}?api_token={SM_KEY}&include=scores;statistics.type"
             r = requests.get(url, timeout=10)
             if r.status_code != 200:
                 return None
             data = r.json().get("data") or {}
-            state_id = data.get("state_id")
-            if state_id not in (5, 7, 8):
+            if data.get("state_id") not in (5, 7, 8):
                 return None
             scores = data.get("scores") or []
             ft_goals, ht_goals = 0, 0
@@ -84,32 +153,74 @@ class DailyQuantAuditor:
         m = mkt_en.lower()
         num = re.search(r'(\d+\.?\d*)', m)
         line = float(num.group(1)) if num else 2.5
+        is_under = "under" in m
+
         if "corner" in m:
-            return ("WON" if res["corners"] > line else "LOST") if res["corners"] > 0 else "VOID"
+            if res["corners"] <= 0:
+                return "VOID"
+            return ("WON" if res["corners"] < line else "LOST") if is_under else ("WON" if res["corners"] > line else "LOST")
         if "card" in m:
-            return ("WON" if res["cards"] > line else "LOST") if res["cards"] > 0 else "VOID"
+            if res["cards"] <= 0:
+                return "VOID"
+            return ("WON" if res["cards"] < line else "LOST") if is_under else ("WON" if res["cards"] > line else "LOST")
         if "2nd half" in m:
             return "WON" if res["sh_goals"] > line else "LOST"
-        if "over" in m:
+        if "under" in m:
+            return "WON" if res["goals"] < line else "LOST"
+        if "over" in m or "goal" in m:
             return "WON" if res["goals"] > line else "LOST"
         return "VOID"
+
+    def _match_from_espn(self, rec_id, home, away, by_id, by_name):
+        if str(rec_id) in by_id:
+            return by_id[str(rec_id)]
+        h_clean = (home or "").lower().strip()
+        a_clean = (away or "").lower().strip()
+        if not h_clean or not a_clean:
+            return None
+        for item in by_name:
+            if (h_clean in item["home"] or item["home"] in h_clean) and (a_clean in item["away"] or item["away"] in a_clean):
+                return item
+        return None
 
     def run_audit_and_report(self):
         conn = sqlite3.connect("sent_matches.db")
         today_str = datetime.now().strftime("%Y-%m-%d")
-        pending = conn.execute("SELECT rec_id, day_str, home, away, market_en FROM audit_log WHERE status = 'PENDING'").fetchall()
+        yesterday_str = (datetime.now() - timedelta(days=1)).strftime("%Y-%m-%d")
 
+        espn_by_id, espn_by_name = self._fetch_espn_finished_matches()
+
+        pending = conn.execute("SELECT rec_id, day_str, home, away, market_en FROM audit_log WHERE status = 'PENDING'").fetchall()
         for rec_id, day_str, home, away, mkt_en in pending:
-            res = self._check_fixture_sm(rec_id)
+            res = self._match_from_espn(rec_id, home, away, espn_by_id, espn_by_name)
+            if not res:
+                res = self._check_fixture_sm(rec_id)
             if res:
                 outcome = self._evaluate(mkt_en, res)
                 conn.execute("UPDATE audit_log SET status = ? WHERE rec_id = ?", (outcome, rec_id))
-            elif day_str < today_str:
+            elif day_str < yesterday_str:
                 conn.execute("UPDATE audit_log SET status = 'VOID' WHERE rec_id = ?", (rec_id,))
+
+        try:
+            sel_pending = conn.execute("SELECT id, home, away, market_en, created_at FROM selections WHERE status = 'PENDING'").fetchall()
+            for sid, home, away, mkt_en, created_at in sel_pending:
+                res = self._match_from_espn(sid, home, away, espn_by_id, espn_by_name)
+                if not res:
+                    res = self._check_fixture_sm(sid)
+                if res:
+                    outcome = self._evaluate(mkt_en, res)
+                    conn.execute("UPDATE selections SET status = ? WHERE id = ?", (outcome, sid))
+                elif created_at and str(created_at)[:10] < yesterday_str:
+                    conn.execute("UPDATE selections SET status = 'VOID' WHERE id = ?", (sid,))
+        except Exception as e:
+            print("Selections sync note:", e)
+
         conn.commit()
 
         days = conn.execute("SELECT DISTINCT day_str FROM audit_log").fetchall()
         for (day_str,) in days:
+            if day_str >= today_str:
+                continue
             if conn.execute("SELECT 1 FROM daily_reports WHERE day_str = ?", (day_str,)).fetchone():
                 continue
             rem = conn.execute("SELECT COUNT(*) FROM audit_log WHERE day_str = ? AND status = 'PENDING'", (day_str,)).fetchone()[0]
@@ -120,8 +231,8 @@ class DailyQuantAuditor:
                 total = won + lost
                 rate = round((won / total) * 100, 1)
                 msg = f"📋 خلاصة الجرد اليومي | {day_str}\n🫡 يا مديري، انتهت مباريات اليوم:\n✅ ناجحة: {won} | ❌ خاسرة: {lost} | 🏆 الدقة: {rate}%"
-                base = "".join(["https://", "api.", "telegram.", "org/", "bot"])
-                requests.post(base + TG_TOKEN + "/sendMessage", json={"chat_id": TG_CHAT_ID, "text": msg}, timeout=15)
+                requests.post(f"{self.tg_base}{TG_TOKEN}/sendMessage", json={"chat_id": TG_CHAT_ID, "text": msg}, timeout=15)
                 conn.execute("INSERT INTO daily_reports VALUES (?)", (day_str,))
                 conn.commit()
         conn.close()
+
