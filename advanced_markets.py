@@ -152,6 +152,25 @@ class AdvancedQuantMarketEngine:
                 "🚩 الركنيات (نخبة): أكثر من {ln} ركنية",
                 "Corners - Total Over {ln}", "Total Corners +{ln}", min_prob=0.755
             ))
+        if exp_goals <= 1.95:
+            all_picks.extend(self._evaluate_under_lines(
+                exp_goals, [2.5], "GOALS_FT",
+                "🔒 المباراة: أقل من {ln} هدف",
+                "Total Under {ln}", "Moins de {ln} Buts", min_prob=0.64
+            ))
+        if exp_corners <= 7.8:
+            all_picks.extend(self._evaluate_under_lines(
+                exp_corners, [9.5], "CORNERS",
+                "🛡️ الركنيات: أقل من {ln} ركنية",
+                "Corners - Total Under {ln}", "Total Corners -{ln}", min_prob=0.72
+            ))
+        if exp_cards <= 2.8:
+            all_picks.extend(self._evaluate_under_lines(
+                exp_cards, [4.5], "CARDS",
+                "🕊️ البطاقات: أقل من {ln} بطاقة",
+                "Yellow Cards - Total Under {ln}", "Total Cartons -{ln}", min_prob=0.72
+            ))
+
 
         all_picks.sort(key=lambda x: (x.get("is_sniper", False), -x["alpha_score"]))
         return all_picks[:4]
