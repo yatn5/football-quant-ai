@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-11-27 19:22 UTC",
+  "updated_at": "2026-11-27 21:37 UTC",
   "kpis": {
     "total": 58,
-    "won": 24,
-    "lost": 20,
-    "pending": 4,
-    "win_rate": 54.5
+    "won": 25,
+    "lost": 22,
+    "pending": 3,
+    "win_rate": 53.2
   },
   "today_picks": [
     {
@@ -16,7 +16,7 @@
       "league": "Saudi Pro League",
       "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
       "market_en": "Total Over 2.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "espn_401900870",
@@ -107,6 +107,26 @@
       "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية",
       "market_en": "Corners - Total Over 8.5",
       "status": "LOST"
+    },
+    {
+      "id": "espn_401875536",
+      "date": "2026-11-26",
+      "home": "FC Groningen",
+      "away": "Willem II",
+      "league": "Dutch Eredivisie",
+      "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية",
+      "market_en": "Corners - Total Over 8.5",
+      "status": "LOST"
+    },
+    {
+      "id": "espn_401884720",
+      "date": "2026-11-26",
+      "home": "Werder Bremen",
+      "away": "Borussia Mönchengladbach",
+      "league": "German Bundesliga",
+      "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية",
+      "market_en": "Corners - Total Over 8.5",
+      "status": "WON"
     },
     {
       "id": "espn_401915801",
@@ -789,26 +809,6 @@
       "market_ar": "🚩 ركنيات حية: أكثر من 6.5 ركنية",
       "market_en": "Live Corners Over 6.5",
       "status": "WON"
-    },
-    {
-      "id": "LIVE_Olympiacos_AC Milan_Live Corners Over 7.5",
-      "date": "2026-11-26",
-      "home": "Olympiacos",
-      "away": "AC Milan",
-      "league": "UEFA Europa League",
-      "market_ar": "🚩 ركنيات حية: أكثر من 7.5 ركنية",
-      "market_en": "Live Corners Over 7.5",
-      "status": "LOST"
-    },
-    {
-      "id": "LIVE_Marseille_Levski Sofia_Live Corners Over 7.5",
-      "date": "2026-11-26",
-      "home": "Marseille",
-      "away": "Levski Sofia",
-      "league": "UEFA Europa League",
-      "market_ar": "🚩 ركنيات حية: أكثر من 7.5 ركنية",
-      "market_en": "Live Corners Over 7.5",
-      "status": "LOST"
     }
   ],
   "history_picks": [
@@ -821,7 +821,7 @@
       "cat": "GOALS_FT",
       "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
       "market_en": "Total Over 2.5",
-      "status": "PENDING",
+      "status": "LOST",
       "prob": 67.4,
       "odds": 1.54
     },
@@ -1042,7 +1042,7 @@
       "cat": "CORNERS",
       "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية",
       "market_en": "Corners - Total Over 8.5",
-      "status": "VOID",
+      "status": "LOST",
       "prob": 68.8,
       "odds": 1.51
     },
@@ -1055,7 +1055,7 @@
       "cat": "CORNERS",
       "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية",
       "market_en": "Corners - Total Over 8.5",
-      "status": "VOID",
+      "status": "WON",
       "prob": 68.8,
       "odds": 1.51
     },
@@ -1570,17 +1570,17 @@
   "learned": {
     "GOALS_FT": {
       "won": 1,
-      "lost": 1,
-      "total": 2,
-      "win_rate": 50.0,
+      "lost": 2,
+      "total": 3,
+      "win_rate": 33.3,
       "multiplier": 1.0,
       "status_note": "توازن مستقر"
     },
     "CORNERS": {
-      "won": 17,
-      "lost": 15,
-      "total": 32,
-      "win_rate": 53.1,
+      "won": 18,
+      "lost": 16,
+      "total": 34,
+      "win_rate": 52.9,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
