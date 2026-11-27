@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-27 03:39 UTC",
+  "updated_at": "2026-11-27 03:50 UTC",
   "kpis": {
     "total": 55,
     "won": 14,
     "lost": 6,
-    "pending": 3,
+    "pending": 4,
     "win_rate": 70.0
   },
   "today_picks": [
@@ -30,6 +30,16 @@
     }
   ],
   "live_picks": [
+    {
+      "id": "LIVE_León_Cruz Azul_Live Cards Over 2.5",
+      "date": "2026-11-27",
+      "home": "León",
+      "away": "Cruz Azul",
+      "league": "Mexican Liga BBVA MX",
+      "market_ar": "🟨 بطاقات حية: أكثر من 2.5 بطاقة",
+      "market_en": "Live Cards Over 2.5",
+      "status": "PENDING"
+    },
     {
       "id": "LIVE_León_Cruz Azul_Live Cards Over 3.5",
       "date": "2026-11-27",
