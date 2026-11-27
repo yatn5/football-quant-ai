@@ -16,7 +16,6 @@ class AdvancedQuantMarketEngine:
         return {}
 
     def _dixon_coles_tau(self, x, y, lam_h, lam_a, rho=-0.11):
-        """معامل تصحيح Dixon-Coles للنتائج المنخفضة والترابط الزمني"""
         if x == 0 and y == 0:
             return 1.0 - (lam_h * lam_a * rho)
         elif x == 0 and y == 1:
@@ -28,7 +27,6 @@ class AdvancedQuantMarketEngine:
         return 1.0
 
     def _dixon_coles_over_prob(self, lam_h, lam_a, line):
-        """حساب احتمال الأهداف بدقة Dixon-Coles بدلاً من بواسون البسيط"""
         max_goals = 10
         under_prob = 0.0
         for x in range(max_goals):
@@ -47,7 +45,7 @@ class AdvancedQuantMarketEngine:
             cdf += (math.exp(-lam) * (lam ** k)) / math.factorial(k)
         return max(0.01, min(0.95, 1.0 - cdf))
 
-    def _evaluate_over_lines(self, lam, lines, cat_key, label_prefix, linebet_tpl, cotesport_tpl, min_prob=0.63, dc_split=None):
+    def _evaluate_over_lines(self, lam, lines, cat_key, label_prefix, linebet_tpl, cotesport_tpl, min_prob=0.62, dc_split=None):
         mult = (self.learned.get(cat_key) or {}).get("multiplier", 1.0)
         adj_lam = lam * mult
         candidates = []
@@ -59,7 +57,6 @@ class AdvancedQuantMarketEngine:
 
             fair_odds = round((1.0 / p) * 1.04, 2)
 
-            # المسار 1: الصفقات الأساسية عالية التكرار (أودز >= 1.50 واحتمال >= min_prob)
             if p >= min_prob and fair_odds >= 1.50:
                 alpha = round((p * fair_odds - 1.0) * 18.0 + (p - 0.5) * 8.0, 2)
                 candidates.append({
@@ -72,8 +69,7 @@ class AdvancedQuantMarketEngine:
                     "alpha_score": alpha,
                     "is_sniper": False
                 })
-            # المسار 2: قناص القيمة المرتفعة (High-Odds Sniper >= 3.00 باحتمال >= 38%)
-            elif 0.38 <= p < min_prob and fair_odds >= 3.00:
+            elif 0.38 <= p < min_prob and fair_odds >= 3.00 and cat_key in ("GOALS_FT", "GOALS_1H", "GOALS_2H"):
                 sniper_min_odds = round((1.0 / p) * 1.18, 2)
                 alpha = round((p * sniper_min_odds - 1.0) * 22.0, 2)
                 candidates.append({
@@ -96,37 +92,45 @@ class AdvancedQuantMarketEngine:
         adj_a_xg = round(away_xg * asym_boost, 2)
         exp_goals = round(adj_h_xg + adj_a_xg, 2)
 
-        # 1. أهداف المباراة الكاملة (مع نموذج Dixon-Coles وخطوط القناص 3.5 / 4.5)
+        # 1. قناص الشوط الأول (1st Half Over 1.5 - أولوية للمباريات الهجومية السريعة)
+        exp_1h_goals = round(exp_goals * 0.46, 2)
+        if exp_goals >= 2.85:
+            all_picks.extend(self._evaluate_over_lines(
+                exp_1h_goals, [1.5], "GOALS_1H",
+                "⚡ الشوط الأول: أكثر من {ln} هدف",
+                "1st Half - Total Over {ln}", "1ère Mi-temps +{ln} Buts", min_prob=0.56
+            ))
+
+        # 2. أهداف المباراة الكاملة (نموذج Dixon-Coles عالي الكفاءة)
         all_picks.extend(self._evaluate_over_lines(
-            exp_goals, [2.5, 3.5, 4.5], "GOALS_FT",
+            exp_goals, [2.5, 3.5], "GOALS_FT",
             "⚽ المباراة: أكثر من {ln} هدف",
-            "Total Over {ln}", "Plus de {ln} Buts", min_prob=0.61, dc_split=(adj_h_xg, adj_a_xg)
+            "Total Over {ln}", "Plus de {ln} Buts", min_prob=0.60, dc_split=(adj_h_xg, adj_a_xg)
         ))
 
-        # 2. الشوط الثاني (57% من الأهداف المتوقعة)
+        # 3. أهداف الشوط الثاني (57% من الأهداف المتوقعة)
         exp_2h_goals = round(exp_goals * 0.57, 2)
         all_picks.extend(self._evaluate_over_lines(
             exp_2h_goals, [1.5, 2.5], "GOALS_2H",
             "🔥 الشوط الثاني: أكثر من {ln} هدف",
-            "2nd Half - Total Over {ln}", "2ème Mi-temps +{ln} Buts", min_prob=0.61
+            "2nd Half - Total Over {ln}", "2ème Mi-temps +{ln} Buts", min_prob=0.60
         ))
 
-        # 3. الركنيات (أعلى سوق كفاءة 77.8% مع معايرة × 0.90)
-        adj_corners = round(exp_corners * 0.90, 2)
-        if adj_corners >= 8.6:
-            all_picks.extend(self._evaluate_over_lines(
-                adj_corners, [8.5, 9.5, 10.5, 11.5], "CORNERS",
-                "🚩 الركنيات: أكثر من {ln} ركنية",
-                "Corners - Total Over {ln}", "Total Corners +{ln}", min_prob=0.64
-            ))
-
-        # 4. تشديد البطاقات (رفع الحد الأدنى إلى 73.5% لحماية الدقة من خسائر البطاقات)
-        card_min_prob = 0.70 if is_derby else 0.735
+        # 4. البطاقات (ثبت نجاحها مع تشديد الانتقاء)
+        card_min_prob = 0.68 if is_derby else 0.71
         all_picks.extend(self._evaluate_over_lines(
             exp_cards, [3.5, 4.5], "CARDS",
             "🟨 البطاقات: أكثر من {ln} بطاقة",
             "Yellow Cards - Total Over {ln}", "Total Cartons +{ln}", min_prob=card_min_prob
         ))
+
+        # 5. إيقاف عشوائية الركنيات (قبول النخبة القصوى فقط: >= 75.5% ومعدل >= 10.6)
+        if exp_corners >= 10.6:
+            all_picks.extend(self._evaluate_over_lines(
+                exp_corners, [8.5, 9.5], "CORNERS",
+                "🚩 الركنيات (نخبة): أكثر من {ln} ركنية",
+                "Corners - Total Over {ln}", "Total Corners +{ln}", min_prob=0.755
+            ))
 
         all_picks.sort(key=lambda x: (x.get("is_sniper", False), -x["alpha_score"]))
         return all_picks[:4]
