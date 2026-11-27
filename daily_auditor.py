@@ -88,17 +88,22 @@ class DailyQuantAuditor:
                         a_name = away.get("team", {}).get("displayName", "").lower()
                         ft_goals = int(home.get("score") or 0) + int(away.get("score") or 0)
 
-                        h_stats = home.get("statistics") or []
-                        a_stats = away.get("statistics") or []
                         corners, cards = 0.0, 0.0
-                        for st_list in (h_stats, a_stats):
-                            for item in st_list:
-                                nm = item.get("name", "")
-                                val = float(item.get("displayValue") or 0)
-                                if nm == "wonCorners":
-                                    corners += val
-                                elif nm in ("yellowCards", "redCards"):
-                                    cards += val
+                        if ev_id:
+                            try:
+                                sum_url = f"{self.espn_base}{lg}/summary?event={ev_id}"
+                                sr = requests.get(sum_url, headers=headers, timeout=6)
+                                if sr.status_code == 200:
+                                    for team_box in (sr.json().get("boxscore", {}).get("teams") or []):
+                                        for st in (team_box.get("statistics") or []):
+                                            nm = str(st.get("name") or "").lower()
+                                            val = float(st.get("displayValue") or 0)
+                                            if "corner" in nm:
+                                                corners += val
+                                            elif "yellow" in nm or "red" in nm:
+                                                cards += val
+                            except Exception:
+                                pass
 
                         res_obj = {
                             "goals": ft_goals,
@@ -189,8 +194,7 @@ class DailyQuantAuditor:
         yesterday_str = (datetime.now() - timedelta(days=1)).strftime("%Y-%m-%d")
 
         espn_by_id, espn_by_name = self._fetch_espn_finished_matches()
-
-        pending = conn.execute("SELECT rec_id, day_str, home, away, market_en FROM audit_log WHERE status = 'PENDING'").fetchall()
+        pending = conn.execute("SELECT rec_id, day_str, home, away, market_en FROM audit_log WHERE status IN ('PENDING', 'VOID') AND day_str >= ?", (yesterday_str,)).fetchall()
         for rec_id, day_str, home, away, mkt_en in pending:
             res = self._match_from_espn(rec_id, home, away, espn_by_id, espn_by_name)
             if not res:
