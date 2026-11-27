@@ -60,18 +60,25 @@ class SelfLearningQuantEngine:
             UPDATE historical_picks
             SET outcome = (
                 SELECT status FROM audit_log
-                WHERE audit_log.rec_id = SUBSTR(historical_picks.id, 1, INSTR(historical_picks.id, '_') - 1)
-                AND audit_log.status IN ('WON', 'LOST')
+                WHERE (
+                    historical_picks.id LIKE audit_log.rec_id || '_%'
+                    OR (LOWER(historical_picks.home) = LOWER(audit_log.home) AND LOWER(historical_picks.away) = LOWER(audit_log.away))
+                )
+                AND audit_log.status IN ('WON', 'LOST', 'VOID')
+                LIMIT 1
             )
             WHERE outcome = 'PENDING'
             AND EXISTS (
                 SELECT 1 FROM audit_log
-                WHERE audit_log.rec_id = SUBSTR(historical_picks.id, 1, INSTR(historical_picks.id, '_') - 1)
-                AND audit_log.status IN ('WON', 'LOST')
+                WHERE (
+                    historical_picks.id LIKE audit_log.rec_id || '_%'
+                    OR (LOWER(historical_picks.home) = LOWER(audit_log.home) AND LOWER(historical_picks.away) = LOWER(audit_log.away))
+                )
+                AND audit_log.status IN ('WON', 'LOST', 'VOID')
             )
         """)
         conn.commit()
-
+        
         rows = conn.execute(
             "SELECT market_category, outcome FROM historical_picks WHERE outcome IN ('WON', 'LOST')"
         ).fetchall()
