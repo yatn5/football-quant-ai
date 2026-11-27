@@ -191,7 +191,7 @@ class DailyQuantAuditor:
     def run_audit_and_report(self):
         conn = sqlite3.connect("sent_matches.db")
         today_str = datetime.now().strftime("%Y-%m-%d")
-        yesterday_str = (datetime.now() - timedelta(days=1)).strftime("%Y-%m-%d")
+        yesterday_str = (datetime.now() - timedelta(days=3)).strftime("%Y-%m-%d")
 
         espn_by_id, espn_by_name = self._fetch_espn_finished_matches()
         pending = conn.execute("SELECT rec_id, day_str, home, away, market_en FROM audit_log WHERE status IN ('PENDING', 'VOID') AND day_str >= ?", (yesterday_str,)).fetchall()
