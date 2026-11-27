@@ -1,13 +1,43 @@
 {
-  "updated_at": "2026-11-27 07:44 UTC",
+  "updated_at": "2026-11-27 13:10 UTC",
   "kpis": {
-    "total": 55,
+    "total": 58,
     "won": 24,
     "lost": 17,
-    "pending": 2,
+    "pending": 5,
     "win_rate": 58.5
   },
   "today_picks": [
+    {
+      "id": "espn_401900873",
+      "date": "2026-11-27",
+      "home": "Al Ittihad",
+      "away": "Neom SC",
+      "league": "Saudi Pro League",
+      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
+      "market_en": "Total Over 2.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401900870",
+      "date": "2026-11-27",
+      "home": "Al Qadsiah",
+      "away": "Al Fayha",
+      "league": "Saudi Pro League",
+      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
+      "market_en": "Total Over 2.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401841337",
+      "date": "2026-11-27",
+      "home": "Fluminense",
+      "away": "Cruzeiro",
+      "league": "Brazilian Serie A",
+      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
+      "market_en": "Total Over 2.5",
+      "status": "PENDING"
+    },
     {
       "id": "espn_401933725",
       "date": "2026-11-27",
@@ -779,39 +809,48 @@
       "market_ar": "🚩 ركنيات حية: أكثر من 10.5 ركنية",
       "market_en": "Live Corners Over 10.5",
       "status": "LOST"
-    },
-    {
-      "id": "LIVE_Egnatia_Lincoln Red Imps_Live Corners Over 13.5",
-      "date": "2026-11-26",
-      "home": "Egnatia",
-      "away": "Lincoln Red Imps",
-      "league": "UEFA Conference League",
-      "market_ar": "🚩 ركنيات حية: أكثر من 13.5 ركنية",
-      "market_en": "Live Corners Over 13.5",
-      "status": "LOST"
-    },
-    {
-      "id": "LIVE_Ajax Amsterdam_FC Thun_Live Corners Over 13.5",
-      "date": "2026-11-26",
-      "home": "Ajax Amsterdam",
-      "away": "FC Thun",
-      "league": "UEFA Conference League",
-      "market_ar": "🚩 ركنيات حية: أكثر من 13.5 ركنية",
-      "market_en": "Live Corners Over 13.5",
-      "status": "LOST"
-    },
-    {
-      "id": "LIVE_Viktoria Plzen_Benfica_Live Corners Over 13.5",
-      "date": "2026-11-26",
-      "home": "Viktoria Plzen",
-      "away": "Benfica",
-      "league": "UEFA Europa League",
-      "market_ar": "🚩 ركنيات حية: أكثر من 13.5 ركنية",
-      "market_en": "Live Corners Over 13.5",
-      "status": "WON"
     }
   ],
   "history_picks": [
+    {
+      "id": "espn_401900873_GOALS_FT",
+      "date": "2026-11-27",
+      "home": "Al Ittihad",
+      "away": "Neom SC",
+      "league": "Saudi Pro League",
+      "cat": "GOALS_FT",
+      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
+      "market_en": "Total Over 2.5",
+      "status": "PENDING",
+      "prob": 67.4,
+      "odds": 1.54
+    },
+    {
+      "id": "espn_401900870_GOALS_FT",
+      "date": "2026-11-27",
+      "home": "Al Qadsiah",
+      "away": "Al Fayha",
+      "league": "Saudi Pro League",
+      "cat": "GOALS_FT",
+      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
+      "market_en": "Total Over 2.5",
+      "status": "PENDING",
+      "prob": 67.4,
+      "odds": 1.54
+    },
+    {
+      "id": "espn_401841337_GOALS_FT",
+      "date": "2026-11-27",
+      "home": "Fluminense",
+      "away": "Cruzeiro",
+      "league": "Brazilian Serie A",
+      "cat": "GOALS_FT",
+      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
+      "market_en": "Total Over 2.5",
+      "status": "PENDING",
+      "prob": 67.4,
+      "odds": 1.54
+    },
     {
       "id": "espn_401933725_CORNERS",
       "date": "2026-11-27",
