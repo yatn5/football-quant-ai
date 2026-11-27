@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-11-27 21:37 UTC",
+  "updated_at": "2026-11-27 21:46 UTC",
   "kpis": {
     "total": 58,
-    "won": 25,
-    "lost": 22,
+    "won": 27,
+    "lost": 23,
     "pending": 3,
-    "win_rate": 53.2
+    "win_rate": 54.0
   },
   "today_picks": [
     {
@@ -57,6 +57,36 @@
       "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية",
       "market_en": "Corners - Total Over 8.5",
       "status": "PENDING"
+    },
+    {
+      "id": "espn_401878930",
+      "date": "2026-11-26",
+      "home": "OH Leuven",
+      "away": "KV Kortrijk",
+      "league": "Belgian Pro League",
+      "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية",
+      "market_en": "Corners - Total Over 8.5",
+      "status": "WON"
+    },
+    {
+      "id": "espn_401876392",
+      "date": "2026-11-26",
+      "home": "Brest",
+      "away": "Paris FC",
+      "league": "French Ligue 1",
+      "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية",
+      "market_en": "Corners - Total Over 8.5",
+      "status": "LOST"
+    },
+    {
+      "id": "espn_401875004",
+      "date": "2026-11-26",
+      "home": "Venezia",
+      "away": "Bologna",
+      "league": "Italian Serie A",
+      "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية",
+      "market_en": "Corners - Total Over 8.5",
+      "status": "WON"
     },
     {
       "id": "espn_401841329",
@@ -779,36 +809,6 @@
       "market_ar": "🚩 ركنيات حية: أكثر من 12.5 ركنية",
       "market_en": "Live Corners Over 12.5",
       "status": "LOST"
-    },
-    {
-      "id": "LIVE_Heart of Midlothian_AS Monaco_Live Cards Over 1.5",
-      "date": "2026-11-26",
-      "home": "Heart of Midlothian",
-      "away": "AS Monaco",
-      "league": "UEFA Conference League",
-      "market_ar": "🟨 بطاقات حية: أكثر من 1.5 بطاقة",
-      "market_en": "Live Cards Over 1.5",
-      "status": "WON"
-    },
-    {
-      "id": "LIVE_Jablonec_FC Lugano_Live Cards Over 2.5",
-      "date": "2026-11-26",
-      "home": "Jablonec",
-      "away": "FC Lugano",
-      "league": "UEFA Conference League",
-      "market_ar": "🟨 بطاقات حية: أكثر من 2.5 بطاقة",
-      "market_en": "Live Cards Over 2.5",
-      "status": "WON"
-    },
-    {
-      "id": "LIVE_Pafos_FC Midtjylland_Live Corners Over 6.5",
-      "date": "2026-11-26",
-      "home": "Pafos",
-      "away": "FC Midtjylland",
-      "league": "UEFA Conference League",
-      "market_ar": "🚩 ركنيات حية: أكثر من 6.5 ركنية",
-      "market_en": "Live Corners Over 6.5",
-      "status": "WON"
     }
   ],
   "history_picks": [
@@ -899,7 +899,7 @@
       "cat": "CORNERS",
       "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية",
       "market_en": "Corners - Total Over 8.5",
-      "status": "VOID",
+      "status": "WON",
       "prob": 68.8,
       "odds": 1.51
     },
@@ -925,7 +925,7 @@
       "cat": "CORNERS",
       "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية",
       "market_en": "Corners - Total Over 8.5",
-      "status": "VOID",
+      "status": "LOST",
       "prob": 68.8,
       "odds": 1.51
     },
@@ -938,7 +938,7 @@
       "cat": "CORNERS",
       "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية",
       "market_en": "Corners - Total Over 8.5",
-      "status": "VOID",
+      "status": "WON",
       "prob": 68.8,
       "odds": 1.51
     },
@@ -1577,10 +1577,10 @@
       "status_note": "توازن مستقر"
     },
     "CORNERS": {
-      "won": 18,
-      "lost": 16,
-      "total": 34,
-      "win_rate": 52.9,
+      "won": 20,
+      "lost": 17,
+      "total": 37,
+      "win_rate": 54.1,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
