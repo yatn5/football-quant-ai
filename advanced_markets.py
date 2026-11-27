@@ -83,6 +83,27 @@ class AdvancedQuantMarketEngine:
                     "is_sniper": True
                 })
         return candidates
+        
+    def _evaluate_under_lines(self, lam, lines, cat_key, label_prefix, linebet_tpl, cotesport_tpl, min_prob=0.64):
+        candidates = []
+        for ln in lines:
+            p_under = round(1.0 - self._poisson_over_prob(lam, ln), 3)
+            fair_odds = round((1.0 / max(0.05, p_under)) * 1.04, 2)
+            if p_under >= min_prob and fair_odds >= 1.50:
+                alpha = round((p_under * fair_odds - 1.0) * 18.0 + (p_under - 0.5) * 8.0, 2)
+                candidates.append({
+                    "category": cat_key,
+                    "market_ar": label_prefix.format(ln=ln),
+                    "linebet_name": linebet_tpl.format(ln=ln),
+                    "cotesport_name": cotesport_tpl.format(ln=ln),
+                    "posterior_prob": round(p_under * 100, 1),
+                    "min_odds": fair_odds,
+                    "alpha_score": alpha,
+                    "is_sniper": False
+                })
+        return candidates
+
+
 
     def analyze_fixture_markets(self, home_xg, away_xg, exp_corners, exp_cards, is_derby=False):
         all_picks = []
