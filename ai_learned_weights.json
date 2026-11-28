@@ -1,22 +1,38 @@
 {
-  "updated_at": "2026-11-28 08:53 UTC",
-  "drawdown_shield": 1.0,
+  "updated_at": "2026-11-28 18:02 UTC",
+  "drawdown_shield": 0.93,
   "categories": {
     "CORNERS": {
       "won": 18,
       "lost": 16,
       "total": 34,
       "win_rate": 55.1,
-      "multiplier": 1.0,
-      "status_note": "قيد المعايرة المستمرة"
+      "multiplier": 0.93,
+      "status_note": "درع الحماية نشط"
     },
     "GOALS_FT": {
-      "won": 0,
-      "lost": 3,
-      "total": 3,
-      "win_rate": 0.0,
-      "multiplier": 1.0,
-      "status_note": "قيد المعايرة المستمرة"
+      "won": 4,
+      "lost": 12,
+      "total": 16,
+      "win_rate": 33.3,
+      "multiplier": 0.82,
+      "status_note": "تشديد الصرامة تلقائياً (بعد التشريح السببي)"
+    },
+    "GOALS_2H": {
+      "won": 3,
+      "lost": 2,
+      "total": 5,
+      "win_rate": 66.7,
+      "multiplier": 0.93,
+      "status_note": "درع الحماية نشط"
+    },
+    "CARDS": {
+      "won": 1,
+      "lost": 0,
+      "total": 1,
+      "win_rate": 100.0,
+      "multiplier": 0.93,
+      "status_note": "درع الحماية نشط"
     }
   }
 }
