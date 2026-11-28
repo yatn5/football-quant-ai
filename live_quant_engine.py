@@ -261,7 +261,7 @@ class AdaptiveLiveQuantEngine:
                         continue
 
                     clock = status.get("displayClock", "0'")
-                    minute_digits = re.sub(r'\D', '', clock.split("+"))
+                    minute_digits = re.sub(r'\D', '', clock.split("+").pop(0))
                     minute = int(minute_digits) if minute_digits else 0
                     if minute < 12 or minute > 86:
                         continue
