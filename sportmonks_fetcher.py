@@ -201,3 +201,8 @@ class SportmonksDataFetcher:
 
         return {
             "xg": xg,
+            "corners": corners,
+            "cards": cards,
+            "hours_rest": 72.0 if prob_hint > 0.45 else 96.0
+        }
+
