@@ -7,9 +7,9 @@ class SportmonksDataFetcher:
     def __init__(self, api_token=None):
         raw_odds_key = os.environ.get("ODDS_API_KEY") or ""
         self.odds_key = re.sub(r'[\s\u200b-\u200f\u202a-\u202e]', '', raw_odds_key)
-        self.api_host = "".join(["https://", "://the-odds-api.com", "/v4/", "sports"])
-        self.espn_base = "".join(["https://", "://espn.com", "/apis/site/v2/sports/", "soccer"])
-        self.espn_standings = "".join(["https://", "://espn.com", "/apis/v2/sports/", "soccer"])
+        self.api_host = "".join(["https://", "api", ".", "the-odds-api", ".", "com", "/v4/", "sports"])
+        self.espn_base = "".join(["https://", "site", ".", "api", ".", "espn", ".", "com", "/apis/site/v2/sports/", "soccer"])
+        self.espn_standings = "".join(["https://", "site", ".", "api", ".", "espn", ".", "com", "/apis/v2/sports/", "soccer"])
         self.team_stats_cache = {}
         self.priority_leagues = [
             "soccer_uefa_champs_league", "soccer_uefa_europa_league",
