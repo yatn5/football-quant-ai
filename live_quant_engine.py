@@ -20,8 +20,8 @@ class AdaptiveLiveQuantEngine:
     def __init__(self):
         self.client = genai.Client(api_key=GEMINI_KEY) if GEMINI_KEY else None
         self.card_gen = QuantVisualCardGenerator(TG_TOKEN, TG_CHAT_ID)
-        self.espn_base = "".join(["https://", "site.api.", "espn.com", "/apis/site/v2/sports/soccer/"])
-        self.tg_base = "".join(["https://", "api.", "telegram.org", "/bot"])
+        self.espn_base = "".join(["https://", "://espn.com", "/apis/site/v2/sports/", "soccer/"])
+        self.tg_base = "".join(["https://", "api.telegram.org", "/bot"])
         self.headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
         self.leagues = [
             "eng.1", "esp.1", "ita.1", "ger.1", "fra.1",
@@ -76,12 +76,13 @@ class AdaptiveLiveQuantEngine:
                     d_sot = sot - prev_sot
                     d_corners = corners - prev_corners
                     if d_shots >= 4 or (d_sot >= 2 and d_corners >= 2) or d_corners >= 3:
-                        momentum_boost = 1.28
+                        momentum_boost = 1.30
                         momentum_note = f"⚡ انفجار زخم لحظي (+{int(d_shots)} تسديدات، +{int(d_corners)} ركنيات في {elapsed}د)"
-                    elif d_shots == 0 and d_corners == 0 and elapsed >= 12:
-                        momentum_boost = 0.78
+                    elif d_shots == 0 and d_corners == 0 and elapsed >= 10:
+                        momentum_boost = 0.72
+                        momentum_note = "🧊 هدوء تكتيكي وانخفاض في الإيقاع"
 
-            if not row or (minute - row[0]) >= 8:
+            if not row or (minute - row.pop(0) if isinstance(row, list) else minute - row[0]) >= 8:
                 conn.execute(
                     "INSERT OR REPLACE INTO live_snapshots VALUES (?, ?, ?, ?, ?)",
                     (str(event_id), int(minute), int(total_shots), int(sot), int(corners))
@@ -115,16 +116,16 @@ class AdaptiveLiveQuantEngine:
         except Exception:
             return "تكتيك متوازن في الملعب", 0
 
-    def _estimate_optimal_entry_minute(self, current_min, best_prob, current_score_sum):
+    def _estimate_optimal_entry_minute(self, current_min, best_prob):
         implied_fair_odds = round(100.0 / max(1.0, best_prob), 2)
-        if implied_fair_odds >= 1.48 or current_min >= 66 or (18 <= current_min <= 34):
+        if implied_fair_odds >= 1.48 or current_min >= 68 or (22 <= current_min <= 44) or current_min >= 85:
             return "✅ السعر جاهز للدخول الفوري الآن (>= 1.50)"
-        mins_to_wait = int(min(20, max(5, round(((1.52 - implied_fair_odds) / 0.09) * 5))))
-        target_min = min(78, current_min + mins_to_wait)
+        mins_to_wait = int(min(15, max(4, round(((1.52 - implied_fair_odds) / 0.09) * 5))))
+        target_min = min(88, current_min + mins_to_wait)
         return f"⏱️ الدقيقة الذهبية للسعر: انتظر حتى الدقيقة {target_min}' ليصل السعر إلى >= 1.50"
 
     def compute_dynamic_live_probabilities(self, minute, h_score, a_score, stats, red_cards=0, momentum_boost=1.0):
-        mins_left = max(1.0, 94.0 - minute)
+        mins_left = max(2.0, 95.0 - minute)
         time_fraction = mins_left / 90.0
 
         total_shots = stats["h_shots"] + stats["a_shots"]
@@ -133,116 +134,175 @@ class AdaptiveLiveQuantEngine:
         fouls = stats["h_fouls"] + stats["a_fouls"]
         yellows = stats["h_yellow"] + stats["a_yellow"]
 
-        live_xg_so_far = (sot * 0.30) + ((total_shots - sot) * 0.06) + (corners * 0.035)
+        live_xg_so_far = (sot * 0.31) + ((total_shots - sot) * 0.06) + (corners * 0.035)
         live_xg_per_min = live_xg_so_far / max(1.0, float(minute))
 
         goal_diff = abs(h_score - a_score)
+        cur_goals = h_score + a_score
         state_boost = 1.0 * momentum_boost
+
         if red_cards > 0:
             state_boost *= 1.32
         if minute >= 65 and goal_diff == 1:
-            state_boost *= 1.25
-        elif minute >= 70 and goal_diff == 0 and live_xg_per_min >= 0.024:
-            state_boost *= 1.18
-        elif minute >= 65 and goal_diff == 0 and live_xg_per_min < 0.012:
-            state_boost *= 0.70
-        if 78 <= minute <= 86 and goal_diff == 1:
-            state_boost *= 1.30
+            state_boost *= 1.26
+        elif minute >= 70 and goal_diff == 0 and live_xg_per_min >= 0.023:
+            state_boost *= 1.20
+        elif minute >= 62 and goal_diff == 0 and live_xg_per_min < 0.012:
+            state_boost *= 0.68
+        if 80 <= minute <= 93 and goal_diff <= 1 and live_xg_per_min >= 0.022:
+            state_boost *= 1.32
 
         rem_xg = max(0.05, (live_xg_per_min * 90.0) * time_fraction * state_boost)
-        if h_score == 0 and a_score == 0 and minute >= 45:
-            rem_xg *= 0.86
+
+        # رصد تناقض الشوطين: شوط أول شحيح مع ضغط عالٍ -> انفجار الشوط الثاني
+        half_scenario_note = ""
+        if 38 <= minute <= 55 and cur_goals <= 1 and (sot >= 3 or total_shots >= 9):
+            rem_xg *= 1.24
+            half_scenario_note = "🔥 مؤشر انفجار الشوط الثاني بعد شوط أول شحيح بالفرص"
+        elif minute >= 46 and cur_goals >= 3 and goal_diff >= 2 and momentum_boost <= 0.85:
+            rem_xg *= 0.65
+            half_scenario_note = "🔒 مؤشر هدوء الشوط الثاني بعد مهرجان أهداف مبكر"
 
         prob_0_more = round(poisson.pmf(0, rem_xg) * 100, 1)
-        prob_next_goal = round(100.0 - prob_0_more, 1)
+        prob_1_plus_more = round((1.0 - poisson.pmf(0, rem_xg)) * 100, 1)
+        prob_2_plus_more = round((1.0 - poisson.cdf(1, rem_xg)) * 100, 1)
+
+        candidates = []
+
+        # 1. أسواق الشوط الأول الحي (Over / Under 0.5 & 1.5) بين الدقيقة 10 و 43
+        if 10 <= minute <= 43:
+            ht_mins_left = max(3.0, 47.0 - minute)
+            ht_rem_xg = max(0.08, live_xg_per_min * ht_mins_left * 1.22 * momentum_boost)
+            p_1h_1_more = round((1.0 - poisson.pmf(0, ht_rem_xg)) * 100, 1)
+            p_1h_0_more = round(poisson.pmf(0, ht_rem_xg) * 100, 1)
+
+            if p_1h_1_more >= 64.0:
+                line_1h = cur_goals + 0.5
+                candidates.append({
+                    "mkt_ar": f"⚡ الشوط الأول: أكثر من {line_1h} هدف",
+                    "linebet": f"1st Half - Total Over {line_1h}",
+                    "cotesport": f"1ère Mi-temps +{line_1h} Buts",
+                    "prob": min(83.0, p_1h_1_more)
+                })
+            elif p_1h_0_more >= 68.0 and minute >= 26 and sot <= 1:
+                line_1h = cur_goals + 0.5
+                candidates.append({
+                    "mkt_ar": f"🛡️ الشوط الأول: أقل من {line_1h} هدف",
+                    "linebet": f"1st Half - Total Under {line_1h}",
+                    "cotesport": f"1ère Mi-temps -{line_1h} Buts",
+                    "prob": min(81.0, p_1h_0_more)
+                })
+
+        # 2. أسواق الشوط الثاني الحي (Over / Under 0.5 & 1.5) بين الدقيقة 45 و 86
+        if 45 <= minute <= 86:
+            if prob_1_plus_more >= 65.0:
+                candidates.append({
+                    "mkt_ar": "🔥 الشوط الثاني: أكثر من 0.5 هدف إضافي",
+                    "linebet": "2nd Half - Next Goal / Over 0.5",
+                    "cotesport": "2ème Mi-temps +0.5 But",
+                    "prob": min(84.0, prob_1_plus_more)
+                })
+            if prob_2_plus_more >= 62.0 and minute <= 68:
+                candidates.append({
+                    "mkt_ar": "🚀 انفجار الشوط الثاني: أكثر من 1.5 هدف إضافي",
+                    "linebet": "2nd Half - Total Over 1.5",
+                    "cotesport": "2ème Mi-temps +1.5 Buts",
+                    "prob": min(79.0, prob_2_plus_more)
+                })
+
+        # 3. أهداف المباراة الكاملة الديناميكية (Over/Under 0.5 إلى 6.5+ حتى الوقت الإضافي +90)
+        next_line = cur_goals + 0.5
+        two_goals_line = cur_goals + 1.5
+
+        if prob_1_plus_more >= 65.0 and 15 <= minute <= 93:
+            candidates.append({
+                "mkt_ar": f"⚽ المباراة: أكثر من {next_line} هدف (Over {next_line})",
+                "linebet": f"Total Over {next_line}",
+                "cotesport": f"Plus de {next_line} Buts",
+                "prob": min(85.0, prob_1_plus_more)
+            })
+        if prob_2_plus_more >= 63.0 and 20 <= minute <= 74:
+            candidates.append({
+                "mkt_ar": f"💥 مهرجان أهداف: أكثر من {two_goals_line} هدف (Over {two_goals_line})",
+                "linebet": f"Total Over {two_goals_line}",
+                "cotesport": f"Plus de {two_goals_line} Buts",
+                "prob": min(80.0, prob_2_plus_more)
+            })
+        if prob_0_more >= 66.0 and 55 <= minute <= 88 and total_shots <= 12:
+            candidates.append({
+                "mkt_ar": f"🔒 إغلاق المباراة: أقل من {next_line} هدف (Under {next_line})",
+                "linebet": f"Total Under {next_line}",
+                "cotesport": f"Moins de {next_line} Buts",
+                "prob": min(83.0, prob_0_more)
+            })
 
         rem_corners = round((corners / max(1.0, float(minute))) * mins_left * (1.20 if goal_diff == 1 else 1.0) * momentum_boost, 1)
-        rem_cards = round((fouls / max(1.0, float(minute))) * mins_left * 0.17 * (1.30 if minute >= 60 else 1.0), 1)
-
-        cur_goals = h_score + a_score
-        best_mkt_ar = ""
-        best_mkt_en = ""
-        best_prob = 0.0
-
-        # 1. قناص الشوط الأول الحي (هدف مبكر 1-0 أو 0-1 مع ضغط هجومي قبل الدقيقة 33)
-        if 12 <= minute <= 33 and cur_goals == 1 and (total_shots >= 4 or sot >= 2):
-            ht_mins_left = max(4.0, 47.0 - minute)
-            ht_rem_xg = max(0.35, live_xg_per_min * ht_mins_left * 1.25 * momentum_boost)
-            p_1h_goal = round((1.0 - poisson.pmf(0, ht_rem_xg)) * 100, 1)
-            if p_1h_goal >= 64.0:
-                best_mkt_ar = "⚡ الشوط الأول: أكثر من 1.5 هدف (1H Over 1.5)"
-                best_mkt_en = "1st Half - Total Over 1.5"
-                best_prob = min(82.0, p_1h_goal)
-
-        # 2. أهداف المباراة الكاملة (Over / Under)
-        if not best_mkt_ar:
-            if prob_next_goal >= 66.0 and 50 <= minute <= 82:
-                best_mkt_ar = f"⚽ هدف قادم في المباراة (Over {cur_goals + 0.5})"
-                best_mkt_en = f"Live Over {cur_goals + 0.5} Goals"
-                best_prob = min(84.0, prob_next_goal)
-            elif prob_0_more >= 66.0 and 64 <= minute <= 84 and total_shots <= 10:
-                best_mkt_ar = f"🔒 إغلاق المباراة: أقل من {cur_goals + 0.5} هدف (Under {cur_goals + 0.5})"
-                best_mkt_en = f"Live Under {cur_goals + 0.5} Goals"
-                best_prob = min(82.0, prob_0_more)
-
-        # 3. الركنيات الديناميكية (Over في الضغط العالي / Under في المباريات المغلقة)
-        if not best_mkt_ar and minute >= 42:
-            if rem_corners >= 3.4:
-                capped_total = min(13.5, corners + rem_corners)
-                target_c = int(capped_total - 0.5) + 0.5
-                best_mkt_ar = f"🚩 ركنيات حية: أكثر من {target_c} ركنية"
-                best_mkt_en = f"Live Corners Over {target_c}"
-                best_prob = min(76.0, round(62.0 + rem_corners * 2.0, 1))
-            elif corners <= 4 and minute >= 58 and rem_corners <= 1.8:
+        if minute >= 35:
+            if rem_corners >= 3.2:
+                target_c = int(min(14.5, corners + rem_corners) - 0.5) + 0.5
+                candidates.append({
+                    "mkt_ar": f"🚩 ركنيات حية: أكثر من {target_c} ركنية",
+                    "linebet": f"Corners - Total Over {target_c}",
+                    "cotesport": f"Total Corners +{target_c}",
+                    "prob": min(77.0, round(62.0 + rem_corners * 2.1, 1))
+                })
+            elif corners <= 5 and minute >= 55 and rem_corners <= 1.9:
                 under_c = int(corners + 2.5) + 0.5
-                best_mkt_ar = f"🛡️ ركنيات حية: أقل من {under_c} ركنية"
-                best_mkt_en = f"Live Corners Under {under_c}"
-                best_prob = 71.5
+                candidates.append({
+                    "mkt_ar": f"🛡️ ركنيات حية: أقل من {under_c} ركنية",
+                    "linebet": f"Corners - Total Under {under_c}",
+                    "cotesport": f"Total Corners -{under_c}",
+                    "prob": 72.0
+                })
 
-        # 4. البطاقات الديناميكية (Over في التوتر العالي / Under في المباريات النظيفة)
-        if not best_mkt_ar and minute >= 45:
-            if fouls >= 15 and rem_cards >= 1.8:
-                target_y = max(2.5, min(6.5, int(yellows + rem_cards - 0.2) + 0.5))
-                best_mkt_ar = f"🟨 بطاقات حية: أكثر من {target_y} بطاقة"
-                best_mkt_en = f"Live Cards Over {target_y}"
-                best_prob = min(77.0, round(61.0 + rem_cards * 3.2, 1))
-            elif yellows <= 1 and fouls <= 11 and minute >= 62:
+        rem_cards = round((fouls / max(1.0, float(minute))) * mins_left * 0.18 * (1.35 if minute >= 65 else 1.0), 1)
+        if minute >= 40:
+            if fouls >= 14 and rem_cards >= 1.7:
+                target_y = max(2.5, min(7.5, int(yellows + rem_cards - 0.2) + 0.5))
+                candidates.append({
+                    "mkt_ar": f"🟨 بطاقات حية: أكثر من {target_y} بطاقة",
+                    "linebet": f"Yellow Cards - Total Over {target_y}",
+                    "cotesport": f"Total Cartons +{target_y}",
+                    "prob": min(78.0, round(62.0 + rem_cards * 3.3, 1))
+                })
+            elif yellows <= 1 and fouls <= 11 and minute >= 60:
                 under_y = int(yellows + 2.5) + 0.5
-                best_mkt_ar = f"🕊️ بطاقات حية: أقل من {under_y} بطاقة"
-                best_mkt_en = f"Live Cards Under {under_y}"
-                best_prob = 70.0
+                candidates.append({
+                    "mkt_ar": f"🕊️ بطاقات حية: أقل من {under_y} بطاقة",
+                    "linebet": f"Yellow Cards - Total Under {under_y}",
+                    "cotesport": f"Total Cartons -{under_y}",
+                    "prob": 71.0
+                })
 
-        alpha_live = round((best_prob / 100.0) * 1.65 * 2.1, 2)
+        if not candidates:
+            return {"best_mkt_ar": "", "best_prob": 0.0, "alpha_live": 0.0}
+
+        candidates.sort(key=lambda x: x["prob"], reverse=True)
+        top = next(iter(candidates))
+        alpha_live = round((top["prob"] / 100.0) * 1.65 * 2.1, 2)
 
         return {
             "rem_xg": round(rem_xg, 2),
             "prob_0_more": prob_0_more,
-            "prob_next_goal": prob_next_goal,
-            "exp_final_corners": round(corners + rem_corners, 1),
-            "exp_final_cards": round(yellows + rem_cards, 1),
-            "best_mkt_ar": best_mkt_ar,
-            "best_mkt_en": best_mkt_en,
-            "best_prob": best_prob,
-            "alpha_live": alpha_live
+            "prob_next_goal": prob_1_plus_more,
+            "best_mkt_ar": top["mkt_ar"],
+            "best_mkt_en": top["linebet"],
+            "best_mkt_cs": top["cotesport"],
+            "best_prob": top["prob"],
+            "alpha_live": alpha_live,
+            "half_note": half_scenario_note
         }
 
     def get_ai_tactical_verdict(self, match_info, quant):
         if not self.client:
             return f"احتمال هدف قادم: {quant['prob_next_goal']}% | إغلاق النتيجة: {quant['prob_0_more']}%."
-        prompt = f"""
-        أنت محلل كمي محترف للمباريات الحية (Live In-Play Quant).
-        - المباراة: {match_info['home']} ({match_info['h_score']}) ضد ({match_info['a_score']}) {match_info['away']} ({match_info['league']})
-        - الدقيقة: {match_info['minute']}' | الخطط: {match_info['formations']} | طرد: {match_info['red_cards']}
-        - الزخم اللحظي: {match_info['momentum_note'] or 'إيقاع طبيعي'}
-        - الإحصائيات: تسديدات ({match_info['shots']})، على المرمى ({match_info['sot']})، ركنيات ({match_info['corners']})، أخطاء ({match_info['fouls']})، بطاقات ({match_info['yellows']}).
-        - السوق المرشح: {quant['best_mkt_ar']} (احتمال {quant['best_prob']}%)
-        اكتب تحليلاً تكتيكياً دقيقاً في سطرين بالعربية يوضح سيناريو الدقائق المتبقية ولماذا تم اختيار هذا السوق بشرط سعر >= 1.50.
-        """
+        prompt = f"أنت محلل كمي مباشر. المباراة {match_info['home']} ({match_info['h_score']}-{match_info['a_score']}) {match_info['away']} د{match_info['minute']}. السوق: {quant['best_mkt_ar']} ({quant['best_prob']}%). اكتب سطرين بالعربية يوضحان السيناريو التكتيكي."
         try:
             res = self.client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
             return res.text.strip()
         except Exception:
             return f"إيقاع الملعب يدعم خيار {quant['best_mkt_ar']} باحتمال {quant['best_prob']}%."
+
     def run_live_scan(self):
         print("⚡ Starting Live In-Play Quant Scan...")
         analyzed_matches = []
@@ -260,10 +320,14 @@ class AdaptiveLiveQuantEngine:
                     if status.get("type", {}).get("state") != "in":
                         continue
 
-                    clock = status.get("displayClock", "0'")
-                    minute_digits = re.sub(r'\D', '', clock.split("+").pop(0))
+                    clock = str(status.get("displayClock", "0'"))
+                    base_clock = clock.split("+").pop(0)
+                    minute_digits = re.sub(r'\D', '', base_clock)
                     minute = int(minute_digits) if minute_digits else 0
-                    if minute < 12 or minute > 86:
+                    if "+" in clock:
+                        minute = 90 + int(re.sub(r'\D', '', clock.split("+").pop(-1)) or 1)
+
+                    if minute < 10 or minute > 94:
                         continue
 
                     comp = next(iter(ev.get("competitions") or []), {})
@@ -301,22 +365,14 @@ class AdaptiveLiveQuantEngine:
                     formations, red_cards = self._fetch_match_lineups_and_events(lg, ev.get("id"))
                     quant = self.compute_dynamic_live_probabilities(minute, h_score, a_score, stats, red_cards, mom_boost)
 
-                    if not quant["best_mkt_ar"] or quant["best_prob"] < 64.0:
+                    if not quant.get("best_mkt_ar") or quant.get("best_prob", 0) < 64.0:
                         continue
 
                     match_info = {
-                        "league": league_name,
-                        "home": h_name,
-                        "away": a_name,
-                        "h_score": h_score,
-                        "a_score": a_score,
-                        "minute": minute,
-                        "formations": formations,
-                        "red_cards": red_cards,
-                        "momentum_note": mom_note,
-                        "shots": int(tot_sh),
-                        "sot": int(tot_sot),
-                        "corners": int(tot_cor),
+                        "league": league_name, "home": h_name, "away": a_name,
+                        "h_score": h_score, "a_score": a_score, "minute": minute,
+                        "formations": formations, "red_cards": red_cards, "momentum_note": mom_note,
+                        "shots": int(tot_sh), "sot": int(tot_sot), "corners": int(tot_cor),
                         "fouls": int(stats["h_fouls"] + stats["a_fouls"]),
                         "yellows": int(stats["h_yellow"] + stats["a_yellow"])
                     }
@@ -331,7 +387,6 @@ class AdaptiveLiveQuantEngine:
             return
 
         analyzed_matches.sort(key=lambda x: x["quant"]["alpha_live"], reverse=True)
-
         conn = sqlite3.connect("sent_matches.db")
         conn.execute("CREATE TABLE IF NOT EXISTS sent (match_id TEXT PRIMARY KEY, sent_at TEXT)")
 
@@ -342,14 +397,15 @@ class AdaptiveLiveQuantEngine:
                 continue
 
             mom_line = f"{t_inf['momentum_note']}\n" if t_inf["momentum_note"] else ""
-            entry_timing = self._estimate_optimal_entry_minute(t_inf["minute"], t_q["best_prob"], t_inf["h_score"] + t_inf["a_score"])
+            half_line = f"{t_q['half_note']}\n" if t_q.get("half_note") else ""
+            entry_timing = self._estimate_optimal_entry_minute(t_inf["minute"], t_q["best_prob"])
             live_summary = (
                 f"⚡ اقتناص ثغرة مباشرة (الدقيقة {t_inf['minute']}')\n"
                 f"🏆 {t_inf['league']}\n"
                 f"⚽ {t_inf['home']} ({t_inf['h_score']}) 🆚 ({t_inf['a_score']}) {t_inf['away']}\n"
-                f"{mom_line}"
-                f"{entry_timing}\n"
+                f"{mom_line}{half_line}{entry_timing}\n"
                 f"🎯 السوق: {t_q['best_mkt_ar']} (احتمال {t_q['best_prob']}%)\n"
+                f"🎰 Linebet: {t_q['best_mkt_en']} | 🇲🇦 Côté Sport: {t_q['best_mkt_cs']}\n"
                 f"🧠 {item['ai']}\n"
                 f"⚠️ شرط الدخول: العبها إذا السعر المباشر >= 1.50"
             )
@@ -357,14 +413,10 @@ class AdaptiveLiveQuantEngine:
                 self.card_gen.create_and_send_card({
                     "league": f"LIVE {t_inf['minute']}' | {t_inf['league']}",
                     "kickoff": f"SCORE {t_inf['h_score']}-{t_inf['a_score']}",
-                    "home": t_inf["home"],
-                    "away": t_inf["away"],
+                    "home": t_inf["home"], "away": t_inf["away"],
                     "top_market": {
-                        "linebet_name": t_q["best_mkt_en"],
-                        "posterior_prob": t_q["best_prob"],
-                        "alpha_score": t_q["alpha_live"],
-                        "min_odds": 1.50,
-                        "cotesport_name": "LIVE IN-PLAY"
+                        "linebet_name": t_q["best_mkt_en"], "posterior_prob": t_q["best_prob"],
+                        "alpha_score": t_q["alpha_live"], "min_odds": 1.50, "cotesport_name": t_q["best_mkt_cs"]
                     }
                 }, live_summary)
                 conn.execute("INSERT OR IGNORE INTO sent VALUES (?, datetime('now'))", (live_key,))
