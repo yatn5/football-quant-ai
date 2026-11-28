@@ -1,13 +1,53 @@
 {
-  "updated_at": "2026-11-27 21:46 UTC",
+  "updated_at": "2026-11-28 03:35 UTC",
   "kpis": {
-    "total": 58,
-    "won": 27,
-    "lost": 23,
-    "pending": 3,
-    "win_rate": 54.0
+    "total": 62,
+    "won": 31,
+    "lost": 25,
+    "pending": 5,
+    "win_rate": 55.4
   },
   "today_picks": [
+    {
+      "id": "espn_401936413",
+      "date": "2026-11-28",
+      "home": "Instituto (Córdoba)",
+      "away": "River Plate",
+      "league": "Argentine Liga Profesional de Fútbol",
+      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
+      "market_en": "Total Over 2.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401936353",
+      "date": "2026-11-28",
+      "home": "Vélez Sarsfield",
+      "away": "Independiente",
+      "league": "Argentine Liga Profesional de Fútbol",
+      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
+      "market_en": "Total Over 2.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401931996",
+      "date": "2026-11-28",
+      "home": "América",
+      "away": "Monterrey",
+      "league": "Mexican Liga BBVA MX",
+      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
+      "market_en": "Total Over 2.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401931997",
+      "date": "2026-11-28",
+      "home": "Atlas",
+      "away": "Toluca",
+      "league": "Mexican Liga BBVA MX",
+      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
+      "market_en": "Total Over 2.5",
+      "status": "PENDING"
+    },
     {
       "id": "espn_401900873",
       "date": "2026-11-27",
@@ -36,7 +76,7 @@
       "league": "Brazilian Serie A",
       "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
       "market_en": "Total Over 2.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "espn_401933725",
@@ -56,7 +96,17 @@
       "league": "MLS",
       "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية",
       "market_en": "Corners - Total Over 8.5",
-      "status": "PENDING"
+      "status": "WON"
+    },
+    {
+      "id": "espn_401880129",
+      "date": "2026-11-26",
+      "home": "Southampton",
+      "away": "Middlesbrough",
+      "league": "English League Championship",
+      "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية",
+      "market_en": "Corners - Total Over 8.5",
+      "status": "WON"
     },
     {
       "id": "espn_401878930",
@@ -64,6 +114,16 @@
       "home": "OH Leuven",
       "away": "KV Kortrijk",
       "league": "Belgian Pro League",
+      "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية",
+      "market_en": "Corners - Total Over 8.5",
+      "status": "WON"
+    },
+    {
+      "id": "espn_401885389",
+      "date": "2026-11-26",
+      "home": "Maritimo",
+      "away": "C.D. Nacional",
+      "league": "Portuguese Primeira Liga",
       "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية",
       "market_en": "Corners - Total Over 8.5",
       "status": "WON"
@@ -87,6 +147,26 @@
       "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية",
       "market_en": "Corners - Total Over 8.5",
       "status": "WON"
+    },
+    {
+      "id": "espn_401882791",
+      "date": "2026-11-26",
+      "home": "Levante",
+      "away": "Racing Santander",
+      "league": "Spanish LALIGA",
+      "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية",
+      "market_en": "Corners - Total Over 8.5",
+      "status": "WON"
+    },
+    {
+      "id": "espn_401879225",
+      "date": "2026-11-26",
+      "home": "Nottingham Forest",
+      "away": "Chelsea",
+      "league": "English Premier League",
+      "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية",
+      "market_en": "Corners - Total Over 8.5",
+      "status": "LOST"
     },
     {
       "id": "espn_401841329",
@@ -729,89 +809,61 @@
       "market_ar": "⚽ هدف قادم في المباراة (Next Goal / Over 2.5)",
       "market_en": "Live Over 2.5 Goals",
       "status": "WON"
-    },
-    {
-      "id": "LIVE_Kauno Zalgiris_Riga FC_Live Corners Over 7.5",
-      "date": "2026-11-26",
-      "home": "Kauno Zalgiris",
-      "away": "Riga FC",
-      "league": "UEFA Conference League",
-      "market_ar": "🚩 ركنيات حية: أكثر من 7.5 ركنية",
-      "market_en": "Live Corners Over 7.5",
-      "status": "LOST"
-    },
-    {
-      "id": "LIVE_Kauno Zalgiris_Riga FC_Live Corners Over 5.5",
-      "date": "2026-11-26",
-      "home": "Kauno Zalgiris",
-      "away": "Riga FC",
-      "league": "UEFA Conference League",
-      "market_ar": "🚩 ركنيات حية: أكثر من 5.5 ركنية",
-      "market_en": "Live Corners Over 5.5",
-      "status": "WON"
-    },
-    {
-      "id": "LIVE_Heart of Midlothian_AS Monaco_Live Corners Over 5.5",
-      "date": "2026-11-26",
-      "home": "Heart of Midlothian",
-      "away": "AS Monaco",
-      "league": "UEFA Conference League",
-      "market_ar": "🚩 ركنيات حية: أكثر من 5.5 ركنية",
-      "market_en": "Live Corners Over 5.5",
-      "status": "WON"
-    },
-    {
-      "id": "LIVE_Iberia 1999_Getafe_Live Corners Over 8.5",
-      "date": "2026-11-26",
-      "home": "Iberia 1999",
-      "away": "Getafe",
-      "league": "UEFA Conference League",
-      "market_ar": "🚩 ركنيات حية: أكثر من 8.5 ركنية",
-      "market_en": "Live Corners Over 8.5",
-      "status": "LOST"
-    },
-    {
-      "id": "LIVE_Marseille_Levski Sofia_Live Corners Over 8.5",
-      "date": "2026-11-26",
-      "home": "Marseille",
-      "away": "Levski Sofia",
-      "league": "UEFA Europa League",
-      "market_ar": "🚩 ركنيات حية: أكثر من 8.5 ركنية",
-      "market_en": "Live Corners Over 8.5",
-      "status": "LOST"
-    },
-    {
-      "id": "LIVE_Celta Vigo_AFC Bournemouth_Live Corners Over 8.5",
-      "date": "2026-11-26",
-      "home": "Celta Vigo",
-      "away": "AFC Bournemouth",
-      "league": "UEFA Europa League",
-      "market_ar": "🚩 ركنيات حية: أكثر من 8.5 ركنية",
-      "market_en": "Live Corners Over 8.5",
-      "status": "WON"
-    },
-    {
-      "id": "LIVE_SK Brann_AGF_Live Corners Over 9.5",
-      "date": "2026-11-26",
-      "home": "SK Brann",
-      "away": "AGF",
-      "league": "UEFA Conference League",
-      "market_ar": "🚩 ركنيات حية: أكثر من 9.5 ركنية",
-      "market_en": "Live Corners Over 9.5",
-      "status": "LOST"
-    },
-    {
-      "id": "LIVE_Ajax Amsterdam_FC Thun_Live Corners Over 12.5",
-      "date": "2026-11-26",
-      "home": "Ajax Amsterdam",
-      "away": "FC Thun",
-      "league": "UEFA Conference League",
-      "market_ar": "🚩 ركنيات حية: أكثر من 12.5 ركنية",
-      "market_en": "Live Corners Over 12.5",
-      "status": "LOST"
     }
   ],
   "history_picks": [
+    {
+      "id": "espn_401936413_GOALS_FT",
+      "date": "2026-11-28",
+      "home": "Instituto (Córdoba)",
+      "away": "River Plate",
+      "league": "Argentine Liga Profesional de Fútbol",
+      "cat": "GOALS_FT",
+      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
+      "market_en": "Total Over 2.5",
+      "status": "PENDING",
+      "prob": 67.4,
+      "odds": 1.54
+    },
+    {
+      "id": "espn_401936353_GOALS_FT",
+      "date": "2026-11-28",
+      "home": "Vélez Sarsfield",
+      "away": "Independiente",
+      "league": "Argentine Liga Profesional de Fútbol",
+      "cat": "GOALS_FT",
+      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
+      "market_en": "Total Over 2.5",
+      "status": "PENDING",
+      "prob": 67.4,
+      "odds": 1.54
+    },
+    {
+      "id": "espn_401931996_GOALS_FT",
+      "date": "2026-11-28",
+      "home": "América",
+      "away": "Monterrey",
+      "league": "Mexican Liga BBVA MX",
+      "cat": "GOALS_FT",
+      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
+      "market_en": "Total Over 2.5",
+      "status": "PENDING",
+      "prob": 67.4,
+      "odds": 1.54
+    },
+    {
+      "id": "espn_401931997_GOALS_FT",
+      "date": "2026-11-28",
+      "home": "Atlas",
+      "away": "Toluca",
+      "league": "Mexican Liga BBVA MX",
+      "cat": "GOALS_FT",
+      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
+      "market_en": "Total Over 2.5",
+      "status": "PENDING",
+      "prob": 67.4,
+      "odds": 1.54
+    },
     {
       "id": "espn_401900873_GOALS_FT",
       "date": "2026-11-27",
@@ -847,7 +899,7 @@
       "cat": "GOALS_FT",
       "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
       "market_en": "Total Over 2.5",
-      "status": "PENDING",
+      "status": "LOST",
       "prob": 67.4,
       "odds": 1.54
     },
@@ -873,7 +925,7 @@
       "cat": "CORNERS",
       "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية",
       "market_en": "Corners - Total Over 8.5",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 68.8,
       "odds": 1.51
     },
@@ -886,7 +938,7 @@
       "cat": "CORNERS",
       "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية",
       "market_en": "Corners - Total Over 8.5",
-      "status": "VOID",
+      "status": "WON",
       "prob": 68.8,
       "odds": 1.51
     },
@@ -912,7 +964,7 @@
       "cat": "CORNERS",
       "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية",
       "market_en": "Corners - Total Over 8.5",
-      "status": "VOID",
+      "status": "WON",
       "prob": 68.8,
       "odds": 1.51
     },
@@ -951,7 +1003,7 @@
       "cat": "CORNERS",
       "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية",
       "market_en": "Corners - Total Over 8.5",
-      "status": "VOID",
+      "status": "WON",
       "prob": 68.8,
       "odds": 1.51
     },
@@ -964,7 +1016,7 @@
       "cat": "CORNERS",
       "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية",
       "market_en": "Corners - Total Over 8.5",
-      "status": "VOID",
+      "status": "LOST",
       "prob": 68.8,
       "odds": 1.51
     },
@@ -1570,17 +1622,17 @@
   "learned": {
     "GOALS_FT": {
       "won": 1,
-      "lost": 2,
-      "total": 3,
-      "win_rate": 33.3,
+      "lost": 3,
+      "total": 4,
+      "win_rate": 25.0,
       "multiplier": 1.0,
       "status_note": "توازن مستقر"
     },
     "CORNERS": {
-      "won": 20,
-      "lost": 17,
-      "total": 37,
-      "win_rate": 54.1,
+      "won": 24,
+      "lost": 18,
+      "total": 42,
+      "win_rate": 57.1,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
