@@ -1,6 +1,8 @@
 import json
 import sqlite3
 from datetime import datetime
+from clv_tracker import ClosingLineValueTracker
+
 
 ARCHIVE_PICKS = [
     {"id": "a1", "date": "2026-11-23", "home": "Brondby IF", "away": "FC Midtjylland", "league": "Denmark Superliga", "cat": "CARDS", "market_ar": "🟨 البطاقات: أكثر من 3.5 بطاقة", "market_en": "Yellow Cards - Total Over 3.5", "status": "WON", "prob": 69.5, "odds": 1.51},
@@ -99,6 +101,7 @@ def export_dashboard_json():
     pending = sum(1 for p in (today_picks + live_picks) if p["status"] == "PENDING")
     settled = won + lost
     win_rate = round((won / settled) * 100, 1) if settled > 0 else 0.0
+    clv_stats = ClosingLineValueTracker().get_clv_summary()
 
     payload = {
         "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M UTC"),
@@ -106,6 +109,7 @@ def export_dashboard_json():
         "today_picks": today_picks,
         "live_picks": live_picks,
         "history_picks": history_picks,
+        "clv": clv_stats,
         "learned": learned
     }
 
