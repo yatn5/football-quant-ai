@@ -17,6 +17,8 @@ from web_dashboard_exporter import export_dashboard_json
 from self_learning_engine import SelfLearningQuantEngine
 from clv_tracker import ClosingLineValueTracker
 from player_shots_engine import PlayerShotsQuantEngine
+from referee_engine import RefereeStrictnessEngine
+
 
 
 def clean_secret(key_name):
@@ -39,6 +41,7 @@ class UltimateWallStreetFootballAI:
         self.quantum = QuantumEdgeEngine(kelly_fraction=0.25)
         self.card_gen = QuantVisualCardGenerator(TG_TOKEN, TG_CHAT_ID)
         self.council = MultiAgentQuantCouncil()
+        self.ref_engine = RefereeStrictnessEngine()
         self.init_db()
 
     def init_db(self):
@@ -145,12 +148,15 @@ class UltimateWallStreetFootballAI:
 
                 exp_corners = home_stats.get("corners", 5.0) + away_stats.get("corners", 4.5)
                 exp_cards = (home_stats.get("cards", 2.0) + away_stats.get("cards", 2.0)) * phys.get("cards_boost", 1.0)
+                ref_info = self.ref_engine.get_match_referee_profile(f["id"])
+                adj_exp_cards = round(exp_cards * ref_info["multiplier"], 2)
+
 
                 strong_markets = self.markets_engine.analyze_fixture_markets(
                     home_stats.get("xg", 1.35),
                     away_stats.get("xg", 1.15),
                     exp_corners,
-                    exp_cards
+                    adj_exp_cards,
                 )
 
                 if not strong_markets:
