@@ -82,7 +82,9 @@ class AdaptiveLiveQuantEngine:
                         momentum_boost = 0.72
                         momentum_note = "🧊 هدوء تكتيكي وانخفاض في الإيقاع"
 
-            if not row or (minute - row.pop(0) if isinstance(row, list) else minute - row[0]) >= 8:
+                        last_recorded_min = next(iter(row), 0)
+            if not row or (minute - last_recorded_min) >= 8:
+
                 conn.execute(
                     "INSERT OR REPLACE INTO live_snapshots VALUES (?, ?, ?, ?, ?)",
                     (str(event_id), int(minute), int(total_shots), int(sot), int(corners))
