@@ -131,9 +131,8 @@ class UltimateWallStreetFootballAI:
                     continue
 
 
-                home_stats = self.scraper.get_team_metrics(f["home_id"], f.get("home_prob", 0.42))
-                away_stats = self.scraper.get_team_metrics(f["away_id"], f.get("away_prob", 0.36))
-
+                home_stats = self.scraper.get_team_metrics(f["home_id"], f.get("home_prob", 0.42), f["away_id"])
+                away_stats = self.scraper.get_team_metrics(f["away_id"], f.get("away_prob", 0.36), f["home_id"])
                 phys = self.physics.calculate_fatigue_and_markov_boost(
                     home_stats["hours_rest"], away_stats["hours_rest"]
                 )
@@ -265,3 +264,7 @@ if __name__ == "__main__":
     SelfLearningQuantEngine().sync_outcomes_and_learn()
     ClosingLineValueTracker().update_closing_lines()
     export_dashboard_json()
+    now_utc = datetime.utcnow()
+    if now_utc.hour % 2 == 0 and now_utc.minute < 6:
+        bot.send_telegram_text("🟢 نبض النظام الكمي: السيرفر نشط والمسح الدوري للدوريات الكبرى والبث المباشر يعمل بنجاح.")
+
