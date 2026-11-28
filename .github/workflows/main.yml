@@ -2,13 +2,16 @@ name: Football AI Scanner
 
 on:
   schedule:
-            - cron: '*/5 * * * *'
-
-      
-  workflow_dispatch:
+    # يعمل كل 5 دقائق من 11 صباحاً إلى 2 فجراً بتوقيت المغرب (UTC+1)
+    - cron: '*/5 10-23,0-1 * * *'
+  workflow_dispatch: # للتشغيل اليدوي في أي وقت
 
 permissions:
   contents: write
+
+concurrency:
+  group: football-scanner-lock
+  cancel-in-progress: false # يمنع تداخل تشغيلين في نفس اللحظة وحماية قاعدة البيانات
 
 jobs:
   run-scanner:
@@ -21,6 +24,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+          cache: 'pip' # تسريع تثبيت المكتبات وتوفير الدقائق
 
       - name: Install dependencies
         run: pip install -r requirements.txt
@@ -39,5 +43,4 @@ jobs:
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Actions"
           git add sent_matches.db dashboard_data.json ai_learned_weights.json
-          git commit -m "Update sent matches log" || exit 0
-          git push
+          git diff --staged --quiet || (git commit -m "Update sent matches log" && git push)
