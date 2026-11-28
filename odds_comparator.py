@@ -101,3 +101,58 @@ class LiveBookieComparator:
             print(f"Odds comparator warning: {e}")
 
         return None, ""
+        def scan_price_lag_alerts(self, min_ev_pct=18.0):
+        """
+        رادار تأخر الأسعار: يرصد الفجوات >= +18% EV بين Pinnacle/Betfair والشركات الأخرى
+        """
+        games = self._fetch_live_market()
+        alerts = []
+        for g in games:
+            home = g.get("home_team", "")
+            away = g.get("away_team", "")
+            league = g.get("sport_title", "")
+            commence = g.get("commence_time", "")[:16].replace("T", " ")
+
+            sharp_map = {}
+            soft_map = {}
+
+            for bk in g.get("bookmakers", []):
+                b_key = bk.get("key", "")
+                b_title = bk.get("title", "")
+                for m in bk.get("markets", []):
+                    if m.get("key") != "totals":
+                        continue
+                    for out in m.get("outcomes", []):
+                        side = out.get("name", "")
+                        pt = out.get("point")
+                        price = float(out.get("price", 0))
+                        if pt is None or price < 1.50:
+                            continue
+                        key = (side, pt)
+                        if b_key in ("pinnacle", "betfair_ex_eu", "matchbook"):
+                            sharp_map.setdefault(key, []).append(price)
+                        elif "1xbet" in b_key or "melbet" in b_key or price >= 1.55:
+                            if key not in soft_map or price > soft_map.get(key).get("price", 0):
+                                soft_map[key] = {"price": price, "bookie": b_title}
+
+            for key, s_prices in sharp_map.items():
+                if key not in soft_map:
+                    continue
+                avg_sharp = round(statistics.mean(s_prices), 2)
+                soft_price = soft_map.get(key).get("price", 0)
+                soft_bookie = soft_map.get(key).get("bookie", "")
+                ev_pct = round(((soft_price / avg_sharp) - 1.0) * 100, 1)
+
+                if ev_pct >= min_ev_pct and soft_price >= 1.50:
+                    side, pt = key
+                    mkt_en = f"Total {side} {pt}"
+                    mkt_cs = f"{'Plus de' if side == 'Over' else 'Moins de'} {pt} Buts"
+                    alerts.append({
+                        "alert_id": f"LAG_{home}_{away}_{side}_{pt}",
+                        "home": home, "away": away, "league": league, "kickoff": commence,
+                        "mkt_en": mkt_en, "mkt_cs": mkt_cs,
+                        "sharp_odds": avg_sharp, "soft_odds": soft_price,
+                        "bookie": soft_bookie, "ev_pct": ev_pct
+                    })
+        return alerts
+
