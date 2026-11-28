@@ -55,6 +55,7 @@
 
   <div class="main">
     <div class="kpi-row">
+      <div class="kpi" style="grid-column:span 2; border-color:rgba(56,189,248,0.4);"><div><span>مؤشر التفوق على البورصة (CLV%)</span><strong id="k-clv" style="color:var(--blue)">+0.0%</strong><small id="k-clv-sub" style="color:var(--sub);display:block;font-size:0.7rem;">نسبة سبق السوق الختامي: 0%</small></div><div style="font-size:1.4rem;">📈</div></div>
       <div class="kpi"><div><span>دقة الإصابة</span><strong id="k-rate" style="color:var(--green)">0%</strong></div><div>🎯</div></div>
       <div class="kpi"><div><span>ناجحة</span><strong id="k-won" style="color:var(--green)">0</strong></div><div>✅</div></div>
       <div class="kpi"><div><span>خاسرة</span><strong id="k-lost" style="color:var(--red)">0</strong></div><div>❌</div></div>
@@ -100,6 +101,9 @@
         document.getElementById('k-won').innerText = dataObj.kpis.won;
         document.getElementById('k-lost').innerText = dataObj.kpis.lost;
         document.getElementById('k-pend').innerText = dataObj.kpis.pending;
+        var clvObj = dataObj.clv || {avg_clv: 0, beat_rate: 0, count: 0};
+        document.getElementById('k-clv').innerText = (clvObj.avg_clv >= 0 ? '+' : '') + clvObj.avg_clv + '%';
+        document.getElementById('k-clv-sub').innerText = 'تفوق على السعر الختامي: ' + clvObj.beat_rate + '% (' + clvObj.count + ' عينة)';
         renderAll();
       }catch(e){}
     }
