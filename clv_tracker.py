@@ -1,6 +1,7 @@
 import os
 import re
 import sqlite3
+import statistics
 import requests
 from datetime import datetime, timezone
 
@@ -8,11 +9,12 @@ def clean_secret(key_name):
     val = os.environ.get(key_name) or ""
     return re.sub(r'[\s\u200b-\u200f\u202a-\u202e]', '', val)
 
-SM_KEY = clean_secret("SPORTMONKS_KEY")
+ODDS_KEY = clean_secret("ODDS_API_KEY")
 
 class ClosingLineValueTracker:
     def __init__(self, db_path="sent_matches.db"):
         self.db_path = db_path
+        self.odds_url = "".join(["https://", "api", ".", "the-odds-api", ".", "com", "/v4/sports/", "upcoming/odds"])
         self._init_clv_table()
 
     def _init_clv_table(self):
@@ -42,42 +44,78 @@ class ClosingLineValueTracker:
         conn.commit()
         conn.close()
 
-    def _fetch_closing_odds_sm(self, fixture_id):
-        if not SM_KEY or not str(fixture_id).isdigit():
-            return None
+    def _fetch_all_upcoming_sharp_odds(self):
+        if not ODDS_KEY:
+            return []
         try:
-            url = f"https://api.sportmonks.com/v3/football/odds/pre-match/fixtures/{fixture_id}?api_token={SM_KEY}"
-            r = requests.get(url, timeout=10)
-            if r.status_code != 200:
-                return None
-            odds_list = r.json().get("data") or []
-            for o in odds_list:
-                label = str(o.get("label") or "").lower()
-                val = float(o.get("value") or 0)
-                if "over" in label and val >= 1.25:
-                    return val
-            return None
+            params = {"apiKey": ODDS_KEY, "regions": "eu,uk", "markets": "totals", "oddsFormat": "decimal"}
+            r = requests.get(self.odds_url, params=params, timeout=10)
+            if r.status_code == 200:
+                return r.json()
         except Exception:
+            pass
+        return []
+
+    def _find_closing_price(self, games, match_name, market_en):
+        parts = match_name.lower().split(" vs ")
+        if len(parts) < 2:
             return None
+        h_words = [w for w in parts.pop(0).split() if len(w) > 3]
+        a_words = [w for w in parts.pop(-1).split() if len(w) > 3]
+
+        side = "Over" if "over" in market_en.lower() else ("Under" if "under" in market_en.lower() else "")
+        point = None
+        for tok in market_en.replace("+", " ").replace("-", " ").split():
+            try:
+                point = float(tok)
+                break
+            except ValueError:
+                continue
+        if not side or point is None:
+            return None
+
+        for g in games:
+            gh = g.get("home_team", "").lower()
+            ga = g.get("away_team", "").lower()
+            if any(w in gh for w in h_words) or any(w in ga for w in a_words):
+                prices = []
+                for bk in g.get("bookmakers", []):
+                    for m in bk.get("markets", []):
+                        if m.get("key") == "totals":
+                            for out in m.get("outcomes", []):
+                                if out.get("name") == side and out.get("point") == point:
+                                    p = float(out.get("price", 0))
+                                    if p > 1.01:
+                                        prices.append(p)
+                if prices:
+                    return round(statistics.median(prices), 2)
+        return None
 
     def update_closing_lines(self):
         conn = sqlite3.connect(self.db_path)
         now_ts = int(datetime.now(timezone.utc).timestamp())
         open_rows = conn.execute(
-            "SELECT fixture_id, detected_odds, kickoff_ts FROM clv_records WHERE status = 'OPEN'"
+            "SELECT fixture_id, match_name, market_en, detected_odds, kickoff_ts FROM clv_records WHERE status = 'OPEN'"
         ).fetchall()
 
-        for fid, det_odds, ko_ts in open_rows:
-            if ko_ts > 0 and now_ts < (ko_ts - 600):
-                continue
-            close_odds = self._fetch_closing_odds_sm(fid)
-            if close_odds and close_odds > 1.0 and det_odds > 1.0:
-                clv_pct = round(((det_odds - close_odds) / close_odds) * 100, 2)
-                conn.execute(
-                    "UPDATE clv_records SET closing_odds = ?, clv_pct = ?, status = 'CLOSED' WHERE fixture_id = ?",
-                    (close_odds, clv_pct, fid)
-                )
-            elif ko_ts > 0 and now_ts > (ko_ts + 7200):
+        if not open_rows:
+            conn.close()
+            return
+
+        games_cache = None
+        for fid, m_name, mkt_en, det_odds, ko_ts in open_rows:
+            # تحديث السعر الختامي في آخر 25 دقيقة قبل انطلاق المباراة
+            if ko_ts > 0 and (ko_ts - 1500) <= now_ts <= (ko_ts + 300):
+                if games_cache is None:
+                    games_cache = self._fetch_all_upcoming_sharp_odds()
+                close_odds = self._find_closing_price(games_cache, m_name, mkt_en)
+                if close_odds and close_odds > 1.0 and det_odds > 1.0:
+                    clv_pct = round(((det_odds - close_odds) / close_odds) * 100, 2)
+                    conn.execute(
+                        "UPDATE clv_records SET closing_odds = ?, clv_pct = ?, status = 'CLOSED' WHERE fixture_id = ?",
+                        (close_odds, clv_pct, fid)
+                    )
+            elif ko_ts > 0 and now_ts > (ko_ts + 600):
                 conn.execute("UPDATE clv_records SET status = 'EXPIRED' WHERE fixture_id = ?", (fid,))
 
         conn.commit()
@@ -89,7 +127,7 @@ class ClosingLineValueTracker:
         conn.close()
         if not rows:
             return {"avg_clv": 0.0, "beat_rate": 0.0, "count": 0}
-        vals = [r for r in rows]
+        vals = [float(next(iter(r), 0.0)) for r in rows]
         avg_clv = round(sum(vals) / len(vals), 2)
         beat_rate = round((sum(1 for v in vals if v > 0) / len(vals)) * 100, 1)
         return {"avg_clv": avg_clv, "beat_rate": beat_rate, "count": len(vals)}
