@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-11-28 04:44 UTC",
+  "updated_at": "2026-11-28 05:31 UTC",
   "kpis": {
     "total": 62,
-    "won": 31,
+    "won": 32,
     "lost": 25,
-    "pending": 5,
-    "win_rate": 55.4
+    "pending": 4,
+    "win_rate": 56.1
   },
   "today_picks": [
     {
@@ -86,7 +86,7 @@
       "league": "MLS",
       "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية",
       "market_en": "Corners - Total Over 8.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "espn_401933727",
@@ -912,7 +912,7 @@
       "cat": "CORNERS",
       "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية",
       "market_en": "Corners - Total Over 8.5",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 68.8,
       "odds": 1.51
     },
@@ -1629,12 +1629,12 @@
       "status_note": "توازن مستقر"
     },
     "CORNERS": {
-      "won": 24,
+      "won": 25,
       "lost": 18,
-      "total": 42,
-      "win_rate": 57.1,
-      "multiplier": 0.9,
-      "status_note": "تشديد الفلتر تلقائياً"
+      "total": 43,
+      "win_rate": 58.1,
+      "multiplier": 1.0,
+      "status_note": "توازن مستقر"
     },
     "CARDS": {
       "won": 3,
