@@ -1,10 +1,18 @@
 import json
 import sqlite3
+import requests
 from datetime import datetime
 
 class SelfLearningQuantEngine:
     def __init__(self, db_path="sent_matches.db"):
         self.db_path = db_path
+        self.espn_base = "".join(["https://", "site", ".", "api", ".", "espn", ".", "com", "/apis/site/v2/sports/", "soccer/"])
+        self.headers = {"User-Agent": "Mozilla/5.0"}
+        self.leagues = [
+            "eng.1", "esp.1", "ita.1", "ger.1", "fra.1",
+            "uefa.champions", "uefa.europa", "por.1", "ned.1",
+            "bel.1", "tur.1", "eng.2", "bra.1", "arg.1", "mex.1", "usa.1", "ksa.1"
+        ]
         self._init_history_table()
 
     def _init_history_table(self):
@@ -23,6 +31,14 @@ class SelfLearningQuantEngine:
                 min_odds REAL,
                 outcome TEXT DEFAULT 'PENDING',
                 created_at TEXT
+            )
+        """)
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS loss_autopsy (
+                pick_id TEXT PRIMARY KEY,
+                loss_type TEXT,
+                penalty_weight REAL,
+                reason TEXT
             )
         """)
         conn.commit()
@@ -54,6 +70,62 @@ class SelfLearningQuantEngine:
         conn.commit()
         conn.close()
 
+    def _extract_stat(self, stats_list, stat_name):
+        for s in stats_list:
+            if s.get("name") == stat_name:
+                try:
+                    return float(s.get("displayValue", 0))
+                except Exception:
+                    return 0.0
+        return 0.0
+
+    def _perform_causal_autopsy(self, home, away, market_en):
+        """
+        التشريح السببي للخسائر: يميز بين سوء الحظ العابر (Bad Beat) وخطأ النموذج الحقيقي (Model Miss)
+        """
+        h_key = home.lower()[:6]
+        a_key = away.lower()[:6]
+        m_low = market_en.lower()
+
+        for lg in self.leagues:
+            try:
+                url = f"{self.espn_base}{lg}/scoreboard"
+                r = requests.get(url, headers=self.headers, timeout=6)
+                if r.status_code != 200:
+                    continue
+                for ev in r.json().get("events") or []:
+                    if ev.get("status", {}).get("type", {}).get("state") != "post":
+                        continue
+                    comp = next(iter(ev.get("competitions") or []), {})
+                    competitors = comp.get("competitors") or []
+                    h_obj = next((c for c in competitors if c.get("homeAway") == "home"), {})
+                    a_obj = next((c for c in competitors if c.get("homeAway") == "away"), {})
+                    hn = h_obj.get("team", {}).get("displayName", "").lower()
+                    an = a_obj.get("team", {}).get("displayName", "").lower()
+
+                    if h_key in hn or a_key in an:
+                        hs = h_obj.get("statistics") or []
+                        as_ = a_obj.get("statistics") or []
+                        tot_shots = self._extract_stat(hs, "totalShots") + self._extract_stat(as_, "totalShots")
+                        tot_sot = self._extract_stat(hs, "shotsOnTarget") + self._extract_stat(as_, "shotsOnTarget")
+                        tot_cor = self._extract_stat(hs, "wonCorners") + self._extract_stat(as_, "wonCorners")
+                        tot_reds = self._extract_stat(hs, "redCards") + self._extract_stat(as_, "redCards")
+
+                        if "over" in m_low and "corner" not in m_low and "card" not in m_low:
+                            if tot_shots >= 16 or tot_sot >= 6:
+                                return "BAD_BEAT", 0.50, f"سوء حظ عابر ({int(tot_shots)} تسديدة و {int(tot_sot)} على المرمى)"
+                            elif tot_reds >= 1:
+                                return "BAD_BEAT", 0.60, "تأثير طرد غير متوقع غيّر نسق المباراة"
+                            else:
+                                return "MODEL_MISS", 1.00, f"خطأ تقدير هجومي ({int(tot_shots)} تسديدة فقط)"
+                        elif "corner" in m_low and "over" in m_low:
+                            if tot_cor >= 8:
+                                return "BAD_BEAT", 0.55, f"قريبة جداً ({int(tot_cor)} ركنيات مسجلة)"
+                        return "MODEL_MISS", 1.00, "تقدير قياسي"
+            except Exception:
+                continue
+        return "STANDARD_LOSS", 1.00, "خسارة قياسية"
+
     def sync_outcomes_and_learn(self):
         conn = sqlite3.connect(self.db_path)
         conn.execute("""
@@ -78,40 +150,65 @@ class SelfLearningQuantEngine:
             )
         """)
         conn.commit()
-        
-        rows = conn.execute(
-            "SELECT market_category, outcome FROM historical_picks WHERE outcome IN ('WON', 'LOST')"
-        ).fetchall()
+
+        # تشريح أي صفقة خاسرة جديدة لم يتم تشريحها بعد
+        unautopsied = conn.execute("""
+            SELECT id, home, away, market_en FROM historical_picks
+            WHERE outcome = 'LOST' AND id NOT IN (SELECT pick_id FROM loss_autopsy)
+        """).fetchall()
+
+        for pid, hm, aw, m_en in unautopsied:
+            l_type, p_weight, rsn = self._perform_causal_autopsy(hm, aw, m_en)
+            conn.execute(
+                "INSERT OR IGNORE INTO loss_autopsy VALUES (?, ?, ?, ?)",
+                (pid, l_type, p_weight, rsn)
+            )
+        conn.commit()
+
+        rows = conn.execute("""
+            SELECT h.id, h.market_category, h.outcome, COALESCE(a.penalty_weight, 1.0)
+            FROM historical_picks h
+            LEFT JOIN loss_autopsy a ON h.id = a.pick_id
+            WHERE h.outcome IN ('WON', 'LOST')
+            ORDER BY h.rowid ASC
+        """).fetchall()
         conn.close()
 
+        # فحص درع الحماية التلقائي (Drawdown Guard) على آخر 8 صفقات
+        recent_8 = rows[-8:] if len(rows) >= 8 else []
+        recent_losses = sum(1 for r in recent_8 if "LOST" in r)
+        drawdown_shield = 0.93 if len(recent_8) == 8 and recent_losses >= 5 else 1.00
+
         stats = {}
-        for cat, out in rows:
-            stats.setdefault(cat, {"won": 0, "lost": 0})
+        for _, cat, out, pen_w in rows:
+            stats.setdefault(cat, {"won": 0, "lost_raw": 0, "lost_weighted": 0.0})
             if out == "WON":
                 stats[cat]["won"] += 1
             else:
-                stats[cat]["lost"] += 1
+                stats[cat]["lost_raw"] += 1
+                stats[cat]["lost_weighted"] += float(pen_w)
 
         learned_weights = {}
         for cat, s in stats.items():
-            total = s["won"] + s["lost"]
-            win_rate = round((s["won"] / total) * 100, 1) if total > 0 else 0.0
-            # تعديل معامل الثقة تلقائياً بناءً على الأداء الفعلي
-            if total >= 5 and win_rate < 55.0:
-                multiplier = 0.88  # تشديد الفلتر عند انخفاض الدقة
-                advice = "تشديد الصرامة تلقائياً"
-            elif total >= 5 and win_rate >= 70.0:
-                multiplier = 1.05  # تعزيز الأولوية عند التفوق
+            total_raw = s["won"] + s["lost_raw"]
+            eff_total = s["won"] + s["lost_weighted"]
+            adj_win_rate = round((s["won"] / eff_total) * 100, 1) if eff_total > 0 else 0.0
+
+            if total_raw >= 5 and adj_win_rate < 55.0:
+                multiplier = round(0.88 * drawdown_shield, 2)
+                advice = "تشديد الصرامة تلقائياً (بعد التشريح السببي)"
+            elif total_raw >= 5 and adj_win_rate >= 70.0:
+                multiplier = round(1.05 * drawdown_shield, 2)
                 advice = "سوق عالي الكفاءة"
             else:
-                multiplier = 1.00
-                advice = "قيد المعايرة المستمرة"
+                multiplier = round(1.00 * drawdown_shield, 2)
+                advice = "درع الحماية نشط" if drawdown_shield < 1.0 else "قيد المعايرة المستمرة"
 
             learned_weights[cat] = {
                 "won": s["won"],
-                "lost": s["lost"],
-                "total": total,
-                "win_rate": win_rate,
+                "lost": s["lost_raw"],
+                "total": total_raw,
+                "win_rate": adj_win_rate,
                 "multiplier": multiplier,
                 "status_note": advice
             }
@@ -119,6 +216,7 @@ class SelfLearningQuantEngine:
         with open("ai_learned_weights.json", "w", encoding="utf-8") as f:
             json.dump({
                 "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M UTC"),
+                "drawdown_shield": drawdown_shield,
                 "categories": learned_weights
             }, f, ensure_ascii=False, indent=2)
 
