@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-11-28 18:02 UTC",
+  "updated_at": "2026-11-28 19:49 UTC",
   "kpis": {
-    "total": 102,
-    "won": 40,
-    "lost": 36,
-    "pending": 35,
-    "win_rate": 52.6
+    "total": 103,
+    "won": 46,
+    "lost": 37,
+    "pending": 24,
+    "win_rate": 55.4
   },
   "today_picks": [
     {
@@ -156,7 +156,7 @@
       "league": "Dutch Eredivisie",
       "market_ar": "⚡ الشوط الأول: أكثر من 1.5 هدف",
       "market_en": "1st Half - Total Over 1.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "espn_401900876",
@@ -166,7 +166,7 @@
       "league": "Saudi Pro League",
       "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
       "market_en": "Total Over 2.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "espn_401933737",
@@ -176,7 +176,7 @@
       "league": "MLS",
       "market_ar": "🔥 الشوط الثاني: أكثر من 1.5 هدف",
       "market_en": "2nd Half - Total Over 1.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "espn_401882793",
@@ -186,7 +186,7 @@
       "league": "Spanish LALIGA",
       "market_ar": "⚡ الشوط الأول: أكثر من 0.5 هدف",
       "market_en": "1st Half - Total Over 0.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "espn_401878752",
@@ -196,7 +196,7 @@
       "league": "English Premier League",
       "market_ar": "🔥 الشوط الثاني: أكثر من 1.5 هدف",
       "market_en": "2nd Half - Total Over 1.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "espn_401878932",
@@ -206,7 +206,7 @@
       "league": "Belgian Pro League",
       "market_ar": "🔒 المباراة: أقل من 3.5 هدف",
       "market_en": "Total Under 3.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "espn_401876394",
@@ -216,7 +216,7 @@
       "league": "French Ligue 1",
       "market_ar": "🔒 الشوط الثاني: أقل من 2.5 هدف",
       "market_en": "2nd Half - Total Under 2.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "espn_401885388",
@@ -501,6 +501,56 @@
   ],
   "live_picks": [
     {
+      "id": "LIVE_Raja Casablanca_ASKO Kara_Yellow Cards - Total Under 2.5",
+      "date": "2026-11-28",
+      "home": "Raja Casablanca",
+      "away": "ASKO Kara",
+      "league": "CAF Confederation Cup",
+      "market_ar": "🕊️ بطاقات حية: أقل من 2.5 بطاقة",
+      "market_en": "Yellow Cards - Total Under 2.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_AS FAR_Durban City_Corners - Total Under 5.5",
+      "date": "2026-11-28",
+      "home": "AS FAR",
+      "away": "Durban City",
+      "league": "CAF Confederation Cup",
+      "market_ar": "🛡️ ركنيات حية: أقل من 5.5 ركنية",
+      "market_en": "Corners - Total Under 5.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_RSB Berkane_Colombe Sportiv Du Dja Et Lobo_Corners - Total Under 6.5",
+      "date": "2026-11-28",
+      "home": "RSB Berkane",
+      "away": "Colombe Sportiv Du Dja Et Lobo",
+      "league": "CAF Champions League",
+      "market_ar": "🛡️ ركنيات حية: أقل من 6.5 ركنية",
+      "market_en": "Corners - Total Under 6.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_VfL Osnabruck_Hannover 96_Total Over 0.5",
+      "date": "2026-11-28",
+      "home": "VfL Osnabruck",
+      "away": "Hannover 96",
+      "league": "German 2. Bundesliga",
+      "market_ar": "⚽ المباراة: أكثر من 0.5 هدف (Over 0.5)",
+      "market_en": "Total Over 0.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Palermo_Benevento_Total Over 3.5",
+      "date": "2026-11-28",
+      "home": "Palermo",
+      "away": "Benevento",
+      "league": "Italian Serie B",
+      "market_ar": "⚽ المباراة: أكثر من 3.5 هدف (Over 3.5)",
+      "market_en": "Total Over 3.5",
+      "status": "PENDING"
+    },
+    {
       "id": "LIVE_Torino_Lazio_Yellow Cards - Total Under 2.5",
       "date": "2026-11-28",
       "home": "Torino",
@@ -508,7 +558,7 @@
       "league": "Italian Serie A",
       "market_ar": "🕊️ بطاقات حية: أقل من 2.5 بطاقة",
       "market_en": "Yellow Cards - Total Under 2.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_Angers_Lens_Corners - Total Under 7.5",
@@ -518,7 +568,7 @@
       "league": "French Ligue 1",
       "market_ar": "🛡️ ركنيات حية: أقل من 7.5 ركنية",
       "market_en": "Corners - Total Under 7.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_PSV Eindhoven_Go Ahead Eagles_Total Over 0.5",
@@ -528,7 +578,7 @@
       "league": "Dutch Eredivisie",
       "market_ar": "⚽ المباراة: أكثر من 0.5 هدف (Over 0.5)",
       "market_en": "Total Over 0.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_Al Ahli_Al Taawoun_Total Over 0.5",
@@ -538,7 +588,7 @@
       "league": "Saudi Pro League",
       "market_ar": "⚽ المباراة: أكثر من 0.5 هدف (Over 0.5)",
       "market_en": "Total Over 0.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_Charlotte FC_Chicago Fire FC_Total Over 1.5",
@@ -548,7 +598,7 @@
       "league": "MLS",
       "market_ar": "⚽ المباراة: أكثر من 1.5 هدف (Over 1.5)",
       "market_en": "Total Over 1.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_Eibar_Burgos_Total Over 1.5",
@@ -568,7 +618,7 @@
       "league": "Belgian Pro League",
       "market_ar": "⚽ المباراة: أكثر من 3.5 هدف (Over 3.5)",
       "market_en": "Total Over 3.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_VfB Stuttgart_Eintracht Frankfurt_Total Over 0.5",
@@ -578,7 +628,7 @@
       "league": "German Bundesliga",
       "market_ar": "⚽ المباراة: أكثر من 0.5 هدف (Over 0.5)",
       "market_en": "Total Over 0.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_Elche_Atlético Madrid_Total Over 3.5",
@@ -588,7 +638,7 @@
       "league": "Spanish LALIGA",
       "market_ar": "⚽ المباراة: أكثر من 3.5 هدف (Over 3.5)",
       "market_en": "Total Over 3.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_Ipswich Town_Aston Villa_Total Over 3.5",
@@ -598,7 +648,7 @@
       "league": "English Premier League",
       "market_ar": "⚽ المباراة: أكثر من 3.5 هدف (Over 3.5)",
       "market_en": "Total Over 3.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_León_Cruz Azul_Live Cards Over 2.5",
@@ -759,59 +809,22 @@
       "market_ar": "🚩 ركنيات حية: أكثر من 13.5 ركنية",
       "market_en": "Live Corners Over 13.5",
       "status": "LOST"
-    },
-    {
-      "id": "LIVE_TSG Hoffenheim_SK Sturm Graz_Live Corners Over 13.5",
-      "date": "2026-11-26",
-      "home": "TSG Hoffenheim",
-      "away": "SK Sturm Graz",
-      "league": "UEFA Europa League",
-      "market_ar": "🚩 ركنيات حية: أكثر من 13.5 ركنية",
-      "market_en": "Live Corners Over 13.5",
-      "status": "WON"
-    },
-    {
-      "id": "LIVE_Sunderland_Jagiellonia Bialystok_Live Corners Over 12.5",
-      "date": "2026-11-26",
-      "home": "Sunderland",
-      "away": "Jagiellonia Bialystok",
-      "league": "UEFA Europa League",
-      "market_ar": "🚩 ركنيات حية: أكثر من 12.5 ركنية",
-      "market_en": "Live Corners Over 12.5",
-      "status": "LOST"
-    },
-    {
-      "id": "LIVE_Juventus_Omonia Nicosia_Live Corners Over 12.5",
-      "date": "2026-11-26",
-      "home": "Juventus",
-      "away": "Omonia Nicosia",
-      "league": "UEFA Europa League",
-      "market_ar": "🚩 ركنيات حية: أكثر من 12.5 ركنية",
-      "market_en": "Live Corners Over 12.5",
-      "status": "LOST"
-    },
-    {
-      "id": "LIVE_OFI Crete_Anderlecht_Live Over 2.5 Goals",
-      "date": "2026-11-26",
-      "home": "OFI Crete",
-      "away": "Anderlecht",
-      "league": "UEFA Europa League",
-      "market_ar": "⚽ هدف قادم في المباراة (Next Goal / Over 2.5)",
-      "market_en": "Live Over 2.5 Goals",
-      "status": "WON"
-    },
-    {
-      "id": "LIVE_FC Nordsjælland_Panathinaikos_Live Over 1.5 Goals",
-      "date": "2026-11-26",
-      "home": "FC Nordsjælland",
-      "away": "Panathinaikos",
-      "league": "UEFA Conference League",
-      "market_ar": "⚽ هدف قادم في المباراة (Next Goal / Over 1.5)",
-      "market_en": "Live Over 1.5 Goals",
-      "status": "WON"
     }
   ],
   "history_picks": [
+    {
+      "id": "espn_401933722_GOALS_FT",
+      "date": "2026-11-28",
+      "home": "FC Cincinnati",
+      "away": "Nashville SC",
+      "league": "MLS",
+      "cat": "GOALS_FT",
+      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
+      "market_en": "Total Over 2.5",
+      "status": "PENDING",
+      "prob": 64.1,
+      "odds": 1.62
+    },
     {
       "id": "espn_401933721_GOALS_2H",
       "date": "2026-11-28",
@@ -1003,7 +1016,7 @@
       "cat": "GOALS_FT",
       "market_ar": "⚡ الشوط الأول: أكثر من 1.5 هدف",
       "market_en": "1st Half - Total Over 1.5",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 66.2,
       "odds": 1.57
     },
@@ -1016,7 +1029,7 @@
       "cat": "GOALS_FT",
       "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
       "market_en": "Total Over 2.5",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 63.9,
       "odds": 1.63
     },
@@ -1029,7 +1042,7 @@
       "cat": "GOALS_2H",
       "market_ar": "🔥 الشوط الثاني: أكثر من 1.5 هدف",
       "market_en": "2nd Half - Total Over 1.5",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 65.0,
       "odds": 1.6
     },
@@ -1042,7 +1055,7 @@
       "cat": "GOALS_FT",
       "market_ar": "⚡ الشوط الأول: أكثر من 0.5 هدف",
       "market_en": "1st Half - Total Over 0.5",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 67.7,
       "odds": 1.54
     },
@@ -1055,7 +1068,7 @@
       "cat": "GOALS_2H",
       "market_ar": "🔥 الشوط الثاني: أكثر من 1.5 هدف",
       "market_en": "2nd Half - Total Over 1.5",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 66.7,
       "odds": 1.56
     },
@@ -1068,7 +1081,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🔒 المباراة: أقل من 3.5 هدف",
       "market_en": "Total Under 3.5",
-      "status": "PENDING",
+      "status": "LOST",
       "prob": 63.6,
       "odds": 1.64
     },
@@ -1081,7 +1094,7 @@
       "cat": "GOALS_2H",
       "market_ar": "🔒 الشوط الثاني: أقل من 2.5 هدف",
       "market_en": "2nd Half - Total Under 2.5",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 65.0,
       "odds": 1.6
     },
@@ -2146,20 +2159,20 @@
   },
   "learned": {
     "GOALS_FT": {
-      "won": 5,
-      "lost": 12,
-      "total": 17,
-      "win_rate": 29.4,
+      "won": 8,
+      "lost": 13,
+      "total": 21,
+      "win_rate": 38.1,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
     "GOALS_2H": {
-      "won": 6,
+      "won": 9,
       "lost": 3,
-      "total": 9,
-      "win_rate": 66.7,
-      "multiplier": 1.0,
-      "status_note": "توازن مستقر"
+      "total": 12,
+      "win_rate": 75.0,
+      "multiplier": 1.05,
+      "status_note": "سوق عالي الكفاءة"
     },
     "CARDS": {
       "won": 4,
