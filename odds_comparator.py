@@ -4,7 +4,7 @@ import statistics
 class LiveBookieComparator:
     def __init__(self, odds_api_key):
         self.api_key = odds_api_key
-        self.base_url = "".join(["https://", "://the-odds-api.com", "/v4/sports/", "upcoming/odds"])
+        self.base_url = "".join(["https://", "api", ".", "the-odds-api", ".", "com", "/v4/sports/", "upcoming/odds"])
         self.cached_odds = None
 
     def _fetch_live_market(self):
