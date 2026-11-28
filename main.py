@@ -16,6 +16,8 @@ from daily_auditor import DailyQuantAuditor
 from web_dashboard_exporter import export_dashboard_json
 from self_learning_engine import SelfLearningQuantEngine
 from clv_tracker import ClosingLineValueTracker
+from player_shots_engine import PlayerShotsQuantEngine
+
 
 def clean_secret(key_name):
     val = os.environ.get(key_name) or ""
@@ -260,6 +262,7 @@ if __name__ == "__main__":
     bot.run()
     live_bot = AdaptiveLiveQuantEngine()
     live_bot.run_live_scan()
+    PlayerShotsQuantEngine().scan_confirmed_lineups()
     DailyQuantAuditor().run_audit_and_report()
     SelfLearningQuantEngine().sync_outcomes_and_learn()
     ClosingLineValueTracker().update_closing_lines()
