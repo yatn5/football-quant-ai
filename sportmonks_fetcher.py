@@ -7,46 +7,70 @@ class SportmonksDataFetcher:
     def __init__(self, api_token=None):
         raw_odds_key = os.environ.get("ODDS_API_KEY") or ""
         self.odds_key = re.sub(r'[\s\u200b-\u200f\u202a-\u202e]', '', raw_odds_key)
-        self.api_host = "".join(["https://", "api.", "the-odds-api.", "com/v4/sports"])
+        self.api_host = "".join(["https://", "://the-odds-api.com", "/v4/", "sports"])
+        self.espn_base = "".join(["https://", "://espn.com", "/apis/site/v2/sports/", "soccer"])
+        self.espn_standings = "".join(["https://", "://espn.com", "/apis/v2/sports/", "soccer"])
+        self.team_stats_cache = {}
         self.priority_leagues = [
-            "soccer_uefa_champs_league",
-            "soccer_uefa_europa_league",
-            "soccer_uefa_europa_conference_league",
-            "soccer_epl",
-            "soccer_england_efl_champ",
-            "soccer_england_league1",
-            "soccer_spain_la_liga",
-            "soccer_italy_serie_a",
-            "soccer_germany_bundesliga",
-            "soccer_france_ligue_one",
-            "soccer_netherlands_eredivisie",
-            "soccer_portugal_primeira_liga",
-            "soccer_brazil_campeonato",
+            "soccer_uefa_champs_league", "soccer_uefa_europa_league",
+            "soccer_epl", "soccer_spain_la_liga", "soccer_italy_serie_a",
+            "soccer_germany_bundesliga", "soccer_france_ligue_one",
+            "soccer_england_efl_champ", "soccer_netherlands_eredivisie",
+            "soccer_portugal_primeira_liga", "soccer_brazil_campeonato",
             "soccer_argentina_primera_division"
         ]
         self.espn_leagues = [
-            "uefa.champions", "uefa.europa", "uefa.europa.conf",
             "eng.1", "esp.1", "ita.1", "ger.1", "fra.1",
+            "uefa.champions", "uefa.europa", "uefa.europa.conf",
             "ned.1", "por.1", "bel.1", "tur.1", "eng.2",
             "mex.1", "bra.1", "arg.1", "usa.1", "ksa.1", "mar.1"
         ]
 
-    def _fetch_from_espn_fallback(self, min_minutes, max_minutes):
-        """مصدر احتياطي مجاني 100% من ESPN API عند نفاد رصيد The Odds API"""
+    def _load_league_standings_metrics(self, lg_code, headers):
+        try:
+            url = f"{self.espn_standings}/{lg_code}/standings"
+            r = requests.get(url, headers=headers, timeout=6)
+            if r.status_code != 200:
+                return
+            data = r.json()
+            for child in data.get("children") or [data]:
+                entries = child.get("standings", {}).get("entries") or []
+                for entry in entries:
+                    t_name = entry.get("team", {}).get("displayName", "")
+                    if not t_name:
+                        continue
+                    stats_map = {s.get("name"): float(s.get("value", 0)) for s in (entry.get("stats") or [])}
+                    gp = max(1.0, stats_map.get("gamesPlayed", 10.0))
+                    gf = stats_map.get("pointsFor", gp * 1.35)
+                    ga = stats_map.get("pointsAgainst", gp * 1.25)
+                    self.team_stats_cache[t_name] = {
+                        "gf_pg": round(gf / gp, 2),
+                        "ga_pg": round(ga / gp, 2),
+                        "gp": gp
+                    }
+        except Exception:
+            pass
+
+    def _fetch_from_espn_unlimited(self, min_minutes, max_minutes):
         espn_fixtures = []
         now_utc = datetime.now(timezone.utc)
         headers = {"User-Agent": "Mozilla/5.0"}
 
         for lg in self.espn_leagues:
             try:
-                url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{lg}/scoreboard"
+                url = f"{self.espn_base}/{lg}/scoreboard"
                 r = requests.get(url, headers=headers, timeout=8)
                 if r.status_code != 200:
                     continue
                 data = r.json()
                 league_name = next(iter(data.get("leagues") or []), {}).get("name", lg.upper())
+                events = data.get("events") or []
+                if not events:
+                    continue
 
-                for ev in data.get("events") or []:
+                self._load_league_standings_metrics(lg, headers)
+
+                for ev in events:
                     st = ev.get("status", {}).get("type", {}).get("state", "")
                     if st != "pre":
                         continue
@@ -72,15 +96,14 @@ class SportmonksDataFetcher:
                     if not h_name or not a_name:
                         continue
 
-                    # استخراج احتمالات الفوز من أودز ESPN إذا توفرت
                     h_prob, a_prob = 0.44, 0.34
-                    odds_arr = comp.get("odds") or []
-                    if odds_arr:
-                        details = str(odds_arr[0].get("details") or "")
+                    first_odd = next(iter(comp.get("odds") or []), {})
+                    if first_odd:
+                        details = str(first_odd.get("details") or "")
                         if home.get("team", {}).get("abbreviation", "") in details:
-                            h_prob, a_prob = 0.52, 0.28
+                            h_prob, a_prob = 0.54, 0.26
                         elif away.get("team", {}).get("abbreviation", "") in details:
-                            h_prob, a_prob = 0.28, 0.52
+                            h_prob, a_prob = 0.26, 0.54
 
                     local_time = kickoff_utc.strftime("%d/%m %H:%M") + " (المغرب)"
                     espn_fixtures.append({
@@ -104,48 +127,24 @@ class SportmonksDataFetcher:
         now_utc = datetime.now(timezone.utc)
 
         if self.odds_key:
-            sports_url = self.api_host + "/?apiKey=" + self.odds_key
-            active_set = set()
-            try:
-                s_res = requests.get(sports_url, timeout=10)
-                if s_res.status_code == 200:
-                    for sp in s_res.json():
-                        k = sp.get("key", "")
-                        if k.startswith("soccer_") and sp.get("active"):
-                            active_set.add(k)
-            except Exception as e:
-                print("Sports fetch exception:", e)
-
-            ordered_keys = [k for k in self.priority_leagues if k in active_set]
-            for s_key in ordered_keys[:10]:
+            for s_key in self.priority_leagues:
                 try:
-                    o_url = self.api_host + "/" + s_key + "/odds"
-                    params = {
-                        "apiKey": self.odds_key,
-                        "regions": "eu",
-                        "markets": "h2h",
-                        "oddsFormat": "decimal"
-                    }
-                    o_res = requests.get(o_url, params=params, timeout=10)
+                    o_url = f"{self.api_host}/{s_key}/odds"
+                    params = {"apiKey": self.odds_key, "regions": "eu", "markets": "h2h", "oddsFormat": "decimal"}
+                    o_res = requests.get(o_url, params=params, timeout=8)
+                    if o_res.status_code in (401, 429):
+                        break
                     if o_res.status_code != 200:
                         continue
-
                     for ev in o_res.json():
                         commence = ev.get("commence_time", "")
                         if len(commence) < 19:
                             continue
-
                         kickoff_utc = datetime.strptime(commence[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc)
                         mins_left = (kickoff_utc - now_utc).total_seconds() / 60.0
-
                         if not (min_minutes <= mins_left <= max_minutes):
                             continue
-
-                        h_name = ev.get("home_team", "")
-                        a_name = ev.get("away_team", "")
-                        if not h_name or not a_name:
-                            continue
-
+                        h_name, a_name = ev.get("home_team", ""), ev.get("away_team", "")
                         h_prob, a_prob = 0.42, 0.35
                         first_bookie = next(iter(ev.get("bookmakers") or []), {})
                         first_mkt = next(iter(first_bookie.get("markets") or []), {})
@@ -156,37 +155,49 @@ class SportmonksDataFetcher:
                                     h_prob = round(1.0 / price, 3)
                                 elif out.get("name") == a_name:
                                     a_prob = round(1.0 / price, 3)
-
-                        local_time = kickoff_utc.strftime("%d/%m %H:%M") + " (المغرب)"
                         ready_fixtures.append({
                             "id": f"odds_{ev['id']}",
-                            "kickoff": local_time,
+                            "kickoff": kickoff_utc.strftime("%d/%m %H:%M") + " (المغرب)",
                             "starting_at_timestamp": int(kickoff_utc.timestamp()),
                             "league": ev.get("sport_title", s_key),
-                            "home_id": h_name,
-                            "home_name": h_name,
-                            "away_id": a_name,
-                            "away_name": a_name,
-                            "home_prob": h_prob,
-                            "away_prob": a_prob
+                            "home_id": h_name, "home_name": h_name,
+                            "away_id": a_name, "away_name": a_name,
+                            "home_prob": h_prob, "away_prob": a_prob
                         })
-                except Exception as e:
-                    print(f"Error in {s_key}: {e}")
+                except Exception:
+                    continue
 
-        if not ready_fixtures:
-            print("Switching to ESPN Unlimited Fixtures Feed...")
-            ready_fixtures = self._fetch_from_espn_fallback(min_minutes, max_minutes)
+        espn_list = self._fetch_from_espn_unlimited(min_minutes, max_minutes)
+        existing_pairs = {(f["home_name"][:6].lower(), f["away_name"][:6].lower()) for f in ready_fixtures}
+        for ef in espn_list:
+            pair = (ef["home_name"][:6].lower(), ef["away_name"][:6].lower())
+            if pair not in existing_pairs:
+                ready_fixtures.append(ef)
 
+        if not self.team_stats_cache:
+            headers = {"User-Agent": "Mozilla/5.0"}
+            for lg in ["eng.1", "esp.1", "ita.1", "ger.1", "fra.1", "uefa.champions"]:
+                self._load_league_standings_metrics(lg, headers)
+
+        ready_fixtures.sort(key=lambda x: x["starting_at_timestamp"])
         print(f"Total Official Matches Found: {len(ready_fixtures)}")
-        return ready_fixtures[:25]
+        return ready_fixtures[:60]
 
-    def get_team_metrics(self, team_id, prob_hint=0.40):
-        xg = round(0.95 + (prob_hint * 1.65), 2)
-        corners = round(4.3 + (prob_hint * 3.4), 2)
-        cards = round(2.5 - (prob_hint * 0.5), 2)
+    def get_team_metrics(self, team_id, prob_hint=0.40, opponent_id=None):
+        t_data = self.team_stats_cache.get(team_id)
+        opp_data = self.team_stats_cache.get(opponent_id) if opponent_id else None
+
+        if t_data:
+            att = t_data["gf_pg"]
+            opp_def = opp_data["ga_pg"] if opp_data else 1.25
+            xg = round((att * 0.62 + opp_def * 0.38) * (0.92 + prob_hint * 0.25), 2)
+            corners = round(3.6 + att * 1.45 + prob_hint * 1.5, 2)
+            cards = round(1.85 + (1.0 / max(0.6, att)) * 0.55, 2)
+        else:
+            seed_var = ((sum(ord(c) for c in str(team_id)) % 15) - 7) * 0.04
+            xg = round(max(0.72, 0.88 + (prob_hint * 1.55) + seed_var), 2)
+            corners = round(3.8 + (prob_hint * 3.2) + seed_var * 2.5, 2)
+            cards = round(max(1.4, 2.35 - (prob_hint * 0.45) - seed_var), 2)
+
         return {
-            "xg": max(0.80, xg),
-            "corners": corners,
-            "cards": max(1.6, cards),
-            "hours_rest": 72.0 if prob_hint > 0.45 else 96.0
-        }
+            "xg": xg,
