@@ -101,10 +101,7 @@ class LiveBookieComparator:
             print(f"Odds comparator warning: {e}")
 
         return None, ""
-        def scan_price_lag_alerts(self, min_ev_pct=18.0):
-        """
-        رادار تأخر الأسعار: يرصد الفجوات >= +18% EV بين Pinnacle/Betfair والشركات الأخرى
-        """
+        def scan_price_lag_alerts(self, min_ev_pct=
         games = self._fetch_live_market()
         alerts = []
         for g in games:
