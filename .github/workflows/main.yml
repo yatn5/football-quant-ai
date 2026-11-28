@@ -5,6 +5,9 @@ on:
     # يعمل كل 5 دقائق من 11 صباحاً إلى 2 فجراً بتوقيت المغرب (UTC+1)
     - cron: '*/5 10-23,0-1 * * *'
   workflow_dispatch: # للتشغيل اليدوي في أي وقت
+  repository_dispatch:
+    types: [run-scanner]
+
 
 permissions:
   contents: write
