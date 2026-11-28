@@ -20,7 +20,7 @@ class AdaptiveLiveQuantEngine:
     def __init__(self):
         self.client = genai.Client(api_key=GEMINI_KEY) if GEMINI_KEY else None
         self.card_gen = QuantVisualCardGenerator(TG_TOKEN, TG_CHAT_ID)
-        self.espn_base = "".join(["https://", "://espn.com", "/apis/site/v2/sports/", "soccer/"])
+        self.espn_base = "".join(["https://", "site", ".", "api", ".", "espn", ".", "com", "/apis/site/v2/sports/", "soccer/"])
         self.tg_base = "".join(["https://", "api.telegram.org", "/bot"])
         self.headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
         self.leagues = [
