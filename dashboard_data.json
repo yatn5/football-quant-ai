@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-11-28 23:04 UTC",
+  "updated_at": "2026-11-28 23:39 UTC",
   "kpis": {
     "total": 104,
     "won": 50,
-    "lost": 42,
-    "pending": 20,
-    "win_rate": 54.3
+    "lost": 43,
+    "pending": 19,
+    "win_rate": 53.8
   },
   "today_picks": [
     {
@@ -56,7 +56,7 @@
       "league": "MLS",
       "market_ar": "🔒 الشوط الثاني: أقل من 2.5 هدف",
       "market_en": "2nd Half - Total Under 2.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "espn_401885385",
@@ -477,19 +477,19 @@
       "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
       "market_en": "Total Over 2.5",
       "status": "LOST"
-    },
-    {
-      "id": "espn_401933725",
-      "date": "2026-11-27",
-      "home": "Real Salt Lake",
-      "away": "Vancouver Whitecaps",
-      "league": "MLS",
-      "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية",
-      "market_en": "Corners - Total Over 8.5",
-      "status": "WON"
     }
   ],
   "live_picks": [
+    {
+      "id": "LIVE_Vélez Sarsfield_Independiente_Total Over 0.5",
+      "date": "2026-11-28",
+      "home": "Vélez Sarsfield",
+      "away": "Independiente",
+      "league": "Argentine Liga Profesional de Fútbol",
+      "market_ar": "⚽ المباراة: أكثر من 0.5 هدف (Over 0.5)",
+      "market_en": "Total Over 0.5",
+      "status": "PENDING"
+    },
     {
       "id": "LIVE_Philadelphia Union_New England Revolution_2nd Half - Next Goal / Over 0.5",
       "date": "2026-11-28",
@@ -498,7 +498,7 @@
       "league": "MLS",
       "market_ar": "🔥 الشوط الثاني: أكثر من 0.5 هدف إضافي",
       "market_en": "2nd Half - Next Goal / Over 0.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "LIVE_VfL Osnabruck_Hannover 96_Corners - Total Under 7.5",
@@ -899,7 +899,7 @@
       "cat": "GOALS_2H",
       "market_ar": "🔒 الشوط الثاني: أقل من 2.5 هدف",
       "market_en": "2nd Half - Total Under 2.5",
-      "status": "PENDING",
+      "status": "LOST",
       "prob": 65.5,
       "odds": 1.59
     },
@@ -2171,6 +2171,14 @@
     "count": 0
   },
   "learned": {
+    "GOALS_2H": {
+      "won": 9,
+      "lost": 5,
+      "total": 14,
+      "win_rate": 64.3,
+      "multiplier": 1.0,
+      "status_note": "توازن مستقر"
+    },
     "GOALS_FT": {
       "won": 12,
       "lost": 17,
@@ -2178,14 +2186,6 @@
       "win_rate": 41.4,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
-    },
-    "GOALS_2H": {
-      "won": 9,
-      "lost": 4,
-      "total": 13,
-      "win_rate": 69.2,
-      "multiplier": 1.0,
-      "status_note": "توازن مستقر"
     },
     "CARDS": {
       "won": 4,

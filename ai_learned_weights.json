@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-28 23:04 UTC",
+  "updated_at": "2026-11-28 23:39 UTC",
   "drawdown_shield": 1.0,
   "categories": {
     "CORNERS": {
@@ -20,11 +20,11 @@
     },
     "GOALS_2H": {
       "won": 6,
-      "lost": 3,
-      "total": 9,
-      "win_rate": 75.0,
-      "multiplier": 1.05,
-      "status_note": "سوق عالي الكفاءة"
+      "lost": 4,
+      "total": 10,
+      "win_rate": 66.7,
+      "multiplier": 1.0,
+      "status_note": "قيد المعايرة المستمرة"
     },
     "CARDS": {
       "won": 1,
