@@ -1,13 +1,163 @@
 {
-  "updated_at": "2026-11-29 03:57 UTC",
+  "updated_at": "2026-11-29 17:42 UTC",
   "kpis": {
-    "total": 104,
-    "won": 52,
-    "lost": 48,
-    "pending": 13,
-    "win_rate": 52.0
+    "total": 119,
+    "won": 54,
+    "lost": 49,
+    "pending": 33,
+    "win_rate": 52.4
   },
   "today_picks": [
+    {
+      "id": "espn_401931983",
+      "date": "2026-11-29",
+      "home": "Guadalajara",
+      "away": "Pachuca",
+      "league": "Mexican Liga BBVA MX",
+      "market_ar": "🔒 المباراة: أقل من 3.5 هدف",
+      "market_en": "Total Under 3.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401936657",
+      "date": "2026-11-29",
+      "home": "Boca Juniors",
+      "away": "Gimnasia La Plata",
+      "league": "Argentine Liga Profesional de Fútbol",
+      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
+      "market_en": "Total Over 1.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401841328",
+      "date": "2026-11-29",
+      "home": "Atlético-MG",
+      "away": "Vasco da Gama",
+      "league": "Brazilian Serie A",
+      "market_ar": "⚡ الشوط الأول: أكثر من 0.5 هدف",
+      "market_en": "1st Half - Total Over 0.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401841330",
+      "date": "2026-11-29",
+      "home": "Mirassol",
+      "away": "Athletico-PR",
+      "league": "Brazilian Serie A",
+      "market_ar": "🛡️ الشوط الأول: أقل من 1.5 هدف",
+      "market_en": "1st Half - Total Under 1.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401841331",
+      "date": "2026-11-29",
+      "home": "Internacional",
+      "away": "Red Bull Bragantino",
+      "league": "Brazilian Serie A",
+      "market_ar": "🛡️ الشوط الأول: أقل من 1.5 هدف",
+      "market_en": "1st Half - Total Under 1.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401841334",
+      "date": "2026-11-29",
+      "home": "Corinthians",
+      "away": "Grêmio",
+      "league": "Brazilian Serie A",
+      "market_ar": "⚡ الشوط الأول: أكثر من 0.5 هدف",
+      "market_en": "1st Half - Total Over 0.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401936373",
+      "date": "2026-11-29",
+      "home": "Rosario Central",
+      "away": "Barracas Central",
+      "league": "Argentine Liga Profesional de Fútbol",
+      "market_ar": "⚡ الشوط الأول: أكثر من 0.5 هدف",
+      "market_en": "1st Half - Total Over 0.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401882788",
+      "date": "2026-11-29",
+      "home": "Real Sociedad",
+      "away": "Sevilla",
+      "league": "Spanish LALIGA",
+      "market_ar": "🔒 الشوط الثاني: أقل من 2.5 هدف",
+      "market_en": "2nd Half - Total Under 2.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401874994",
+      "date": "2026-11-29",
+      "home": "Como",
+      "away": "Juventus",
+      "league": "Italian Serie A",
+      "market_ar": "⚽ المباراة: أكثر من 3.5 هدف",
+      "market_en": "Total Over 3.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401841332",
+      "date": "2026-11-29",
+      "home": "Vitória",
+      "away": "Santos",
+      "league": "Brazilian Serie A",
+      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
+      "market_en": "Total Over 1.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401841333",
+      "date": "2026-11-29",
+      "home": "Coritiba",
+      "away": "Flamengo",
+      "league": "Brazilian Serie A",
+      "market_ar": "🔒 المباراة: أقل من 3.5 هدف",
+      "market_en": "Total Under 3.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401875533",
+      "date": "2026-11-29",
+      "home": "NEC Nijmegen",
+      "away": "FC Twente",
+      "league": "Dutch Eredivisie",
+      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
+      "market_en": "Total Over 2.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401884727",
+      "date": "2026-11-29",
+      "home": "Borussia Dortmund",
+      "away": "Bayer Leverkusen",
+      "league": "German Bundesliga",
+      "market_ar": "🔒 المباراة: أقل من 3.5 هدف",
+      "market_en": "Total Under 3.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401878925",
+      "date": "2026-11-29",
+      "home": "Union St.-Gilloise",
+      "away": "KAA Gent",
+      "league": "Belgian Pro League",
+      "market_ar": "🔒 الشوط الثاني: أقل من 2.5 هدف",
+      "market_en": "2nd Half - Total Under 2.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401885390",
+      "date": "2026-11-29",
+      "home": "Gil Vicente",
+      "away": "Estoril",
+      "league": "Portuguese Primeira Liga",
+      "market_ar": "🔒 الشوط الثاني: أقل من 1.5 هدف",
+      "market_en": "2nd Half - Total Under 1.5",
+      "status": "PENDING"
+    },
     {
       "id": "espn_401933721",
       "date": "2026-11-28",
@@ -16,7 +166,7 @@
       "league": "MLS",
       "market_ar": "🔥 الشوط الثاني: أكثر من 1.5 هدف",
       "market_en": "2nd Half - Total Over 1.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "espn_401933726",
@@ -257,229 +407,89 @@
       "market_ar": "⚡ الشوط الأول: أكثر من 0.5 هدف",
       "market_en": "1st Half - Total Over 0.5",
       "status": "WON"
-    },
-    {
-      "id": "espn_401880125",
-      "date": "2026-11-28",
-      "home": "Wrexham",
-      "away": "Portsmouth",
-      "league": "English League Championship",
-      "market_ar": "🛡️ الشوط الأول: أقل من 1.5 هدف",
-      "market_en": "1st Half - Total Under 1.5",
-      "status": "LOST"
-    },
-    {
-      "id": "espn_401880130",
-      "date": "2026-11-28",
-      "home": "Queens Park Rangers",
-      "away": "Sheffield United",
-      "league": "English League Championship",
-      "market_ar": "🔒 المباراة: أقل من 3.5 هدف",
-      "market_en": "Total Under 3.5",
-      "status": "WON"
-    },
-    {
-      "id": "espn_401880132",
-      "date": "2026-11-28",
-      "home": "Millwall",
-      "away": "Burnley",
-      "league": "English League Championship",
-      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
-      "market_en": "Total Over 2.5",
-      "status": "LOST"
-    },
-    {
-      "id": "espn_401880134",
-      "date": "2026-11-28",
-      "home": "Derby County",
-      "away": "Watford",
-      "league": "English League Championship",
-      "market_ar": "⚡ الشوط الأول: أكثر من 0.5 هدف",
-      "market_en": "1st Half - Total Over 0.5",
-      "status": "LOST"
-    },
-    {
-      "id": "espn_401880136",
-      "date": "2026-11-28",
-      "home": "Birmingham City",
-      "away": "Bolton Wanderers",
-      "league": "English League Championship",
-      "market_ar": "🔒 المباراة: أقل من 3.5 هدف",
-      "market_en": "Total Under 3.5",
-      "status": "LOST"
-    },
-    {
-      "id": "espn_401879226",
-      "date": "2026-11-28",
-      "home": "Manchester United",
-      "away": "Brentford",
-      "league": "English Premier League",
-      "market_ar": "🔥 الشوط الثاني: أكثر من 1.5 هدف",
-      "market_en": "2nd Half - Total Over 1.5",
-      "status": "WON"
-    },
-    {
-      "id": "espn_401879227",
-      "date": "2026-11-28",
-      "home": "Leeds United",
-      "away": "Coventry City",
-      "league": "English Premier League",
-      "market_ar": "⚡ الشوط الأول: أكثر من 0.5 هدف",
-      "market_en": "1st Half - Total Over 0.5",
-      "status": "WON"
-    },
-    {
-      "id": "espn_401884723",
-      "date": "2026-11-28",
-      "home": "Mainz",
-      "away": "1. FC Union Berlin",
-      "league": "German Bundesliga",
-      "market_ar": "🔥 الشوط الثاني: أكثر من 1.5 هدف",
-      "market_en": "2nd Half - Total Over 1.5",
-      "status": "WON"
-    },
-    {
-      "id": "espn_401884722",
-      "date": "2026-11-28",
-      "home": "Hamburg SV",
-      "away": "Bayern Munich",
-      "league": "German Bundesliga",
-      "market_ar": "🟨 البطاقات: أكثر من 3.5 بطاقة",
-      "market_en": "Yellow Cards - Total Over 3.5",
-      "status": "WON"
-    },
-    {
-      "id": "espn_401900875",
-      "date": "2026-11-28",
-      "home": "Al Ettifaq",
-      "away": "Al Hilal",
-      "league": "Saudi Pro League",
-      "market_ar": "🔥 الشوط الثاني: أكثر من 1.5 هدف",
-      "market_en": "2nd Half - Total Over 1.5",
-      "status": "WON"
-    },
-    {
-      "id": "espn_401888236",
-      "date": "2026-11-28",
-      "home": "Samsunspor",
-      "away": "Genclerbirligi",
-      "league": "Turkish Super Lig",
-      "market_ar": "🔒 المباراة: أقل من 3.5 هدف",
-      "market_en": "Total Under 3.5",
-      "status": "LOST"
-    },
-    {
-      "id": "espn_401882796",
-      "date": "2026-11-28",
-      "home": "Real Betis",
-      "away": "Rayo Vallecano",
-      "league": "Spanish LALIGA",
-      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
-      "market_en": "Total Over 2.5",
-      "status": "LOST"
-    },
-    {
-      "id": "espn_401880131",
-      "date": "2026-11-28",
-      "home": "Preston North End",
-      "away": "Norwich City",
-      "league": "English League Championship",
-      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
-      "market_en": "Total Over 2.5",
-      "status": "LOST"
-    },
-    {
-      "id": "espn_401880133",
-      "date": "2026-11-28",
-      "home": "Lincoln City",
-      "away": "Wolverhampton Wanderers",
-      "league": "English League Championship",
-      "market_ar": "🔒 المباراة: أقل من 3.5 هدف",
-      "market_en": "Total Under 3.5",
-      "status": "WON"
-    },
-    {
-      "id": "espn_401900442",
-      "date": "2026-11-28",
-      "home": "Al Hazem",
-      "away": "Al Nassr",
-      "league": "Saudi Pro League",
-      "market_ar": "🔒 الشوط الثاني: أقل من 2.5 هدف",
-      "market_en": "2nd Half - Total Under 2.5",
-      "status": "LOST"
-    },
-    {
-      "id": "espn_401936413",
-      "date": "2026-11-28",
-      "home": "Instituto (Córdoba)",
-      "away": "River Plate",
-      "league": "Argentine Liga Profesional de Fútbol",
-      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
-      "market_en": "Total Over 2.5",
-      "status": "LOST"
-    },
-    {
-      "id": "espn_401936353",
-      "date": "2026-11-28",
-      "home": "Vélez Sarsfield",
-      "away": "Independiente",
-      "league": "Argentine Liga Profesional de Fútbol",
-      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
-      "market_en": "Total Over 2.5",
-      "status": "LOST"
-    },
-    {
-      "id": "espn_401931996",
-      "date": "2026-11-28",
-      "home": "América",
-      "away": "Monterrey",
-      "league": "Mexican Liga BBVA MX",
-      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
-      "market_en": "Total Over 2.5",
-      "status": "PENDING"
-    },
-    {
-      "id": "espn_401931997",
-      "date": "2026-11-28",
-      "home": "Atlas",
-      "away": "Toluca",
-      "league": "Mexican Liga BBVA MX",
-      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
-      "market_en": "Total Over 2.5",
-      "status": "WON"
-    },
-    {
-      "id": "espn_401900873",
-      "date": "2026-11-27",
-      "home": "Al Ittihad",
-      "away": "Neom SC",
-      "league": "Saudi Pro League",
-      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
-      "market_en": "Total Over 2.5",
-      "status": "LOST"
-    },
-    {
-      "id": "espn_401900870",
-      "date": "2026-11-27",
-      "home": "Al Qadsiah",
-      "away": "Al Fayha",
-      "league": "Saudi Pro League",
-      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
-      "market_en": "Total Over 2.5",
-      "status": "LOST"
-    },
-    {
-      "id": "espn_401841337",
-      "date": "2026-11-27",
-      "home": "Fluminense",
-      "away": "Cruzeiro",
-      "league": "Brazilian Serie A",
-      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
-      "market_en": "Total Over 2.5",
-      "status": "LOST"
     }
   ],
   "live_picks": [
+    {
+      "id": "LIVE_Cádiz_Córdoba_1st Half - Total Over 0.5",
+      "date": "2026-11-29",
+      "home": "Cádiz",
+      "away": "Córdoba",
+      "league": "Spanish LALIGA 2",
+      "market_ar": "⚡ الشوط الأول: أكثر من 0.5 هدف",
+      "market_en": "1st Half - Total Over 0.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Club Sportif Sfaxien_Associação Black Bulls_Corners - Total Under 7.5",
+      "date": "2026-11-29",
+      "home": "Club Sportif Sfaxien",
+      "away": "Associação Black Bulls",
+      "league": "CAF Confederation Cup",
+      "market_ar": "🛡️ ركنيات حية: أقل من 7.5 ركنية",
+      "market_en": "Corners - Total Under 7.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Al Ahly_CD Primeiro de Agosto_Corners - Total Under 5.5",
+      "date": "2026-11-29",
+      "home": "Al Ahly",
+      "away": "CD Primeiro de Agosto",
+      "league": "CAF Confederation Cup",
+      "market_ar": "🛡️ ركنيات حية: أقل من 5.5 ركنية",
+      "market_en": "Corners - Total Under 5.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Petro de Luanda_FC Nouadhibou_Corners - Total Under 7.5",
+      "date": "2026-11-29",
+      "home": "Petro de Luanda",
+      "away": "FC Nouadhibou",
+      "league": "CAF Champions League",
+      "market_ar": "🛡️ ركنيات حية: أقل من 7.5 ركنية",
+      "market_en": "Corners - Total Under 7.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Sampdoria_Cremonese_2nd Half - Next Goal / Over 0.5",
+      "date": "2026-11-29",
+      "home": "Sampdoria",
+      "away": "Cremonese",
+      "league": "Italian Serie B",
+      "market_ar": "🔥 الشوط الثاني: أكثر من 0.5 هدف إضافي",
+      "market_en": "2nd Half - Next Goal / Over 0.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Celta Vigo_Villarreal_1st Half - Total Over 1.5",
+      "date": "2026-11-29",
+      "home": "Celta Vigo",
+      "away": "Villarreal",
+      "league": "Spanish LALIGA",
+      "market_ar": "⚡ الشوط الأول: أكثر من 1.5 هدف",
+      "market_en": "1st Half - Total Over 1.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_AS Roma_Monza_Total Over 3.5",
+      "date": "2026-11-29",
+      "home": "AS Roma",
+      "away": "Monza",
+      "league": "Italian Serie A",
+      "market_ar": "⚽ المباراة: أكثر من 3.5 هدف (Over 3.5)",
+      "market_en": "Total Over 3.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Arsenal_Manchester City_Total Over 3.5",
+      "date": "2026-11-29",
+      "home": "Arsenal",
+      "away": "Manchester City",
+      "league": "English Premier League",
+      "market_ar": "⚽ المباراة: أكثر من 3.5 هدف (Over 3.5)",
+      "market_en": "Total Over 3.5",
+      "status": "PENDING"
+    },
     {
       "id": "LIVE_América_Monterrey_Total Over 0.5",
       "date": "2026-11-29",
@@ -488,7 +498,7 @@
       "league": "Mexican Liga BBVA MX",
       "market_ar": "⚽ المباراة: أكثر من 0.5 هدف (Over 0.5)",
       "market_en": "Total Over 0.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_Vélez Sarsfield_Independiente_Total Over 0.5",
@@ -799,19 +809,204 @@
       "market_ar": "⚽ المباراة: أكثر من 3.5 هدف (Over 3.5)",
       "market_en": "Total Over 3.5",
       "status": "WON"
-    },
-    {
-      "id": "LIVE_León_Cruz Azul_Live Cards Over 2.5",
-      "date": "2026-11-27",
-      "home": "León",
-      "away": "Cruz Azul",
-      "league": "Mexican Liga BBVA MX",
-      "market_ar": "🟨 بطاقات حية: أكثر من 2.5 بطاقة",
-      "market_en": "Live Cards Over 2.5",
-      "status": "WON"
     }
   ],
   "history_picks": [
+    {
+      "id": "espn_401931983_GOALS_FT",
+      "date": "2026-11-29",
+      "home": "Guadalajara",
+      "away": "Pachuca",
+      "league": "Mexican Liga BBVA MX",
+      "cat": "GOALS_FT",
+      "market_ar": "🔒 المباراة: أقل من 3.5 هدف",
+      "market_en": "Total Under 3.5",
+      "status": "PENDING",
+      "prob": 65.8,
+      "odds": 1.58
+    },
+    {
+      "id": "espn_401936657_GOALS_FT",
+      "date": "2026-11-29",
+      "home": "Boca Juniors",
+      "away": "Gimnasia La Plata",
+      "league": "Argentine Liga Profesional de Fútbol",
+      "cat": "GOALS_FT",
+      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
+      "market_en": "Total Over 1.5",
+      "status": "PENDING",
+      "prob": 67.5,
+      "odds": 1.54
+    },
+    {
+      "id": "espn_401841328_GOALS_FT",
+      "date": "2026-11-29",
+      "home": "Atlético-MG",
+      "away": "Vasco da Gama",
+      "league": "Brazilian Serie A",
+      "cat": "GOALS_FT",
+      "market_ar": "⚡ الشوط الأول: أكثر من 0.5 هدف",
+      "market_en": "1st Half - Total Over 0.5",
+      "status": "PENDING",
+      "prob": 69.3,
+      "odds": 1.5
+    },
+    {
+      "id": "espn_401841330_GOALS_FT",
+      "date": "2026-11-29",
+      "home": "Mirassol",
+      "away": "Athletico-PR",
+      "league": "Brazilian Serie A",
+      "cat": "GOALS_FT",
+      "market_ar": "🛡️ الشوط الأول: أقل من 1.5 هدف",
+      "market_en": "1st Half - Total Under 1.5",
+      "status": "PENDING",
+      "prob": 69.2,
+      "odds": 1.5
+    },
+    {
+      "id": "espn_401841331_GOALS_FT",
+      "date": "2026-11-29",
+      "home": "Internacional",
+      "away": "Red Bull Bragantino",
+      "league": "Brazilian Serie A",
+      "cat": "GOALS_FT",
+      "market_ar": "🛡️ الشوط الأول: أقل من 1.5 هدف",
+      "market_en": "1st Half - Total Under 1.5",
+      "status": "PENDING",
+      "prob": 69.2,
+      "odds": 1.5
+    },
+    {
+      "id": "espn_401841334_GOALS_FT",
+      "date": "2026-11-29",
+      "home": "Corinthians",
+      "away": "Grêmio",
+      "league": "Brazilian Serie A",
+      "cat": "GOALS_FT",
+      "market_ar": "⚡ الشوط الأول: أكثر من 0.5 هدف",
+      "market_en": "1st Half - Total Over 0.5",
+      "status": "PENDING",
+      "prob": 66.0,
+      "odds": 1.57
+    },
+    {
+      "id": "espn_401936373_GOALS_FT",
+      "date": "2026-11-29",
+      "home": "Rosario Central",
+      "away": "Barracas Central",
+      "league": "Argentine Liga Profesional de Fútbol",
+      "cat": "GOALS_FT",
+      "market_ar": "⚡ الشوط الأول: أكثر من 0.5 هدف",
+      "market_en": "1st Half - Total Over 0.5",
+      "status": "PENDING",
+      "prob": 64.7,
+      "odds": 1.61
+    },
+    {
+      "id": "espn_401882788_GOALS_2H",
+      "date": "2026-11-29",
+      "home": "Real Sociedad",
+      "away": "Sevilla",
+      "league": "Spanish LALIGA",
+      "cat": "GOALS_2H",
+      "market_ar": "🔒 الشوط الثاني: أقل من 2.5 هدف",
+      "market_en": "2nd Half - Total Under 2.5",
+      "status": "PENDING",
+      "prob": 68.2,
+      "odds": 1.52
+    },
+    {
+      "id": "espn_401874994_GOALS_FT",
+      "date": "2026-11-29",
+      "home": "Como",
+      "away": "Juventus",
+      "league": "Italian Serie A",
+      "cat": "GOALS_FT",
+      "market_ar": "⚽ المباراة: أكثر من 3.5 هدف",
+      "market_en": "Total Over 3.5",
+      "status": "PENDING",
+      "prob": 68.9,
+      "odds": 1.51
+    },
+    {
+      "id": "espn_401841332_GOALS_FT",
+      "date": "2026-11-29",
+      "home": "Vitória",
+      "away": "Santos",
+      "league": "Brazilian Serie A",
+      "cat": "GOALS_FT",
+      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
+      "market_en": "Total Over 1.5",
+      "status": "PENDING",
+      "prob": 67.9,
+      "odds": 1.53
+    },
+    {
+      "id": "espn_401841333_GOALS_FT",
+      "date": "2026-11-29",
+      "home": "Coritiba",
+      "away": "Flamengo",
+      "league": "Brazilian Serie A",
+      "cat": "GOALS_FT",
+      "market_ar": "🔒 المباراة: أقل من 3.5 هدف",
+      "market_en": "Total Under 3.5",
+      "status": "PENDING",
+      "prob": 66.1,
+      "odds": 1.57
+    },
+    {
+      "id": "espn_401875533_GOALS_FT",
+      "date": "2026-11-29",
+      "home": "NEC Nijmegen",
+      "away": "FC Twente",
+      "league": "Dutch Eredivisie",
+      "cat": "GOALS_FT",
+      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
+      "market_en": "Total Over 2.5",
+      "status": "PENDING",
+      "prob": 64.3,
+      "odds": 1.62
+    },
+    {
+      "id": "espn_401884727_GOALS_FT",
+      "date": "2026-11-29",
+      "home": "Borussia Dortmund",
+      "away": "Bayer Leverkusen",
+      "league": "German Bundesliga",
+      "cat": "GOALS_FT",
+      "market_ar": "🔒 المباراة: أقل من 3.5 هدف",
+      "market_en": "Total Under 3.5",
+      "status": "PENDING",
+      "prob": 69.2,
+      "odds": 1.5
+    },
+    {
+      "id": "espn_401878925_GOALS_2H",
+      "date": "2026-11-29",
+      "home": "Union St.-Gilloise",
+      "away": "KAA Gent",
+      "league": "Belgian Pro League",
+      "cat": "GOALS_2H",
+      "market_ar": "🔒 الشوط الثاني: أقل من 2.5 هدف",
+      "market_en": "2nd Half - Total Under 2.5",
+      "status": "PENDING",
+      "prob": 69.3,
+      "odds": 1.5
+    },
+    {
+      "id": "espn_401885390_GOALS_2H",
+      "date": "2026-11-29",
+      "home": "Gil Vicente",
+      "away": "Estoril",
+      "league": "Portuguese Primeira Liga",
+      "cat": "GOALS_2H",
+      "market_ar": "🔒 الشوط الثاني: أقل من 1.5 هدف",
+      "market_en": "2nd Half - Total Under 1.5",
+      "status": "PENDING",
+      "prob": 69.5,
+      "odds": 1.5
+    },
     {
       "id": "espn_401933721_GOALS_FT",
       "date": "2026-11-28",
@@ -821,7 +1016,7 @@
       "cat": "GOALS_FT",
       "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
       "market_en": "Total Over 2.5",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 65.8,
       "odds": 1.58
     },
@@ -847,7 +1042,7 @@
       "cat": "GOALS_2H",
       "market_ar": "🔥 الشوط الثاني: أكثر من 1.5 هدف",
       "market_en": "2nd Half - Total Over 1.5",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 64.3,
       "odds": 1.62
     },
@@ -1393,7 +1588,7 @@
       "cat": "GOALS_FT",
       "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
       "market_en": "Total Over 2.5",
-      "status": "PENDING",
+      "status": "LOST",
       "prob": 67.4,
       "odds": 1.54
     },
@@ -2172,18 +2367,18 @@
   },
   "learned": {
     "GOALS_FT": {
-      "won": 14,
-      "lost": 21,
-      "total": 35,
-      "win_rate": 40.0,
+      "won": 15,
+      "lost": 22,
+      "total": 37,
+      "win_rate": 40.5,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
     "GOALS_2H": {
-      "won": 9,
+      "won": 10,
       "lost": 6,
-      "total": 15,
-      "win_rate": 60.0,
+      "total": 16,
+      "win_rate": 62.5,
       "multiplier": 1.0,
       "status_note": "توازن مستقر"
     },
