@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-11-28 23:39 UTC",
+  "updated_at": "2026-11-29 03:57 UTC",
   "kpis": {
     "total": 104,
-    "won": 50,
-    "lost": 43,
-    "pending": 19,
-    "win_rate": 53.8
+    "won": 52,
+    "lost": 48,
+    "pending": 13,
+    "win_rate": 52.0
   },
   "today_picks": [
     {
@@ -26,7 +26,7 @@
       "league": "MLS",
       "market_ar": "🔒 المباراة: أقل من 3.5 هدف",
       "market_en": "Total Under 3.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "espn_401841336",
@@ -36,7 +36,7 @@
       "league": "Brazilian Serie A",
       "market_ar": "🔒 المباراة: أقل من 3.5 هدف",
       "market_en": "Total Under 3.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "espn_401933722",
@@ -46,7 +46,7 @@
       "league": "MLS",
       "market_ar": "🔥 الشوط الثاني: أكثر من 1.5 هدف",
       "market_en": "2nd Half - Total Over 1.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "espn_401933723",
@@ -416,7 +416,7 @@
       "league": "Argentine Liga Profesional de Fútbol",
       "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
       "market_en": "Total Over 2.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "espn_401936353",
@@ -426,7 +426,7 @@
       "league": "Argentine Liga Profesional de Fútbol",
       "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
       "market_en": "Total Over 2.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "espn_401931996",
@@ -446,7 +446,7 @@
       "league": "Mexican Liga BBVA MX",
       "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
       "market_en": "Total Over 2.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "espn_401900873",
@@ -481,6 +481,16 @@
   ],
   "live_picks": [
     {
+      "id": "LIVE_América_Monterrey_Total Over 0.5",
+      "date": "2026-11-29",
+      "home": "América",
+      "away": "Monterrey",
+      "league": "Mexican Liga BBVA MX",
+      "market_ar": "⚽ المباراة: أكثر من 0.5 هدف (Over 0.5)",
+      "market_en": "Total Over 0.5",
+      "status": "PENDING"
+    },
+    {
       "id": "LIVE_Vélez Sarsfield_Independiente_Total Over 0.5",
       "date": "2026-11-28",
       "home": "Vélez Sarsfield",
@@ -488,7 +498,7 @@
       "league": "Argentine Liga Profesional de Fútbol",
       "market_ar": "⚽ المباراة: أكثر من 0.5 هدف (Over 0.5)",
       "market_en": "Total Over 0.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_Philadelphia Union_New England Revolution_2nd Half - Next Goal / Over 0.5",
@@ -799,16 +809,6 @@
       "market_ar": "🟨 بطاقات حية: أكثر من 2.5 بطاقة",
       "market_en": "Live Cards Over 2.5",
       "status": "WON"
-    },
-    {
-      "id": "LIVE_León_Cruz Azul_Live Cards Over 3.5",
-      "date": "2026-11-27",
-      "home": "León",
-      "away": "Cruz Azul",
-      "league": "Mexican Liga BBVA MX",
-      "market_ar": "🟨 بطاقات حية: أكثر من 3.5 بطاقة",
-      "market_en": "Live Cards Over 3.5",
-      "status": "LOST"
     }
   ],
   "history_picks": [
@@ -834,7 +834,7 @@
       "cat": "GOALS_FT",
       "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
       "market_en": "Total Over 2.5",
-      "status": "PENDING",
+      "status": "LOST",
       "prob": 64.1,
       "odds": 1.62
     },
@@ -860,7 +860,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🔒 المباراة: أقل من 3.5 هدف",
       "market_en": "Total Under 3.5",
-      "status": "PENDING",
+      "status": "LOST",
       "prob": 63.2,
       "odds": 1.65
     },
@@ -873,7 +873,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🔒 المباراة: أقل من 3.5 هدف",
       "market_en": "Total Under 3.5",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 68.7,
       "odds": 1.51
     },
@@ -886,7 +886,7 @@
       "cat": "GOALS_2H",
       "market_ar": "🔥 الشوط الثاني: أكثر من 1.5 هدف",
       "market_en": "2nd Half - Total Over 1.5",
-      "status": "PENDING",
+      "status": "LOST",
       "prob": 66.9,
       "odds": 1.55
     },
@@ -1367,7 +1367,7 @@
       "cat": "GOALS_FT",
       "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
       "market_en": "Total Over 2.5",
-      "status": "PENDING",
+      "status": "LOST",
       "prob": 67.4,
       "odds": 1.54
     },
@@ -1380,7 +1380,7 @@
       "cat": "GOALS_FT",
       "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
       "market_en": "Total Over 2.5",
-      "status": "PENDING",
+      "status": "LOST",
       "prob": 67.4,
       "odds": 1.54
     },
@@ -1406,7 +1406,7 @@
       "cat": "GOALS_FT",
       "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
       "market_en": "Total Over 2.5",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 67.4,
       "odds": 1.54
     },
@@ -2171,21 +2171,21 @@
     "count": 0
   },
   "learned": {
-    "GOALS_2H": {
-      "won": 9,
-      "lost": 5,
-      "total": 14,
-      "win_rate": 64.3,
-      "multiplier": 1.0,
-      "status_note": "توازن مستقر"
-    },
     "GOALS_FT": {
-      "won": 12,
-      "lost": 17,
-      "total": 29,
-      "win_rate": 41.4,
+      "won": 14,
+      "lost": 21,
+      "total": 35,
+      "win_rate": 40.0,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
+    },
+    "GOALS_2H": {
+      "won": 9,
+      "lost": 6,
+      "total": 15,
+      "win_rate": 60.0,
+      "multiplier": 1.0,
+      "status_note": "توازن مستقر"
     },
     "CARDS": {
       "won": 4,
