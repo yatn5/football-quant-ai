@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-29 18:10 UTC",
+  "updated_at": "2026-11-29 18:37 UTC",
   "kpis": {
     "total": 121,
     "won": 54,
     "lost": 49,
-    "pending": 39,
+    "pending": 38,
     "win_rate": 52.4
   },
   "today_picks": [
@@ -337,29 +337,29 @@
       "market_ar": "🔥 الشوط الثاني: أكثر من 1.5 هدف",
       "market_en": "2nd Half - Total Over 1.5",
       "status": "WON"
-    },
-    {
-      "id": "espn_401882793",
-      "date": "2026-11-28",
-      "home": "Elche",
-      "away": "Atlético Madrid",
-      "league": "Spanish LALIGA",
-      "market_ar": "⚡ الشوط الأول: أكثر من 0.5 هدف",
-      "market_en": "1st Half - Total Over 0.5",
-      "status": "WON"
-    },
-    {
-      "id": "espn_401878752",
-      "date": "2026-11-28",
-      "home": "Ipswich Town",
-      "away": "Aston Villa",
-      "league": "English Premier League",
-      "market_ar": "🔥 الشوط الثاني: أكثر من 1.5 هدف",
-      "market_en": "2nd Half - Total Over 1.5",
-      "status": "WON"
     }
   ],
   "live_picks": [
+    {
+      "id": "LIVE_Celta Vigo_Villarreal_Yellow Cards - Total Over 2.5",
+      "date": "2026-11-29",
+      "home": "Celta Vigo",
+      "away": "Villarreal",
+      "league": "Spanish LALIGA",
+      "market_ar": "🟨 بطاقات حية: أكثر من 2.5 بطاقة",
+      "market_en": "Yellow Cards - Total Over 2.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Gil Vicente_Estoril_Total Over 1.5",
+      "date": "2026-11-29",
+      "home": "Gil Vicente",
+      "away": "Estoril",
+      "league": "Portuguese Primeira Liga",
+      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف (Over 1.5)",
+      "market_en": "Total Over 1.5",
+      "status": "PENDING"
+    },
     {
       "id": "LIVE_Arsenal_Manchester City_2nd Half - Next Goal / Over 0.5",
       "date": "2026-11-29",
@@ -368,7 +368,7 @@
       "league": "English Premier League",
       "market_ar": "🔥 الشوط الثاني: أكثر من 0.5 هدف إضافي",
       "market_en": "2nd Half - Next Goal / Over 0.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_Celta Vigo_Villarreal_Total Over 2.5",
@@ -408,7 +408,7 @@
       "league": "German Bundesliga",
       "market_ar": "⚽ المباراة: أكثر من 4.5 هدف (Over 4.5)",
       "market_en": "Total Over 4.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "LIVE_Cádiz_Córdoba_1st Half - Total Over 0.5",
@@ -488,7 +488,7 @@
       "league": "English Premier League",
       "market_ar": "⚽ المباراة: أكثر من 3.5 هدف (Over 3.5)",
       "market_en": "Total Over 3.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_América_Monterrey_Total Over 0.5",
