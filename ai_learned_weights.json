@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29 18:37 UTC",
+  "updated_at": "2026-11-30 00:28 UTC",
   "drawdown_shield": 1.0,
   "categories": {
     "CORNERS": {
@@ -11,26 +11,26 @@
       "status_note": "قيد المعايرة المستمرة"
     },
     "GOALS_FT": {
-      "won": 14,
-      "lost": 22,
-      "total": 36,
-      "win_rate": 46.7,
+      "won": 19,
+      "lost": 28,
+      "total": 47,
+      "win_rate": 48.1,
       "multiplier": 0.88,
       "status_note": "تشديد الصرامة تلقائياً (بعد التشريح السببي)"
     },
     "GOALS_2H": {
-      "won": 7,
+      "won": 10,
       "lost": 5,
-      "total": 12,
-      "win_rate": 66.7,
-      "multiplier": 1.0,
-      "status_note": "قيد المعايرة المستمرة"
+      "total": 15,
+      "win_rate": 74.1,
+      "multiplier": 1.05,
+      "status_note": "سوق عالي الكفاءة"
     },
     "CARDS": {
       "won": 1,
-      "lost": 0,
-      "total": 1,
-      "win_rate": 100.0,
+      "lost": 1,
+      "total": 2,
+      "win_rate": 50.0,
       "multiplier": 1.0,
       "status_note": "قيد المعايرة المستمرة"
     }
