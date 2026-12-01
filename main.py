@@ -172,7 +172,7 @@ class UltimateWallStreetFootballAI:
                     posterior_prob = self.quantum.bayesian_posterior_probability(mkt["posterior_prob"], live_odds)
                     alpha_score = self.quantum.compute_alpha_score(posterior_prob, eval_odds, 0.45, 0.08)
                     if  eval_odds <= 1.50:
-                    continue
+                         continue
 
 
                     qualified_list.append({
