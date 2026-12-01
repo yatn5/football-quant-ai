@@ -92,7 +92,7 @@ class PlayerShotsQuantEngine:
                     mins_left = (kickoff_utc - now_utc).total_seconds() / 60.0
 
                     # فحص المباريات التي تنطلق خلال 15 إلى 55 دقيقة (وقت صدور التشكيلة الرسمية)
-                    if not (15 <= mins_left <= 55):
+                    if not (5<= mins_left <= 65):
                         continue
 
                     ev_id = str(ev.get("id", ""))
@@ -139,11 +139,11 @@ class PlayerShotsQuantEngine:
                             fair_2_5 = round((1.0 / p_over_2_5) * 1.05, 2)
                             fair_1_5 = round((1.0 / p_over_1_5) * 1.05, 2)
 
-                            if p_over_2_5 >= 0.41 and fair_2_5 >= 2.55:
+                           if p_over_2_5 >= 0.35 and fair_2_5 >= 2.55:
                                 selected_line = 2.5
                                 selected_prob = round(p_over_2_5 * 100, 1)
                                 min_req_odds = max(2.55, fair_2_5)
-                            elif p_over_1_5 >= 0.58 and fair_1_5 >= 1.80:
+                            elif p_over_1_5 >= 0.50 and fair_1_5 >= 1.80:
                                 selected_line = 1.5
                                 selected_prob = round(p_over_1_5 * 100, 1)
                                 min_req_odds = max(1.80, fair_1_5)
