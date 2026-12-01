@@ -66,3 +66,19 @@ class QuantumEdgeEngine:
         stability_bonus = 1.0 + (spread * 0.5) - (entropy * 0.15)
         alpha_score = round(kelly_edge * self.kelly_fraction * stability_bonus * 100, 2)
         return max(0.0, alpha_score)
+    def compute_shannon_entropy(self, p_home, p_draw, p_away):
+        probs = [max(0.01, float(p)) for p in (p_home, p_draw, p_away)]
+        total = sum(probs)
+        norm_p = [p / total for p in probs]
+        entropy = -sum(p * math.log2(p) for p in norm_p)
+        return round(entropy, 3)
+
+    def compute_kl_divergence(self, model_prob_pct, market_odds):
+        if not market_odds or market_odds <= 1.01:
+            return 0.05
+        p = max(0.01, min(0.99, float(model_prob_pct) / 100.0))
+        q = max(0.01, min(0.99, 1.0 / float(market_odds)))
+        kl = (p * math.log(p / q)) + ((1.0 - p) * math.log((1.0 - p) / (1.0 - q)))
+        return round(max(0.0, kl), 4)
+
+
