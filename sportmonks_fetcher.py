@@ -20,10 +20,16 @@ class SportmonksDataFetcher:
             "soccer_argentina_primera_division"
         ]
         self.espn_leagues = [
+            "all",
             "eng.1", "esp.1", "ita.1", "ger.1", "fra.1",
             "uefa.champions", "uefa.europa", "uefa.europa.conf",
             "ned.1", "por.1", "bel.1", "tur.1", "eng.2",
-            "mex.1", "bra.1", "arg.1", "usa.1", "ksa.1", "mar.1"
+            "esp.2", "ita.2", "ger.2", "fra.2", "sco.1",
+            "gre.1", "aut.1", "sui.1", "den.1", "swe.1", "nor.1",
+            "aus.1", "jpn.1", "kor.1", "chn.1", "ind.1", "tha.1",
+            "ksa.1", "uae.1", "qat.1", "afc.champions", "afc.cup",
+            "mex.1", "bra.1", "arg.1", "usa.1", "col.1", "chi.1",
+            "egy.1", "alg.1", "mar.1", "tun.1", "caf.champions", "caf.confed"
         ]
 
     def _load_league_standings_metrics(self, lg_code, headers):
@@ -55,7 +61,7 @@ class SportmonksDataFetcher:
         espn_fixtures = []
         now_utc = datetime.now(timezone.utc)
         headers = {"User-Agent": "Mozilla/5.0"}
-
+        seen_ids = set()
         for lg in self.espn_leagues:
             try:
                 url = f"{self.espn_base}/{lg}/scoreboard"
@@ -74,7 +80,10 @@ class SportmonksDataFetcher:
                     st = ev.get("status", {}).get("type", {}).get("state", "")
                     if st != "pre":
                         continue
-
+                    match_id = str(ev.get("id", ""))
+                    if match_id in seen_ids:
+                        continue
+                    seen_ids.add(match_id)
                     date_str = ev.get("date", "")
                     if len(date_str) < 16:
                         continue
