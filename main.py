@@ -241,8 +241,8 @@ class UltimateWallStreetFootballAI:
             conn_cap = sqlite3.connect("sent_matches.db")
             today_str = datetime.now().strftime("%Y-%m-%d")
             sent_today_row = conn_cap.execute(
-                "SELECT COUNT(*) FROM audit_log WHERE created_at LIKE ?", (f"{today_str}%",)
-            ).fetchone()
+              "SELECT COUNT(*) FROM historical_picks WHERE match_date = ?", (today_str,)
+                           ).fetchone()
             already_sent = int(next(iter(sent_today_row), 0))
             remaining_slots = max(0, 10 - already_sent)
             conn_cap.close()
