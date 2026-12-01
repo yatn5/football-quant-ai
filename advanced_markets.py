@@ -38,6 +38,17 @@ class AdvancedQuantMarketEngine:
                     under_prob += px * py * tau
         return max(0.01, min(0.95, 1.0 - under_prob))
 
+    def _asian_over_2_0_prob(self, lam_h, lam_a):
+        p_over_2_5 = self._dixon_coles_over_prob(lam_h, lam_a, 2.5)
+        p_exact_2 = 0.0
+        for x in range(3):
+            y = 2 - x
+            px = (math.exp(-lam_h) * (lam_h ** x)) / math.factorial(x)
+            py = (math.exp(-lam_a) * (lam_a ** y)) / math.factorial(y)
+            p_exact_2 += px * py
+        eff_win_rate = p_over_2_5 / max(0.10, (1.0 - p_exact_2))
+        return round(eff_win_rate, 3), round(p_over_2_5, 3)
+
     def _poisson_over_prob(self, lam, line):
         k_max = int(math.floor(line))
         cdf = 0.0
@@ -45,7 +56,7 @@ class AdvancedQuantMarketEngine:
             cdf += (math.exp(-lam) * (lam ** k)) / math.factorial(k)
         return max(0.01, min(0.95, 1.0 - cdf))
 
-    def _evaluate_over_lines(self, lam, lines, cat_key, label_prefix, linebet_tpl, cotesport_tpl, min_prob=0.61, dc_split=None):
+    def _evaluate_over_lines(self, lam, lines, cat_key, label_prefix, linebet_tpl, cotesport_tpl, min_prob=0.675, dc_split=None):
         mult = (self.learned.get(cat_key) or {}).get("multiplier", 1.0)
         adj_lam = lam * mult
         candidates = []
@@ -55,10 +66,10 @@ class AdvancedQuantMarketEngine:
             else:
                 p = self._poisson_over_prob(adj_lam, ln)
 
-            fair_odds = round((1.0 / p) * 1.04, 2)
+            fair_odds = round((1.0 / p) * 1.05, 2)
 
-            if p >= min_prob and fair_odds >= 1.50:
-                alpha = round((p * fair_odds - 1.0) * 18.0 + (p - 0.5) * 8.0, 2)
+            if p >= min_prob and fair_odds > 1.50:
+                alpha = round((p * fair_odds - 1.0) * 20.0 + (p - 0.5) * 10.0, 2)
                 candidates.append({
                     "category": cat_key,
                     "market_ar": label_prefix.format(ln=ln),
@@ -69,22 +80,9 @@ class AdvancedQuantMarketEngine:
                     "alpha_score": alpha,
                     "is_sniper": False
                 })
-            elif 0.38 <= p < min_prob and fair_odds >= 3.00 and cat_key in ("GOALS_FT", "GOALS_1H", "GOALS_2H"):
-                sniper_min_odds = round((1.0 / p) * 1.18, 2)
-                alpha = round((p * sniper_min_odds - 1.0) * 22.0, 2)
-                candidates.append({
-                    "category": cat_key,
-                    "market_ar": "💎 [قناص أودز مرتفع] " + label_prefix.format(ln=ln),
-                    "linebet_name": linebet_tpl.format(ln=ln),
-                    "cotesport_name": cotesport_tpl.format(ln=ln),
-                    "posterior_prob": round(p * 100, 1),
-                    "min_odds": sniper_min_odds,
-                    "alpha_score": alpha,
-                    "is_sniper": True
-                })
         return candidates
 
-    def _evaluate_under_lines(self, lam, lines, cat_key, label_prefix, linebet_tpl, cotesport_tpl, min_prob=0.63, dc_split=None):
+    def _evaluate_under_lines(self, lam, lines, cat_key, label_prefix, linebet_tpl, cotesport_tpl, min_prob=0.68, dc_split=None):
         candidates = []
         for ln in lines:
             if dc_split and cat_key == "GOALS_FT":
@@ -92,9 +90,9 @@ class AdvancedQuantMarketEngine:
             else:
                 p_under = round(1.0 - self._poisson_over_prob(lam, ln), 3)
 
-            fair_odds = round((1.0 / max(0.05, p_under)) * 1.04, 2)
-            if p_under >= min_prob and fair_odds >= 1.50:
-                alpha = round((p_under * fair_odds - 1.0) * 18.0 + (p_under - 0.5) * 8.0, 2)
+            fair_odds = round((1.0 / max(0.05, p_under)) * 1.05, 2)
+            if p_under >= min_prob and fair_odds > 1.50:
+                alpha = round((p_under * fair_odds - 1.0) * 20.0 + (p_under - 0.5) * 10.0, 2)
                 candidates.append({
                     "category": cat_key,
                     "market_ar": label_prefix.format(ln=ln),
@@ -109,53 +107,79 @@ class AdvancedQuantMarketEngine:
 
     def analyze_fixture_markets(self, home_xg, away_xg, exp_corners, exp_cards, is_derby=False):
         all_picks = []
+        exp_goals = round(home_xg + away_xg, 2)
+        dc_map = {"h": home_xg, "a": away_xg}
 
-        asym_boost = 1.08 if (max(home_xg, away_xg) >= 1.75 and min(home_xg, away_xg) >= 1.15) else 1.0
-        adj_h_xg = round(home_xg * asym_boost, 2)
-        adj_a_xg = round(away_xg * asym_boost, 2)
-        exp_goals = round(adj_h_xg + adj_a_xg, 2)
-        dc_map = {"h": adj_h_xg, "a": adj_a_xg}
-
-        # 1. الشوط الأول (أكثر من / أقل من)
+        # 1. الشوط الأول (هدف مبكر قبل د30، أو 2+ أهداف، أو شح أهداف)
         exp_1h_goals = round(exp_goals * 0.45, 2)
+        p_1h_early_30 = round(1.0 - math.exp(-(exp_goals * 0.31)), 3)
+        if p_1h_early_30 >= 0.72:
+            early_odds = round((1.0 / p_1h_early_30) * 1.06, 2)
+            if early_odds > 1.50:
+                all_picks.append({
+                    "category": "GOALS_1H",
+                    "market_ar": "⏱️ الشوط الأول: هدف مبكر قبل الدقيقة 30",
+                    "linebet_name": "1st Goal Time - 1 to 30 Min",
+                    "cotesport_name": "1er But avant 30 min",
+                    "posterior_prob": round(p_1h_early_30 * 100, 1),
+                    "min_odds": early_odds,
+                    "alpha_score": round((p_1h_early_30 * early_odds - 1.0) * 22.0, 2),
+                    "is_sniper": False
+                })
+
         all_picks.extend(self._evaluate_over_lines(
-            exp_1h_goals, [0.5, 1.5], "GOALS_1H",
-            "⚡ الشوط الأول: أكثر من {ln} هدف",
-            "1st Half - Total Over {ln}", "1ère Mi-temps +{ln} Buts", min_prob=0.61
-        ))
-        all_picks.extend(self._evaluate_under_lines(
             exp_1h_goals, [1.5], "GOALS_1H",
-            "🛡️ الشوط الأول: أقل من {ln} هدف",
-            "1st Half - Total Under {ln}", "1ère Mi-temps -{ln} Buts", min_prob=0.66
-        ))
-
-        # 2. الشوط الثاني (أكثر من / أقل من - مع رصد انفجار الشوط الثاني)
-        exp_2h_goals = round(exp_goals * 0.57, 2)
-        all_picks.extend(self._evaluate_over_lines(
-            exp_2h_goals, [1.5, 2.5], "GOALS_2H",
-            "🔥 الشوط الثاني: أكثر من {ln} هدف",
-            "2nd Half - Total Over {ln}", "2ème Mi-temps +{ln} Buts", min_prob=0.61
+            "⚡ الشوط الأول: أكثر من {ln} هدف (2+ أهداف)",
+            "1st Half - Total Over {ln}", "1ère Mi-temps +{ln} Buts", min_prob=0.72
         ))
         all_picks.extend(self._evaluate_under_lines(
-            exp_2h_goals, [1.5, 2.5], "GOALS_2H",
-            "🔒 الشوط الثاني: أقل من {ln} هدف",
-            "2nd Half - Total Under {ln}", "2ème Mi-temps -{ln} Buts", min_prob=0.65
+            exp_1h_goals, [0.5, 1.5], "GOALS_1H",
+            "🛡️ الشوط الأول: أقل من {ln} هدف",
+            "1st Half - Total Under {ln}", "1ère Mi-temps -{ln} Buts", min_prob=0.72
         ))
 
-        # 3. أهداف المباراة الكاملة (Over / Under من 1.5 إلى 4.5)
+        # 2. الشوط الثاني
+        exp_2h_goals = round(exp_goals * 0.56, 2)
         all_picks.extend(self._evaluate_over_lines(
-            exp_goals, [1.5, 2.5, 3.5, 4.5], "GOALS_FT",
+            exp_2h_goals, [1.5], "GOALS_2H",
+            "🔥 الشوط الثاني: أكثر من {ln} هدف",
+            "2nd Half - Total Over {ln}", "2ème Mi-temps +{ln} Buts", min_prob=0.68
+        ))
+        all_picks.extend(self._evaluate_under_lines(
+            exp_2h_goals, [1.5], "GOALS_2H",
+            "🔒 الشوط الثاني: أقل من {ln} هدف",
+            "2nd Half - Total Under {ln}", "2ème Mi-temps -{ln} Buts", min_prob=0.69
+        ))
+
+        # 3. أهداف المباراة الكاملة + خط آسيوي Over 2.0
+        eff_asian_2, raw_over_2_5 = self._asian_over_2_0_prob(home_xg, away_xg)
+        if eff_asian_2 >= 0.69 and 0.52 <= raw_over_2_5 <= 0.64:
+            asian_odds = round((1.0 / raw_over_2_5) * 0.88, 2)
+            if asian_odds > 1.50:
+                all_picks.append({
+                    "category": "GOALS_FT",
+                    "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+                    "linebet_name": "Asian Total Over 2",
+                    "cotesport_name": "Plus de 2.0 Buts (Asiatique)",
+                    "posterior_prob": round(eff_asian_2 * 100, 1),
+                    "min_odds": asian_odds,
+                    "alpha_score": round((eff_asian_2 * asian_odds - 1.0) * 21.0, 2),
+                    "is_sniper": False
+                })
+
+        all_picks.extend(self._evaluate_over_lines(
+            exp_goals, [1.5, 2.5], "GOALS_FT",
             "⚽ المباراة: أكثر من {ln} هدف",
-            "Total Over {ln}", "Plus de {ln} Buts", min_prob=0.61, dc_split=dc_map
+            "Total Over {ln}", "Plus de {ln} Buts", min_prob=0.675, dc_split=dc_map
         ))
         all_picks.extend(self._evaluate_under_lines(
             exp_goals, [2.5, 3.5], "GOALS_FT",
             "🔒 المباراة: أقل من {ln} هدف",
-            "Total Under {ln}", "Moins de {ln} Buts", min_prob=0.63, dc_split=dc_map
+            "Total Under {ln}", "Moins de {ln} Buts", min_prob=0.685, dc_split=dc_map
         ))
 
-        # 4. البطاقات (أكثر من / أقل من)
-        card_min_prob = 0.66 if is_derby else 0.69
+        # 4. البطاقات
+        card_min_prob = 0.68 if is_derby else 0.70
         all_picks.extend(self._evaluate_over_lines(
             exp_cards, [3.5, 4.5, 5.5], "CARDS",
             "🟨 البطاقات: أكثر من {ln} بطاقة",
@@ -164,10 +188,10 @@ class AdvancedQuantMarketEngine:
         all_picks.extend(self._evaluate_under_lines(
             exp_cards, [3.5, 4.5], "CARDS",
             "🕊️ البطاقات: أقل من {ln} بطاقة",
-            "Yellow Cards - Total Under {ln}", "Total Cartons -{ln}", min_prob=0.67
+            "Yellow Cards - Total Under {ln}", "Total Cartons -{ln}", min_prob=0.70
         ))
 
-        # 5. الركنيات (أكثر من / أقل من)
+        # 5. الركنيات
         all_picks.extend(self._evaluate_over_lines(
             exp_corners, [8.5, 9.5, 10.5], "CORNERS",
             "🚩 الركنيات: أكثر من {ln} ركنية",
@@ -176,8 +200,8 @@ class AdvancedQuantMarketEngine:
         all_picks.extend(self._evaluate_under_lines(
             exp_corners, [8.5, 9.5, 10.5], "CORNERS",
             "🛡️ الركنيات: أقل من {ln} ركنية",
-            "Corners - Total Under {ln}", "Total Corners -{ln}", min_prob=0.68
+            "Corners - Total Under {ln}", "Total Corners -{ln}", min_prob=0.70
         ))
 
-        all_picks.sort(key=lambda x: (x.get("is_sniper", False), -x["alpha_score"]))
-        return all_picks[:4]
+        all_picks.sort(key=lambda x: -x["alpha_score"])
+        return all_picks[:2]
