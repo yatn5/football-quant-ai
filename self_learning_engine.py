@@ -129,7 +129,6 @@ class SelfLearningQuantEngine:
     def sync_outcomes_and_learn(self):
         conn = sqlite3.connect(self.db_path)
         conn.execute("DELETE FROM historical_picks WHERE match_date < '2026-11-30'")
-        conn.execute("DELETE FROM audit_log WHERE created_at < '2026-11-30'")
         conn.execute("DELETE FROM loss_autopsy WHERE pick_id NOT IN (SELECT id FROM historical_picks)")
         conn.commit()
 
