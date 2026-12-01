@@ -170,116 +170,121 @@ class AdaptiveLiveQuantEngine:
         prob_2_plus_more = round((1.0 - poisson.cdf(1, rem_xg)) * 100, 1)
 
         candidates = []
+        
+        # 1. الشوط الأول الحي (د15 إلى د34 فقط): تشديد صارم (>= 72%) + ركنيات أو 2+ أهداف أو Under
+        if 15 <= minute <= 34:
+            ht_mins_left = max(4.0, 46.0 - minute)
+            ht_rem_xg = max(0.08, live_xg_per_min * ht_mins_left * 1.25 * momentum_boost)
+            p_1h_goal = round((1.0 - poisson.pmf(0, ht_rem_xg)) * 100, 1)
+            p_1h_no_goal = round(poisson.pmf(0, ht_rem_xg) * 100, 1)
 
-        # 1. أسواق الشوط الأول الحي (Over / Under 0.5 & 1.5) بين الدقيقة 10 و 43
-        if 10 <= minute <= 43:
-            ht_mins_left = max(3.0, 47.0 - minute)
-            ht_rem_xg = max(0.08, live_xg_per_min * ht_mins_left * 1.22 * momentum_boost)
-            p_1h_1_more = round((1.0 - poisson.pmf(0, ht_rem_xg)) * 100, 1)
-            p_1h_0_more = round(poisson.pmf(0, ht_rem_xg) * 100, 1)
-
-            if p_1h_1_more >= 64.0:
-                line_1h = cur_goals + 0.5
+            if cur_goals == 1 and p_1h_goal >= 72.0 and (sot >= 4 or (total_shots >= 10 and corners >= 4)):
                 candidates.append({
-                    "mkt_ar": f"⚡ الشوط الأول: أكثر من {line_1h} هدف",
-                    "linebet": f"1st Half - Total Over {line_1h}",
-                    "cotesport": f"1ère Mi-temps +{line_1h} Buts",
-                    "prob": min(83.0, p_1h_1_more)
+                    "mkt_ar": "⚡ الشوط الأول: أكثر من 1.5 هدف (2+ أهداف قبل الاستراحة)",
+                    "linebet": "1st Half - Total Over 1.5",
+                    "cotesport": "1ère Mi-temps +1.5 Buts",
+                    "prob": min(84.0, p_1h_goal),
+                    "value_weight": 1.12
                 })
-            elif p_1h_0_more >= 68.0 and minute >= 26 and sot <= 1:
-                line_1h = cur_goals + 0.5
+            elif p_1h_no_goal >= 74.0 and minute >= 24 and total_shots <= 4 and sot <= 1:
+                line_1h_u = cur_goals + 0.5
                 candidates.append({
-                    "mkt_ar": f"🛡️ الشوط الأول: أقل من {line_1h} هدف",
-                    "linebet": f"1st Half - Total Under {line_1h}",
-                    "cotesport": f"1ère Mi-temps -{line_1h} Buts",
-                    "prob": min(81.0, p_1h_0_more)
-                })
-
-        # 2. أسواق الشوط الثاني الحي (Over / Under 0.5 & 1.5) بين الدقيقة 45 و 86
-        if 45 <= minute <= 86:
-            if prob_1_plus_more >= 65.0:
-                candidates.append({
-                    "mkt_ar": "🔥 الشوط الثاني: أكثر من 0.5 هدف إضافي",
-                    "linebet": "2nd Half - Next Goal / Over 0.5",
-                    "cotesport": "2ème Mi-temps +0.5 But",
-                    "prob": min(84.0, prob_1_plus_more)
-                })
-            if prob_2_plus_more >= 62.0 and minute <= 68:
-                candidates.append({
-                    "mkt_ar": "🚀 انفجار الشوط الثاني: أكثر من 1.5 هدف إضافي",
-                    "linebet": "2nd Half - Total Over 1.5",
-                    "cotesport": "2ème Mi-temps +1.5 Buts",
-                    "prob": min(79.0, prob_2_plus_more)
+                    "mkt_ar": f"🛡️ الشوط الأول: أقل من {line_1h_u} هدف",
+                    "linebet": f"1st Half - Total Under {line_1h_u}",
+                    "cotesport": f"1ère Mi-temps -{line_1h_u} Buts",
+                    "prob": min(83.0, p_1h_no_goal),
+                    "value_weight": 1.05
                 })
 
-        # 3. أهداف المباراة الكاملة الديناميكية (Over/Under 0.5 إلى 6.5+ حتى الوقت الإضافي +90)
+            if corners >= 5 and minute <= 31 and momentum_boost >= 1.15:
+                c_1h_line = corners + 1.5
+                candidates.append({
+                    "mkt_ar": f"🚩 ركنيات الشوط الأول: أكثر من {c_1h_line} ركنية",
+                    "linebet": f"1st Half - Corners Over {c_1h_line}",
+                    "cotesport": f"1ère Mi-temps Corners +{c_1h_line}",
+                    "prob": 74.0,
+                    "value_weight": 1.10
+                })
+
+        # 2. الشوط الثاني والمباراة الكاملة (Over / Under / خط آسيوي)
         next_line = cur_goals + 0.5
-        two_goals_line = cur_goals + 1.5
+        asian_line = cur_goals + 1.0
 
-        if prob_1_plus_more >= 65.0 and 15 <= minute <= 93:
+        if 48 <= minute <= 64 and prob_2_plus_more >= 66.0 and sot >= 5:
             candidates.append({
-                "mkt_ar": f"⚽ المباراة: أكثر من {next_line} هدف (Over {next_line})",
+                "mkt_ar": f"🛡️ خط آسيوي حي: أكثر من {asian_line} هدف (Asian Over {asian_line})",
+                "linebet": f"Asian Total Over {asian_line}",
+                "cotesport": f"Plus de {asian_line} Buts (Asiatique)",
+                "prob": min(83.0, round(prob_2_plus_more + 6.0, 1)),
+                "value_weight": 1.15
+            })
+
+        if 62 <= minute <= 88 and prob_1_plus_more >= 71.0 and (sot >= 5 or total_shots >= 13) and goal_diff <= 1:
+            candidates.append({
+                "mkt_ar": f"🔥 هدف حاسم متأخر (د{minute}'): أكثر من {next_line} هدف (Over {next_line})",
                 "linebet": f"Total Over {next_line}",
                 "cotesport": f"Plus de {next_line} Buts",
-                "prob": min(85.0, prob_1_plus_more)
+                "prob": min(86.0, prob_1_plus_more),
+                "value_weight": 1.14
             })
-        if prob_2_plus_more >= 63.0 and 20 <= minute <= 74:
+
+        if 60 <= minute <= 86 and prob_0_more >= 73.0 and total_shots <= 9 and sot <= 2 and momentum_boost <= 0.95:
             candidates.append({
-                "mkt_ar": f"💥 مهرجان أهداف: أكثر من {two_goals_line} هدف (Over {two_goals_line})",
-                "linebet": f"Total Over {two_goals_line}",
-                "cotesport": f"Plus de {two_goals_line} Buts",
-                "prob": min(80.0, prob_2_plus_more)
-            })
-        if prob_0_more >= 66.0 and 55 <= minute <= 88 and total_shots <= 12:
-            candidates.append({
-                "mkt_ar": f"🔒 إغلاق المباراة: أقل من {next_line} هدف (Under {next_line})",
+                "mkt_ar": f"🔒 إغلاق تكتيكي: أقل من {next_line} هدف (Under {next_line})",
                 "linebet": f"Total Under {next_line}",
                 "cotesport": f"Moins de {next_line} Buts",
-                "prob": min(83.0, prob_0_more)
+                "prob": min(84.0, prob_0_more),
+                "value_weight": 1.08
             })
 
-        rem_corners = round((corners / max(1.0, float(minute))) * mins_left * (1.20 if goal_diff == 1 else 1.0) * momentum_boost, 1)
-        if minute >= 35:
-            if rem_corners >= 3.2:
-                target_c = int(min(14.5, corners + rem_corners) - 0.5) + 0.5
+        # 3. الركنيات الحية (Over / Under)
+        rem_corners = round((corners / max(1.0, float(minute))) * mins_left * (1.28 if goal_diff <= 1 else 0.90) * momentum_boost, 1)
+        if 50 <= minute <= 88:
+            if corners >= 7 and rem_corners >= 3.0 and goal_diff <= 1:
+                target_c = int(min(16.5, corners + rem_corners) - 0.2) + 0.5
                 candidates.append({
-                    "mkt_ar": f"🚩 ركنيات حية: أكثر من {target_c} ركنية",
+                    "mkt_ar": f"🚩 ركنيات حية: أكثر من {target_c} ركنية (Over {target_c})",
                     "linebet": f"Corners - Total Over {target_c}",
                     "cotesport": f"Total Corners +{target_c}",
-                    "prob": min(77.0, round(62.0 + rem_corners * 2.1, 1))
+                    "prob": min(82.0, round(68.0 + rem_corners * 2.2, 1)),
+                    "value_weight": 1.18
                 })
-            elif corners <= 5 and minute >= 55 and rem_corners <= 1.9:
+            elif corners <= 5 and minute >= 58 and rem_corners <= 1.7:
                 under_c = int(corners + 2.5) + 0.5
                 candidates.append({
-                    "mkt_ar": f"🛡️ ركنيات حية: أقل من {under_c} ركنية",
+                    "mkt_ar": f"🛡️ ركنيات حية: أقل من {under_c} ركنية (Under {under_c})",
                     "linebet": f"Corners - Total Under {under_c}",
                     "cotesport": f"Total Corners -{under_c}",
-                    "prob": 72.0
+                    "prob": 75.0,
+                    "value_weight": 1.10
                 })
 
-        rem_cards = round((fouls / max(1.0, float(minute))) * mins_left * 0.18 * (1.35 if minute >= 65 else 1.0), 1)
-        if minute >= 40:
-            if fouls >= 14 and rem_cards >= 1.7:
-                target_y = max(2.5, min(7.5, int(yellows + rem_cards - 0.2) + 0.5))
+        # 4. البطاقات الحية (Over / Under)
+        rem_cards = round((fouls / max(1.0, float(minute))) * mins_left * 0.21 * (1.42 if goal_diff <= 1 else 0.85), 1)
+        if 54 <= minute <= 91:
+            if fouls >= 18 and rem_cards >= 1.7 and goal_diff <= 1:
+                target_y = max(3.5, min(8.5, int(yellows + rem_cards) + 0.5))
                 candidates.append({
-                    "mkt_ar": f"🟨 بطاقات حية: أكثر من {target_y} بطاقة",
+                    "mkt_ar": f"🟨 بطاقات حية: أكثر من {target_y} بطاقة (Over {target_y})",
                     "linebet": f"Yellow Cards - Total Over {target_y}",
                     "cotesport": f"Total Cartons +{target_y}",
-                    "prob": min(78.0, round(62.0 + rem_cards * 3.3, 1))
+                    "prob": min(83.0, round(68.0 + rem_cards * 3.5, 1)),
+                    "value_weight": 1.20
                 })
-            elif yellows <= 1 and fouls <= 11 and minute >= 60:
+            elif yellows <= 1 and fouls <= 11 and minute >= 62:
                 under_y = int(yellows + 2.5) + 0.5
                 candidates.append({
-                    "mkt_ar": f"🕊️ بطاقات حية: أقل من {under_y} بطاقة",
+                    "mkt_ar": f"🕊️ بطاقات حية: أقل من {under_y} بطاقة (Under {under_y})",
                     "linebet": f"Yellow Cards - Total Under {under_y}",
                     "cotesport": f"Total Cartons -{under_y}",
-                    "prob": 71.0
+                    "prob": 74.0,
+                    "value_weight": 1.08
                 })
 
         if not candidates:
             return {"best_mkt_ar": "", "best_prob": 0.0, "alpha_live": 0.0}
 
-        candidates.sort(key=lambda x: x["prob"], reverse=True)
+        candidates.sort(key=lambda x: x["prob"] * x.get("value_weight", 1.0), reverse=True)
         top = next(iter(candidates))
         alpha_live = round((top["prob"] / 100.0) * 1.65 * 2.1, 2)
 
