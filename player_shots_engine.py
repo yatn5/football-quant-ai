@@ -139,7 +139,7 @@ class PlayerShotsQuantEngine:
                             fair_2_5 = round((1.0 / p_over_2_5) * 1.05, 2)
                             fair_1_5 = round((1.0 / p_over_1_5) * 1.05, 2)
 
-                           if p_over_2_5 >= 0.35 and fair_2_5 >= 2.55:
+                            if p_over_2_5 >= 0.35 and fair_2_5 >= 2.55:
                                 selected_line = 2.5
                                 selected_prob = round(p_over_2_5 * 100, 1)
                                 min_req_odds = max(2.55, fair_2_5)
