@@ -24,13 +24,18 @@ class AdaptiveLiveQuantEngine:
         self.tg_base = "".join(["https://", "api.telegram.org", "/bot"])
         self.headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
         self.leagues = [
+            "all",
             "eng.1", "esp.1", "ita.1", "ger.1", "fra.1",
             "ned.1", "por.1", "bel.1", "tur.1", "eng.2",
-            "esp.2", "ita.2", "ger.2", "fra.2", "uefa.champions",
-            "uefa.europa", "uefa.europa.conf", "mex.1", "bra.1", "arg.1", "usa.1",
-            "afc.champions", "afc.cup", "caf.champions", "caf.confed",
-            "ksa.1", "egy.1", "alg.1", "mar.1", "fifa.world.u17"
+            "esp.2", "ita.2", "ger.2", "fra.2", "sco.1",
+            "gre.1", "aut.1", "sui.1", "rus.1", "den.1",
+            "swe.1", "nor.1", "uefa.champions", "uefa.europa", "uefa.europa.conf",
+            "aus.1", "jpn.1", "kor.1", "chn.1", "ind.1", "tha.1",
+            "ksa.1", "uae.1", "qat.1", "afc.champions", "afc.cup",
+            "usa.1", "mex.1", "bra.1", "arg.1", "col.1", "chi.1",
+            "egy.1", "alg.1", "mar.1", "tun.1", "caf.champions", "caf.confed"
         ]
+
 
     def send_telegram_msg(self, text):
         if not TG_TOKEN or not TG_CHAT_ID:
@@ -289,6 +294,7 @@ class AdaptiveLiveQuantEngine:
 
     def run_live_scan(self):
         print("⚡ Starting Live In-Play Quant Scan...")
+        seen_events = set()
         analyzed_matches = []
         for lg in self.leagues:
             try:
@@ -303,6 +309,10 @@ class AdaptiveLiveQuantEngine:
                     status = ev.get("status", {})
                     if status.get("type", {}).get("state") != "in":
                         continue
+                ev_id = str(ev.get("id", ""))
+                if ev_id in seen_events:
+                    continue
+                seen_events.add(ev_id)
 
                     clock = str(status.get("displayClock", "0'"))
                     base_clock = clock.split("+").pop(0)
