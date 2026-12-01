@@ -2,12 +2,9 @@ name: Football AI Scanner
 
 on:
   schedule:
-    # يعمل كل 5 دقائق من 11 صباحاً إلى 2 فجراً بتوقيت المغرب (UTC+1)
-    - cron: '*/5 10-23,0-1 * * *'
-  workflow_dispatch: # للتشغيل اليدوي في أي وقت
-  repository_dispatch:
-    types: [run-scanner]
-
+    - cron: '*/10 * * * *'
+    - cron: '5,15,25,35,45,55 * * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
