@@ -177,6 +177,12 @@ class AdvancedQuantMarketEngine:
             "🔒 المباراة: أقل من {ln} هدف",
             "Total Under {ln}", "Moins de {ln} Buts", min_prob=0.685, dc_split=dc_map
         ))
+        if exp_goals >= 3.45:
+            all_picks.extend(self._evaluate_over_lines(
+                exp_goals, [3.5], "GOALS_FT",
+                "💥 انفجار أهداف: أكثر من {ln} هدف (4+ أهداف)",
+                "Total Over {ln}", "Plus de {ln} Buts", min_prob=0.56, dc_split=dc_map
+            ))
 
         # 4. البطاقات
         card_min_prob = 0.68 if is_derby else 0.70
