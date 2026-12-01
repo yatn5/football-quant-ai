@@ -171,6 +171,9 @@ class UltimateWallStreetFootballAI:
                     # تصحيح تمرير الاحتمال البايزي (0-100) مع سعر السوق المرجعي
                     posterior_prob = self.quantum.bayesian_posterior_probability(mkt["posterior_prob"], live_odds)
                     alpha_score = self.quantum.compute_alpha_score(posterior_prob, eval_odds, 0.45, 0.08)
+                    if  eval_odds <= 1.50:
+                    continue
+
 
                     qualified_list.append({
                         "market_ar": mkt["market_ar"],
@@ -235,7 +238,18 @@ class UltimateWallStreetFootballAI:
 
         if qualified_opps:
             qualified_opps.sort(key=lambda x: x["top_market"]["alpha_score"], reverse=True)
-            top_batch = qualified_opps[:5]
+            conn_cap = sqlite3.connect("sent_matches.db")
+            today_str = datetime.now().strftime("%Y-%m-%d")
+            sent_today_row = conn_cap.execute(
+                "SELECT COUNT(*) FROM audit_log WHERE created_at LIKE ?", (f"{today_str}%",)
+            ).fetchone()
+            already_sent = int(next(iter(sent_today_row), 0))
+            remaining_slots = max(0, 10 - already_sent)
+            conn_cap.close()
+            if remaining_slots == 0:
+                return
+            top_batch = qualified_opps[:remaining_slots]
+
             lines = ["🏛️ النخبة الكمي | ملخص الدفعة الموحد (ما قبل البث):"]
             combo_items = []
             combo_odds = 1.0
