@@ -309,10 +309,10 @@ class AdaptiveLiveQuantEngine:
                     status = ev.get("status", {})
                     if status.get("type", {}).get("state") != "in":
                         continue
-                ev_id = str(ev.get("id", ""))
-                if ev_id in seen_events:
-                    continue
-                seen_events.add(ev_id)
+                    ev_id = str(ev.get("id", ""))
+                    if ev_id in seen_events:
+                        continue
+                    seen_events.add(ev_id)
 
                     clock = str(status.get("displayClock", "0'"))
                     base_clock = clock.split("+").pop(0)
