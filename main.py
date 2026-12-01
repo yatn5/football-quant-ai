@@ -145,6 +145,14 @@ class UltimateWallStreetFootballAI:
                 mc_sim = self.ws_quant.monte_carlo_correlated_match(
                     home_stats["xg"], away_stats["xg"], correlation_factor=0.15
                 )
+                h_p = f.get("home_prob", 0.40)
+                a_p = f.get("away_prob", 0.35)
+                d_p = max(0.15, round(1.0 - h_p - a_p, 2))
+                entropy_val = self.quantum.compute_shannon_entropy(h_p, d_p, a_p)
+                if entropy_val > 1.54:
+                    print(f"Entropy Veto ({entropy_val}) on {f['home_name']} vs {f['away_name']}")
+                    continue
+
 
                 exp_corners = home_stats.get("corners", 5.0) + away_stats.get("corners", 4.5)
                 exp_cards = (home_stats.get("cards", 2.0) + away_stats.get("cards", 2.0)) * phys.get("cards_boost", 1.0)
@@ -171,6 +179,8 @@ class UltimateWallStreetFootballAI:
                     # تصحيح تمرير الاحتمال البايزي (0-100) مع سعر السوق المرجعي
                     posterior_prob = self.quantum.bayesian_posterior_probability(mkt["posterior_prob"], live_odds)
                     alpha_score = self.quantum.compute_alpha_score(posterior_prob, eval_odds, 0.45, 0.08)
+                    kl_val = self.quantum.compute_kl_divergence(posterior_prob, eval_odds)
+                    alpha_score = round(alpha_score * (1.0 + min(0.25, kl_val * 2.0)), 2)
                     if  eval_odds <= 1.50:
                          continue
 
