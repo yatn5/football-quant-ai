@@ -1,13 +1,83 @@
 {
-  "updated_at": "2026-12-01 21:24 UTC",
+  "updated_at": "2026-12-02 05:09 UTC",
   "kpis": {
-    "total": 43,
+    "total": 50,
     "won": 15,
     "lost": 6,
-    "pending": 48,
+    "pending": 52,
     "win_rate": 71.4
   },
   "today_picks": [
+    {
+      "id": "espn_401841338",
+      "date": "2026-12-02",
+      "home": "Athletico-PR",
+      "away": "São Paulo",
+      "league": "Brazilian Serie A",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING"
+    },
+    {
+      "id": "odds_f4e844987778d578b937092566e91229",
+      "date": "2026-12-02",
+      "home": "Vasco da Gama",
+      "away": "Vitoria",
+      "league": "Brazil Série A",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING"
+    },
+    {
+      "id": "odds_cc7fce6d5621c8f33842c205d48da2ae",
+      "date": "2026-12-02",
+      "home": "Cruzeiro",
+      "away": "Internacional",
+      "league": "Brazil Série A",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING"
+    },
+    {
+      "id": "odds_daee481cabfc5ccc30c777d18e2bda08",
+      "date": "2026-12-02",
+      "home": "Santos",
+      "away": "Botafogo",
+      "league": "Brazil Série A",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING"
+    },
+    {
+      "id": "odds_cb5725273f12840cd6f8ecc7ac1db23b",
+      "date": "2026-12-02",
+      "home": "Atletico Paranaense",
+      "away": "Sao Paulo",
+      "league": "Brazil Série A",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING"
+    },
+    {
+      "id": "odds_0c405290d0f977236962e55ba90c2c04",
+      "date": "2026-12-02",
+      "home": "Newcastle United",
+      "away": "Manchester United",
+      "league": "EPL",
+      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
+      "market_en": "Total Over 2.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "odds_dc10f5ff4125d724e0fbfe7efe6d86aa",
+      "date": "2026-12-02",
+      "home": "Real Sociedad",
+      "away": "Real Madrid",
+      "league": "La Liga - Spain",
+      "market_ar": "💥 انفجار أهداف: أكثر من 3.5 هدف (4+ أهداف)",
+      "market_en": "Total Over 3.5",
+      "status": "PENDING"
+    },
     {
       "id": "espn_401878325",
       "date": "2026-12-01",
@@ -387,16 +457,6 @@
       "market_ar": "🔒 الشوط الثاني: أقل من 2.5 هدف",
       "market_en": "2nd Half - Total Under 2.5",
       "status": "WON"
-    },
-    {
-      "id": "espn_401885390",
-      "date": "2026-11-29",
-      "home": "Gil Vicente",
-      "away": "Estoril",
-      "league": "Portuguese Primeira Liga",
-      "market_ar": "🔒 الشوط الثاني: أقل من 1.5 هدف",
-      "market_en": "2nd Half - Total Under 1.5",
-      "status": "WON"
     }
   ],
   "live_picks": [
@@ -548,7 +608,7 @@
       "league": "ALL",
       "market_ar": "🔥 هدف حي ذو قيمة (د64' | أودز ~1.71): أكثر من 1.5 هدف (Over 1.5)",
       "market_en": "Total Over 1.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_Internazionale_Genoa_Corners - Total Over 14.5",
@@ -749,69 +809,100 @@
       "market_ar": "⚽ المباراة: أكثر من 3.5 هدف (Over 3.5)",
       "market_en": "Total Over 3.5",
       "status": "WON"
-    },
-    {
-      "id": "LIVE_América_Monterrey_Total Over 0.5",
-      "date": "2026-11-29",
-      "home": "América",
-      "away": "Monterrey",
-      "league": "Mexican Liga BBVA MX",
-      "market_ar": "⚽ المباراة: أكثر من 0.5 هدف (Over 0.5)",
-      "market_en": "Total Over 0.5",
-      "status": "WON"
-    },
-    {
-      "id": "LIVE_Vélez Sarsfield_Independiente_Total Over 0.5",
-      "date": "2026-11-28",
-      "home": "Vélez Sarsfield",
-      "away": "Independiente",
-      "league": "Argentine Liga Profesional de Fútbol",
-      "market_ar": "⚽ المباراة: أكثر من 0.5 هدف (Over 0.5)",
-      "market_en": "Total Over 0.5",
-      "status": "WON"
-    },
-    {
-      "id": "LIVE_Philadelphia Union_New England Revolution_2nd Half - Next Goal / Over 0.5",
-      "date": "2026-11-28",
-      "home": "Philadelphia Union",
-      "away": "New England Revolution",
-      "league": "MLS",
-      "market_ar": "🔥 الشوط الثاني: أكثر من 0.5 هدف إضافي",
-      "market_en": "2nd Half - Next Goal / Over 0.5",
-      "status": "LOST"
-    },
-    {
-      "id": "LIVE_VfL Osnabruck_Hannover 96_Corners - Total Under 7.5",
-      "date": "2026-11-28",
-      "home": "VfL Osnabruck",
-      "away": "Hannover 96",
-      "league": "German 2. Bundesliga",
-      "market_ar": "🛡️ ركنيات حية: أقل من 7.5 ركنية",
-      "market_en": "Corners - Total Under 7.5",
-      "status": "PENDING"
-    },
-    {
-      "id": "LIVE_Raja Casablanca_ASKO Kara_Corners - Total Over 14.5",
-      "date": "2026-11-28",
-      "home": "Raja Casablanca",
-      "away": "ASKO Kara",
-      "league": "CAF Confederation Cup",
-      "market_ar": "🚩 ركنيات حية: أكثر من 14.5 ركنية",
-      "market_en": "Corners - Total Over 14.5",
-      "status": "PENDING"
-    },
-    {
-      "id": "LIVE_Lommel SK_Zulte-Waregem_1st Half - Total Under 0.5",
-      "date": "2026-11-28",
-      "home": "Lommel SK",
-      "away": "Zulte-Waregem",
-      "league": "Belgian Pro League",
-      "market_ar": "🛡️ الشوط الأول: أقل من 0.5 هدف",
-      "market_en": "1st Half - Total Under 0.5",
-      "status": "LOST"
     }
   ],
   "history_picks": [
+    {
+      "id": "espn_401841338_GOALS_FT",
+      "date": "2026-12-02",
+      "home": "Athletico-PR",
+      "away": "São Paulo",
+      "league": "Brazilian Serie A",
+      "cat": "GOALS_FT",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "prob": 72.1,
+      "odds": 1.59
+    },
+    {
+      "id": "odds_f4e844987778d578b937092566e91229_GOALS_FT",
+      "date": "2026-12-02",
+      "home": "Vasco da Gama",
+      "away": "Vitoria",
+      "league": "Brazil Série A",
+      "cat": "GOALS_FT",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "prob": 70.6,
+      "odds": 1.63
+    },
+    {
+      "id": "odds_cc7fce6d5621c8f33842c205d48da2ae_GOALS_FT",
+      "date": "2026-12-02",
+      "home": "Cruzeiro",
+      "away": "Internacional",
+      "league": "Brazil Série A",
+      "cat": "GOALS_FT",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "prob": 69.4,
+      "odds": 1.67
+    },
+    {
+      "id": "odds_daee481cabfc5ccc30c777d18e2bda08_GOALS_FT",
+      "date": "2026-12-02",
+      "home": "Santos",
+      "away": "Botafogo",
+      "league": "Brazil Série A",
+      "cat": "GOALS_FT",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "prob": 73.5,
+      "odds": 1.55
+    },
+    {
+      "id": "odds_cb5725273f12840cd6f8ecc7ac1db23b_GOALS_FT",
+      "date": "2026-12-02",
+      "home": "Atletico Paranaense",
+      "away": "Sao Paulo",
+      "league": "Brazil Série A",
+      "cat": "GOALS_FT",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "prob": 73.0,
+      "odds": 1.56
+    },
+    {
+      "id": "odds_0c405290d0f977236962e55ba90c2c04_GOALS_FT",
+      "date": "2026-12-02",
+      "home": "Newcastle United",
+      "away": "Manchester United",
+      "league": "EPL",
+      "cat": "GOALS_FT",
+      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
+      "market_en": "Total Over 2.5",
+      "status": "PENDING",
+      "prob": 67.5,
+      "odds": 1.55
+    },
+    {
+      "id": "odds_dc10f5ff4125d724e0fbfe7efe6d86aa_GOALS_FT",
+      "date": "2026-12-02",
+      "home": "Real Sociedad",
+      "away": "Real Madrid",
+      "league": "La Liga - Spain",
+      "cat": "GOALS_FT",
+      "market_ar": "💥 انفجار أهداف: أكثر من 3.5 هدف (4+ أهداف)",
+      "market_en": "Total Over 3.5",
+      "status": "PENDING",
+      "prob": 69.2,
+      "odds": 1.52
+    },
     {
       "id": "espn_401878325_GOALS_FT",
       "date": "2026-12-01",
