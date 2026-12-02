@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-02 22:56 UTC",
+  "updated_at": "2026-12-02 23:13 UTC",
   "kpis": {
     "total": 82,
     "won": 40,
     "lost": 24,
-    "pending": 17,
+    "pending": 18,
     "win_rate": 62.5
   },
   "today_picks": [
@@ -117,29 +117,29 @@
       "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
       "market_en": "Total Over 1.5",
       "status": "PENDING"
-    },
-    {
-      "id": "espn_401930032",
-      "date": "2026-12-02",
-      "home": "The Strongest",
-      "away": "Nacional Potosí",
-      "league": "2026 Bolivian Liga Profesi",
-      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
-      "market_en": "Total Over 1.5",
-      "status": "PENDING"
-    },
-    {
-      "id": "espn_401936416",
-      "date": "2026-12-02",
-      "home": "Arosa",
-      "away": "Celta Vigo",
-      "league": "Spanish Copa del Rey",
-      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
-      "market_en": "Total Over 1.5",
-      "status": "LOST"
     }
   ],
   "live_picks": [
+    {
+      "id": "LIVE_Deportivo Recoleta_Sportivo Luqueño_Yellow Cards - Total Over 2.5",
+      "date": "2026-12-02",
+      "home": "Deportivo Recoleta",
+      "away": "Sportivo Luqueño",
+      "league": "ALL",
+      "market_ar": "🟨 بطاقات حية (د56'): أكثر من 2.5 بطاقة (Over 2.5)",
+      "market_en": "Yellow Cards - Total Over 2.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_The Strongest_Nacional Potosí_Asian Total Over 2.0",
+      "date": "2026-12-02",
+      "home": "The Strongest",
+      "away": "Nacional Potosí",
+      "league": "ALL",
+      "market_ar": "🛡️ خط آسيوي حي (د41'): أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2.0",
+      "status": "PENDING"
+    },
     {
       "id": "LIVE_O'Higgins_Colo Colo_Yellow Cards - Total Under 2.5",
       "date": "2026-12-02",
