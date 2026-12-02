@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-02 21:33 UTC",
+  "updated_at": "2026-12-02 21:50 UTC",
   "kpis": {
     "total": 82,
-    "won": 36,
-    "lost": 19,
-    "pending": 57,
-    "win_rate": 65.5
+    "won": 39,
+    "lost": 21,
+    "pending": 40,
+    "win_rate": 65.0
   },
   "today_picks": [
     {
@@ -146,7 +146,7 @@
       "league": "Scottish Premiership",
       "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
       "market_en": "Total Over 2.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "odds_4bd9a6fe4abb6774b3e8700b3dbe8d00",
@@ -156,7 +156,7 @@
       "league": "EPL",
       "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
       "market_en": "Total Over 1.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "odds_836ad618789e171f7357649ce8e62b49",
@@ -177,19 +177,39 @@
       "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
       "market_en": "Total Over 1.5",
       "status": "WON"
-    },
-    {
-      "id": "espn_401932917",
-      "date": "2026-12-02",
-      "home": "Kaiserslautern",
-      "away": "SC Freiburg",
-      "league": "Round Of 16",
-      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
-      "market_en": "Total Over 1.5",
-      "status": "WON"
     }
   ],
   "live_picks": [
+    {
+      "id": "LIVE_Arosa_Celta Vigo_Corners - Total Under 7.5",
+      "date": "2026-12-02",
+      "home": "Arosa",
+      "away": "Celta Vigo",
+      "league": "ALL",
+      "market_ar": "🛡️ ركنيات حية (د92'): أقل من 7.5 ركنية (Under 7.5)",
+      "market_en": "Corners - Total Under 7.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Brentford_Arsenal_Corners - Total Under 6.5",
+      "date": "2026-12-02",
+      "home": "Brentford",
+      "away": "Arsenal",
+      "league": "ALL",
+      "market_ar": "🛡️ ركنيات حية (د76'): أقل من 6.5 ركنية (Under 6.5)",
+      "market_en": "Corners - Total Under 6.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Aston Villa_Everton_Corners - Total Over 16.5",
+      "date": "2026-12-02",
+      "home": "Aston Villa",
+      "away": "Everton",
+      "league": "ALL",
+      "market_ar": "🚩 ركنيات حية (د74'): أكثر من 16.5 ركنية (Over 16.5)",
+      "market_en": "Corners - Total Over 16.5",
+      "status": "PENDING"
+    },
     {
       "id": "LIVE_Barcelona_Atlético Madrid_Yellow Cards - Total Under 2.5",
       "date": "2026-12-02",
@@ -268,7 +288,7 @@
       "league": "ALL",
       "market_ar": "🔥 هدف حي ذو قيمة (د74' | أودز ~2.79): أكثر من 1.5 هدف (Over 1.5)",
       "market_en": "Total Over 1.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_VfL Bochum_FC Augsburg_Yellow Cards - Total Under 2.5",
@@ -278,7 +298,7 @@
       "league": "ALL",
       "market_ar": "🕊️ بطاقات حية (د64'): أقل من 2.5 بطاقة (Under 2.5)",
       "market_en": "Yellow Cards - Total Under 2.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "LIVE_Aston Villa_Everton_Yellow Cards - Total Under 2.5",
@@ -298,7 +318,7 @@
       "league": "ALL",
       "market_ar": "🟨 بطاقات حية (د74'): أكثر من 2.5 بطاقة (Over 2.5)",
       "market_en": "Yellow Cards - Total Over 2.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_Rangers_Dundee United_Corners - Total Under 7.5",
@@ -308,7 +328,7 @@
       "league": "ALL",
       "market_ar": "🛡️ ركنيات حية (د71'): أقل من 7.5 ركنية (Under 7.5)",
       "market_en": "Corners - Total Under 7.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_Newcastle United_Manchester United_Corners - Total Under 3.5",
@@ -348,7 +368,7 @@
       "league": "ALL",
       "market_ar": "🚩 ركنيات حية (د74'): أكثر من 12.5 ركنية (Over 12.5)",
       "market_en": "Corners - Total Over 12.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "LIVE_Arosa_Celta Vigo_Yellow Cards - Total Over 2.5",
@@ -368,7 +388,7 @@
       "league": "ALL",
       "market_ar": "🔥 هدف حي ذو قيمة (د72' | أودز ~2.38): أكثر من 2.5 هدف (Over 2.5)",
       "market_en": "Total Over 2.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_Heart of Midlothian_Aberdeen_Total Over 4.5",
@@ -378,7 +398,7 @@
       "league": "ALL",
       "market_ar": "🔥 هدف حي ذو قيمة (د71' | أودز ~2.16): أكثر من 4.5 هدف (Over 4.5)",
       "market_en": "Total Over 4.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_Fortuna Sittard_FC Twente_Corners - Total Over 15.5",
@@ -418,7 +438,7 @@
       "league": "ALL",
       "market_ar": "🔥 هدف حي ذو قيمة (د70' | أودز ~2.01): أكثر من 3.5 هدف (Over 3.5)",
       "market_en": "Total Over 3.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_Liverpool_Sunderland_Yellow Cards - Total Under 2.5",
@@ -461,26 +481,6 @@
       "status": "PENDING"
     },
     {
-      "id": "LIVE_Zamora CF_Real Valladolid_Corners - Total Under 2.5",
-      "date": "2026-12-02",
-      "home": "Zamora CF",
-      "away": "Real Valladolid",
-      "league": "ALL",
-      "market_ar": "🛡️ ركنيات حية (د93'): أقل من 2.5 ركنية (Under 2.5)",
-      "market_en": "Corners - Total Under 2.5",
-      "status": "PENDING"
-    },
-    {
-      "id": "LIVE_Mirandés_Leganés_Corners - Total Under 2.5",
-      "date": "2026-12-02",
-      "home": "Mirandés",
-      "away": "Leganés",
-      "league": "ALL",
-      "market_ar": "🛡️ ركنيات حية (د92'): أقل من 2.5 ركنية (Under 2.5)",
-      "market_en": "Corners - Total Under 2.5",
-      "status": "PENDING"
-    },
-    {
       "id": "LIVE_Chelsea_Crystal Palace_Total Over 1.5",
       "date": "2026-12-02",
       "home": "Chelsea",
@@ -498,7 +498,7 @@
       "league": "ALL",
       "market_ar": "🚩 ركنيات حية (د46'): أكثر من 6.5 ركنية (Over 6.5)",
       "market_en": "Corners - Total Over 6.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "LIVE_Dundee_Celtic_Yellow Cards - Total Over 2.5",
@@ -508,7 +508,7 @@
       "league": "ALL",
       "market_ar": "🟨 بطاقات حية (د54'): أكثر من 2.5 بطاقة (Over 2.5)",
       "market_en": "Yellow Cards - Total Over 2.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "LIVE_Kilmarnock_Hibernian_Yellow Cards - Total Over 3.5",
@@ -518,7 +518,7 @@
       "league": "ALL",
       "market_ar": "🟨 بطاقات حية (د56'): أكثر من 3.5 بطاقة (Over 3.5)",
       "market_en": "Yellow Cards - Total Over 3.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "LIVE_Rangers_Dundee United_Yellow Cards - Total Over 3.5",
@@ -528,7 +528,7 @@
       "league": "ALL",
       "market_ar": "🟨 بطاقات حية (د54'): أكثر من 3.5 بطاقة (Over 3.5)",
       "market_en": "Yellow Cards - Total Over 3.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "LIVE_Hull City_Nottingham Forest_Corners - Total Over 13.5",
@@ -538,7 +538,7 @@
       "league": "ALL",
       "market_ar": "🚩 ركنيات حية (د60'): أكثر من 13.5 ركنية (Over 13.5)",
       "market_en": "Corners - Total Over 13.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "LIVE_Heart of Midlothian_Aberdeen_Asian Total Over 5.0",
@@ -548,7 +548,7 @@
       "league": "ALL",
       "market_ar": "🛡️ خط آسيوي حي (د54'): أكثر من 5.0 هدف (Asian Over 5.0)",
       "market_en": "Asian Total Over 5.0",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "LIVE_Falkirk_Motherwell_Corners - Total Over 14.5",
@@ -558,7 +558,7 @@
       "league": "ALL",
       "market_ar": "🚩 ركنيات حية (د57'): أكثر من 14.5 ركنية (Over 14.5)",
       "market_en": "Corners - Total Over 14.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "LIVE_Fortuna Sittard_FC Twente_Corners - Total Over 16.5",
@@ -588,7 +588,7 @@
       "league": "ALL",
       "market_ar": "🚩 ركنيات حية (د53'): أكثر من 13.5 ركنية (Over 13.5)",
       "market_en": "Corners - Total Over 13.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "LIVE_Barcelona_Atlético Madrid_Corners - Total Over 13.5",
@@ -990,7 +990,7 @@
       "cat": "GOALS_FT",
       "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
       "market_en": "Total Over 2.5",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 68.0,
       "odds": 1.54
     },
@@ -1003,7 +1003,7 @@
       "cat": "GOALS_FT",
       "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
       "market_en": "Total Over 1.5",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 67.6,
       "odds": 1.55
     },
@@ -1133,7 +1133,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "LOST",
       "prob": 70.6,
       "odds": 1.63
     },
@@ -1146,7 +1146,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 69.7,
       "odds": 1.66
     },
@@ -1328,7 +1328,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "LOST",
       "prob": 69.9,
       "odds": 1.65
     },
@@ -1886,10 +1886,10 @@
   },
   "learned": {
     "GOALS_FT": {
-      "won": 22,
-      "lost": 11,
-      "total": 33,
-      "win_rate": 66.7,
+      "won": 25,
+      "lost": 13,
+      "total": 38,
+      "win_rate": 65.8,
       "multiplier": 1.0,
       "status_note": "توازن مستقر"
     },
