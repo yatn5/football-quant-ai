@@ -20,6 +20,7 @@ class DailyQuantAuditor:
         self.sm_base = "".join(["https://", "api.", "sportmonks.com", "/v3/football/fixtures/"])
         self.tg_base = "".join(["https://", "api.", "telegram.org", "/bot"])
         self.espn_leagues = [
+            "all",
             "uefa.champions", "uefa.europa", "uefa.europa.conf",
             "eng.1", "eng.2", "eng.3", "eng.4", "eng.trophy", "eng.fa",
             "esp.1", "ita.1", "ger.1", "fra.1",
