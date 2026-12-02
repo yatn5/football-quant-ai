@@ -1,13 +1,33 @@
 {
-  "updated_at": "2026-12-02 17:41 UTC",
+  "updated_at": "2026-12-02 17:58 UTC",
   "kpis": {
-    "total": 75,
+    "total": 77,
     "won": 29,
     "lost": 16,
-    "pending": 33,
+    "pending": 36,
     "win_rate": 64.4
   },
   "today_picks": [
+    {
+      "id": "espn_401931984",
+      "date": "2026-12-02",
+      "home": "Toluca",
+      "away": "Cruz Azul",
+      "league": "Mexican Liga BBVA MX",
+      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
+      "market_en": "Total Over 2.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401937460",
+      "date": "2026-12-02",
+      "home": "UPNFM",
+      "away": "FC Motagua",
+      "league": "Torneo Apertura 2026",
+      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
+      "market_en": "Total Over 1.5",
+      "status": "PENDING"
+    },
     {
       "id": "espn_401933720",
       "date": "2026-12-02",
@@ -547,19 +567,19 @@
       "market_ar": "💥 انفجار أهداف: أكثر من 3.5 هدف (4+ أهداف)",
       "market_en": "Total Over 3.5",
       "status": "LOST"
-    },
-    {
-      "id": "espn_401932000",
-      "date": "2026-11-30",
-      "home": "Cruz Azul",
-      "away": "León",
-      "league": "Mexican Liga BBVA MX",
-      "market_ar": "🔥 الشوط الثاني: أكثر من 1.5 هدف",
-      "market_en": "2nd Half - Total Over 1.5",
-      "status": "WON"
     }
   ],
   "live_picks": [
+    {
+      "id": "LIVE_Bayer Leverkusen_RB Leipzig_Yellow Cards - Total Under 2.5",
+      "date": "2026-12-02",
+      "home": "Bayer Leverkusen",
+      "away": "RB Leipzig",
+      "league": "ALL",
+      "market_ar": "🕊️ بطاقات حية (د94'): أقل من 2.5 بطاقة (Under 2.5)",
+      "market_en": "Yellow Cards - Total Under 2.5",
+      "status": "PENDING"
+    },
     {
       "id": "LIVE_Bayer Leverkusen_RB Leipzig_Corners - Total Over 16.5",
       "date": "2026-12-02",
@@ -789,29 +809,35 @@
       "market_ar": "🔥 هدف حي ذو قيمة (د64' | أودز ~1.59): أكثر من 1.5 هدف (Over 1.5)",
       "market_en": "Total Over 1.5",
       "status": "WON"
-    },
-    {
-      "id": "LIVE_Boca Juniors_Gimnasia La Plata_2nd Half - Next Goal / Over 0.5",
-      "date": "2026-11-30",
-      "home": "Boca Juniors",
-      "away": "Gimnasia La Plata",
-      "league": "Argentine Liga Profesional de Fútbol",
-      "market_ar": "🔥 الشوط الثاني: أكثر من 0.5 هدف إضافي",
-      "market_en": "2nd Half - Next Goal / Over 0.5",
-      "status": "LOST"
-    },
-    {
-      "id": "LIVE_Boca Juniors_Gimnasia La Plata_Corners - Total Under 5.5",
-      "date": "2026-11-30",
-      "home": "Boca Juniors",
-      "away": "Gimnasia La Plata",
-      "league": "Argentine Liga Profesional de Fútbol",
-      "market_ar": "🛡️ ركنيات حية: أقل من 5.5 ركنية",
-      "market_en": "Corners - Total Under 5.5",
-      "status": "LOST"
     }
   ],
   "history_picks": [
+    {
+      "id": "espn_401931984_GOALS_FT",
+      "date": "2026-12-02",
+      "home": "Toluca",
+      "away": "Cruz Azul",
+      "league": "Mexican Liga BBVA MX",
+      "cat": "GOALS_FT",
+      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
+      "market_en": "Total Over 2.5",
+      "status": "PENDING",
+      "prob": 68.9,
+      "odds": 1.52
+    },
+    {
+      "id": "espn_401937460_GOALS_FT",
+      "date": "2026-12-02",
+      "home": "UPNFM",
+      "away": "FC Motagua",
+      "league": "Torneo Apertura 2026",
+      "cat": "GOALS_FT",
+      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
+      "market_en": "Total Over 1.5",
+      "status": "PENDING",
+      "prob": 69.3,
+      "odds": 1.52
+    },
     {
       "id": "espn_401933720_GOALS_FT",
       "date": "2026-12-02",
