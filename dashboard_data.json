@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-02 18:15 UTC",
+  "updated_at": "2026-12-02 18:31 UTC",
   "kpis": {
     "total": 77,
     "won": 29,
     "lost": 16,
-    "pending": 38,
+    "pending": 42,
     "win_rate": 64.4
   },
   "today_picks": [
@@ -507,49 +507,49 @@
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
       "status": "WON"
-    },
-    {
-      "id": "espn_401937023",
-      "date": "2026-12-01",
-      "home": "South Korea U17",
-      "away": "Japan U17",
-      "league": "ALL",
-      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
-      "market_en": "Asian Total Over 2",
-      "status": "WON"
-    },
-    {
-      "id": "espn_401912582",
-      "date": "2026-12-01",
-      "home": "Johor Darul Ta'zim",
-      "away": "Daejeon Hana Citizen FC",
-      "league": "ALL",
-      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
-      "market_en": "Total Over 1.5",
-      "status": "WON"
-    },
-    {
-      "id": "espn_401912581",
-      "date": "2026-12-01",
-      "home": "Buriram United",
-      "away": "Kyoto Sanga",
-      "league": "ALL",
-      "market_ar": "🔒 المباراة: أقل من 2.5 هدف",
-      "market_en": "Total Under 2.5",
-      "status": "WON"
-    },
-    {
-      "id": "espn_401912593",
-      "date": "2026-12-01",
-      "home": "Beijing Guoan",
-      "away": "Ratchaburi FC",
-      "league": "ALL",
-      "market_ar": "🔥 الشوط الثاني: أكثر من 1.5 هدف",
-      "market_en": "2nd Half - Total Over 1.5",
-      "status": "LOST"
     }
   ],
   "live_picks": [
+    {
+      "id": "LIVE_Kaiserslautern_SC Freiburg_Total Over 3.5",
+      "date": "2026-12-02",
+      "home": "Kaiserslautern",
+      "away": "SC Freiburg",
+      "league": "ALL",
+      "market_ar": "🔥 هدف حي ذو قيمة (د72' | أودز ~2.48): أكثر من 3.5 هدف (Over 3.5)",
+      "market_en": "Total Over 3.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Ceuta_Cádiz_Corners - Total Under 2.5",
+      "date": "2026-12-02",
+      "home": "Ceuta",
+      "away": "Cádiz",
+      "league": "ALL",
+      "market_ar": "🛡️ ركنيات حية (د92'): أقل من 2.5 ركنية (Under 2.5)",
+      "market_en": "Corners - Total Under 2.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Real Sociedad_Real Madrid_Corners - Total Over 17.5",
+      "date": "2026-12-02",
+      "home": "Real Sociedad",
+      "away": "Real Madrid",
+      "league": "ALL",
+      "market_ar": "🚩 ركنيات حية (د30'): أكثر من 17.5 ركنية (Over 17.5)",
+      "market_en": "Corners - Total Over 17.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_El Salvador_Costa Rica_Yellow Cards - Total Over 5.5",
+      "date": "2026-12-02",
+      "home": "El Salvador",
+      "away": "Costa Rica",
+      "league": "ALL",
+      "market_ar": "🟨 بطاقات حية (د30'): أكثر من 5.5 بطاقة (Over 5.5)",
+      "market_en": "Yellow Cards - Total Over 5.5",
+      "status": "PENDING"
+    },
     {
       "id": "LIVE_Kaiserslautern_SC Freiburg_Yellow Cards - Total Over 2.5",
       "date": "2026-12-02",
