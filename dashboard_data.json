@@ -1,13 +1,33 @@
 {
-  "updated_at": "2026-12-02 05:32 UTC",
+  "updated_at": "2026-12-02 06:01 UTC",
   "kpis": {
-    "total": 62,
-    "won": 16,
-    "lost": 8,
-    "pending": 45,
+    "total": 64,
+    "won": 28,
+    "lost": 14,
+    "pending": 22,
     "win_rate": 66.7
   },
   "today_picks": [
+    {
+      "id": "espn_401912591",
+      "date": "2026-12-02",
+      "home": "Port FC",
+      "away": "Kashima Antlers",
+      "league": "ALL",
+      "market_ar": "🔥 الشوط الثاني: أكثر من 1.5 هدف",
+      "market_en": "2nd Half - Total Over 1.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401929255",
+      "date": "2026-12-02",
+      "home": "Australia",
+      "away": "Colombia",
+      "league": "ALL",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING"
+    },
     {
       "id": "espn_401888551",
       "date": "2026-12-02",
@@ -246,7 +266,7 @@
       "league": "ALL",
       "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
       "market_en": "Total Over 2.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "espn_401930045",
@@ -256,7 +276,7 @@
       "league": "ALL",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "espn_401932628",
@@ -266,7 +286,7 @@
       "league": "ALL",
       "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
       "market_en": "Total Over 2.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "espn_401932629",
@@ -276,7 +296,7 @@
       "league": "ALL",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "espn_401936422",
@@ -286,7 +306,7 @@
       "league": "ALL",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "espn_401916360",
@@ -296,7 +316,7 @@
       "league": "ALL",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "espn_401932564",
@@ -306,7 +326,7 @@
       "league": "ALL",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "espn_401933099",
@@ -316,7 +336,7 @@
       "league": "ALL",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "espn_401916370",
@@ -326,7 +346,7 @@
       "league": "ALL",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "espn_401937020",
@@ -336,7 +356,7 @@
       "league": "ALL",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "espn_401934376",
@@ -346,7 +366,7 @@
       "league": "ALL",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "espn_401932279",
@@ -356,7 +376,7 @@
       "league": "ALL",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "espn_401937023",
@@ -366,7 +386,7 @@
       "league": "ALL",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "espn_401912582",
@@ -376,7 +396,7 @@
       "league": "ALL",
       "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
       "market_en": "Total Over 1.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "espn_401912581",
@@ -386,7 +406,7 @@
       "league": "ALL",
       "market_ar": "🔒 المباراة: أقل من 2.5 هدف",
       "market_en": "Total Under 2.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "espn_401912593",
@@ -396,7 +416,7 @@
       "league": "ALL",
       "market_ar": "🔥 الشوط الثاني: أكثر من 1.5 هدف",
       "market_en": "2nd Half - Total Over 1.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "espn_401936961",
@@ -406,7 +426,7 @@
       "league": "ALL",
       "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
       "market_en": "Total Over 2.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "espn_401912583",
@@ -416,7 +436,7 @@
       "league": "ALL",
       "market_ar": "💥 انفجار أهداف: أكثر من 3.5 هدف (4+ أهداف)",
       "market_en": "Total Over 3.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "espn_401932000",
@@ -496,26 +516,6 @@
       "league": "Brazilian Serie A",
       "market_ar": "⚡ الشوط الأول: أكثر من 0.5 هدف",
       "market_en": "1st Half - Total Over 0.5",
-      "status": "WON"
-    },
-    {
-      "id": "espn_401936373",
-      "date": "2026-11-29",
-      "home": "Rosario Central",
-      "away": "Barracas Central",
-      "league": "Argentine Liga Profesional de Fútbol",
-      "market_ar": "⚡ الشوط الأول: أكثر من 0.5 هدف",
-      "market_en": "1st Half - Total Over 0.5",
-      "status": "WON"
-    },
-    {
-      "id": "espn_401882788",
-      "date": "2026-11-29",
-      "home": "Real Sociedad",
-      "away": "Sevilla",
-      "league": "Spanish LALIGA",
-      "market_ar": "🔒 الشوط الثاني: أقل من 2.5 هدف",
-      "market_en": "2nd Half - Total Under 2.5",
       "status": "WON"
     }
   ],
@@ -608,7 +608,7 @@
       "league": "ALL",
       "market_ar": "🛡️ ركنيات حية (د63'): أقل من 3.5 ركنية (Under 3.5)",
       "market_en": "Corners - Total Under 3.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_Bayern Munich_Hertha Berlin_Total Over 5.5",
@@ -618,7 +618,7 @@
       "league": "ALL",
       "market_ar": "🔥 هدف حي ذو قيمة (د79' | أودز ~3.49): أكثر من 5.5 هدف (Over 5.5)",
       "market_en": "Total Over 5.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_Reading_Doncaster Rovers_Yellow Cards - Total Over 2.5",
@@ -638,7 +638,7 @@
       "league": "ALL",
       "market_ar": "🟨 بطاقات حية (د65'): أكثر من 2.5 بطاقة (Over 2.5)",
       "market_en": "Yellow Cards - Total Over 2.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_Bradford City_Milton Keynes Dons_Corners - Total Over 14.5",
@@ -658,7 +658,7 @@
       "league": "ALL",
       "market_ar": "🛡️ خط آسيوي حي (د61'): أكثر من 5.0 هدف (Asian Over 5.0)",
       "market_en": "Asian Total Over 5.0",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_Coventry City_Ipswich Town_Total Over 1.5",
@@ -678,7 +678,7 @@
       "league": "ALL",
       "market_ar": "🚩 ركنيات حية (د64'): أكثر من 14.5 ركنية (Over 14.5)",
       "market_en": "Corners - Total Over 14.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "LIVE_Numancia_Athletic Club_Corners - Total Over 13.5",
@@ -688,7 +688,7 @@
       "league": "ALL",
       "market_ar": "🚩 ركنيات حية (د61'): أكثر من 13.5 ركنية (Over 13.5)",
       "market_en": "Corners - Total Over 13.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "LIVE_Gimnástica Torrelavega_Alavés_Total Over 1.5",
@@ -698,7 +698,7 @@
       "league": "ALL",
       "market_ar": "🔥 هدف حي ذو قيمة (د64' | أودز ~1.59): أكثر من 1.5 هدف (Over 1.5)",
       "market_en": "Total Over 1.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_Boca Juniors_Gimnasia La Plata_2nd Half - Next Goal / Over 0.5",
@@ -812,6 +812,32 @@
     }
   ],
   "history_picks": [
+    {
+      "id": "espn_401912591_GOALS_2H",
+      "date": "2026-12-02",
+      "home": "Port FC",
+      "away": "Kashima Antlers",
+      "league": "ALL",
+      "cat": "GOALS_2H",
+      "market_ar": "🔥 الشوط الثاني: أكثر من 1.5 هدف",
+      "market_en": "2nd Half - Total Over 1.5",
+      "status": "PENDING",
+      "prob": 69.2,
+      "odds": 1.52
+    },
+    {
+      "id": "espn_401929255_GOALS_FT",
+      "date": "2026-12-02",
+      "home": "Australia",
+      "away": "Colombia",
+      "league": "ALL",
+      "cat": "GOALS_FT",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "prob": 74.6,
+      "odds": 1.52
+    },
     {
       "id": "espn_401888551_GOALS_FT",
       "date": "2026-12-02",
@@ -1120,7 +1146,7 @@
       "cat": "GOALS_FT",
       "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
       "market_en": "Total Over 2.5",
-      "status": "PENDING",
+      "status": "LOST",
       "prob": 69.0,
       "odds": 1.52
     },
@@ -1133,7 +1159,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 72.5,
       "odds": 1.57
     },
@@ -1146,7 +1172,7 @@
       "cat": "GOALS_FT",
       "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
       "market_en": "Total Over 2.5",
-      "status": "PENDING",
+      "status": "LOST",
       "prob": 69.2,
       "odds": 1.52
     },
@@ -1159,7 +1185,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 70.6,
       "odds": 1.63
     },
@@ -1172,7 +1198,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 75.0,
       "odds": 1.51
     },
@@ -1185,7 +1211,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "LOST",
       "prob": 74.3,
       "odds": 1.53
     },
@@ -1198,7 +1224,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 73.9,
       "odds": 1.54
     },
@@ -1211,7 +1237,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 70.6,
       "odds": 1.63
     },
@@ -1224,7 +1250,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 72.5,
       "odds": 1.57
     },
@@ -1237,7 +1263,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 73.7,
       "odds": 1.54
     },
@@ -1250,7 +1276,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 74.6,
       "odds": 1.52
     },
@@ -1263,7 +1289,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 74.6,
       "odds": 1.52
     },
@@ -1276,7 +1302,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 72.8,
       "odds": 1.57
     },
@@ -1289,7 +1315,7 @@
       "cat": "GOALS_FT",
       "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
       "market_en": "Total Over 1.5",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 68.5,
       "odds": 1.53
     },
@@ -1302,7 +1328,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🔒 المباراة: أقل من 2.5 هدف",
       "market_en": "Total Under 2.5",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 69.6,
       "odds": 1.51
     },
@@ -1315,7 +1341,7 @@
       "cat": "GOALS_2H",
       "market_ar": "🔥 الشوط الثاني: أكثر من 1.5 هدف",
       "market_en": "2nd Half - Total Over 1.5",
-      "status": "PENDING",
+      "status": "LOST",
       "prob": 69.2,
       "odds": 1.52
     },
@@ -1328,7 +1354,7 @@
       "cat": "GOALS_FT",
       "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
       "market_en": "Total Over 2.5",
-      "status": "PENDING",
+      "status": "LOST",
       "prob": 68.3,
       "odds": 1.54
     },
@@ -1341,7 +1367,7 @@
       "cat": "GOALS_FT",
       "market_ar": "💥 انفجار أهداف: أكثر من 3.5 هدف (4+ أهداف)",
       "market_en": "Total Over 3.5",
-      "status": "PENDING",
+      "status": "LOST",
       "prob": 63.5,
       "odds": 1.65
     },
@@ -1626,20 +1652,20 @@
   },
   "learned": {
     "GOALS_FT": {
-      "won": 2,
-      "lost": 2,
-      "total": 4,
-      "win_rate": 50.0,
+      "won": 14,
+      "lost": 7,
+      "total": 21,
+      "win_rate": 66.7,
       "multiplier": 1.0,
       "status_note": "توازن مستقر"
     },
     "GOALS_2H": {
       "won": 4,
-      "lost": 1,
-      "total": 5,
-      "win_rate": 80.0,
-      "multiplier": 1.05,
-      "status_note": "سوق عالي الكفاءة"
+      "lost": 2,
+      "total": 6,
+      "win_rate": 66.7,
+      "multiplier": 1.0,
+      "status_note": "توازن مستقر"
     },
     "CARDS": {
       "won": 3,
