@@ -1,13 +1,43 @@
 {
-  "updated_at": "2026-12-02 19:05 UTC",
+  "updated_at": "2026-12-02 19:22 UTC",
   "kpis": {
-    "total": 78,
+    "total": 81,
     "won": 30,
     "lost": 16,
-    "pending": 45,
+    "pending": 51,
     "win_rate": 65.2
   },
   "today_picks": [
+    {
+      "id": "espn_401841346",
+      "date": "2026-12-02",
+      "home": "Santos",
+      "away": "Botafogo",
+      "league": "Brazilian Serie A",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401841347",
+      "date": "2026-12-02",
+      "home": "Grêmio",
+      "away": "Mirassol",
+      "league": "Brazilian Serie A",
+      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
+      "market_en": "Total Over 1.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401841340",
+      "date": "2026-12-02",
+      "home": "Cruzeiro",
+      "away": "Internacional",
+      "league": "Brazilian Serie A",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING"
+    },
     {
       "id": "espn_401933715",
       "date": "2026-12-02",
@@ -387,69 +417,39 @@
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
       "status": "LOST"
-    },
-    {
-      "id": "espn_401880718",
-      "date": "2026-12-01",
-      "home": "Barnsley",
-      "away": "Wycombe Wanderers",
-      "league": "ALL",
-      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
-      "market_en": "Asian Total Over 2",
-      "status": "WON"
-    },
-    {
-      "id": "espn_401916352",
-      "date": "2026-12-01",
-      "home": "Scotland",
-      "away": "Sweden",
-      "league": "ALL",
-      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
-      "market_en": "Total Over 2.5",
-      "status": "LOST"
-    },
-    {
-      "id": "espn_401930045",
-      "date": "2026-12-01",
-      "home": "Real Oruro",
-      "away": "ABB",
-      "league": "ALL",
-      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
-      "market_en": "Asian Total Over 2",
-      "status": "WON"
-    },
-    {
-      "id": "espn_401932628",
-      "date": "2026-12-01",
-      "home": "Willem II",
-      "away": "Excelsior",
-      "league": "ALL",
-      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
-      "market_en": "Total Over 2.5",
-      "status": "LOST"
-    },
-    {
-      "id": "espn_401932629",
-      "date": "2026-12-01",
-      "home": "Almere City",
-      "away": "VVSB",
-      "league": "ALL",
-      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
-      "market_en": "Asian Total Over 2",
-      "status": "WON"
-    },
-    {
-      "id": "espn_401936422",
-      "date": "2026-12-01",
-      "home": "Ponferradina",
-      "away": "FC Andorra",
-      "league": "ALL",
-      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
-      "market_en": "Asian Total Over 2",
-      "status": "WON"
     }
   ],
   "live_picks": [
+    {
+      "id": "LIVE_El Salvador_Costa Rica_Yellow Cards - Total Over 2.5",
+      "date": "2026-12-02",
+      "home": "El Salvador",
+      "away": "Costa Rica",
+      "league": "ALL",
+      "market_ar": "🟨 بطاقات حية (د63'): أكثر من 2.5 بطاقة (Over 2.5)",
+      "market_en": "Yellow Cards - Total Over 2.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Portugalete_Deportivo_Corners - Total Over 10.5",
+      "date": "2026-12-02",
+      "home": "Portugalete",
+      "away": "Deportivo",
+      "league": "ALL",
+      "market_ar": "🚩 ركنيات حية (د57'): أكثر من 10.5 ركنية (Over 10.5)",
+      "market_en": "Corners - Total Over 10.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_FC Eindhoven_Quick Boys_Corners - Total Over 17.5",
+      "date": "2026-12-02",
+      "home": "FC Eindhoven",
+      "away": "Quick Boys",
+      "league": "ALL",
+      "market_ar": "🚩 ركنيات حية (د17'): أكثر من 17.5 ركنية (Over 17.5)",
+      "market_en": "Corners - Total Over 17.5",
+      "status": "PENDING"
+    },
     {
       "id": "LIVE_Heerenveen_De Treffers_Total Over 3.5",
       "date": "2026-12-02",
@@ -812,6 +812,45 @@
     }
   ],
   "history_picks": [
+    {
+      "id": "espn_401841346_GOALS_FT",
+      "date": "2026-12-02",
+      "home": "Santos",
+      "away": "Botafogo",
+      "league": "Brazilian Serie A",
+      "cat": "GOALS_FT",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "prob": 72.8,
+      "odds": 1.57
+    },
+    {
+      "id": "espn_401841347_GOALS_FT",
+      "date": "2026-12-02",
+      "home": "Grêmio",
+      "away": "Mirassol",
+      "league": "Brazilian Serie A",
+      "cat": "GOALS_FT",
+      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
+      "market_en": "Total Over 1.5",
+      "status": "PENDING",
+      "prob": 68.1,
+      "odds": 1.54
+    },
+    {
+      "id": "espn_401841340_GOALS_FT",
+      "date": "2026-12-02",
+      "home": "Cruzeiro",
+      "away": "Internacional",
+      "league": "Brazilian Serie A",
+      "cat": "GOALS_FT",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "prob": 69.4,
+      "odds": 1.67
+    },
     {
       "id": "espn_401933715_GOALS_FT",
       "date": "2026-12-02",
