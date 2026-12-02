@@ -1,5 +1,6 @@
 import requests
 import statistics
+from datetime import datetime, timezone
 
 class LiveBookieComparator:
     def __init__(self, odds_api_key):
@@ -30,6 +31,16 @@ class LiveBookieComparator:
         self.cached_odds = []
         return []
 
+    def _minutes_to_kickoff(self, commence_iso):
+        if not commence_iso:
+            return -999
+        try:
+            dt = datetime.fromisoformat(commence_iso.replace("Z", "+00:00"))
+            now = datetime.now(timezone.utc)
+            return (dt - now).total_seconds() / 60.0
+        except Exception:
+            return -999
+
     def get_live_bookie_odds(self, home_team, away_team, target_line=2.5):
         try:
             games = self._fetch_live_market()
@@ -40,6 +51,11 @@ class LiveBookieComparator:
             away_words = [w for w in away_team.lower().split() if len(w) > 3]
 
             for g in games:
+                if not str(g.get("sport_key", "")).startswith("soccer_"):
+                    continue
+                if self._minutes_to_kickoff(g.get("commence_time", "")) < 5:
+                    continue
+
                 g_home = g.get("home_team", "").lower()
                 g_away = g.get("away_team", "").lower()
 
@@ -76,7 +92,6 @@ class LiveBookieComparator:
 
                             if b_price > ref_price and b_price >= 1.50:
                                 flow_edge = round(((b_price / ref_price) - 1.0) * 100, 1)
-                                # كشف أخطاء التسعير المتطرفة (3.00 إلى 15.00+) أو فجوة القيمة العادية (>= 4%)
                                 is_outlier = (b_price >= 3.00 and flow_edge >= 18.0)
                                 if is_outlier or flow_edge >= 4.0:
                                     tag = "💎 خطأ تسعير شاذ (OUTLIER)" if is_outlier else "تدفق أموال ذكية"
@@ -101,10 +116,20 @@ class LiveBookieComparator:
             print(f"Odds comparator warning: {e}")
 
         return None, ""
+
     def scan_price_lag_alerts(self, min_ev_pct=18.0):
         games = self._fetch_live_market()
         alerts = []
         for g in games:
+            # 1. كرة القدم فقط
+            if not str(g.get("sport_key", "")).startswith("soccer_"):
+                continue
+
+            # 2. استبعاد أي مباراة بدأت أو بقي على بدايتها أقل من 10 دقائق
+            mins_left = self._minutes_to_kickoff(g.get("commence_time", ""))
+            if mins_left < 10 or mins_left > 1440:
+                continue
+
             home = g.get("home_team", "")
             away = g.get("away_team", "")
             league = g.get("sport_title", "")
@@ -123,9 +148,10 @@ class LiveBookieComparator:
                         side = out.get("name", "")
                         pt = out.get("point")
                         price = float(out.get("price", 0))
-                        if pt is None or price < 1.50:
+                        # خطوط أهداف كرة القدم المنطقية فقط (0.5 إلى 5.5)
+                        if pt is None or not (0.5 <= float(pt) <= 5.5) or price < 1.50:
                             continue
-                        key = (side, pt)
+                        key = (side, float(pt))
                         if b_key in ("pinnacle", "betfair_ex_eu", "matchbook"):
                             sharp_map.setdefault(key, []).append(price)
                         elif "1xbet" in b_key or "melbet" in b_key or price >= 1.55:
@@ -152,4 +178,3 @@ class LiveBookieComparator:
                         "bookie": soft_bookie, "ev_pct": ev_pct
                     })
         return alerts
-
