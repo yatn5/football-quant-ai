@@ -1,13 +1,23 @@
 {
-  "updated_at": "2026-12-02 17:24 UTC",
+  "updated_at": "2026-12-02 17:41 UTC",
   "kpis": {
-    "total": 74,
+    "total": 75,
     "won": 29,
     "lost": 16,
-    "pending": 30,
+    "pending": 33,
     "win_rate": 64.4
   },
   "today_picks": [
+    {
+      "id": "espn_401933720",
+      "date": "2026-12-02",
+      "home": "Inter Miami CF",
+      "away": "Columbus Crew",
+      "league": "Eastern Conference Playoff",
+      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
+      "market_en": "Total Over 2.5",
+      "status": "PENDING"
+    },
     {
       "id": "odds_6d6c976ccb5f9c3e83ca1d91fca1ac17",
       "date": "2026-12-02",
@@ -551,6 +561,26 @@
   ],
   "live_picks": [
     {
+      "id": "LIVE_Bayer Leverkusen_RB Leipzig_Corners - Total Over 16.5",
+      "date": "2026-12-02",
+      "home": "Bayer Leverkusen",
+      "away": "RB Leipzig",
+      "league": "ALL",
+      "market_ar": "🚩 ركنيات حية (د39'): أكثر من 16.5 ركنية (Over 16.5)",
+      "market_en": "Corners - Total Over 16.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Kaiserslautern_SC Freiburg_Yellow Cards - Total Over 4.5",
+      "date": "2026-12-02",
+      "home": "Kaiserslautern",
+      "away": "SC Freiburg",
+      "league": "ALL",
+      "market_ar": "🟨 بطاقات حية (د40'): أكثر من 4.5 بطاقة (Over 4.5)",
+      "market_en": "Yellow Cards - Total Over 4.5",
+      "status": "PENDING"
+    },
+    {
       "id": "LIVE_Bayer Leverkusen_RB Leipzig_Corners - Total Over 17.5",
       "date": "2026-12-02",
       "home": "Bayer Leverkusen",
@@ -779,39 +809,22 @@
       "market_ar": "🛡️ ركنيات حية: أقل من 5.5 ركنية",
       "market_en": "Corners - Total Under 5.5",
       "status": "LOST"
-    },
-    {
-      "id": "LIVE_Celta Vigo_Villarreal_Yellow Cards - Total Over 2.5",
-      "date": "2026-11-29",
-      "home": "Celta Vigo",
-      "away": "Villarreal",
-      "league": "Spanish LALIGA",
-      "market_ar": "🟨 بطاقات حية: أكثر من 2.5 بطاقة",
-      "market_en": "Yellow Cards - Total Over 2.5",
-      "status": "WON"
-    },
-    {
-      "id": "LIVE_Gil Vicente_Estoril_Total Over 1.5",
-      "date": "2026-11-29",
-      "home": "Gil Vicente",
-      "away": "Estoril",
-      "league": "Portuguese Primeira Liga",
-      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف (Over 1.5)",
-      "market_en": "Total Over 1.5",
-      "status": "WON"
-    },
-    {
-      "id": "LIVE_Arsenal_Manchester City_2nd Half - Next Goal / Over 0.5",
-      "date": "2026-11-29",
-      "home": "Arsenal",
-      "away": "Manchester City",
-      "league": "English Premier League",
-      "market_ar": "🔥 الشوط الثاني: أكثر من 0.5 هدف إضافي",
-      "market_en": "2nd Half - Next Goal / Over 0.5",
-      "status": "WON"
     }
   ],
   "history_picks": [
+    {
+      "id": "espn_401933720_GOALS_FT",
+      "date": "2026-12-02",
+      "home": "Inter Miami CF",
+      "away": "Columbus Crew",
+      "league": "Eastern Conference Playoff",
+      "cat": "GOALS_FT",
+      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
+      "market_en": "Total Over 2.5",
+      "status": "PENDING",
+      "prob": 69.4,
+      "odds": 1.51
+    },
     {
       "id": "odds_6d6c976ccb5f9c3e83ca1d91fca1ac17_GOALS_FT",
       "date": "2026-12-02",
@@ -1776,9 +1789,9 @@
     }
   ],
   "clv": {
-    "avg_clv": 0.0,
+    "avg_clv": -12.64,
     "beat_rate": 0.0,
-    "count": 0
+    "count": 1
   },
   "learned": {
     "GOALS_2H": {
