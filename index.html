@@ -50,7 +50,7 @@
 <body>
   <div class="topbar">
     <div class="brand"><div class="badge-logo">Q</div><div><h1>QUANT AI TERMINAL</h1><small id="upd">جاري المزامنة...</small></div></div>
-    <button class="btn-ref" onclick="sync()">🔄 تحديث</button>
+    <button class="btn-ref" id="btn-sync" onclick="sync(true)">🔄 تحديث</button>
   </div>
 
   <div class="main">
@@ -91,10 +91,15 @@
   </div>
 
   <script>
-    var dataObj = { today_picks: [], live_picks: [], history_picks: [], learned: {} };
-    async function sync(){
+    
+var dataObj = { today_picks: [], live_picks: [], history_picks: [], learned: {} };
+
+
+      async function sync(manual){
+      var btn = document.getElementById('btn-sync');
+      if(manual && btn){ btn.innerText = '⏳ جاري...'; btn.disabled = true; }
       try{
-        var r = await fetch('dashboard_data.json?t=' + Date.now());
+        var r = await fetch('dashboard_data.json?v=' + Date.now(), { cache: 'no-store' });
         dataObj = await r.json();
         document.getElementById('upd').innerText = 'آخر تحديث: ' + dataObj.updated_at;
         document.getElementById('k-rate').innerText = dataObj.kpis.win_rate + '%';
@@ -105,7 +110,13 @@
         document.getElementById('k-clv').innerText = (clvObj.avg_clv >= 0 ? '+' : '') + clvObj.avg_clv + '%';
         document.getElementById('k-clv-sub').innerText = 'تفوق على السعر الختامي: ' + clvObj.beat_rate + '% (' + clvObj.count + ' عينة)';
         renderAll();
-      }catch(e){}
+        if(manual && btn){ btn.innerText = '✅ تم التحديث'; btn.style.color = '#10b981'; }
+      }catch(e){
+        if(manual && btn){ btn.innerText = '⚠️ حاول مجدداً'; }
+      }
+      if(manual && btn){
+        setTimeout(function(){ btn.innerText = '🔄 تحديث'; btn.style.color = ''; btn.disabled = false; }, 1500);
+      }
     }
     function switchTab(t){
       document.getElementById('tab-today').className = 'nav-btn' + (t==='today' ? ' active' : '');
