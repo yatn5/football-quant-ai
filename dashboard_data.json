@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-02 10:10 UTC",
+  "updated_at": "2026-12-02 12:50 UTC",
   "kpis": {
     "total": 64,
     "won": 28,
-    "lost": 14,
+    "lost": 15,
     "pending": 22,
-    "win_rate": 66.7
+    "win_rate": 65.1
   },
   "today_picks": [
     {
@@ -26,7 +26,7 @@
       "league": "ALL",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "espn_401888551",
@@ -507,19 +507,19 @@
       "market_ar": "🛡️ الشوط الأول: أقل من 1.5 هدف",
       "market_en": "1st Half - Total Under 1.5",
       "status": "LOST"
-    },
-    {
-      "id": "espn_401841334",
-      "date": "2026-11-29",
-      "home": "Corinthians",
-      "away": "Grêmio",
-      "league": "Brazilian Serie A",
-      "market_ar": "⚡ الشوط الأول: أكثر من 0.5 هدف",
-      "market_en": "1st Half - Total Over 0.5",
-      "status": "WON"
     }
   ],
   "live_picks": [
+    {
+      "id": "LIVE_Port FC_Kashima Antlers_Yellow Cards - Total Over 4.5",
+      "date": "2026-12-02",
+      "home": "Port FC",
+      "away": "Kashima Antlers",
+      "league": "ALL",
+      "market_ar": "🟨 بطاقات حية (د34'): أكثر من 4.5 بطاقة (Over 4.5)",
+      "market_en": "Yellow Cards - Total Over 4.5",
+      "status": "PENDING"
+    },
     {
       "id": "LIVE_Cheltenham Town_Rochdale_Yellow Cards - Total Under 2.5",
       "date": "2026-12-01",
@@ -834,7 +834,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "LOST",
       "prob": 74.6,
       "odds": 1.52
     },
@@ -1653,9 +1653,9 @@
   "learned": {
     "GOALS_FT": {
       "won": 14,
-      "lost": 7,
-      "total": 21,
-      "win_rate": 66.7,
+      "lost": 8,
+      "total": 22,
+      "win_rate": 63.6,
       "multiplier": 1.0,
       "status_note": "توازن مستقر"
     },
