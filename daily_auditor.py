@@ -21,8 +21,9 @@ class DailyQuantAuditor:
         self.tg_base = "".join(["https://", "api.", "telegram.org", "/bot"])
         self.espn_leagues = [
             "uefa.champions", "uefa.europa", "uefa.europa.conf",
-            "eng.1", "esp.1", "ita.1", "ger.1", "fra.1",
-            "ned.1", "por.1", "bel.1", "tur.1", "eng.2",
+            "eng.1", "eng.2", "eng.3", "eng.4", "eng.trophy", "eng.fa",
+            "esp.1", "ita.1", "ger.1", "fra.1",
+            "ned.1", "por.1", "bel.1", "tur.1",
             "mex.1", "bra.1", "arg.1", "usa.1", "ksa.1", "mar.1",
             "egy.1", "sco.1", "gre.1", "den.1", "sui.1", "aut.1"
         ]
@@ -121,11 +122,16 @@ class DailyQuantAuditor:
                     continue
         return finished_by_id, finished_by_name
 
+    def _extract_numeric_id(self, raw_id):
+        m = re.search(r'(\d{5,})', str(raw_id))
+        return m.group(1) if m else None
+
     def _check_fixture_sm(self, fixture_id):
-        if not SM_KEY or not str(fixture_id).isdigit():
+        clean_id = self._extract_numeric_id(fixture_id)
+        if not SM_KEY or not clean_id:
             return None
         try:
-            url = f"{self.sm_base}{fixture_id}?api_token={SM_KEY}&include=scores;statistics.type"
+            url = f"{self.sm_base}{clean_id}?api_token={SM_KEY}&include=scores;statistics.type"
             r = requests.get(url, timeout=10)
             if r.status_code != 200:
                 return None
@@ -177,14 +183,17 @@ class DailyQuantAuditor:
         return "VOID"
 
     def _match_from_espn(self, rec_id, home, away, by_id, by_name):
+        clean_id = self._extract_numeric_id(rec_id)
         if str(rec_id) in by_id:
             return by_id[str(rec_id)]
+        if clean_id and clean_id in by_id:
+            return by_id[clean_id]
         h_clean = (home or "").lower().strip()
         a_clean = (away or "").lower().strip()
         if not h_clean or not a_clean:
             return None
         for item in by_name:
-            if (h_clean in item["home"] or item["home"] in h_clean) and (a_clean in item["away"] or item["away"] in a_clean):
+            if (h_clean[:6] in item["home"] or item["home"][:6] in h_clean) and (a_clean[:6] in item["away"] or item["away"][:6] in a_clean):
                 return item
         return None
 
@@ -202,22 +211,22 @@ class DailyQuantAuditor:
             if res:
                 outcome = self._evaluate(mkt_en, res)
                 conn.execute("UPDATE audit_log SET status = ? WHERE rec_id = ?", (outcome, rec_id))
-            elif day_str < yesterday_str:
+            elif day_str < (datetime.now() - timedelta(days=1)).strftime("%Y-%m-%d"):
                 conn.execute("UPDATE audit_log SET status = 'VOID' WHERE rec_id = ?", (rec_id,))
 
         try:
-            sel_pending = conn.execute("SELECT id, home, away, market_en, created_at FROM selections WHERE status = 'PENDING'").fetchall()
-            for sid, home, away, mkt_en, created_at in sel_pending:
-                res = self._match_from_espn(sid, home, away, espn_by_id, espn_by_name)
+            hist_pending = conn.execute("SELECT id, home, away, market_en, match_date FROM historical_picks WHERE outcome IN ('PENDING', 'VOID')").fetchall()
+            for hid, home, away, mkt_en, m_date in hist_pending:
+                res = self._match_from_espn(hid, home, away, espn_by_id, espn_by_name)
                 if not res:
-                    res = self._check_fixture_sm(sid)
+                    res = self._check_fixture_sm(hid)
                 if res:
                     outcome = self._evaluate(mkt_en, res)
-                    conn.execute("UPDATE selections SET status = ? WHERE id = ?", (outcome, sid))
-                elif created_at and str(created_at)[:10] < yesterday_str:
-                    conn.execute("UPDATE selections SET status = 'VOID' WHERE id = ?", (sid,))
+                    conn.execute("UPDATE historical_picks SET outcome = ? WHERE id = ?", (outcome, hid))
+                elif m_date and str(m_date)[:10] < (datetime.now() - timedelta(days=1)).strftime("%Y-%m-%d"):
+                    conn.execute("UPDATE historical_picks SET outcome = 'VOID' WHERE id = ?", (hid,))
         except Exception as e:
-            print("Selections sync note:", e)
+            print("Historical sync note:", e)
 
         conn.commit()
 
