@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-02 17:58 UTC",
+  "updated_at": "2026-12-02 18:15 UTC",
   "kpis": {
     "total": 77,
     "won": 29,
     "lost": 16,
-    "pending": 36,
+    "pending": 38,
     "win_rate": 64.4
   },
   "today_picks": [
@@ -547,29 +547,29 @@
       "market_ar": "🔥 الشوط الثاني: أكثر من 1.5 هدف",
       "market_en": "2nd Half - Total Over 1.5",
       "status": "LOST"
-    },
-    {
-      "id": "espn_401936961",
-      "date": "2026-12-01",
-      "home": "Serbia",
-      "away": "Hungary",
-      "league": "ALL",
-      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
-      "market_en": "Total Over 2.5",
-      "status": "LOST"
-    },
-    {
-      "id": "espn_401912583",
-      "date": "2026-12-01",
-      "home": "Pohang Steelers",
-      "away": "Shanghai Port FC",
-      "league": "ALL",
-      "market_ar": "💥 انفجار أهداف: أكثر من 3.5 هدف (4+ أهداف)",
-      "market_en": "Total Over 3.5",
-      "status": "LOST"
     }
   ],
   "live_picks": [
+    {
+      "id": "LIVE_Kaiserslautern_SC Freiburg_Yellow Cards - Total Over 2.5",
+      "date": "2026-12-02",
+      "home": "Kaiserslautern",
+      "away": "SC Freiburg",
+      "league": "ALL",
+      "market_ar": "🟨 بطاقات حية (د56'): أكثر من 2.5 بطاقة (Over 2.5)",
+      "market_en": "Yellow Cards - Total Over 2.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Heerenveen_De Treffers_Corners - Total Over 17.5",
+      "date": "2026-12-02",
+      "home": "Heerenveen",
+      "away": "De Treffers",
+      "league": "ALL",
+      "market_ar": "🚩 ركنيات حية (د27'): أكثر من 17.5 ركنية (Over 17.5)",
+      "market_en": "Corners - Total Over 17.5",
+      "status": "PENDING"
+    },
     {
       "id": "LIVE_Bayer Leverkusen_RB Leipzig_Yellow Cards - Total Under 2.5",
       "date": "2026-12-02",
