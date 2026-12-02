@@ -287,7 +287,10 @@ class UltimateWallStreetFootballAI:
         else:
             print("No high-confidence opportunities in this cycle.")
 
-if __name__ == "__main__":
+import time
+import traceback
+
+def run_cycle():
     bot = UltimateWallStreetFootballAI()
     bot.run()
     live_bot = AdaptiveLiveQuantEngine()
@@ -318,4 +321,15 @@ if __name__ == "__main__":
     now_utc = datetime.utcnow()
     if now_utc.hour % 2 == 0 and now_utc.minute < 6:
         bot.send_telegram_text("🟢 نبض النظام الكمي: السيرفر نشط والمسح الدوري للدوريات الكبرى والبث المباشر يعمل بنجاح.")
+if __name__ == "__main__":
+    print("🚀 Starting 24/7 Continuous Quant Engine...")
+    while True:
+        try:
+            run_cycle()
+        except Exception as e:
+            print(f"⚠️ Cycle error: {e}")
+            traceback.print_exc()
+        print("⏳ Sleeping for 5 minutes...")
+        time.sleep(300)
+
 
