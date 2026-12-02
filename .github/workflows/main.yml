@@ -1,9 +1,10 @@
 name: Football AI Scanner
 
- on:
-   schedule:
+on:
+  schedule:
     - cron: '*/15 * * * *'
-   workflow_dispatch:
+  workflow_dispatch:
+
 
 permissions:
   contents: write
