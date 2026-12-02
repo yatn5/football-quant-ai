@@ -321,8 +321,21 @@ def run_cycle():
     ClosingLineValueTracker().update_closing_lines()
     export_dashboard_json()
     bot.send_telegram_text("🟢 نبض النظام الكمي: السيرفر نشط والمسح الدوري للدوريات الكبرى والبث المباشر يعمل بنجاح.")
+import time
+import subprocess
+
 if __name__ == "__main__":
-    run_cycle()
+    for cycle in range(1, 13):
+        print(f"🔄 Starting Cycle {cycle}/12...")
+        try:
+            run_cycle()
+            subprocess.run('git config user.name "QuantBot" && git config user.email "bot@github.com" && git add sent_matches.db dashboard_data.json && git commit -m "Auto update" && git push', shell=True)
+        except Exception as e:
+            print(f"Cycle error: {e}")
+        if cycle < 12:
+            print("⏳ Sleeping 15 minutes until next scan...")
+            time.sleep(900)
+
 
 
 
