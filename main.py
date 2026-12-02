@@ -321,31 +321,8 @@ def run_cycle():
     now_utc = datetime.utcnow()
     if now_utc.hour % 2 == 0 and now_utc.minute < 6:
         bot.send_telegram_text("🟢 نبض النظام الكمي: السيرفر نشط والمسح الدوري للدوريات الكبرى والبث المباشر يعمل بنجاح.")
-import threading
-from http.server import HTTPServer, BaseHTTPRequestHandler
-
-class KeepAliveHandler(BaseHTTPRequestHandler):
-    def do_GET(self):
-        self.send_response(200)
-        self.end_headers()
-        self.wfile.write(b"Quant Engine Active")
-
-def start_web_server():
-    port = int(os.environ.get("PORT", 10000))
-    server = HTTPServer(("0.0.0.0", port), KeepAliveHandler)
-    server.serve_forever()
-
 if __name__ == "__main__":
-    print("🚀 Starting 24/7 Continuous Quant Engine...")
-    threading.Thread(target=start_web_server, daemon=True).start()
-    while True:
-        try:
-            run_cycle()
-        except Exception as e:
-            print(f"⚠️ Cycle error: {e}")
-            traceback.print_exc()
-        print("⏳ Sleeping for 5 minutes...")
-        time.sleep(300)
+    run_cycle()
 
 
 
