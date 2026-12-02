@@ -1,13 +1,133 @@
 {
-  "updated_at": "2026-12-02 05:09 UTC",
+  "updated_at": "2026-12-02 05:32 UTC",
   "kpis": {
-    "total": 50,
-    "won": 15,
-    "lost": 6,
-    "pending": 52,
-    "win_rate": 71.4
+    "total": 62,
+    "won": 16,
+    "lost": 8,
+    "pending": 45,
+    "win_rate": 66.7
   },
   "today_picks": [
+    {
+      "id": "espn_401888551",
+      "date": "2026-12-02",
+      "home": "Deportivo Recoleta",
+      "away": "Sportivo Luqueño",
+      "league": "ALL",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401932559",
+      "date": "2026-12-02",
+      "home": "Fortuna Sittard",
+      "away": "FC Twente",
+      "league": "ALL",
+      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
+      "market_en": "Total Over 2.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401912495",
+      "date": "2026-12-02",
+      "home": "Como",
+      "away": "Cremonese",
+      "league": "ALL",
+      "market_ar": "🔥 الشوط الثاني: أكثر من 1.5 هدف",
+      "market_en": "2nd Half - Total Over 1.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401932562",
+      "date": "2026-12-02",
+      "home": "FC Eindhoven",
+      "away": "Quick Boys",
+      "league": "ALL",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401936404",
+      "date": "2026-12-02",
+      "home": "Zamora CF",
+      "away": "Real Valladolid",
+      "league": "ALL",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401936403",
+      "date": "2026-12-02",
+      "home": "Mirandés",
+      "away": "Leganés",
+      "league": "ALL",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401936402",
+      "date": "2026-12-02",
+      "home": "CD Sabadell",
+      "away": "Sporting Gijón",
+      "league": "ALL",
+      "market_ar": "🔒 المباراة: أقل من 2.5 هدف",
+      "market_en": "Total Under 2.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401936425",
+      "date": "2026-12-02",
+      "home": "Almería",
+      "away": "Granada",
+      "league": "ALL",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401936423",
+      "date": "2026-12-02",
+      "home": "Sant Andreu",
+      "away": "Eibar",
+      "league": "ALL",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401936415",
+      "date": "2026-12-02",
+      "home": "Portugalete",
+      "away": "Deportivo",
+      "league": "ALL",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401936412",
+      "date": "2026-12-02",
+      "home": "Ceuta",
+      "away": "Cádiz",
+      "league": "ALL",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401936414",
+      "date": "2026-12-02",
+      "home": "Azerbaijan",
+      "away": "Saudi Arabia",
+      "league": "ALL",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING"
+    },
     {
       "id": "espn_401841338",
       "date": "2026-12-02",
@@ -96,7 +216,7 @@
       "league": "ALL",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "espn_401880713",
@@ -106,7 +226,7 @@
       "league": "ALL",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "espn_401880718",
@@ -116,7 +236,7 @@
       "league": "ALL",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "espn_401916352",
@@ -397,66 +517,6 @@
       "market_ar": "🔒 الشوط الثاني: أقل من 2.5 هدف",
       "market_en": "2nd Half - Total Under 2.5",
       "status": "WON"
-    },
-    {
-      "id": "espn_401874994",
-      "date": "2026-11-29",
-      "home": "Como",
-      "away": "Juventus",
-      "league": "Italian Serie A",
-      "market_ar": "⚽ المباراة: أكثر من 3.5 هدف",
-      "market_en": "Total Over 3.5",
-      "status": "LOST"
-    },
-    {
-      "id": "espn_401841332",
-      "date": "2026-11-29",
-      "home": "Vitória",
-      "away": "Santos",
-      "league": "Brazilian Serie A",
-      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
-      "market_en": "Total Over 1.5",
-      "status": "WON"
-    },
-    {
-      "id": "espn_401841333",
-      "date": "2026-11-29",
-      "home": "Coritiba",
-      "away": "Flamengo",
-      "league": "Brazilian Serie A",
-      "market_ar": "🔒 المباراة: أقل من 3.5 هدف",
-      "market_en": "Total Under 3.5",
-      "status": "LOST"
-    },
-    {
-      "id": "espn_401875533",
-      "date": "2026-11-29",
-      "home": "NEC Nijmegen",
-      "away": "FC Twente",
-      "league": "Dutch Eredivisie",
-      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
-      "market_en": "Total Over 2.5",
-      "status": "LOST"
-    },
-    {
-      "id": "espn_401884727",
-      "date": "2026-11-29",
-      "home": "Borussia Dortmund",
-      "away": "Bayer Leverkusen",
-      "league": "German Bundesliga",
-      "market_ar": "🔒 المباراة: أقل من 3.5 هدف",
-      "market_en": "Total Under 3.5",
-      "status": "WON"
-    },
-    {
-      "id": "espn_401878925",
-      "date": "2026-11-29",
-      "home": "Union St.-Gilloise",
-      "away": "KAA Gent",
-      "league": "Belgian Pro League",
-      "market_ar": "🔒 الشوط الثاني: أقل من 2.5 هدف",
-      "market_en": "2nd Half - Total Under 2.5",
-      "status": "WON"
     }
   ],
   "live_picks": [
@@ -468,7 +528,7 @@
       "league": "ALL",
       "market_ar": "🕊️ بطاقات حية (د79'): أقل من 2.5 بطاقة (Under 2.5)",
       "market_en": "Yellow Cards - Total Under 2.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "LIVE_Newport County_Walsall_Corners - Total Under 7.5",
@@ -478,7 +538,7 @@
       "league": "ALL",
       "market_ar": "🛡️ ركنيات حية (د80'): أقل من 7.5 ركنية (Under 7.5)",
       "market_en": "Corners - Total Under 7.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_Crawley Town_Port Vale_Corners - Total Under 6.5",
@@ -488,7 +548,7 @@
       "league": "ALL",
       "market_ar": "🛡️ ركنيات حية (د79'): أقل من 6.5 ركنية (Under 6.5)",
       "market_en": "Corners - Total Under 6.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_Chesterfield_Exeter City_Corners - Total Under 6.5",
@@ -498,7 +558,7 @@
       "league": "ALL",
       "market_ar": "🛡️ ركنيات حية (د80'): أقل من 6.5 ركنية (Under 6.5)",
       "market_en": "Corners - Total Under 6.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "LIVE_Accrington Stanley_Crewe Alexandra_Corners - Total Under 5.5",
@@ -508,7 +568,7 @@
       "league": "ALL",
       "market_ar": "🛡️ ركنيات حية (د81'): أقل من 5.5 ركنية (Under 5.5)",
       "market_en": "Corners - Total Under 5.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_Huddersfield Town_Stevenage_Corners - Total Under 6.5",
@@ -518,7 +578,7 @@
       "league": "ALL",
       "market_ar": "🛡️ ركنيات حية (د81'): أقل من 6.5 ركنية (Under 6.5)",
       "market_en": "Corners - Total Under 6.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_Burton Albion_Wigan Athletic_Corners - Total Under 5.5",
@@ -528,7 +588,7 @@
       "league": "ALL",
       "market_ar": "🛡️ ركنيات حية (د81'): أقل من 5.5 ركنية (Under 5.5)",
       "market_en": "Corners - Total Under 5.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_Blackpool_Luton Town_Corners - Total Under 7.5",
@@ -538,7 +598,7 @@
       "league": "ALL",
       "market_ar": "🛡️ ركنيات حية (د81'): أقل من 7.5 ركنية (Under 7.5)",
       "market_en": "Corners - Total Under 7.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_CE Europa_Rayo Vallecano_Corners - Total Under 3.5",
@@ -568,7 +628,7 @@
       "league": "ALL",
       "market_ar": "🟨 بطاقات حية (د66'): أكثر من 2.5 بطاقة (Over 2.5)",
       "market_en": "Yellow Cards - Total Over 2.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_CD Extremadura_Real Betis_Yellow Cards - Total Over 2.5",
@@ -588,7 +648,7 @@
       "league": "ALL",
       "market_ar": "🚩 ركنيات حية (د68'): أكثر من 14.5 ركنية (Over 14.5)",
       "market_en": "Corners - Total Over 14.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_FC Cartagena_Elche_Asian Total Over 5.0",
@@ -701,16 +761,6 @@
       "status": "WON"
     },
     {
-      "id": "LIVE_Cádiz_Córdoba_Total Over 1.5",
-      "date": "2026-11-29",
-      "home": "Cádiz",
-      "away": "Córdoba",
-      "league": "Spanish LALIGA 2",
-      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف (Over 1.5)",
-      "market_en": "Total Over 1.5",
-      "status": "PENDING"
-    },
-    {
       "id": "LIVE_Standard Liege_Club Brugge_Total Over 1.5",
       "date": "2026-11-29",
       "home": "Standard Liege",
@@ -729,56 +779,6 @@
       "market_ar": "⚽ المباراة: أكثر من 4.5 هدف (Over 4.5)",
       "market_en": "Total Over 4.5",
       "status": "LOST"
-    },
-    {
-      "id": "LIVE_Cádiz_Córdoba_1st Half - Total Over 0.5",
-      "date": "2026-11-29",
-      "home": "Cádiz",
-      "away": "Córdoba",
-      "league": "Spanish LALIGA 2",
-      "market_ar": "⚡ الشوط الأول: أكثر من 0.5 هدف",
-      "market_en": "1st Half - Total Over 0.5",
-      "status": "PENDING"
-    },
-    {
-      "id": "LIVE_Club Sportif Sfaxien_Associação Black Bulls_Corners - Total Under 7.5",
-      "date": "2026-11-29",
-      "home": "Club Sportif Sfaxien",
-      "away": "Associação Black Bulls",
-      "league": "CAF Confederation Cup",
-      "market_ar": "🛡️ ركنيات حية: أقل من 7.5 ركنية",
-      "market_en": "Corners - Total Under 7.5",
-      "status": "PENDING"
-    },
-    {
-      "id": "LIVE_Al Ahly_CD Primeiro de Agosto_Corners - Total Under 5.5",
-      "date": "2026-11-29",
-      "home": "Al Ahly",
-      "away": "CD Primeiro de Agosto",
-      "league": "CAF Confederation Cup",
-      "market_ar": "🛡️ ركنيات حية: أقل من 5.5 ركنية",
-      "market_en": "Corners - Total Under 5.5",
-      "status": "PENDING"
-    },
-    {
-      "id": "LIVE_Petro de Luanda_FC Nouadhibou_Corners - Total Under 7.5",
-      "date": "2026-11-29",
-      "home": "Petro de Luanda",
-      "away": "FC Nouadhibou",
-      "league": "CAF Champions League",
-      "market_ar": "🛡️ ركنيات حية: أقل من 7.5 ركنية",
-      "market_en": "Corners - Total Under 7.5",
-      "status": "PENDING"
-    },
-    {
-      "id": "LIVE_Sampdoria_Cremonese_2nd Half - Next Goal / Over 0.5",
-      "date": "2026-11-29",
-      "home": "Sampdoria",
-      "away": "Cremonese",
-      "league": "Italian Serie B",
-      "market_ar": "🔥 الشوط الثاني: أكثر من 0.5 هدف إضافي",
-      "market_en": "2nd Half - Next Goal / Over 0.5",
-      "status": "PENDING"
     },
     {
       "id": "LIVE_Celta Vigo_Villarreal_1st Half - Total Over 1.5",
@@ -812,6 +812,162 @@
     }
   ],
   "history_picks": [
+    {
+      "id": "espn_401888551_GOALS_FT",
+      "date": "2026-12-02",
+      "home": "Deportivo Recoleta",
+      "away": "Sportivo Luqueño",
+      "league": "ALL",
+      "cat": "GOALS_FT",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "prob": 71.6,
+      "odds": 1.6
+    },
+    {
+      "id": "espn_401932559_GOALS_FT",
+      "date": "2026-12-02",
+      "home": "Fortuna Sittard",
+      "away": "FC Twente",
+      "league": "ALL",
+      "cat": "GOALS_FT",
+      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
+      "market_en": "Total Over 2.5",
+      "status": "PENDING",
+      "prob": 67.5,
+      "odds": 1.55
+    },
+    {
+      "id": "espn_401912495_GOALS_2H",
+      "date": "2026-12-02",
+      "home": "Como",
+      "away": "Cremonese",
+      "league": "ALL",
+      "cat": "GOALS_2H",
+      "market_ar": "🔥 الشوط الثاني: أكثر من 1.5 هدف",
+      "market_en": "2nd Half - Total Over 1.5",
+      "status": "PENDING",
+      "prob": 68.1,
+      "odds": 1.54
+    },
+    {
+      "id": "espn_401932562_GOALS_FT",
+      "date": "2026-12-02",
+      "home": "FC Eindhoven",
+      "away": "Quick Boys",
+      "league": "ALL",
+      "cat": "GOALS_FT",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "prob": 71.6,
+      "odds": 1.6
+    },
+    {
+      "id": "espn_401936404_GOALS_FT",
+      "date": "2026-12-02",
+      "home": "Zamora CF",
+      "away": "Real Valladolid",
+      "league": "ALL",
+      "cat": "GOALS_FT",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "prob": 70.6,
+      "odds": 1.63
+    },
+    {
+      "id": "espn_401936403_GOALS_FT",
+      "date": "2026-12-02",
+      "home": "Mirandés",
+      "away": "Leganés",
+      "league": "ALL",
+      "cat": "GOALS_FT",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "prob": 69.7,
+      "odds": 1.66
+    },
+    {
+      "id": "espn_401936402_GOALS_FT",
+      "date": "2026-12-02",
+      "home": "CD Sabadell",
+      "away": "Sporting Gijón",
+      "league": "ALL",
+      "cat": "GOALS_FT",
+      "market_ar": "🔒 المباراة: أقل من 2.5 هدف",
+      "market_en": "Total Under 2.5",
+      "status": "PENDING",
+      "prob": 68.5,
+      "odds": 1.53
+    },
+    {
+      "id": "espn_401936425_GOALS_FT",
+      "date": "2026-12-02",
+      "home": "Almería",
+      "away": "Granada",
+      "league": "ALL",
+      "cat": "GOALS_FT",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "prob": 73.9,
+      "odds": 1.54
+    },
+    {
+      "id": "espn_401936423_GOALS_FT",
+      "date": "2026-12-02",
+      "home": "Sant Andreu",
+      "away": "Eibar",
+      "league": "ALL",
+      "cat": "GOALS_FT",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "prob": 75.0,
+      "odds": 1.51
+    },
+    {
+      "id": "espn_401936415_GOALS_FT",
+      "date": "2026-12-02",
+      "home": "Portugalete",
+      "away": "Deportivo",
+      "league": "ALL",
+      "cat": "GOALS_FT",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "prob": 71.4,
+      "odds": 1.61
+    },
+    {
+      "id": "espn_401936412_GOALS_FT",
+      "date": "2026-12-02",
+      "home": "Ceuta",
+      "away": "Cádiz",
+      "league": "ALL",
+      "cat": "GOALS_FT",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "prob": 70.2,
+      "odds": 1.64
+    },
+    {
+      "id": "espn_401936414_GOALS_FT",
+      "date": "2026-12-02",
+      "home": "Azerbaijan",
+      "away": "Saudi Arabia",
+      "league": "ALL",
+      "cat": "GOALS_FT",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "prob": 69.9,
+      "odds": 1.65
+    },
     {
       "id": "espn_401841338_GOALS_FT",
       "date": "2026-12-02",
@@ -925,7 +1081,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "LOST",
       "prob": 74.3,
       "odds": 1.53
     },
@@ -938,7 +1094,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "LOST",
       "prob": 71.6,
       "odds": 1.6
     },
@@ -951,7 +1107,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 69.7,
       "odds": 1.66
     },
@@ -1469,6 +1625,14 @@
     "count": 0
   },
   "learned": {
+    "GOALS_FT": {
+      "won": 2,
+      "lost": 2,
+      "total": 4,
+      "win_rate": 50.0,
+      "multiplier": 1.0,
+      "status_note": "توازن مستقر"
+    },
     "GOALS_2H": {
       "won": 4,
       "lost": 1,
@@ -1492,14 +1656,6 @@
       "win_rate": 77.8,
       "multiplier": 1.05,
       "status_note": "سوق عالي الكفاءة"
-    },
-    "GOALS_FT": {
-      "won": 1,
-      "lost": 0,
-      "total": 1,
-      "win_rate": 100.0,
-      "multiplier": 1.0,
-      "status_note": "توازن مستقر"
     }
   }
 }
