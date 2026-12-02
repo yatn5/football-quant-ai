@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-02 17:08 UTC",
+  "updated_at": "2026-12-02 17:24 UTC",
   "kpis": {
     "total": 74,
     "won": 29,
     "lost": 16,
-    "pending": 29,
+    "pending": 30,
     "win_rate": 64.4
   },
   "today_picks": [
@@ -551,6 +551,16 @@
   ],
   "live_picks": [
     {
+      "id": "LIVE_Bayer Leverkusen_RB Leipzig_Corners - Total Over 17.5",
+      "date": "2026-12-02",
+      "home": "Bayer Leverkusen",
+      "away": "RB Leipzig",
+      "league": "ALL",
+      "market_ar": "🚩 ركنيات حية (د24'): أكثر من 17.5 ركنية (Over 17.5)",
+      "market_en": "Corners - Total Over 17.5",
+      "status": "PENDING"
+    },
+    {
       "id": "LIVE_Port FC_Kashima Antlers_Corners - Total Over 17.5",
       "date": "2026-12-02",
       "home": "Port FC",
@@ -798,16 +808,6 @@
       "league": "English Premier League",
       "market_ar": "🔥 الشوط الثاني: أكثر من 0.5 هدف إضافي",
       "market_en": "2nd Half - Next Goal / Over 0.5",
-      "status": "WON"
-    },
-    {
-      "id": "LIVE_Celta Vigo_Villarreal_Total Over 2.5",
-      "date": "2026-11-29",
-      "home": "Celta Vigo",
-      "away": "Villarreal",
-      "league": "Spanish LALIGA",
-      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف (Over 2.5)",
-      "market_en": "Total Over 2.5",
       "status": "WON"
     }
   ],
