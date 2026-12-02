@@ -1,13 +1,113 @@
 {
-  "updated_at": "2026-12-02 12:50 UTC",
+  "updated_at": "2026-12-02 13:07 UTC",
   "kpis": {
-    "total": 64,
+    "total": 74,
     "won": 28,
     "lost": 15,
-    "pending": 22,
+    "pending": 32,
     "win_rate": 65.1
   },
   "today_picks": [
+    {
+      "id": "odds_6d6c976ccb5f9c3e83ca1d91fca1ac17",
+      "date": "2026-12-02",
+      "home": "Grêmio",
+      "away": "Mirassol",
+      "league": "Brazil Série A",
+      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
+      "market_en": "Total Over 1.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "odds_78e59dc78684b1b59d153bde56710ba3",
+      "date": "2026-12-02",
+      "home": "Bahia",
+      "away": "Atletico Mineiro",
+      "league": "Brazil Série A",
+      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
+      "market_en": "Total Over 1.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401932277",
+      "date": "2026-12-02",
+      "home": "Boca Juniors",
+      "away": "Platense",
+      "league": "Final",
+      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
+      "market_en": "Total Over 1.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401930032",
+      "date": "2026-12-02",
+      "home": "The Strongest",
+      "away": "Nacional Potosí",
+      "league": "2026 Bolivian Liga Profesi",
+      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
+      "market_en": "Total Over 1.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401936416",
+      "date": "2026-12-02",
+      "home": "Arosa",
+      "away": "Celta Vigo",
+      "league": "Spanish Copa del Rey",
+      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
+      "market_en": "Total Over 1.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401878324",
+      "date": "2026-12-02",
+      "home": "Heart of Midlothian",
+      "away": "Aberdeen",
+      "league": "Scottish Premiership",
+      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
+      "market_en": "Total Over 2.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "odds_4bd9a6fe4abb6774b3e8700b3dbe8d00",
+      "date": "2026-12-02",
+      "home": "Hull City",
+      "away": "Nottingham Forest",
+      "league": "EPL",
+      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
+      "market_en": "Total Over 1.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "odds_836ad618789e171f7357649ce8e62b49",
+      "date": "2026-12-02",
+      "home": "Chelsea",
+      "away": "Crystal Palace",
+      "league": "EPL",
+      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
+      "market_en": "Total Over 2.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401936433",
+      "date": "2026-12-02",
+      "home": "Eldense",
+      "away": "Tenerife",
+      "league": "Spanish Copa del Rey",
+      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
+      "market_en": "Total Over 1.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "espn_401932917",
+      "date": "2026-12-02",
+      "home": "Kaiserslautern",
+      "away": "SC Freiburg",
+      "league": "Round Of 16",
+      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
+      "market_en": "Total Over 1.5",
+      "status": "PENDING"
+    },
     {
       "id": "espn_401912591",
       "date": "2026-12-02",
@@ -447,66 +547,6 @@
       "market_ar": "🔥 الشوط الثاني: أكثر من 1.5 هدف",
       "market_en": "2nd Half - Total Over 1.5",
       "status": "WON"
-    },
-    {
-      "id": "espn_401885387",
-      "date": "2026-11-29",
-      "home": "FC Porto",
-      "away": "Sporting CP",
-      "league": "Portuguese Primeira Liga",
-      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
-      "market_en": "Total Over 2.5",
-      "status": "LOST"
-    },
-    {
-      "id": "espn_401931983",
-      "date": "2026-11-29",
-      "home": "Guadalajara",
-      "away": "Pachuca",
-      "league": "Mexican Liga BBVA MX",
-      "market_ar": "🔒 المباراة: أقل من 3.5 هدف",
-      "market_en": "Total Under 3.5",
-      "status": "LOST"
-    },
-    {
-      "id": "espn_401936657",
-      "date": "2026-11-29",
-      "home": "Boca Juniors",
-      "away": "Gimnasia La Plata",
-      "league": "Argentine Liga Profesional de Fútbol",
-      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
-      "market_en": "Total Over 1.5",
-      "status": "LOST"
-    },
-    {
-      "id": "espn_401841328",
-      "date": "2026-11-29",
-      "home": "Atlético-MG",
-      "away": "Vasco da Gama",
-      "league": "Brazilian Serie A",
-      "market_ar": "⚡ الشوط الأول: أكثر من 0.5 هدف",
-      "market_en": "1st Half - Total Over 0.5",
-      "status": "WON"
-    },
-    {
-      "id": "espn_401841330",
-      "date": "2026-11-29",
-      "home": "Mirassol",
-      "away": "Athletico-PR",
-      "league": "Brazilian Serie A",
-      "market_ar": "🛡️ الشوط الأول: أقل من 1.5 هدف",
-      "market_en": "1st Half - Total Under 1.5",
-      "status": "LOST"
-    },
-    {
-      "id": "espn_401841331",
-      "date": "2026-11-29",
-      "home": "Internacional",
-      "away": "Red Bull Bragantino",
-      "league": "Brazilian Serie A",
-      "market_ar": "🛡️ الشوط الأول: أقل من 1.5 هدف",
-      "market_en": "1st Half - Total Under 1.5",
-      "status": "LOST"
     }
   ],
   "live_picks": [
@@ -769,49 +809,139 @@
       "market_ar": "⚽ المباراة: أكثر من 1.5 هدف (Over 1.5)",
       "market_en": "Total Over 1.5",
       "status": "WON"
-    },
-    {
-      "id": "LIVE_TSG Hoffenheim_FC Augsburg_Total Over 4.5",
-      "date": "2026-11-29",
-      "home": "TSG Hoffenheim",
-      "away": "FC Augsburg",
-      "league": "German Bundesliga",
-      "market_ar": "⚽ المباراة: أكثر من 4.5 هدف (Over 4.5)",
-      "market_en": "Total Over 4.5",
-      "status": "LOST"
-    },
-    {
-      "id": "LIVE_Celta Vigo_Villarreal_1st Half - Total Over 1.5",
-      "date": "2026-11-29",
-      "home": "Celta Vigo",
-      "away": "Villarreal",
-      "league": "Spanish LALIGA",
-      "market_ar": "⚡ الشوط الأول: أكثر من 1.5 هدف",
-      "market_en": "1st Half - Total Over 1.5",
-      "status": "WON"
-    },
-    {
-      "id": "LIVE_AS Roma_Monza_Total Over 3.5",
-      "date": "2026-11-29",
-      "home": "AS Roma",
-      "away": "Monza",
-      "league": "Italian Serie A",
-      "market_ar": "⚽ المباراة: أكثر من 3.5 هدف (Over 3.5)",
-      "market_en": "Total Over 3.5",
-      "status": "WON"
-    },
-    {
-      "id": "LIVE_Arsenal_Manchester City_Total Over 3.5",
-      "date": "2026-11-29",
-      "home": "Arsenal",
-      "away": "Manchester City",
-      "league": "English Premier League",
-      "market_ar": "⚽ المباراة: أكثر من 3.5 هدف (Over 3.5)",
-      "market_en": "Total Over 3.5",
-      "status": "WON"
     }
   ],
   "history_picks": [
+    {
+      "id": "odds_6d6c976ccb5f9c3e83ca1d91fca1ac17_GOALS_FT",
+      "date": "2026-12-02",
+      "home": "Grêmio",
+      "away": "Mirassol",
+      "league": "Brazil Série A",
+      "cat": "GOALS_FT",
+      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
+      "market_en": "Total Over 1.5",
+      "status": "PENDING",
+      "prob": 68.3,
+      "odds": 1.54
+    },
+    {
+      "id": "odds_78e59dc78684b1b59d153bde56710ba3_GOALS_FT",
+      "date": "2026-12-02",
+      "home": "Bahia",
+      "away": "Atletico Mineiro",
+      "league": "Brazil Série A",
+      "cat": "GOALS_FT",
+      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
+      "market_en": "Total Over 1.5",
+      "status": "PENDING",
+      "prob": 69.5,
+      "odds": 1.51
+    },
+    {
+      "id": "espn_401932277_GOALS_FT",
+      "date": "2026-12-02",
+      "home": "Boca Juniors",
+      "away": "Platense",
+      "league": "Final",
+      "cat": "GOALS_FT",
+      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
+      "market_en": "Total Over 1.5",
+      "status": "PENDING",
+      "prob": 68.7,
+      "odds": 1.53
+    },
+    {
+      "id": "espn_401930032_GOALS_FT",
+      "date": "2026-12-02",
+      "home": "The Strongest",
+      "away": "Nacional Potosí",
+      "league": "2026 Bolivian Liga Profesi",
+      "cat": "GOALS_FT",
+      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
+      "market_en": "Total Over 1.5",
+      "status": "PENDING",
+      "prob": 69.3,
+      "odds": 1.51
+    },
+    {
+      "id": "espn_401936416_GOALS_FT",
+      "date": "2026-12-02",
+      "home": "Arosa",
+      "away": "Celta Vigo",
+      "league": "Spanish Copa del Rey",
+      "cat": "GOALS_FT",
+      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
+      "market_en": "Total Over 1.5",
+      "status": "PENDING",
+      "prob": 67.7,
+      "odds": 1.55
+    },
+    {
+      "id": "espn_401878324_GOALS_FT",
+      "date": "2026-12-02",
+      "home": "Heart of Midlothian",
+      "away": "Aberdeen",
+      "league": "Scottish Premiership",
+      "cat": "GOALS_FT",
+      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
+      "market_en": "Total Over 2.5",
+      "status": "PENDING",
+      "prob": 68.0,
+      "odds": 1.54
+    },
+    {
+      "id": "odds_4bd9a6fe4abb6774b3e8700b3dbe8d00_GOALS_FT",
+      "date": "2026-12-02",
+      "home": "Hull City",
+      "away": "Nottingham Forest",
+      "league": "EPL",
+      "cat": "GOALS_FT",
+      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
+      "market_en": "Total Over 1.5",
+      "status": "PENDING",
+      "prob": 67.6,
+      "odds": 1.55
+    },
+    {
+      "id": "odds_836ad618789e171f7357649ce8e62b49_GOALS_FT",
+      "date": "2026-12-02",
+      "home": "Chelsea",
+      "away": "Crystal Palace",
+      "league": "EPL",
+      "cat": "GOALS_FT",
+      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
+      "market_en": "Total Over 2.5",
+      "status": "PENDING",
+      "prob": 69.4,
+      "odds": 1.51
+    },
+    {
+      "id": "espn_401936433_GOALS_FT",
+      "date": "2026-12-02",
+      "home": "Eldense",
+      "away": "Tenerife",
+      "league": "Spanish Copa del Rey",
+      "cat": "GOALS_FT",
+      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
+      "market_en": "Total Over 1.5",
+      "status": "PENDING",
+      "prob": 69.4,
+      "odds": 1.51
+    },
+    {
+      "id": "espn_401932917_GOALS_FT",
+      "date": "2026-12-02",
+      "home": "Kaiserslautern",
+      "away": "SC Freiburg",
+      "league": "Round Of 16",
+      "cat": "GOALS_FT",
+      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
+      "market_en": "Total Over 1.5",
+      "status": "PENDING",
+      "prob": 68.3,
+      "odds": 1.54
+    },
     {
       "id": "espn_401912591_GOALS_2H",
       "date": "2026-12-02",
