@@ -332,6 +332,14 @@ if __name__ == "__main__":
             subprocess.run('git config user.name "QuantBot" && git config user.email "bot@github.com" && git add sent_matches.db dashboard_data.json && git commit -m "Auto update" && git push', shell=True)
         except Exception as e:
             print(f"Cycle error: {e}")
+        
+        # يتوقف فوراً لتوفير الدقائق إذا لم تكن هناك مباريات بين 12:00 و 23:30 UTC
+        from datetime import datetime, timezone
+        hr = datetime.now(timezone.utc).hour
+        if hr < 12 or hr >= 23:
+            print("💤 Outside peak match hours. Stopping early to save free minutes.")
+            break
+            
         if cycle < 12:
             print("⏳ Sleeping 15 minutes until next scan...")
             time.sleep(900)
