@@ -19,20 +19,23 @@ class SportmonksDataFetcher:
             "soccer_portugal_primeira_liga", "soccer_brazil_campeonato",
             "soccer_argentina_primera_division"
         ]
+        # وضع الدوريات المحددة أولاً لالتقاط أسمائها الحقيقية، وترك "all" في النهاية للمباريات الإضافية
         self.espn_leagues = [
-            "all",
             "eng.1", "esp.1", "ita.1", "ger.1", "fra.1",
             "uefa.champions", "uefa.europa", "uefa.europa.conf",
-            "ned.1", "por.1", "bel.1", "tur.1", "eng.2",
-            "esp.2", "ita.2", "ger.2", "fra.2", "sco.1",
+            "ned.1", "por.1", "bel.1", "tur.1", "eng.2", "eng.3", "eng.4",
+            "esp.2", "esp.copa_del_rey", "ita.2", "ger.2", "fra.2", "sco.1",
             "gre.1", "aut.1", "sui.1", "den.1", "swe.1", "nor.1",
             "aus.1", "jpn.1", "kor.1", "chn.1", "ind.1", "tha.1",
             "ksa.1", "uae.1", "qat.1", "afc.champions", "afc.cup",
             "mex.1", "bra.1", "arg.1", "usa.1", "col.1", "chi.1",
-            "egy.1", "alg.1", "mar.1", "tun.1", "caf.champions", "caf.confed"
+            "egy.1", "alg.1", "mar.1", "tun.1", "caf.champions", "caf.confed",
+            "all"
         ]
 
     def _load_league_standings_metrics(self, lg_code, headers):
+        if lg_code == "all":
+            return
         try:
             url = f"{self.espn_standings}/{lg_code}/standings"
             r = requests.get(url, headers=headers, timeout=6)
@@ -57,6 +60,19 @@ class SportmonksDataFetcher:
         except Exception:
             pass
 
+    def _resolve_real_league_name(self, ev, lg_code, default_name):
+        if lg_code != "all" and default_name.upper() != "ALL":
+            return default_name
+        # استخراج اسم البطولة الحقيقي من بيانات المباراة الداخلية في ESPN
+        season_slug = str(ev.get("season", {}).get("slug", "")).replace("-", " ").title()
+        if season_slug and len(season_slug) > 3:
+            return season_slug[:26]
+        comp = next(iter(ev.get("competitions") or []), {})
+        notes = comp.get("notes") or []
+        if notes and notes[0].get("headline"):
+            return str(notes[0]["headline"])[:26]
+        return "INTL / CUP"
+
     def _fetch_from_espn_unlimited(self, min_minutes, max_minutes):
         espn_fixtures = []
         now_utc = datetime.now(timezone.utc)
@@ -69,7 +85,7 @@ class SportmonksDataFetcher:
                 if r.status_code != 200:
                     continue
                 data = r.json()
-                league_name = next(iter(data.get("leagues") or []), {}).get("name", lg.upper())
+                base_league_name = next(iter(data.get("leagues") or []), {}).get("name", lg.upper())
                 events = data.get("events") or []
                 if not events:
                     continue
@@ -100,18 +116,24 @@ class SportmonksDataFetcher:
                     if not home or not away:
                         continue
 
-                    h_name = home.get("team", {}).get("displayName", "")
-                    a_name = away.get("team", {}).get("displayName", "")
+                    h_team = home.get("team", {})
+                    a_team = away.get("team", {})
+                    h_name = h_team.get("displayName", "")
+                    a_name = a_team.get("displayName", "")
                     if not h_name or not a_name:
                         continue
+
+                    h_logo = h_team.get("logo") or (f"https://espncdn.com{h_team.get('id')}.png" if h_team.get("id") else "")
+                    a_logo = a_team.get("logo") or (f"https://espncdn.com{a_team.get('id')}.png" if a_team.get("id") else "")
+                    real_league = self._resolve_real_league_name(ev, lg, base_league_name)
 
                     h_prob, a_prob = 0.44, 0.34
                     first_odd = next(iter(comp.get("odds") or []), {})
                     if first_odd:
                         details = str(first_odd.get("details") or "")
-                        if home.get("team", {}).get("abbreviation", "") in details:
+                        if h_team.get("abbreviation", "") in details:
                             h_prob, a_prob = 0.54, 0.26
-                        elif away.get("team", {}).get("abbreviation", "") in details:
+                        elif a_team.get("abbreviation", "") in details:
                             h_prob, a_prob = 0.26, 0.54
 
                     local_time = kickoff_utc.strftime("%d/%m %H:%M") + " (المغرب)"
@@ -119,11 +141,13 @@ class SportmonksDataFetcher:
                         "id": f"espn_{ev['id']}",
                         "kickoff": local_time,
                         "starting_at_timestamp": int(kickoff_utc.timestamp()),
-                        "league": league_name,
+                        "league": real_league,
                         "home_id": h_name,
                         "home_name": h_name,
+                        "home_logo": h_logo,
                         "away_id": a_name,
                         "away_name": a_name,
+                        "away_logo": a_logo,
                         "home_prob": h_prob,
                         "away_prob": a_prob
                     })
@@ -169,14 +193,27 @@ class SportmonksDataFetcher:
                             "kickoff": kickoff_utc.strftime("%d/%m %H:%M") + " (المغرب)",
                             "starting_at_timestamp": int(kickoff_utc.timestamp()),
                             "league": ev.get("sport_title", s_key),
-                            "home_id": h_name, "home_name": h_name,
-                            "away_id": a_name, "away_name": a_name,
+                            "home_id": h_name, "home_name": h_name, "home_logo": "",
+                            "away_id": a_name, "away_name": a_name, "away_logo": "",
                             "home_prob": h_prob, "away_prob": a_prob
                         })
                 except Exception:
                     continue
 
         espn_list = self._fetch_from_espn_unlimited(min_minutes, max_minutes)
+        logo_map = {}
+        for ef in espn_list:
+            if ef.get("home_logo"):
+                logo_map[ef["home_name"][:6].lower()] = ef["home_logo"]
+            if ef.get("away_logo"):
+                logo_map[ef["away_name"][:6].lower()] = ef["away_logo"]
+
+        for rf in ready_fixtures:
+            if not rf.get("home_logo"):
+                rf["home_logo"] = logo_map.get(rf["home_name"][:6].lower(), "")
+            if not rf.get("away_logo"):
+                rf["away_logo"] = logo_map.get(rf["away_name"][:6].lower(), "")
+
         existing_pairs = {(f["home_name"][:6].lower(), f["away_name"][:6].lower()) for f in ready_fixtures}
         for ef in espn_list:
             pair = (ef["home_name"][:6].lower(), ef["away_name"][:6].lower())
