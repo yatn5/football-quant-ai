@@ -318,9 +318,7 @@ def run_cycle():
     SelfLearningQuantEngine().sync_outcomes_and_learn()
     ClosingLineValueTracker().update_closing_lines()
     export_dashboard_json()
-    now_utc = datetime.utcnow()
-    if now_utc.hour % 2 == 0 and now_utc.minute < 6:
-        bot.send_telegram_text("🟢 نبض النظام الكمي: السيرفر نشط والمسح الدوري للدوريات الكبرى والبث المباشر يعمل بنجاح.")
+    bot.send_telegram_text("🟢 نبض النظام الكمي: السيرفر نشط والمسح الدوري للدوريات الكبرى والبث المباشر يعمل بنجاح.")
 if __name__ == "__main__":
     run_cycle()
 
