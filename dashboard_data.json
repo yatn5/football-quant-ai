@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-02 19:22 UTC",
+  "updated_at": "2026-12-02 20:58 UTC",
   "kpis": {
     "total": 81,
-    "won": 30,
-    "lost": 16,
-    "pending": 51,
-    "win_rate": 65.2
+    "won": 35,
+    "lost": 18,
+    "pending": 49,
+    "win_rate": 66.0
   },
   "today_picks": [
     {
@@ -166,7 +166,7 @@
       "league": "Spanish Copa del Rey",
       "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
       "market_en": "Total Over 1.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "espn_401932917",
@@ -266,7 +266,7 @@
       "league": "ALL",
       "market_ar": "🔒 المباراة: أقل من 2.5 هدف",
       "market_en": "Total Under 2.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "espn_401936425",
@@ -276,7 +276,7 @@
       "league": "ALL",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "espn_401936423",
@@ -286,7 +286,7 @@
       "league": "ALL",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "espn_401936415",
@@ -296,7 +296,7 @@
       "league": "ALL",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "espn_401936412",
@@ -306,7 +306,7 @@
       "league": "ALL",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "espn_401936414",
@@ -386,40 +386,220 @@
       "league": "La Liga - Spain",
       "market_ar": "💥 انفجار أهداف: أكثر من 3.5 هدف (4+ أهداف)",
       "market_en": "Total Over 3.5",
-      "status": "PENDING"
-    },
-    {
-      "id": "espn_401878325",
-      "date": "2026-12-01",
-      "home": "Falkirk",
-      "away": "Motherwell",
-      "league": "Scottish Premiership",
-      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
-      "market_en": "Asian Total Over 2",
-      "status": "PENDING"
-    },
-    {
-      "id": "espn_401880711",
-      "date": "2026-12-01",
-      "home": "Mansfield Town",
-      "away": "Stockport County",
-      "league": "ALL",
-      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
-      "market_en": "Asian Total Over 2",
-      "status": "LOST"
-    },
-    {
-      "id": "espn_401880713",
-      "date": "2026-12-01",
-      "home": "Huddersfield Town",
-      "away": "Stevenage",
-      "league": "ALL",
-      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
-      "market_en": "Asian Total Over 2",
-      "status": "LOST"
+      "status": "WON"
     }
   ],
   "live_picks": [
+    {
+      "id": "LIVE_Liverpool_Sunderland_Yellow Cards - Total Under 2.5",
+      "date": "2026-12-02",
+      "home": "Liverpool",
+      "away": "Sunderland",
+      "league": "ALL",
+      "market_ar": "🕊️ بطاقات حية (د69'): أقل من 2.5 بطاقة (Under 2.5)",
+      "market_en": "Yellow Cards - Total Under 2.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Sestao_Villarreal_Corners - Total Under 7.5",
+      "date": "2026-12-02",
+      "home": "Sestao",
+      "away": "Villarreal",
+      "league": "ALL",
+      "market_ar": "🛡️ ركنيات حية (د93'): أقل من 7.5 ركنية (Under 7.5)",
+      "market_en": "Corners - Total Under 7.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Rayo Majadahonda_Mallorca_Corners - Total Under 2.5",
+      "date": "2026-12-02",
+      "home": "Rayo Majadahonda",
+      "away": "Mallorca",
+      "league": "ALL",
+      "market_ar": "🛡️ ركنيات حية (د92'): أقل من 2.5 ركنية (Under 2.5)",
+      "market_en": "Corners - Total Under 2.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Arosa_Celta Vigo_Corners - Total Under 6.5",
+      "date": "2026-12-02",
+      "home": "Arosa",
+      "away": "Celta Vigo",
+      "league": "ALL",
+      "market_ar": "🛡️ ركنيات حية (د91'): أقل من 6.5 ركنية (Under 6.5)",
+      "market_en": "Corners - Total Under 6.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Zamora CF_Real Valladolid_Corners - Total Under 2.5",
+      "date": "2026-12-02",
+      "home": "Zamora CF",
+      "away": "Real Valladolid",
+      "league": "ALL",
+      "market_ar": "🛡️ ركنيات حية (د93'): أقل من 2.5 ركنية (Under 2.5)",
+      "market_en": "Corners - Total Under 2.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Mirandés_Leganés_Corners - Total Under 2.5",
+      "date": "2026-12-02",
+      "home": "Mirandés",
+      "away": "Leganés",
+      "league": "ALL",
+      "market_ar": "🛡️ ركنيات حية (د92'): أقل من 2.5 ركنية (Under 2.5)",
+      "market_en": "Corners - Total Under 2.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Chelsea_Crystal Palace_Total Over 1.5",
+      "date": "2026-12-02",
+      "home": "Chelsea",
+      "away": "Crystal Palace",
+      "league": "ALL",
+      "market_ar": "🔥 هدف حي ذو قيمة (د70' | أودز ~2.25): أكثر من 1.5 هدف (Over 1.5)",
+      "market_en": "Total Over 1.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_VfL Bochum_FC Augsburg_Corners - Total Over 6.5",
+      "date": "2026-12-02",
+      "home": "VfL Bochum",
+      "away": "FC Augsburg",
+      "league": "ALL",
+      "market_ar": "🚩 ركنيات حية (د46'): أكثر من 6.5 ركنية (Over 6.5)",
+      "market_en": "Corners - Total Over 6.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Dundee_Celtic_Yellow Cards - Total Over 2.5",
+      "date": "2026-12-02",
+      "home": "Dundee",
+      "away": "Celtic",
+      "league": "ALL",
+      "market_ar": "🟨 بطاقات حية (د54'): أكثر من 2.5 بطاقة (Over 2.5)",
+      "market_en": "Yellow Cards - Total Over 2.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Kilmarnock_Hibernian_Yellow Cards - Total Over 3.5",
+      "date": "2026-12-02",
+      "home": "Kilmarnock",
+      "away": "Hibernian",
+      "league": "ALL",
+      "market_ar": "🟨 بطاقات حية (د56'): أكثر من 3.5 بطاقة (Over 3.5)",
+      "market_en": "Yellow Cards - Total Over 3.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Rangers_Dundee United_Yellow Cards - Total Over 3.5",
+      "date": "2026-12-02",
+      "home": "Rangers",
+      "away": "Dundee United",
+      "league": "ALL",
+      "market_ar": "🟨 بطاقات حية (د54'): أكثر من 3.5 بطاقة (Over 3.5)",
+      "market_en": "Yellow Cards - Total Over 3.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Hull City_Nottingham Forest_Corners - Total Over 13.5",
+      "date": "2026-12-02",
+      "home": "Hull City",
+      "away": "Nottingham Forest",
+      "league": "ALL",
+      "market_ar": "🚩 ركنيات حية (د60'): أكثر من 13.5 ركنية (Over 13.5)",
+      "market_en": "Corners - Total Over 13.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Heart of Midlothian_Aberdeen_Asian Total Over 5.0",
+      "date": "2026-12-02",
+      "home": "Heart of Midlothian",
+      "away": "Aberdeen",
+      "league": "ALL",
+      "market_ar": "🛡️ خط آسيوي حي (د54'): أكثر من 5.0 هدف (Asian Over 5.0)",
+      "market_en": "Asian Total Over 5.0",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Falkirk_Motherwell_Corners - Total Over 14.5",
+      "date": "2026-12-02",
+      "home": "Falkirk",
+      "away": "Motherwell",
+      "league": "ALL",
+      "market_ar": "🚩 ركنيات حية (د57'): أكثر من 14.5 ركنية (Over 14.5)",
+      "market_en": "Corners - Total Over 14.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Fortuna Sittard_FC Twente_Corners - Total Over 16.5",
+      "date": "2026-12-02",
+      "home": "Fortuna Sittard",
+      "away": "FC Twente",
+      "league": "ALL",
+      "market_ar": "🚩 ركنيات حية (د45'): أكثر من 16.5 ركنية (Over 16.5)",
+      "market_en": "Corners - Total Over 16.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Como_Cremonese_Corners - Total Over 16.5",
+      "date": "2026-12-02",
+      "home": "Como",
+      "away": "Cremonese",
+      "league": "ALL",
+      "market_ar": "🚩 ركنيات حية (د45'): أكثر من 16.5 ركنية (Over 16.5)",
+      "market_en": "Corners - Total Over 16.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Eintracht Frankfurt_Borussia Dortmund_Corners - Total Over 13.5",
+      "date": "2026-12-02",
+      "home": "Eintracht Frankfurt",
+      "away": "Borussia Dortmund",
+      "league": "ALL",
+      "market_ar": "🚩 ركنيات حية (د53'): أكثر من 13.5 ركنية (Over 13.5)",
+      "market_en": "Corners - Total Over 13.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Barcelona_Atlético Madrid_Corners - Total Over 13.5",
+      "date": "2026-12-02",
+      "home": "Barcelona",
+      "away": "Atlético Madrid",
+      "league": "ALL",
+      "market_ar": "🚩 ركنيات حية (د25'): أكثر من 13.5 ركنية (Over 13.5)",
+      "market_en": "Corners - Total Over 13.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Newcastle United_Manchester United_Yellow Cards - Total Over 4.5",
+      "date": "2026-12-02",
+      "home": "Newcastle United",
+      "away": "Manchester United",
+      "league": "ALL",
+      "market_ar": "🟨 بطاقات حية (د43'): أكثر من 4.5 بطاقة (Over 4.5)",
+      "market_en": "Yellow Cards - Total Over 4.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Aston Villa_Everton_Corners - Total Over 17.5",
+      "date": "2026-12-02",
+      "home": "Aston Villa",
+      "away": "Everton",
+      "league": "ALL",
+      "market_ar": "🚩 ركنيات حية (د42'): أكثر من 17.5 ركنية (Over 17.5)",
+      "market_en": "Corners - Total Over 17.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_AFC Bournemouth_Brighton & Hove Albion_Yellow Cards - Total Over 5.5",
+      "date": "2026-12-02",
+      "home": "AFC Bournemouth",
+      "away": "Brighton & Hove Albion",
+      "league": "ALL",
+      "market_ar": "🟨 بطاقات حية (د43'): أكثر من 5.5 بطاقة (Over 5.5)",
+      "market_en": "Yellow Cards - Total Over 5.5",
+      "status": "PENDING"
+    },
     {
       "id": "LIVE_El Salvador_Costa Rica_Yellow Cards - Total Over 2.5",
       "date": "2026-12-02",
@@ -428,7 +608,7 @@
       "league": "ALL",
       "market_ar": "🟨 بطاقات حية (د63'): أكثر من 2.5 بطاقة (Over 2.5)",
       "market_en": "Yellow Cards - Total Over 2.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_Portugalete_Deportivo_Corners - Total Over 10.5",
@@ -438,7 +618,7 @@
       "league": "ALL",
       "market_ar": "🚩 ركنيات حية (د57'): أكثر من 10.5 ركنية (Over 10.5)",
       "market_en": "Corners - Total Over 10.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "LIVE_FC Eindhoven_Quick Boys_Corners - Total Over 17.5",
@@ -458,7 +638,7 @@
       "league": "ALL",
       "market_ar": "🔥 هدف حي ذو قيمة (د62' | أودز ~1.53): أكثر من 3.5 هدف (Over 3.5)",
       "market_en": "Total Over 3.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "LIVE_Real Sociedad_Real Madrid_Yellow Cards - Total Under 2.5",
@@ -468,7 +648,7 @@
       "league": "ALL",
       "market_ar": "🕊️ بطاقات حية (د91'): أقل من 2.5 بطاقة (Under 2.5)",
       "market_en": "Yellow Cards - Total Under 2.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "LIVE_El Salvador_Costa Rica_Corners - Total Under 4.5",
@@ -478,17 +658,7 @@
       "league": "ALL",
       "market_ar": "🛡️ ركنيات حية (د93'): أقل من 4.5 ركنية (Under 4.5)",
       "market_en": "Corners - Total Under 4.5",
-      "status": "PENDING"
-    },
-    {
-      "id": "LIVE_Sant Andreu_Eibar_Corners - Total Under 2.5",
-      "date": "2026-12-02",
-      "home": "Sant Andreu",
-      "away": "Eibar",
-      "league": "ALL",
-      "market_ar": "🛡️ ركنيات حية (د92'): أقل من 2.5 ركنية (Under 2.5)",
-      "market_en": "Corners - Total Under 2.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "LIVE_Portugalete_Deportivo_Corners - Total Under 6.5",
@@ -498,7 +668,7 @@
       "league": "ALL",
       "market_ar": "🛡️ ركنيات حية (د91'): أقل من 6.5 ركنية (Under 6.5)",
       "market_en": "Corners - Total Under 6.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "LIVE_Ceuta_Cádiz_Total Under 1.5",
@@ -508,7 +678,7 @@
       "league": "ALL",
       "market_ar": "🔒 إغلاق تكتيكي (د58'): أقل من 1.5 هدف (Under 1.5)",
       "market_en": "Total Under 1.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "LIVE_Kaiserslautern_SC Freiburg_Total Over 3.5",
@@ -521,16 +691,6 @@
       "status": "LOST"
     },
     {
-      "id": "LIVE_Ceuta_Cádiz_Corners - Total Under 2.5",
-      "date": "2026-12-02",
-      "home": "Ceuta",
-      "away": "Cádiz",
-      "league": "ALL",
-      "market_ar": "🛡️ ركنيات حية (د92'): أقل من 2.5 ركنية (Under 2.5)",
-      "market_en": "Corners - Total Under 2.5",
-      "status": "PENDING"
-    },
-    {
       "id": "LIVE_Real Sociedad_Real Madrid_Corners - Total Over 17.5",
       "date": "2026-12-02",
       "home": "Real Sociedad",
@@ -538,7 +698,7 @@
       "league": "ALL",
       "market_ar": "🚩 ركنيات حية (د30'): أكثر من 17.5 ركنية (Over 17.5)",
       "market_en": "Corners - Total Over 17.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "LIVE_El Salvador_Costa Rica_Yellow Cards - Total Over 5.5",
@@ -548,7 +708,7 @@
       "league": "ALL",
       "market_ar": "🟨 بطاقات حية (د30'): أكثر من 5.5 بطاقة (Over 5.5)",
       "market_en": "Yellow Cards - Total Over 5.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "LIVE_Kaiserslautern_SC Freiburg_Yellow Cards - Total Over 2.5",
@@ -568,7 +728,7 @@
       "league": "ALL",
       "market_ar": "🚩 ركنيات حية (د27'): أكثر من 17.5 ركنية (Over 17.5)",
       "market_en": "Corners - Total Over 17.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "LIVE_Bayer Leverkusen_RB Leipzig_Yellow Cards - Total Under 2.5",
@@ -578,7 +738,7 @@
       "league": "ALL",
       "market_ar": "🕊️ بطاقات حية (د94'): أقل من 2.5 بطاقة (Under 2.5)",
       "market_en": "Yellow Cards - Total Under 2.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "LIVE_Bayer Leverkusen_RB Leipzig_Corners - Total Over 16.5",
@@ -588,7 +748,7 @@
       "league": "ALL",
       "market_ar": "🚩 ركنيات حية (د39'): أكثر من 16.5 ركنية (Over 16.5)",
       "market_en": "Corners - Total Over 16.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_Kaiserslautern_SC Freiburg_Yellow Cards - Total Over 4.5",
@@ -608,7 +768,7 @@
       "league": "ALL",
       "market_ar": "🚩 ركنيات حية (د24'): أكثر من 17.5 ركنية (Over 17.5)",
       "market_en": "Corners - Total Over 17.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_Port FC_Kashima Antlers_Corners - Total Over 17.5",
@@ -648,166 +808,6 @@
       "league": "ALL",
       "market_ar": "🛡️ ركنيات حية (د80'): أقل من 7.5 ركنية (Under 7.5)",
       "market_en": "Corners - Total Under 7.5",
-      "status": "WON"
-    },
-    {
-      "id": "LIVE_Crawley Town_Port Vale_Corners - Total Under 6.5",
-      "date": "2026-12-01",
-      "home": "Crawley Town",
-      "away": "Port Vale",
-      "league": "ALL",
-      "market_ar": "🛡️ ركنيات حية (د79'): أقل من 6.5 ركنية (Under 6.5)",
-      "market_en": "Corners - Total Under 6.5",
-      "status": "WON"
-    },
-    {
-      "id": "LIVE_Chesterfield_Exeter City_Corners - Total Under 6.5",
-      "date": "2026-12-01",
-      "home": "Chesterfield",
-      "away": "Exeter City",
-      "league": "ALL",
-      "market_ar": "🛡️ ركنيات حية (د80'): أقل من 6.5 ركنية (Under 6.5)",
-      "market_en": "Corners - Total Under 6.5",
-      "status": "LOST"
-    },
-    {
-      "id": "LIVE_Accrington Stanley_Crewe Alexandra_Corners - Total Under 5.5",
-      "date": "2026-12-01",
-      "home": "Accrington Stanley",
-      "away": "Crewe Alexandra",
-      "league": "ALL",
-      "market_ar": "🛡️ ركنيات حية (د81'): أقل من 5.5 ركنية (Under 5.5)",
-      "market_en": "Corners - Total Under 5.5",
-      "status": "WON"
-    },
-    {
-      "id": "LIVE_Huddersfield Town_Stevenage_Corners - Total Under 6.5",
-      "date": "2026-12-01",
-      "home": "Huddersfield Town",
-      "away": "Stevenage",
-      "league": "ALL",
-      "market_ar": "🛡️ ركنيات حية (د81'): أقل من 6.5 ركنية (Under 6.5)",
-      "market_en": "Corners - Total Under 6.5",
-      "status": "WON"
-    },
-    {
-      "id": "LIVE_Burton Albion_Wigan Athletic_Corners - Total Under 5.5",
-      "date": "2026-12-01",
-      "home": "Burton Albion",
-      "away": "Wigan Athletic",
-      "league": "ALL",
-      "market_ar": "🛡️ ركنيات حية (د81'): أقل من 5.5 ركنية (Under 5.5)",
-      "market_en": "Corners - Total Under 5.5",
-      "status": "WON"
-    },
-    {
-      "id": "LIVE_Blackpool_Luton Town_Corners - Total Under 7.5",
-      "date": "2026-12-01",
-      "home": "Blackpool",
-      "away": "Luton Town",
-      "league": "ALL",
-      "market_ar": "🛡️ ركنيات حية (د81'): أقل من 7.5 ركنية (Under 7.5)",
-      "market_en": "Corners - Total Under 7.5",
-      "status": "WON"
-    },
-    {
-      "id": "LIVE_CE Europa_Rayo Vallecano_Corners - Total Under 3.5",
-      "date": "2026-12-01",
-      "home": "CE Europa",
-      "away": "Rayo Vallecano",
-      "league": "ALL",
-      "market_ar": "🛡️ ركنيات حية (د63'): أقل من 3.5 ركنية (Under 3.5)",
-      "market_en": "Corners - Total Under 3.5",
-      "status": "WON"
-    },
-    {
-      "id": "LIVE_Bayern Munich_Hertha Berlin_Total Over 5.5",
-      "date": "2026-12-01",
-      "home": "Bayern Munich",
-      "away": "Hertha Berlin",
-      "league": "ALL",
-      "market_ar": "🔥 هدف حي ذو قيمة (د79' | أودز ~3.49): أكثر من 5.5 هدف (Over 5.5)",
-      "market_en": "Total Over 5.5",
-      "status": "WON"
-    },
-    {
-      "id": "LIVE_Reading_Doncaster Rovers_Yellow Cards - Total Over 2.5",
-      "date": "2026-12-01",
-      "home": "Reading",
-      "away": "Doncaster Rovers",
-      "league": "ALL",
-      "market_ar": "🟨 بطاقات حية (د66'): أكثر من 2.5 بطاقة (Over 2.5)",
-      "market_en": "Yellow Cards - Total Over 2.5",
-      "status": "WON"
-    },
-    {
-      "id": "LIVE_CD Extremadura_Real Betis_Yellow Cards - Total Over 2.5",
-      "date": "2026-12-01",
-      "home": "CD Extremadura",
-      "away": "Real Betis",
-      "league": "ALL",
-      "market_ar": "🟨 بطاقات حية (د65'): أكثر من 2.5 بطاقة (Over 2.5)",
-      "market_en": "Yellow Cards - Total Over 2.5",
-      "status": "WON"
-    },
-    {
-      "id": "LIVE_Bradford City_Milton Keynes Dons_Corners - Total Over 14.5",
-      "date": "2026-12-01",
-      "home": "Bradford City",
-      "away": "Milton Keynes Dons",
-      "league": "ALL",
-      "market_ar": "🚩 ركنيات حية (د68'): أكثر من 14.5 ركنية (Over 14.5)",
-      "market_en": "Corners - Total Over 14.5",
-      "status": "WON"
-    },
-    {
-      "id": "LIVE_FC Cartagena_Elche_Asian Total Over 5.0",
-      "date": "2026-12-01",
-      "home": "FC Cartagena",
-      "away": "Elche",
-      "league": "ALL",
-      "market_ar": "🛡️ خط آسيوي حي (د61'): أكثر من 5.0 هدف (Asian Over 5.0)",
-      "market_en": "Asian Total Over 5.0",
-      "status": "WON"
-    },
-    {
-      "id": "LIVE_Coventry City_Ipswich Town_Total Over 1.5",
-      "date": "2026-12-01",
-      "home": "Coventry City",
-      "away": "Ipswich Town",
-      "league": "ALL",
-      "market_ar": "🔥 هدف حي ذو قيمة (د64' | أودز ~1.71): أكثر من 1.5 هدف (Over 1.5)",
-      "market_en": "Total Over 1.5",
-      "status": "WON"
-    },
-    {
-      "id": "LIVE_Internazionale_Genoa_Corners - Total Over 14.5",
-      "date": "2026-12-01",
-      "home": "Internazionale",
-      "away": "Genoa",
-      "league": "ALL",
-      "market_ar": "🚩 ركنيات حية (د64'): أكثر من 14.5 ركنية (Over 14.5)",
-      "market_en": "Corners - Total Over 14.5",
-      "status": "LOST"
-    },
-    {
-      "id": "LIVE_Numancia_Athletic Club_Corners - Total Over 13.5",
-      "date": "2026-12-01",
-      "home": "Numancia",
-      "away": "Athletic Club",
-      "league": "ALL",
-      "market_ar": "🚩 ركنيات حية (د61'): أكثر من 13.5 ركنية (Over 13.5)",
-      "market_en": "Corners - Total Over 13.5",
-      "status": "LOST"
-    },
-    {
-      "id": "LIVE_Gimnástica Torrelavega_Alavés_Total Over 1.5",
-      "date": "2026-12-01",
-      "home": "Gimnástica Torrelavega",
-      "away": "Alavés",
-      "league": "ALL",
-      "market_ar": "🔥 هدف حي ذو قيمة (د64' | أودز ~1.59): أكثر من 1.5 هدف (Over 1.5)",
-      "market_en": "Total Over 1.5",
       "status": "WON"
     }
   ],
@@ -1016,7 +1016,7 @@
       "cat": "GOALS_FT",
       "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
       "market_en": "Total Over 1.5",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 69.4,
       "odds": 1.51
     },
@@ -1146,7 +1146,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🔒 المباراة: أقل من 2.5 هدف",
       "market_en": "Total Under 2.5",
-      "status": "PENDING",
+      "status": "LOST",
       "prob": 68.5,
       "odds": 1.53
     },
@@ -1159,7 +1159,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "LOST",
       "prob": 73.9,
       "odds": 1.54
     },
@@ -1172,7 +1172,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 75.0,
       "odds": 1.51
     },
@@ -1185,7 +1185,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 71.4,
       "odds": 1.61
     },
@@ -1198,7 +1198,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 70.2,
       "odds": 1.64
     },
@@ -1302,7 +1302,7 @@
       "cat": "GOALS_FT",
       "market_ar": "💥 انفجار أهداف: أكثر من 3.5 هدف (4+ أهداف)",
       "market_en": "Total Over 3.5",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 69.2,
       "odds": 1.52
     },
@@ -1873,10 +1873,10 @@
   },
   "learned": {
     "GOALS_FT": {
-      "won": 16,
-      "lost": 8,
-      "total": 24,
-      "win_rate": 66.7,
+      "won": 21,
+      "lost": 10,
+      "total": 31,
+      "win_rate": 67.7,
       "multiplier": 1.0,
       "status_note": "توازن مستقر"
     },
