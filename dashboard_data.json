@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-02 22:39 UTC",
+  "updated_at": "2026-12-02 22:56 UTC",
   "kpis": {
     "total": 82,
     "won": 40,
     "lost": 24,
-    "pending": 15,
+    "pending": 17,
     "win_rate": 62.5
   },
   "today_picks": [
@@ -137,29 +137,39 @@
       "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
       "market_en": "Total Over 1.5",
       "status": "LOST"
-    },
-    {
-      "id": "espn_401878324",
-      "date": "2026-12-02",
-      "home": "Heart of Midlothian",
-      "away": "Aberdeen",
-      "league": "Scottish Premiership",
-      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
-      "market_en": "Total Over 2.5",
-      "status": "WON"
-    },
-    {
-      "id": "odds_4bd9a6fe4abb6774b3e8700b3dbe8d00",
-      "date": "2026-12-02",
-      "home": "Hull City",
-      "away": "Nottingham Forest",
-      "league": "EPL",
-      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
-      "market_en": "Total Over 1.5",
-      "status": "WON"
     }
   ],
   "live_picks": [
+    {
+      "id": "LIVE_O'Higgins_Colo Colo_Yellow Cards - Total Under 2.5",
+      "date": "2026-12-02",
+      "home": "O'Higgins",
+      "away": "Colo Colo",
+      "league": "ALL",
+      "market_ar": "🕊️ بطاقات حية (د94'): أقل من 2.5 بطاقة (Under 2.5)",
+      "market_en": "Yellow Cards - Total Under 2.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_Deportivo Recoleta_Sportivo Luqueño_Corners - Total Under 5.5",
+      "date": "2026-12-02",
+      "home": "Deportivo Recoleta",
+      "away": "Sportivo Luqueño",
+      "league": "ALL",
+      "market_ar": "🛡️ ركنيات حية (د91'): أقل من 5.5 ركنية (Under 5.5)",
+      "market_en": "Corners - Total Under 5.5",
+      "status": "PENDING"
+    },
+    {
+      "id": "LIVE_The Strongest_Nacional Potosí_Asian Total Over 1.0",
+      "date": "2026-12-02",
+      "home": "The Strongest",
+      "away": "Nacional Potosí",
+      "league": "ALL",
+      "market_ar": "🛡️ خط آسيوي حي (د25'): أكثر من 1.0 هدف (Asian Over 1.0)",
+      "market_en": "Asian Total Over 1.0",
+      "status": "PENDING"
+    },
     {
       "id": "LIVE_Panama_Haiti_Corners - Total Under 4.5",
       "date": "2026-12-02",
@@ -459,16 +469,6 @@
       "market_ar": "🛡️ ركنيات حية (د93'): أقل من 7.5 ركنية (Under 7.5)",
       "market_en": "Corners - Total Under 7.5",
       "status": "LOST"
-    },
-    {
-      "id": "LIVE_Rayo Majadahonda_Mallorca_Corners - Total Under 2.5",
-      "date": "2026-12-02",
-      "home": "Rayo Majadahonda",
-      "away": "Mallorca",
-      "league": "ALL",
-      "market_ar": "🛡️ ركنيات حية (د92'): أقل من 2.5 ركنية (Under 2.5)",
-      "market_en": "Corners - Total Under 2.5",
-      "status": "PENDING"
     },
     {
       "id": "LIVE_Arosa_Celta Vigo_Corners - Total Under 6.5",
