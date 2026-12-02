@@ -226,6 +226,8 @@ class UltimateWallStreetFootballAI:
                     "league": f["league"],
                     "home": f["home_name"],
                     "away": f["away_name"],
+                    "home_logo": f.get("home_logo", ""),
+                    "away_logo": f.get("away_logo", ""),
                     "top_market": top_mkt,
                     "second_market": qualified_list[1] if len(qualified_list) > 1 else None,
                     "council_verdict": council_res.get("council_verdict", ""),
