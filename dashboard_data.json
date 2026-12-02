@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-02 13:23 UTC",
+  "updated_at": "2026-12-02 13:40 UTC",
   "kpis": {
     "total": 74,
-    "won": 28,
+    "won": 29,
     "lost": 15,
-    "pending": 33,
-    "win_rate": 65.1
+    "pending": 32,
+    "win_rate": 65.9
   },
   "today_picks": [
     {
@@ -246,7 +246,7 @@
       "league": "ALL",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "espn_401841338",
@@ -1120,7 +1120,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 69.9,
       "odds": 1.65
     },
@@ -1782,10 +1782,10 @@
   },
   "learned": {
     "GOALS_FT": {
-      "won": 14,
+      "won": 15,
       "lost": 8,
-      "total": 22,
-      "win_rate": 63.6,
+      "total": 23,
+      "win_rate": 65.2,
       "multiplier": 1.0,
       "status_note": "توازن مستقر"
     },
