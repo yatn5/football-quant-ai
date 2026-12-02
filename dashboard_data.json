@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-02 13:57 UTC",
+  "updated_at": "2026-12-02 16:18 UTC",
   "kpis": {
     "total": 74,
     "won": 29,
-    "lost": 15,
-    "pending": 32,
-    "win_rate": 65.9
+    "lost": 16,
+    "pending": 29,
+    "win_rate": 64.4
   },
   "today_picks": [
     {
@@ -116,7 +116,7 @@
       "league": "ALL",
       "market_ar": "🔥 الشوط الثاني: أكثر من 1.5 هدف",
       "market_en": "2nd Half - Total Over 1.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "espn_401929255",
@@ -558,7 +558,7 @@
       "league": "ALL",
       "market_ar": "🚩 ركنيات حية (د48'): أكثر من 17.5 ركنية (Over 17.5)",
       "market_en": "Corners - Total Over 17.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "LIVE_Port FC_Kashima Antlers_Yellow Cards - Total Over 4.5",
@@ -568,7 +568,7 @@
       "league": "ALL",
       "market_ar": "🟨 بطاقات حية (د34'): أكثر من 4.5 بطاقة (Over 4.5)",
       "market_en": "Yellow Cards - Total Over 4.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "LIVE_Cheltenham Town_Rochdale_Yellow Cards - Total Under 2.5",
@@ -951,7 +951,7 @@
       "cat": "GOALS_2H",
       "market_ar": "🔥 الشوط الثاني: أكثر من 1.5 هدف",
       "market_en": "2nd Half - Total Over 1.5",
-      "status": "PENDING",
+      "status": "LOST",
       "prob": 69.2,
       "odds": 1.52
     },
@@ -1781,19 +1781,19 @@
     "count": 0
   },
   "learned": {
+    "GOALS_2H": {
+      "won": 4,
+      "lost": 3,
+      "total": 7,
+      "win_rate": 57.1,
+      "multiplier": 0.9,
+      "status_note": "تشديد الفلتر تلقائياً"
+    },
     "GOALS_FT": {
       "won": 15,
       "lost": 8,
       "total": 23,
       "win_rate": 65.2,
-      "multiplier": 1.0,
-      "status_note": "توازن مستقر"
-    },
-    "GOALS_2H": {
-      "won": 4,
-      "lost": 2,
-      "total": 6,
-      "win_rate": 66.7,
       "multiplier": 1.0,
       "status_note": "توازن مستقر"
     },
