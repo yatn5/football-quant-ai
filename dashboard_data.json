@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-02 13:07 UTC",
+  "updated_at": "2026-12-02 13:23 UTC",
   "kpis": {
     "total": 74,
     "won": 28,
     "lost": 15,
-    "pending": 32,
+    "pending": 33,
     "win_rate": 65.1
   },
   "today_picks": [
@@ -551,6 +551,16 @@
   ],
   "live_picks": [
     {
+      "id": "LIVE_Port FC_Kashima Antlers_Corners - Total Over 17.5",
+      "date": "2026-12-02",
+      "home": "Port FC",
+      "away": "Kashima Antlers",
+      "league": "ALL",
+      "market_ar": "🚩 ركنيات حية (د48'): أكثر من 17.5 ركنية (Over 17.5)",
+      "market_en": "Corners - Total Over 17.5",
+      "status": "PENDING"
+    },
+    {
       "id": "LIVE_Port FC_Kashima Antlers_Yellow Cards - Total Over 4.5",
       "date": "2026-12-02",
       "home": "Port FC",
@@ -798,16 +808,6 @@
       "league": "Spanish LALIGA",
       "market_ar": "⚽ المباراة: أكثر من 2.5 هدف (Over 2.5)",
       "market_en": "Total Over 2.5",
-      "status": "WON"
-    },
-    {
-      "id": "LIVE_Standard Liege_Club Brugge_Total Over 1.5",
-      "date": "2026-11-29",
-      "home": "Standard Liege",
-      "away": "Club Brugge",
-      "league": "Belgian Pro League",
-      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف (Over 1.5)",
-      "market_en": "Total Over 1.5",
       "status": "WON"
     }
   ],
