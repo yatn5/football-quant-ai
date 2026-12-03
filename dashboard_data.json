@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-02 23:13 UTC",
+  "updated_at": "2026-12-03 04:55 UTC",
   "kpis": {
     "total": 82,
-    "won": 40,
-    "lost": 24,
-    "pending": 18,
-    "win_rate": 62.5
+    "won": 49,
+    "lost": 27,
+    "pending": 5,
+    "win_rate": 64.5
   },
   "today_picks": [
     {
@@ -26,7 +26,7 @@
       "league": "Brazilian Serie A",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "espn_401841347",
@@ -36,7 +36,7 @@
       "league": "Brazilian Serie A",
       "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
       "market_en": "Total Over 1.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "espn_401841340",
@@ -46,7 +46,7 @@
       "league": "Brazilian Serie A",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "espn_401933715",
@@ -66,7 +66,7 @@
       "league": "Mexican Liga BBVA MX",
       "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
       "market_en": "Total Over 2.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "espn_401937460",
@@ -76,7 +76,7 @@
       "league": "Torneo Apertura 2026",
       "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
       "market_en": "Total Over 1.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "espn_401933720",
@@ -96,7 +96,7 @@
       "league": "Brazil Série A",
       "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
       "market_en": "Total Over 1.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "odds_78e59dc78684b1b59d153bde56710ba3",
@@ -107,19 +107,19 @@
       "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
       "market_en": "Total Over 1.5",
       "status": "PENDING"
-    },
-    {
-      "id": "espn_401932277",
-      "date": "2026-12-02",
-      "home": "Boca Juniors",
-      "away": "Platense",
-      "league": "Final",
-      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
-      "market_en": "Total Over 1.5",
-      "status": "PENDING"
     }
   ],
   "live_picks": [
+    {
+      "id": "LIVE_San Jose Earthquakes_Houston Dynamo FC_Corners - Total Under 6.5",
+      "date": "2026-12-03",
+      "home": "San Jose Earthquakes",
+      "away": "Houston Dynamo FC",
+      "league": "ALL",
+      "market_ar": "🛡️ ركنيات حية (د79'): أقل من 6.5 ركنية (Under 6.5)",
+      "market_en": "Corners - Total Under 6.5",
+      "status": "PENDING"
+    },
     {
       "id": "LIVE_Deportivo Recoleta_Sportivo Luqueño_Yellow Cards - Total Over 2.5",
       "date": "2026-12-02",
@@ -128,7 +128,7 @@
       "league": "ALL",
       "market_ar": "🟨 بطاقات حية (د56'): أكثر من 2.5 بطاقة (Over 2.5)",
       "market_en": "Yellow Cards - Total Over 2.5",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_The Strongest_Nacional Potosí_Asian Total Over 2.0",
@@ -138,7 +138,7 @@
       "league": "ALL",
       "market_ar": "🛡️ خط آسيوي حي (د41'): أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2.0",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_O'Higgins_Colo Colo_Yellow Cards - Total Under 2.5",
@@ -148,7 +148,7 @@
       "league": "ALL",
       "market_ar": "🕊️ بطاقات حية (د94'): أقل من 2.5 بطاقة (Under 2.5)",
       "market_en": "Yellow Cards - Total Under 2.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "LIVE_Deportivo Recoleta_Sportivo Luqueño_Corners - Total Under 5.5",
@@ -158,7 +158,7 @@
       "league": "ALL",
       "market_ar": "🛡️ ركنيات حية (د91'): أقل من 5.5 ركنية (Under 5.5)",
       "market_en": "Corners - Total Under 5.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "LIVE_The Strongest_Nacional Potosí_Asian Total Over 1.0",
@@ -168,7 +168,7 @@
       "league": "ALL",
       "market_ar": "🛡️ خط آسيوي حي (د25'): أكثر من 1.0 هدف (Asian Over 1.0)",
       "market_en": "Asian Total Over 1.0",
-      "status": "PENDING"
+      "status": "WON"
     },
     {
       "id": "LIVE_Panama_Haiti_Corners - Total Under 4.5",
@@ -178,7 +178,7 @@
       "league": "ALL",
       "market_ar": "🛡️ ركنيات حية (د91'): أقل من 4.5 ركنية (Under 4.5)",
       "market_en": "Corners - Total Under 4.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "LIVE_Panama_Haiti_Yellow Cards - Total Over 5.5",
@@ -188,7 +188,7 @@
       "league": "ALL",
       "market_ar": "🟨 بطاقات حية (د29'): أكثر من 5.5 بطاقة (Over 5.5)",
       "market_en": "Yellow Cards - Total Over 5.5",
-      "status": "PENDING"
+      "status": "LOST"
     },
     {
       "id": "LIVE_Arosa_Celta Vigo_Corners - Total Under 7.5",
@@ -834,7 +834,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 72.8,
       "odds": 1.57
     },
@@ -847,7 +847,7 @@
       "cat": "GOALS_FT",
       "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
       "market_en": "Total Over 1.5",
-      "status": "PENDING",
+      "status": "LOST",
       "prob": 68.1,
       "odds": 1.54
     },
@@ -860,7 +860,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 69.4,
       "odds": 1.67
     },
@@ -886,7 +886,7 @@
       "cat": "GOALS_FT",
       "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
       "market_en": "Total Over 2.5",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 68.9,
       "odds": 1.52
     },
@@ -899,7 +899,7 @@
       "cat": "GOALS_FT",
       "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
       "market_en": "Total Over 1.5",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 69.3,
       "odds": 1.52
     },
@@ -925,7 +925,7 @@
       "cat": "GOALS_FT",
       "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
       "market_en": "Total Over 1.5",
-      "status": "PENDING",
+      "status": "LOST",
       "prob": 68.3,
       "odds": 1.54
     },
@@ -951,7 +951,7 @@
       "cat": "GOALS_FT",
       "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
       "market_en": "Total Over 1.5",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 68.7,
       "odds": 1.53
     },
@@ -964,7 +964,7 @@
       "cat": "GOALS_FT",
       "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
       "market_en": "Total Over 1.5",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 69.3,
       "odds": 1.51
     },
@@ -1081,7 +1081,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 71.6,
       "odds": 1.6
     },
@@ -1237,7 +1237,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "LOST",
       "prob": 72.1,
       "odds": 1.59
     },
@@ -1263,7 +1263,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 69.4,
       "odds": 1.67
     },
@@ -1276,7 +1276,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 73.5,
       "odds": 1.55
     },
@@ -1886,10 +1886,10 @@
   },
   "learned": {
     "GOALS_FT": {
-      "won": 26,
-      "lost": 15,
-      "total": 41,
-      "win_rate": 63.4,
+      "won": 35,
+      "lost": 18,
+      "total": 53,
+      "win_rate": 66.0,
       "multiplier": 1.0,
       "status_note": "توازن مستقر"
     },
