@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02 23:13 UTC",
+  "updated_at": "2026-12-03 04:55 UTC",
   "drawdown_shield": 1.0,
   "categories": {
     "GOALS_2H": {
@@ -11,10 +11,10 @@
       "status_note": "قيد المعايرة المستمرة"
     },
     "GOALS_FT": {
-      "won": 25,
-      "lost": 15,
-      "total": 40,
-      "win_rate": 62.5,
+      "won": 34,
+      "lost": 18,
+      "total": 52,
+      "win_rate": 67.3,
       "multiplier": 1.0,
       "status_note": "قيد المعايرة المستمرة"
     }
