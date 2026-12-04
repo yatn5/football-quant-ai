@@ -267,34 +267,35 @@ class UltimateWallStreetFootballAI:
         else:
             print("Smart Silence: No pre-match games met the >= 70% confidence & >= 1.50 odds criteria.")
 
-
-def run_cycle():
+def run_cycle(run_pre_match=True):
     bot = UltimateWallStreetFootballAI()
-    bot.run()
+    if run_pre_match:
+        bot.run()
+
+    PlayerShotsQuantEngine().scan_confirmed_lineups()
 
     live_bot = AdaptiveLiveQuantEngine()
     live_bot.run_live_scan()
 
-    PlayerShotsQuantEngine().scan_confirmed_lineups()
-
-    lag_alerts = bot.odds_comp.scan_price_lag_alerts(min_ev_pct=18.0)
-    if lag_alerts:
-        conn_lag = sqlite3.connect("sent_matches.db")
-        for al in lag_alerts:
-            if not conn_lag.execute("SELECT 1 FROM sent WHERE match_id = ?", (al["alert_id"],)).fetchone():
-                msg = (
-                    f"🚨 إنذار هبوط بورصة وتأخر أسعار (+{al['ev_pct']}% EV)\n"
-                    f"🏆 {al['league']} | ⏰ {al['kickoff']} UTC\n"
-                    f"⚽ {al['home']} 🆚 {al['away']}\n"
-                    f"📉 سعر البورصة الحادة (Pinnacle/Betfair): {al['sharp_odds']}\n"
-                    f"💰 السعر المتأخر المتاح ({al['bookie']}): {al['soft_odds']}\n"
-                    f"🎰 Linebet: {al['mkt_en']} | 🇲🇦 Côté Sport: {al['mkt_cs']}\n"
-                    f"⚡ ادخل فوراً قبل تعديل السعر!"
-                )
-                bot.send_telegram_text(msg)
-                conn_lag.execute("INSERT OR IGNORE INTO sent VALUES (?, datetime('now'))", (al["alert_id"],))
-        conn_lag.commit()
-        conn_lag.close()
+    if run_pre_match:
+        lag_alerts = bot.odds_comp.scan_price_lag_alerts(min_ev_pct=18.0)
+        if lag_alerts:
+            conn_lag = sqlite3.connect("sent_matches.db")
+            for al in lag_alerts:
+                if not conn_lag.execute("SELECT 1 FROM sent WHERE match_id = ?", (al["alert_id"],)).fetchone():
+                    msg = (
+                        f"🚨 إنذار هبوط بورصة وتأخر أسعار (+{al['ev_pct']}% EV)\n"
+                        f"🏆 {al['league']} | ⏰ {al['kickoff']} UTC\n"
+                        f"⚽ {al['home']} 🆚 {al['away']}\n"
+                        f"📉 سعر البورصة الحادة (Pinnacle/Betfair): {al['sharp_odds']}\n"
+                        f"💰 السعر المتأخر المتاح ({al['bookie']}): {al['soft_odds']}\n"
+                        f"🎰 Linebet: {al['mkt_en']} | 🇲🇦 Côté Sport: {al['mkt_cs']}\n"
+                        f"⚡ ادخل فوراً قبل تعديل السعر!"
+                    )
+                    bot.send_telegram_text(msg)
+                    conn_lag.execute("INSERT OR IGNORE INTO sent VALUES (?, datetime('now'))", (al["alert_id"],))
+            conn_lag.commit()
+            conn_lag.close()
 
     DailyQuantAuditor().run_audit_and_report()
     SelfLearningQuantEngine().sync_outcomes_and_learn()
@@ -302,23 +303,40 @@ def run_cycle():
     export_dashboard_json()
 
 
+def is_in_active_wave(hr):
+    if 6 <= hr <= 7:
+        return True
+    if 11 <= hr <= 15:
+        return True
+    if 17 <= hr <= 22:
+        return True
+    if hr >= 23 or hr <= 1:
+        return True
+    return False
+
+
 if __name__ == "__main__":
-    for cycle in range(1, 13):
-        print(f"Starting Cycle {cycle}/12...")
+    for cycle in range(1, 10):
+        now_utc = datetime.now(timezone.utc)
+        hr = now_utc.hour
+        print(f"Starting Smart Wave Cycle {cycle}/9 (Hour: {hr}:00 UTC)...")
+
         try:
-            run_cycle()
+            allow_pre = (6 <= hr <= 8) and (cycle == 1)
+            run_cycle(run_pre_match=allow_pre)
             subprocess.run(
-                'git config user.name "QuantBot" && git config user.email "bot@github.com" && git add sent_matches.db dashboard_data.json && git commit -m "Auto update" && git push',
+                'git config user.name "QuantBot" && git config user.email "bot@github.com" && git add sent_matches.db dashboard_data.json ai_learned_weights.json && git commit -m "Auto update" && git push',
                 shell=True
             )
         except Exception as e:
             print(f"Cycle error: {e}")
 
-        hr = datetime.now(timezone.utc).hour
-        if hr < 12 or hr >= 23:
-            print("Outside peak match hours. Stopping early to save free minutes.")
+        if not is_in_active_wave(hr):
+            print("Wave window finished. Entering smart sleep to save GitHub minutes.")
             break
 
-        if cycle < 12:
-            print("Sleeping 15 minutes until next scan...")
+        if cycle < 9:
+            print("Sleeping 15 minutes until next scan inside wave...")
             time.sleep(900)
+
+
