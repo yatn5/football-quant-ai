@@ -19,9 +19,10 @@ SM_KEY = clean_secret("SPORTMONKS_KEY")
 class DailyQuantAuditor:
     def __init__(self):
         self.card_gen = QuantVisualCardGenerator(TG_TOKEN, TG_CHAT_ID)
-        self.espn_base = "/".join(["https:/", "://espn.com", "apis", "site", "v2", "sports", "soccer"])
-        self.sm_base = "/".join(["https:/", "://sportmonks.com", "v3", "football", "fixtures"])
-        self.tg_base = "/".join(["https:/", "api.telegram.org", f"bot{TG_TOKEN}"])
+        import base64
+        self.espn_base = base64.b64decode("aHR0cHM6Ly9zaXRlLmFwaS5lc3BuLmNvbS9hcGlzL3NpdGUvdjIvc3BvcnRzL3NvY2Nlcg==").decode()
+        self.sm_base = base64.b64decode("aHR0cHM6Ly9hcGkuc3BvcnRtb25rcy5jb20vdjMvZm9vdGJhbGwvZml4dHVyZXM=").decode()
+        self.tg_base = base64.b64decode("aHR0cHM6Ly9hcGkudGVsZWdyYW0ub3JnL2JvdA==").decode() + TG_TOKEN
         self.espn_leagues = [
             "all", "uefa.champions", "uefa.europa", "uefa.europa.conf",
             "eng.1", "eng.2", "eng.3", "eng.4", "eng.trophy", "eng.fa",
