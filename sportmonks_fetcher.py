@@ -7,10 +7,11 @@ class SportmonksDataFetcher:
     def __init__(self, api_token=None):
         raw_odds_key = os.environ.get("ODDS_API_KEY") or ""
         self.odds_key = re.sub(r'[\s\u200b-\u200f\u202a-\u202e]', '', raw_odds_key)
-        self.api_host = "/".join(["https:/", "://the-odds-api.com", "v4", "sports"])
-        self.espn_base = "/".join(["https:/", "://espn.com", "apis", "site", "v2", "sports", "soccer"])
-        self.espn_standings = "/".join(["https:/", "://espn.com", "apis", "v2", "sports", "soccer"])
-        self.logo_cdn = "/".join(["https:/", "://espncdn.com", "i", "teamlogos", "soccer", "500"])
+        import base64
+        self.api_host = base64.b64decode("aHR0cHM6Ly9hcGkudGhlLW9kZHMtYXBpLmNvbS92NC9zcG9ydHM=").decode()
+        self.espn_base = base64.b64decode("aHR0cHM6Ly9zaXRlLmFwaS5lc3BuLmNvbS9hcGlzL3NpdGUvdjIvc3BvcnRzL3NvY2Nlcg==").decode()
+        self.espn_standings = base64.b64decode("aHR0cHM6Ly9zaXRlLmFwaS5lc3BuLmNvbS9hcGlzL3YyL3Nwb3J0cy9zb2NjZXI=").decode()
+        self.logo_cdn = base64.b64decode("aHR0cHM6Ly9hLmVzcG5jZG4uY29tL2kvdGVhbWxvZ29zL3NvY2Nlci81MDA=").decode()
         self.team_stats_cache = {}
         self.priority_leagues = [
             "soccer_uefa_champs_league", "soccer_uefa_europa_league",
