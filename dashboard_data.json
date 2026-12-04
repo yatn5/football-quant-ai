@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-04 20:00 UTC",
+  "updated_at": "2026-12-04 20:16 UTC",
   "kpis": {
     "total": 84,
     "won": 51,
     "lost": 26,
-    "pending": 7,
+    "pending": 9,
     "win_rate": 66.2
   },
   "today_picks": [
@@ -130,6 +130,30 @@
     }
   ],
   "live_picks": [
+    {
+      "id": "LIVE_401875522",
+      "date": "2026-12-04",
+      "home": "Telstar",
+      "away": "FC Groningen",
+      "league": "Dutch Eredivisie",
+      "market_ar": "🟨 بطاقات حية (د56'): أكثر من 3.5 بطاقة",
+      "market_en": "Yellow Cards - Total Over 3.5",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3735.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/145.png"
+    },
+    {
+      "id": "LIVE_401876065",
+      "date": "2026-12-04",
+      "home": "TOP Oss",
+      "away": "Almere City",
+      "league": "2026 27 Keuken Kampioen Divi",
+      "market_ar": "🟨 بطاقات حية (د54'): أكثر من 4.5 بطاقة",
+      "market_en": "Yellow Cards - Total Over 4.5",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3728.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5291.png"
+    },
     {
       "id": "LIVE_401876681",
       "date": "2026-12-04",
@@ -945,30 +969,6 @@
       "status": "LOST",
       "home_logo": "",
       "away_logo": ""
-    },
-    {
-      "id": "LIVE_Kaiserslautern_SC Freiburg_Total Over 3.5",
-      "date": "2026-12-02",
-      "home": "Kaiserslautern",
-      "away": "SC Freiburg",
-      "league": "ALL",
-      "market_ar": "🔥 هدف حي ذو قيمة (د72' | أودز ~2.48): أكثر من 3.5 هدف (Over 3.5)",
-      "market_en": "Total Over 3.5",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": ""
-    },
-    {
-      "id": "LIVE_Real Sociedad_Real Madrid_Corners - Total Over 17.5",
-      "date": "2026-12-02",
-      "home": "Real Sociedad",
-      "away": "Real Madrid",
-      "league": "ALL",
-      "market_ar": "🚩 ركنيات حية (د30'): أكثر من 17.5 ركنية (Over 17.5)",
-      "market_en": "Corners - Total Over 17.5",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": ""
     }
   ],
   "history_picks": [
@@ -1704,7 +1704,7 @@
       "status": "WON",
       "prob": 70.6,
       "odds": 1.63,
-      "home_logo": "",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5291.png",
       "away_logo": ""
     },
     {
