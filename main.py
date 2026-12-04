@@ -277,25 +277,24 @@ def run_cycle(run_pre_match=True):
     live_bot = AdaptiveLiveQuantEngine()
     live_bot.run_live_scan()
 
-    if run_pre_match:
-        lag_alerts = bot.odds_comp.scan_price_lag_alerts(min_ev_pct=18.0)
-        if lag_alerts:
-            conn_lag = sqlite3.connect("sent_matches.db")
-            for al in lag_alerts:
-                if not conn_lag.execute("SELECT 1 FROM sent WHERE match_id = ?", (al["alert_id"],)).fetchone():
-                    msg = (
-                        f"🚨 إنذار هبوط بورصة وتأخر أسعار (+{al['ev_pct']}% EV)\n"
-                        f"🏆 {al['league']} | ⏰ {al['kickoff']} UTC\n"
-                        f"⚽ {al['home']} 🆚 {al['away']}\n"
-                        f"📉 سعر البورصة الحادة (Pinnacle/Betfair): {al['sharp_odds']}\n"
-                        f"💰 السعر المتأخر المتاح ({al['bookie']}): {al['soft_odds']}\n"
-                        f"🎰 Linebet: {al['mkt_en']} | 🇲🇦 Côté Sport: {al['mkt_cs']}\n"
-                        f"⚡ ادخل فوراً قبل تعديل السعر!"
-                    )
-                    bot.send_telegram_text(msg)
-                    conn_lag.execute("INSERT OR IGNORE INTO sent VALUES (?, datetime('now'))", (al["alert_id"],))
-            conn_lag.commit()
-            conn_lag.close()
+    lag_alerts = bot.odds_comp.scan_price_lag_alerts(min_ev_pct=9.0, max_ev_pct=25.0)
+    if lag_alerts:
+        conn_lag = sqlite3.connect("sent_matches.db")
+        for al in lag_alerts:
+            if not conn_lag.execute("SELECT 1 FROM sent WHERE match_id = ?", (al["alert_id"],)).fetchone():
+                msg = (
+                    f"🚨 إنذار هبوط بورصة وتأخر أسعار (+{al['ev_pct']}% EV)\n"
+                    f"🏆 {al['league']} | ⏰ {al['kickoff']} UTC\n"
+                    f"⚽ {al['home']} 🆚 {al['away']}\n"
+                    f"📉 سعر البورصة الحادة (Pinnacle/Betfair): {al['sharp_odds']}\n"
+                    f"💰 السعر المتأخر المتاح ({al['bookie']}): {al['soft_odds']}\n"
+                    f"🎰 Linebet: {al['mkt_en']} | 🇲🇦 Côté Sport: {al['mkt_cs']}\n"
+                    f"⚡ ادخل فوراً إذا بقي السعر قريباً من {al['soft_odds']}!"
+                )
+                bot.send_telegram_text(msg)
+                conn_lag.execute("INSERT OR IGNORE INTO sent VALUES (?, datetime('now'))", (al["alert_id"],))
+        conn_lag.commit()
+        conn_lag.close()
 
     DailyQuantAuditor().run_audit_and_report()
     SelfLearningQuantEngine().sync_outcomes_and_learn()
