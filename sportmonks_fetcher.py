@@ -202,7 +202,7 @@ class SportmonksDataFetcher:
                 continue
         return espn_fixtures
 
-       def get_upcoming_fixtures(self, min_minutes=5, max_minutes=1440):
+    def get_upcoming_fixtures(self, min_minutes=5, max_minutes=1440):
         ready_fixtures = []
         now_utc = datetime.now(timezone.utc)
 
