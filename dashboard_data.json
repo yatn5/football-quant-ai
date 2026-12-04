@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-04 13:17 UTC",
+  "updated_at": "2026-12-04 13:33 UTC",
   "kpis": {
     "total": 84,
-    "won": 49,
+    "won": 50,
     "lost": 26,
-    "pending": 6,
-    "win_rate": 65.3
+    "pending": 5,
+    "win_rate": 65.8
   },
   "today_picks": [
     {
@@ -16,7 +16,7 @@
       "league": "Indian Super League",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17998.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18851.png"
     },
@@ -155,6 +155,18 @@
   ],
   "live_picks": [
     {
+      "id": "LIVE_401900866",
+      "date": "2026-12-04",
+      "home": "Al Khaleej",
+      "away": "Al Ittihad",
+      "league": "Saudi Pro League",
+      "market_ar": "🛡️ خط آسيوي حي (د37'): أكثر من 3.0 هدف",
+      "market_en": "Asian Total Over 3.0",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21829.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2276.png"
+    },
+    {
       "id": "LIVE_401934221",
       "date": "2026-12-04",
       "home": "China",
@@ -162,7 +174,7 @@
       "league": "2026 Womens International Fr",
       "market_ar": "🕊️ بطاقات حية (د66'): أقل من 1.5 بطاقة",
       "market_en": "Yellow Cards - Total Under 1.5",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/chn.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/mwi.png"
     },
@@ -957,18 +969,6 @@
       "status": "LOST",
       "home_logo": "",
       "away_logo": ""
-    },
-    {
-      "id": "LIVE_Bayer Leverkusen_RB Leipzig_Corners - Total Over 16.5",
-      "date": "2026-12-02",
-      "home": "Bayer Leverkusen",
-      "away": "RB Leipzig",
-      "league": "ALL",
-      "market_ar": "🚩 ركنيات حية (د39'): أكثر من 16.5 ركنية (Over 16.5)",
-      "market_en": "Corners - Total Over 16.5",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": ""
     }
   ],
   "history_picks": [
@@ -981,7 +981,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 70.2,
       "odds": 1.64,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17998.png",
@@ -2200,10 +2200,10 @@
   },
   "learned": {
     "GOALS_FT": {
-      "won": 35,
+      "won": 36,
       "lost": 17,
-      "total": 52,
-      "win_rate": 67.3,
+      "total": 53,
+      "win_rate": 67.9,
       "multiplier": 1.0,
       "status_note": "توازن مستقر"
     },
