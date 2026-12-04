@@ -6,7 +6,8 @@ from datetime import datetime, timezone
 class LiveBookieComparator:
     def __init__(self, odds_api_key):
         self.api_key = odds_api_key
-        self.base_url = "/".join(["https:/", "://the-odds-api.com", "v4", "sports", "upcoming", "odds"])
+        import base64
+        self.base_url = base64.b64decode("aHR0cHM6Ly9hcGkudGhlLW9kZHMtYXBpLmNvbS92NC9zcG9ydHMvdXBjb21pbmcvb2Rkcw==").decode()
         self.cached_odds = None
         self.stop_words = {"club", "city", "united", "real", "athletic", "sporting", "inter", "fc", "sc", "cf"}
 
