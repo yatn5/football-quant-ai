@@ -5,16 +5,20 @@ import statistics
 import requests
 from datetime import datetime, timezone
 
+
 def clean_secret(key_name):
     val = os.environ.get(key_name) or ""
     return re.sub(r'[\s\u200b-\u200f\u202a-\u202e]', '', val)
 
+
 ODDS_KEY = clean_secret("ODDS_API_KEY")
+
 
 class ClosingLineValueTracker:
     def __init__(self, db_path="sent_matches.db"):
         self.db_path = db_path
-        self.odds_url = "".join(["https://", "api", ".", "the-odds-api", ".", "com", "/v4/sports/", "upcoming/odds"])
+        self.odds_url = "/".join(["https:/", "://the-odds-api.com", "v4", "sports", "upcoming", "odds"])
+        self.stop_words = {"club", "city", "united", "real", "athletic", "sporting", "inter", "fc", "sc", "cf"}
         self._init_clv_table()
 
     def _init_clv_table(self):
@@ -56,12 +60,16 @@ class ClosingLineValueTracker:
             pass
         return []
 
+    def _clean_tokens(self, name):
+        tokens = [w for w in str(name).lower().split() if len(w) > 3 and w not in self.stop_words]
+        return tokens if tokens else [str(name).lower()[:5]]
+
     def _find_closing_price(self, games, match_name, market_en):
         parts = match_name.lower().split(" vs ")
         if len(parts) < 2:
             return None
-        h_words = [w for w in parts.pop(0).split() if len(w) > 3]
-        a_words = [w for w in parts.pop(-1).split() if len(w) > 3]
+        h_words = self._clean_tokens(parts[0])
+        a_words = self._clean_tokens(parts[-1])
 
         side = "Over" if "over" in market_en.lower() else ("Under" if "under" in market_en.lower() else "")
         point = None
@@ -77,7 +85,7 @@ class ClosingLineValueTracker:
         for g in games:
             gh = g.get("home_team", "").lower()
             ga = g.get("away_team", "").lower()
-            if any(w in gh for w in h_words) or any(w in ga for w in a_words):
+            if any(w in gh for w in h_words) and any(w in ga for w in a_words):
                 prices = []
                 for bk in g.get("bookmakers", []):
                     for m in bk.get("markets", []):
@@ -104,8 +112,8 @@ class ClosingLineValueTracker:
 
         games_cache = None
         for fid, m_name, mkt_en, det_odds, ko_ts in open_rows:
-            # تحديث السعر الختامي في آخر 25 دقيقة قبل انطلاق المباراة
-            if ko_ts > 0 and (ko_ts - 1500) <= now_ts <= (ko_ts + 300):
+            # نافذة 45 دقيقة قبل انطلاق المباراة لضمان التقاط سعر الإغلاق
+            if ko_ts > 0 and (ko_ts - 2700) <= now_ts <= (ko_ts + 300):
                 if games_cache is None:
                     games_cache = self._fetch_all_upcoming_sharp_odds()
                 close_odds = self._find_closing_price(games_cache, m_name, mkt_en)
