@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-04 20:48 UTC",
+  "updated_at": "2026-12-04 21:04 UTC",
   "kpis": {
     "total": 84,
-    "won": 51,
+    "won": 53,
     "lost": 26,
-    "pending": 9,
-    "win_rate": 66.2
+    "pending": 1,
+    "win_rate": 67.1
   },
   "today_picks": [
     {
@@ -28,7 +28,7 @@
       "league": "French Ligue 2",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3171.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/177.png"
     },
@@ -40,7 +40,7 @@
       "league": "French Ligue 2",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18066.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3266.png"
     },
@@ -138,7 +138,7 @@
       "league": "Dutch Eredivisie",
       "market_ar": "🟨 بطاقات حية (د56'): أكثر من 3.5 بطاقة",
       "market_en": "Yellow Cards - Total Over 3.5",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3735.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/145.png"
     },
@@ -150,7 +150,7 @@
       "league": "2026 27 Keuken Kampioen Divi",
       "market_ar": "🟨 بطاقات حية (د54'): أكثر من 4.5 بطاقة",
       "market_en": "Yellow Cards - Total Over 4.5",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3728.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5291.png"
     },
@@ -162,7 +162,7 @@
       "league": "French Ligue 2",
       "market_ar": "🛡️ خط آسيوي حي (د43'): أكثر من 5.0 هدف",
       "market_en": "Asian Total Over 5.0",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7869.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10678.png"
     },
@@ -174,7 +174,7 @@
       "league": "2026 27 Keuken Kampioen Divi",
       "market_ar": "🚩 ركنيات حية (د43'): أكثر من 11.5 ركنية",
       "market_en": "Corners - Total Over 11.5",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3775.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18278.png"
     },
@@ -186,7 +186,7 @@
       "league": "French Ligue 2",
       "market_ar": "🚩 ركنيات حية (د43'): أكثر من 11.5 ركنية",
       "market_en": "Corners - Total Over 11.5",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/165.png"
     },
@@ -198,7 +198,7 @@
       "league": "2026 27 Keuken Kampioen Divi",
       "market_ar": "🛡️ خط آسيوي حي (د41'): أكثر من 3.0 هدف",
       "market_en": "Asian Total Over 3.0",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3730.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4426.png"
     },
@@ -996,7 +996,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 71.6,
       "odds": 1.6,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3171.png",
@@ -1011,7 +1011,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 71.8,
       "odds": 1.59,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18066.png",
@@ -2200,10 +2200,10 @@
   },
   "learned": {
     "GOALS_FT": {
-      "won": 37,
+      "won": 39,
       "lost": 17,
-      "total": 54,
-      "win_rate": 68.5,
+      "total": 56,
+      "win_rate": 69.6,
       "multiplier": 1.0,
       "status_note": "توازن مستقر"
     },
