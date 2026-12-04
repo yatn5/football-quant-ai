@@ -1,13 +1,73 @@
 {
-  "updated_at": "2026-12-04 05:37 UTC",
+  "updated_at": "2026-12-04 06:01 UTC",
   "kpis": {
-    "total": 79,
-    "won": 47,
+    "total": 84,
+    "won": 49,
     "lost": 26,
     "pending": 5,
-    "win_rate": 64.4
+    "win_rate": 65.3
   },
   "today_picks": [
+    {
+      "id": "espn_401925401",
+      "date": "2026-12-04",
+      "home": "Odisha FC",
+      "away": "Bengaluru FC",
+      "league": "Indian Super League",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17998.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18851.png"
+    },
+    {
+      "id": "espn_401876680",
+      "date": "2026-12-04",
+      "home": "Clermont Foot",
+      "away": "Metz",
+      "league": "French Ligue 2",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3171.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/177.png"
+    },
+    {
+      "id": "espn_401876682",
+      "date": "2026-12-04",
+      "home": "Annecy",
+      "away": "Stade Laval",
+      "league": "French Ligue 2",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18066.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3266.png"
+    },
+    {
+      "id": "espn_401899511",
+      "date": "2026-12-04",
+      "home": "Pisa",
+      "away": "Sampdoria",
+      "league": "Italian Serie B",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3956.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2734.png"
+    },
+    {
+      "id": "espn_401885030",
+      "date": "2026-12-04",
+      "home": "Energie Cottbus",
+      "away": "VfL Osnabruck",
+      "league": "German 2. Bundesliga",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/123.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7013.png"
+    },
     {
       "id": "espn_401900864",
       "date": "2026-12-02",
@@ -16,7 +76,7 @@
       "league": "Saudi Pro League",
       "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
       "market_en": "Total Over 1.5",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "",
       "away_logo": ""
     },
@@ -64,7 +124,7 @@
       "league": "MLS",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "",
       "away_logo": ""
     },
@@ -91,30 +151,6 @@
       "status": "WON",
       "home_logo": "",
       "away_logo": ""
-    },
-    {
-      "id": "espn_401933720",
-      "date": "2026-12-02",
-      "home": "Inter Miami CF",
-      "away": "Columbus Crew",
-      "league": "Eastern Conference Playoff",
-      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
-      "market_en": "Total Over 2.5",
-      "status": "PENDING",
-      "home_logo": "",
-      "away_logo": ""
-    },
-    {
-      "id": "odds_78e59dc78684b1b59d153bde56710ba3",
-      "date": "2026-12-02",
-      "home": "Bahia",
-      "away": "Atletico Mineiro",
-      "league": "Brazil Série A",
-      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
-      "market_en": "Total Over 1.5",
-      "status": "PENDING",
-      "home_logo": "",
-      "away_logo": ""
     }
   ],
   "live_picks": [
@@ -126,7 +162,7 @@
       "league": "ALL",
       "market_ar": "🛡️ ركنيات حية (د79'): أقل من 6.5 ركنية (Under 6.5)",
       "market_en": "Corners - Total Under 6.5",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "",
       "away_logo": ""
     },
@@ -933,33 +969,84 @@
       "status": "WON",
       "home_logo": "",
       "away_logo": ""
-    },
-    {
-      "id": "LIVE_Bayer Leverkusen_RB Leipzig_Corners - Total Over 17.5",
-      "date": "2026-12-02",
-      "home": "Bayer Leverkusen",
-      "away": "RB Leipzig",
-      "league": "ALL",
-      "market_ar": "🚩 ركنيات حية (د24'): أكثر من 17.5 ركنية (Over 17.5)",
-      "market_en": "Corners - Total Over 17.5",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": ""
-    },
-    {
-      "id": "LIVE_Port FC_Kashima Antlers_Corners - Total Over 17.5",
-      "date": "2026-12-02",
-      "home": "Port FC",
-      "away": "Kashima Antlers",
-      "league": "ALL",
-      "market_ar": "🚩 ركنيات حية (د48'): أكثر من 17.5 ركنية (Over 17.5)",
-      "market_en": "Corners - Total Over 17.5",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": ""
     }
   ],
   "history_picks": [
+    {
+      "id": "espn_401925401_GOALS_FT",
+      "date": "2026-12-04",
+      "home": "Odisha FC",
+      "away": "Bengaluru FC",
+      "league": "Indian Super League",
+      "cat": "GOALS_FT",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "prob": 70.2,
+      "odds": 1.64,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17998.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18851.png"
+    },
+    {
+      "id": "espn_401876680_GOALS_FT",
+      "date": "2026-12-04",
+      "home": "Clermont Foot",
+      "away": "Metz",
+      "league": "French Ligue 2",
+      "cat": "GOALS_FT",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "prob": 71.6,
+      "odds": 1.6,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3171.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/177.png"
+    },
+    {
+      "id": "espn_401876682_GOALS_FT",
+      "date": "2026-12-04",
+      "home": "Annecy",
+      "away": "Stade Laval",
+      "league": "French Ligue 2",
+      "cat": "GOALS_FT",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "prob": 71.8,
+      "odds": 1.59,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18066.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3266.png"
+    },
+    {
+      "id": "espn_401899511_GOALS_FT",
+      "date": "2026-12-04",
+      "home": "Pisa",
+      "away": "Sampdoria",
+      "league": "Italian Serie B",
+      "cat": "GOALS_FT",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "prob": 72.3,
+      "odds": 1.58,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3956.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2734.png"
+    },
+    {
+      "id": "espn_401885030_GOALS_FT",
+      "date": "2026-12-04",
+      "home": "Energie Cottbus",
+      "away": "VfL Osnabruck",
+      "league": "German 2. Bundesliga",
+      "cat": "GOALS_FT",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "prob": 73.2,
+      "odds": 1.55,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/123.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7013.png"
+    },
     {
       "id": "espn_401900864_GOALS_FT",
       "date": "2026-12-02",
@@ -969,7 +1056,7 @@
       "cat": "GOALS_FT",
       "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
       "market_en": "Total Over 1.5",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 68.0,
       "odds": 1.54,
       "home_logo": "",
@@ -1029,7 +1116,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 72.8,
       "odds": 1.57,
       "home_logo": "",
@@ -2113,10 +2200,10 @@
   },
   "learned": {
     "GOALS_FT": {
-      "won": 33,
+      "won": 35,
       "lost": 17,
-      "total": 50,
-      "win_rate": 66.0,
+      "total": 52,
+      "win_rate": 67.3,
       "multiplier": 1.0,
       "status_note": "توازن مستقر"
     },
