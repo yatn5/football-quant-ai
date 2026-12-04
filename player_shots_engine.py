@@ -18,8 +18,9 @@ TG_CHAT_ID = clean_secret("TG_CHAT_ID")
 
 class PlayerShotsQuantEngine:
     def __init__(self):
-        self.espn_base = "/".join(["https:/", "://espn.com", "apis", "site", "v2", "sports", "soccer"])
-        self.logo_cdn = "/".join(["https:/", "://espncdn.com", "i", "teamlogos", "soccer", "500"])
+        import base64
+        self.espn_base = base64.b64decode("aHR0cHM6Ly9zaXRlLmFwaS5lc3BuLmNvbS9hcGlzL3NpdGUvdjIvc3BvcnRzL3NvY2Nlcg==").decode()
+        self.logo_cdn = base64.b64decode("aHR0cHM6Ly9hLmVzcG5jZG4uY29tL2kvdGVhbWxvZ29zL3NvY2Nlci81MDA=").decode()
         self.headers = {"User-Agent": "Mozilla/5.0"}
         self.card_gen = QuantVisualCardGenerator(TG_TOKEN, TG_CHAT_ID)
         self.leagues = [
