@@ -2,11 +2,13 @@ import requests
 import statistics
 from datetime import datetime, timezone
 
+
 class LiveBookieComparator:
     def __init__(self, odds_api_key):
         self.api_key = odds_api_key
-        self.base_url = "".join(["https://", "api", ".", "the-odds-api", ".", "com", "/v4/sports/", "upcoming/odds"])
+        self.base_url = "/".join(["https:/", "://the-odds-api.com", "v4", "sports", "upcoming", "odds"])
         self.cached_odds = None
+        self.stop_words = {"club", "city", "united", "real", "athletic", "sporting", "inter", "fc", "sc", "cf"}
 
     def _fetch_live_market(self):
         if self.cached_odds is not None:
@@ -41,14 +43,18 @@ class LiveBookieComparator:
         except Exception:
             return -999
 
+    def _clean_team_tokens(self, name):
+        tokens = [w for w in str(name).lower().split() if len(w) > 3 and w not in self.stop_words]
+        return tokens if tokens else [str(name).lower()[:5]]
+
     def get_live_bookie_odds(self, home_team, away_team, target_line=2.5):
         try:
             games = self._fetch_live_market()
             if not games:
                 return None, ""
 
-            home_words = [w for w in home_team.lower().split() if len(w) > 3]
-            away_words = [w for w in away_team.lower().split() if len(w) > 3]
+            home_words = self._clean_team_tokens(home_team)
+            away_words = self._clean_team_tokens(away_team)
 
             for g in games:
                 if not str(g.get("sport_key", "")).startswith("soccer_"):
@@ -59,7 +65,8 @@ class LiveBookieComparator:
                 g_home = g.get("home_team", "").lower()
                 g_away = g.get("away_team", "").lower()
 
-                if any(w in g_home for w in home_words) or any(w in g_away for w in away_words):
+                # اشتراط تطابق الفريقين معاً (and) لمنع خلط المباريات
+                if any(w in g_home for w in home_words) and any(w in g_away for w in away_words):
                     money_flows = []
                     for m_key in ["totals", "h2h"]:
                         sharp_prices = {}
@@ -121,11 +128,9 @@ class LiveBookieComparator:
         games = self._fetch_live_market()
         alerts = []
         for g in games:
-            # 1. كرة القدم فقط
             if not str(g.get("sport_key", "")).startswith("soccer_"):
                 continue
 
-            # 2. استبعاد أي مباراة بدأت أو بقي على بدايتها أقل من 10 دقائق
             mins_left = self._minutes_to_kickoff(g.get("commence_time", ""))
             if mins_left < 10 or mins_left > 1440:
                 continue
@@ -148,7 +153,6 @@ class LiveBookieComparator:
                         side = out.get("name", "")
                         pt = out.get("point")
                         price = float(out.get("price", 0))
-                        # خطوط أهداف كرة القدم المنطقية فقط (0.5 إلى 5.5)
                         if pt is None or not (0.5 <= float(pt) <= 5.5) or price < 1.50:
                             continue
                         key = (side, float(pt))
