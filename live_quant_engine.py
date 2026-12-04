@@ -24,9 +24,10 @@ class AdaptiveLiveQuantEngine:
     def __init__(self):
         self.client = genai.Client(api_key=GEMINI_KEY) if GEMINI_KEY else None
         self.card_gen = QuantVisualCardGenerator(TG_TOKEN, TG_CHAT_ID)
-        self.espn_base = "/".join(["https:/", "://espn.com", "apis", "site", "v2", "sports", "soccer"])
-        self.logo_cdn = "/".join(["https:/", "://espncdn.com", "i", "teamlogos", "soccer", "500"])
-        self.tg_base = "/".join(["https:/", "api.telegram.org", f"bot{TG_TOKEN}"])
+        import base64
+        self.espn_base = base64.b64decode("aHR0cHM6Ly9zaXRlLmFwaS5lc3BuLmNvbS9hcGlzL3NpdGUvdjIvc3BvcnRzL3NvY2Nlcg==").decode()
+        self.logo_cdn = base64.b64decode("aHR0cHM6Ly9hLmVzcG5jZG4uY29tL2kvdGVhbWxvZ29zL3NvY2Nlci81MDA=").decode()
+        self.tg_base = base64.b64decode("aHR0cHM6Ly9hcGkudGVsZWdyYW0ub3JnL2JvdA==").decode() + TG_TOKEN
         self.headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
         # الدوريات المحددة أولاً لالتقاط الاسم الرسمي ومنع ALL
         self.leagues = [
