@@ -2,16 +2,24 @@ name: Football AI Scanner
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    # 1. موجة الصباح (06:00 المغرب): لوحة النخبة المسبقة + جرد الأمس
+    - cron: '0 6 * * *'
+    # 2. موجة آسيا والظهيرة (11:15 و 13:30 المغرب): مباريات آسيا وأوروبا المبكرة (2 إلى 4)
+    - cron: '15 11 * * *'
+    - cron: '30 13 * * *'
+    # 3. موجة ذروة المساء (17:00 و 19:30 المغرب): تشكيلات النجوم ورادار الذروة (5 إلى 10 مساء)
+    - cron: '0 17 * * *'
+    - cron: '30 19 * * *'
+    # 4. موجة الأمريكتين (23:30 المغرب): مباريات البرازيل والأرجنتين وأمريكا
+    - cron: '30 23 * * *'
   workflow_dispatch:
-
 
 permissions:
   contents: write
 
 concurrency:
   group: football-scanner-lock
-  cancel-in-progress: false # يمنع تداخل تشغيلين في نفس اللحظة وحماية قاعدة البيانات
+  cancel-in-progress: false
 
 jobs:
   run-scanner:
@@ -24,7 +32,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-          cache: 'pip' # تسريع تثبيت المكتبات وتوفير الدقائق
+          cache: 'pip'
 
       - name: Install dependencies
         run: pip install -r requirements.txt
