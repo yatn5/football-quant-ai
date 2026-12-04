@@ -36,6 +36,8 @@
     table { width:100%; border-collapse:collapse; text-align:right; font-size:0.8rem; }
     th { color:var(--sub); font-weight:700; padding:9px 6px; border-bottom:1px solid var(--brd); white-space:nowrap; }
     td { padding:10px 6px; border-bottom:1px solid rgba(30,47,80,0.5); }
+    .match-flex { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+    .club-ico { width:20px; height:20px; object-fit:contain; border-radius:4px; vertical-align:middle; }
     .st { padding:3px 9px; border-radius:8px; font-weight:800; font-size:0.7rem; white-space:nowrap; }
     .WON { background:rgba(16,185,129,0.16); color:var(--green); }
     .LOST { background:rgba(244,63,94,0.16); color:var(--red); }
@@ -91,11 +93,15 @@
   </div>
 
   <script>
-    
-var dataObj = { today_picks: [], live_picks: [], history_picks: [], learned: {} };
+    var dataObj = { today_picks: [], live_picks: [], history_picks: [], learned: {} };
 
+    function renderMatchTitle(p) {
+      var hImg = p.home_logo ? '<img class="club-ico" src="' + p.home_logo + '" onerror="this.style.display=\'none\'">' : '';
+      var aImg = p.away_logo ? '<img class="club-ico" src="' + p.away_logo + '" onerror="this.style.display=\'none\'">' : '';
+      return '<div class="match-flex">' + hImg + '<strong>' + p.home + '</strong> <span style="color:var(--sub)">vs</span> ' + aImg + '<strong>' + p.away + '</strong></div>';
+    }
 
-      async function sync(manual){
+    async function sync(manual){
       var btn = document.getElementById('btn-sync');
       if(manual && btn){ btn.innerText = '⏳ جاري...'; btn.disabled = true; }
       try{
@@ -118,15 +124,17 @@ var dataObj = { today_picks: [], live_picks: [], history_picks: [], learned: {} 
         setTimeout(function(){ btn.innerText = '🔄 تحديث'; btn.style.color = ''; btn.disabled = false; }, 1500);
       }
     }
+
     function switchTab(t){
       document.getElementById('tab-today').className = 'nav-btn' + (t==='today' ? ' active' : '');
       document.getElementById('tab-live').className = 'nav-btn' + (t==='live' ? ' live-active' : '');
       document.getElementById('tab-hist').className = 'nav-btn' + (t==='hist' ? ' active' : '');
       document.getElementById('view-today').style.display = t==='today' ? 'block' : 'none';
-      document.getElementById('view-live').style.display = t==='live' ? 'block' : 'none';
       document.getElementById('view-hist').style.display = t==='hist' ? 'flex' : 'none';
     }
+
     function cp(t,b){ navigator.clipboard.writeText(t); b.innerText='✓'; setTimeout(function(){b.innerText='نسخ';},1200); }
+
     function renderAll(){
       var mp = {WON:'ناجحة ✅', LOST:'خاسرة ❌', PENDING:'قيد التنفيذ ⏳'};
       var td = dataObj.today_picks || [];
@@ -134,9 +142,9 @@ var dataObj = { today_picks: [], live_picks: [], history_picks: [], learned: {} 
       var h1 = '';
       for(var i=0; i<td.length; i++){
         var p = td[i];
-        h1 += '<tr><td><strong>'+p.home+' vs '+p.away+'</strong><br><small style="color:var(--sub)">'+p.league+'</small></td>' +
-              '<td><div>'+p.market_ar+'</div><small style="color:var(--blue)">'+p.market_en+'</small></td>' +
-              '<td><span class="st '+p.status+'">'+(mp[p.status]||p.status)+'</span></td>' +
+        h1 += '<tr><td>' + renderMatchTitle(p) + '<small style="color:var(--sub)">' + p.league + '</small></td>' +
+              '<td><div>' + p.market_ar + '</div><small style="color:var(--blue)">' + p.market_en + '</small></td>' +
+              '<td><span class="st ' + p.status + '">' + (mp[p.status]||p.status) + '</span></td>' +
               '<td><button class="cp-btn" onclick="cp(this.parentElement.previousElementSibling.previousElementSibling.lastElementChild.innerText,this)">نسخ</button></td></tr>';
       }
       document.getElementById('tb-today').innerHTML = h1 || '<tr><td colspan="4" style="text-align:center;color:var(--sub)">بانتظار فرص اليوم الجديد...</td></tr>';
@@ -146,10 +154,10 @@ var dataObj = { today_picks: [], live_picks: [], history_picks: [], learned: {} 
       var h2 = '';
       for(var j=0; j<lv.length; j++){
         var lp = lv[j];
-        h2 += '<tr><td><strong>'+lp.home+' vs '+lp.away+'</strong><br><small style="color:var(--sub)">'+lp.league+' • '+lp.date+'</small></td>' +
-              '<td><div>'+lp.market_ar+'</div><small style="color:var(--red)">'+lp.market_en+'</small></td>' +
-              '<td><span class="st '+lp.status+'">'+(mp[lp.status]||lp.status)+'</span></td>' +
-                        '<td><button class="cp-btn" onclick="cp(this.parentElement.previousElementSibling.previousElementSibling.lastElementChild.innerText,this)">نسخ</button></td></tr>';
+        h2 += '<tr><td>' + renderMatchTitle(lp) + '<small style="color:var(--sub)">' + lp.league + ' • ' + lp.date + '</small></td>' +
+              '<td><div>' + lp.market_ar + '</div><small style="color:var(--red)">' + lp.market_en + '</small></td>' +
+              '<td><span class="st ' + lp.status + '">' + (mp[lp.status]||lp.status) + '</span></td>' +
+              '<td><button class="cp-btn" onclick="cp(this.parentElement.previousElementSibling.previousElementSibling.lastElementChild.innerText,this)">نسخ</button></td></tr>';
       }
       document.getElementById('tb-live').innerHTML = h2 || '<tr><td colspan="4" style="text-align:center;color:var(--sub)">لا توجد إشارات بث مباشر مسجلة حالياً...</td></tr>';
 
@@ -158,9 +166,9 @@ var dataObj = { today_picks: [], live_picks: [], history_picks: [], learned: {} 
       var h3 = '';
       for(var k=0; k<hs.length; k++){
         var hp = hs[k];
-        h3 += '<tr><td><strong>'+hp.home+' vs '+hp.away+'</strong><br><small style="color:var(--sub)">'+hp.league+' • '+hp.date+'</small></td>' +
-              '<td><div>'+hp.market_ar+'</div><small style="color:var(--blue)">ثقة: '+(hp.prob||'-')+'% | أودز: >='+(hp.odds||'1.5')+'</small></td>' +
-              '<td><span class="st '+hp.status+'">'+(mp[hp.status]||hp.status)+'</span></td></tr>';
+        h3 += '<tr><td>' + renderMatchTitle(hp) + '<small style="color:var(--sub)">' + hp.league + ' • ' + hp.date + '</small></td>' +
+              '<td><div>' + hp.market_ar + '</div><small style="color:var(--blue)">ثقة: ' + (hp.prob||'-') + '% | أودز: >=' + (hp.odds||'1.5') + '</small></td>' +
+              '<td><span class="st ' + hp.status + '">' + (mp[hp.status]||hp.status) + '</span></td></tr>';
       }
       document.getElementById('tb-hist').innerHTML = h3;
 
@@ -170,8 +178,8 @@ var dataObj = { today_picks: [], live_picks: [], history_picks: [], learned: {} 
       var h4 = '';
       for(var m=0; m<keys.length; m++){
         var key = keys[m];
-        h4 += '<div class="learn-card"><h4>'+(names[key]||key)+' ('+lr[key].win_rate+'%)</h4>' +
-              '<p>ناجحة: '+lr[key].won+' | خاسرة: '+lr[key].lost+'<br>المعامل: ×'+lr[key].multiplier+' ('+lr[key].status_note+')</p></div>';
+        h4 += '<div class="learn-card"><h4>' + (names[key]||key) + ' (' + lr[key].win_rate + '%)</h4>' +
+              '<p>ناجحة: ' + lr[key].won + ' | خاسرة: ' + lr[key].lost + '<br>المعامل: ×' + lr[key].multiplier + ' (' + lr[key].status_note + ')</p></div>';
       }
       document.getElementById('learn-box').innerHTML = h4 || '<div class="learn-card" style="grid-column:span 2"><p>يتعلم النظام تلقائياً مع اكتمال 5 صفقات لكل سوق...</p></div>';
     }
@@ -179,4 +187,3 @@ var dataObj = { today_picks: [], live_picks: [], history_picks: [], learned: {} 
   </script>
 </body>
 </html>
-
