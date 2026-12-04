@@ -124,8 +124,8 @@ class LiveBookieComparator:
             print(f"Odds comparator warning: {e}")
 
         return None, ""
-
-    def scan_price_lag_alerts(self, min_ev_pct=18.0):
+ 
+    def scan_price_lag_alerts(self, min_ev_pct=9.0, max_ev_pct=25.0):
         games = self._fetch_live_market()
         alerts = []
         for g in games:
@@ -133,7 +133,8 @@ class LiveBookieComparator:
                 continue
 
             mins_left = self._minutes_to_kickoff(g.get("commence_time", ""))
-            if mins_left < 10 or mins_left > 1440:
+            # التركيز على آخر 6 ساعات قبل المباراة حيث تتحرك السيولة الحقيقية
+            if mins_left < 10 or mins_left > 360:
                 continue
 
             home = g.get("home_team", "")
@@ -148,15 +149,23 @@ class LiveBookieComparator:
                 b_key = bk.get("key", "")
                 b_title = bk.get("title", "")
                 for m in bk.get("markets", []):
-                    if m.get("key") != "totals":
+                    m_key = m.get("key", "")
+                    if m_key not in ("totals", "h2h"):
                         continue
                     for out in m.get("outcomes", []):
                         side = out.get("name", "")
                         pt = out.get("point")
                         price = float(out.get("price", 0))
-                        if pt is None or not (0.5 <= float(pt) <= 5.5) or price < 1.50:
+                        if price < 1.50 or price > 3.40:
                             continue
-                        key = (side, float(pt))
+
+                        if m_key == "totals":
+                            if pt is None or not (1.5 <= float(pt) <= 4.5):
+                                continue
+                            key = ("totals", side, float(pt))
+                        else:
+                            key = ("h2h", side, 0.0)
+
                         if b_key in ("pinnacle", "betfair_ex_eu", "matchbook"):
                             sharp_map.setdefault(key, []).append(price)
                         elif "1xbet" in b_key or "melbet" in b_key or price >= 1.55:
@@ -171,15 +180,23 @@ class LiveBookieComparator:
                 soft_bookie = soft_map.get(key).get("bookie", "")
                 ev_pct = round(((soft_price / avg_sharp) - 1.0) * 100, 1)
 
-                if ev_pct >= min_ev_pct and soft_price >= 1.50:
-                    side, pt = key
-                    mkt_en = f"Total {side} {pt}"
-                    mkt_cs = f"{'Plus de' if side == 'Over' else 'Moins de'} {pt} Buts"
+                if min_ev_pct <= ev_pct <= max_ev_pct and soft_price >= 1.50:
+                    m_type, side, pt = key
+                    if m_type == "totals":
+                        mkt_en = f"Total {side} {pt}"
+                        mkt_cs = f"{'Plus de' if side == 'Over' else 'Moins de'} {pt} Buts"
+                    else:
+                        win_lbl = "1 (Home)" if side == home else ("2 (Away)" if side == away else "X (Draw)")
+                        mkt_en = f"1X2: {side} ({win_lbl})"
+                        mkt_cs = f"1X2: {win_lbl}"
+
                     alerts.append({
-                        "alert_id": f"LAG_{home}_{away}_{side}_{pt}",
+                        "alert_id": f"LAG_{home}_{away}_{m_type}_{side}_{pt}",
                         "home": home, "away": away, "league": league, "kickoff": commence,
                         "mkt_en": mkt_en, "mkt_cs": mkt_cs,
                         "sharp_odds": avg_sharp, "soft_odds": soft_price,
                         "bookie": soft_bookie, "ev_pct": ev_pct
                     })
-        return alerts
+
+        alerts.sort(key=lambda x: x["ev_pct"], reverse=True)
+        return alerts[:5]
