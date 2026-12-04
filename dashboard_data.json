@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-04 21:21 UTC",
+  "updated_at": "2026-12-04 21:37 UTC",
   "kpis": {
     "total": 84,
     "won": 53,
-    "lost": 26,
-    "pending": 1,
-    "win_rate": 67.1
+    "lost": 27,
+    "pending": 0,
+    "win_rate": 66.2
   },
   "today_picks": [
     {
@@ -52,7 +52,7 @@
       "league": "Italian Serie B",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3956.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2734.png"
     },
@@ -1026,7 +1026,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "LOST",
       "prob": 72.3,
       "odds": 1.58,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3956.png",
@@ -2201,9 +2201,9 @@
   "learned": {
     "GOALS_FT": {
       "won": 39,
-      "lost": 17,
-      "total": 56,
-      "win_rate": 69.6,
+      "lost": 18,
+      "total": 57,
+      "win_rate": 68.4,
       "multiplier": 1.0,
       "status_note": "توازن مستقر"
     },
