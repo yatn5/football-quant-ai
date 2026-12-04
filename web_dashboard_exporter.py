@@ -1,6 +1,6 @@
 import json
 import sqlite3
-from datetime import datetime
+from datetime import datetime, timezone
 from clv_tracker import ClosingLineValueTracker
 
 
@@ -27,52 +27,72 @@ ARCHIVE_PICKS = [
     {"id": "a20", "date": "2026-11-24", "home": "Chapecoense", "away": "Palmeiras", "league": "Brazil Série A", "cat": "CORNERS", "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية", "market_en": "Corners - Total Over 8.5", "status": "WON", "prob": 69.5, "odds": 1.51}
 ]
 
+
 def export_dashboard_json():
     conn = sqlite3.connect("sent_matches.db")
     conn.execute("""
         CREATE TABLE IF NOT EXISTS audit_log (
             rec_id TEXT PRIMARY KEY, day_str TEXT, home TEXT, away TEXT,
-            league TEXT, market_ar TEXT, market_en TEXT, status TEXT DEFAULT 'PENDING'
+            league TEXT, market_ar TEXT, market_en TEXT, status TEXT DEFAULT 'PENDING',
+            home_logo TEXT DEFAULT '', away_logo TEXT DEFAULT ''
         )
     """)
-    conn.execute("""
-        CREATE TABLE IF NOT EXISTS historical_picks (
-            id TEXT PRIMARY KEY, match_date TEXT, home TEXT, away TEXT,
-            league TEXT, market_category TEXT, market_ar TEXT, market_en TEXT,
-            bayesian_prob REAL, min_odds REAL, outcome TEXT DEFAULT 'PENDING', created_at TEXT
-        )
-    """)
+    for col in ("home_logo", "away_logo"):
+        try:
+            conn.execute(f"ALTER TABLE audit_log ADD COLUMN {col} TEXT DEFAULT ''")
+        except Exception:
+            pass
 
     today_rows = conn.execute(
-        "SELECT rec_id, day_str, home, away, league, market_ar, market_en, status FROM audit_log WHERE status != 'VOID' ORDER BY rowid DESC LIMIT 80"
+        """SELECT rec_id, day_str, home, away, league, market_ar, market_en, status, home_logo, away_logo
+           FROM audit_log WHERE status != 'VOID' ORDER BY rowid DESC LIMIT 80"""
     ).fetchall()
 
     hist_rows = conn.execute(
-        "SELECT id, match_date, home, away, league, market_category, market_ar, market_en, outcome, bayesian_prob, min_odds FROM historical_picks ORDER BY rowid DESC LIMIT 200"
+        """SELECT id, match_date, home, away, league, market_category, market_ar, market_en, outcome, bayesian_prob, min_odds
+           FROM historical_picks ORDER BY rowid DESC LIMIT 200"""
     ).fetchall()
     conn.close()
 
-    today_picks = []
-    live_picks = []
+    today_picks, live_picks = [], []
+    seen_today, logo_lookup = set(), {}
 
-    for rec_id, day_str, home, away, league, mkt_ar, mkt_en, status in today_rows:
+    for rec_id, day_str, home, away, league, mkt_ar, mkt_en, status, h_logo, a_logo in today_rows:
+        if h_logo:
+            logo_lookup[str(home).lower()] = h_logo
+        if a_logo:
+            logo_lookup[str(away).lower()] = a_logo
+        dedup_key = f"{day_str}_{str(home)[:6].lower()}_{str(away)[:6].lower()}_{str(mkt_en)}"
+        if dedup_key in seen_today:
+            continue
+        seen_today.add(dedup_key)
+
         item = {
             "id": str(rec_id), "date": str(day_str), "home": str(home), "away": str(away),
-            "league": str(league), "market_ar": str(mkt_ar), "market_en": str(mkt_en), "status": str(status)
+            "league": str(league), "market_ar": str(mkt_ar), "market_en": str(mkt_en),
+            "status": str(status), "home_logo": str(h_logo or ""), "away_logo": str(a_logo or "")
         }
         if str(rec_id).startswith("LIVE_"):
             live_picks.append(item)
         else:
             today_picks.append(item)
 
-    db_hist = [{
-        "id": str(h_id), "date": str(m_date), "home": str(home), "away": str(away),
-        "league": str(league), "cat": str(cat), "market_ar": str(mkt_ar), "market_en": str(mkt_en),
-        "status": str(out), "prob": prob or 0, "odds": odds or 1.5
-    } for h_id, m_date, home, away, league, cat, mkt_ar, mkt_en, out, prob, odds in hist_rows]
+    db_hist, seen_hist = [], set()
+    for h_id, m_date, home, away, league, cat, mkt_ar, mkt_en, out, prob, odds in hist_rows:
+        clean_lg = "Brazil Série A" if "brazil" in str(league).lower() else str(league)
+        h_key = f"{str(m_date)[:10]}_{str(home)[:6].lower()}_{str(away)[:6].lower()}_{str(mkt_en)}"
+        if h_key in seen_hist:
+            continue
+        seen_hist.add(h_key)
+        db_hist.append({
+            "id": str(h_id), "date": str(m_date), "home": str(home), "away": str(away),
+            "league": clean_lg, "cat": str(cat), "market_ar": str(mkt_ar), "market_en": str(mkt_en),
+            "status": str(out), "prob": prob or 0, "odds": odds or 1.5,
+            "home_logo": logo_lookup.get(str(home).lower(), ""),
+            "away_logo": logo_lookup.get(str(away).lower(), "")
+        })
 
     history_picks = db_hist + ARCHIVE_PICKS
-
     stats = {}
     for p in history_picks:
         if p["status"] not in ("WON", "LOST"):
@@ -88,12 +108,7 @@ def export_dashboard_json():
     for c, s in stats.items():
         tot = s["won"] + s["lost"]
         wr = round((s["won"] / tot) * 100, 1) if tot > 0 else 0.0
-        if tot >= 5 and wr < 58.0:
-            mult, note = 0.90, "تشديد الفلتر تلقائياً"
-        elif tot >= 5 and wr >= 70.0:
-            mult, note = 1.05, "سوق عالي الكفاءة"
-        else:
-            mult, note = 1.00, "توازن مستقر"
+        mult, note = (0.90, "تشديد الفلتر تلقائياً") if (tot >= 5 and wr < 58.0) else ((1.05, "سوق عالي الكفاءة") if (tot >= 5 and wr >= 70.0) else (1.00, "توازن مستقر"))
         learned[c] = {"won": s["won"], "lost": s["lost"], "total": tot, "win_rate": wr, "multiplier": mult, "status_note": note}
 
     won = sum(1 for p in history_picks if p["status"] == "WON")
@@ -104,17 +119,14 @@ def export_dashboard_json():
     clv_stats = ClosingLineValueTracker().get_clv_summary()
 
     payload = {
-        "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M UTC"),
+        "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "kpis": {"total": len(history_picks), "won": won, "lost": lost, "pending": pending, "win_rate": win_rate},
-        "today_picks": today_picks,
-        "live_picks": live_picks,
-        "history_picks": history_picks,
-        "clv": clv_stats,
-        "learned": learned
+        "today_picks": today_picks, "live_picks": live_picks, "history_picks": history_picks,
+        "clv": clv_stats, "learned": learned
     }
-
     with open("dashboard_data.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
+
 
 if __name__ == "__main__":
     export_dashboard_json()
