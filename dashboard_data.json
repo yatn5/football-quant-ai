@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-04 13:33 UTC",
+  "updated_at": "2026-12-04 13:50 UTC",
   "kpis": {
     "total": 84,
     "won": 50,
     "lost": 26,
-    "pending": 5,
+    "pending": 6,
     "win_rate": 65.8
   },
   "today_picks": [
@@ -139,21 +139,21 @@
       "status": "WON",
       "home_logo": "",
       "away_logo": ""
-    },
-    {
-      "id": "espn_401937460",
-      "date": "2026-12-02",
-      "home": "UPNFM",
-      "away": "FC Motagua",
-      "league": "Torneo Apertura 2026",
-      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
-      "market_en": "Total Over 1.5",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": ""
     }
   ],
   "live_picks": [
+    {
+      "id": "LIVE_401900863",
+      "date": "2026-12-04",
+      "home": "Neom SC",
+      "away": "Al Kholood",
+      "league": "Saudi Pro League",
+      "market_ar": "🚩 ركنيات حية (د48'): أكثر من 11.5 ركنية",
+      "market_en": "Corners - Total Over 11.5",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/130899.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22028.png"
+    },
     {
       "id": "LIVE_401900866",
       "date": "2026-12-04",
