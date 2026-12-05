@@ -386,17 +386,17 @@ def is_in_active_wave(hr):
     return False
 
 if __name__ == "__main__":
-    for cycle in range(1, 9):
+    for cycle in range(1, 5):
         now_utc = datetime.now(timezone.utc)
         hr = now_utc.hour
         morocco_hr = (hr + 1) % 24
-        print(f"Starting Smart Wave Cycle {cycle}/8 (Morocco Time: {morocco_hr}:00)...")
+        print(f"Starting Smart Wave Cycle {cycle}/4 (Morocco Time: {morocco_hr}:00)...")
 
         try:
             allow_pre = (9 <= morocco_hr <= 11) and (cycle == 1)
             run_cycle(run_pre_match=allow_pre)
             subprocess.run(
-                'git config user.name "QuantBot" && git config user.email "bot@github.com" && git add sent_matches.db dashboard_data.json ai_learned_weights.json && git commit -m "Auto update" && git push',
+                'git config user.name "QuantBot" && git config user.email "bot@github.com" && git add sent_matches.db dashboard_data.json ai_learned_weights.json && (git diff --staged --quiet || git commit -m "Auto update") && for i in 1 2 3; do git pull --rebase && git push && break || sleep 5; done',
                 shell=True
             )
         except Exception as e:
@@ -410,6 +410,6 @@ if __name__ == "__main__":
             print("Wave window finished. Entering smart sleep.")
             break
 
-        if cycle < 8:
+        if cycle < 4:
             print("Sleeping 15 minutes until next scan...")
             time.sleep(900)
