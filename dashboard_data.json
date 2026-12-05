@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-05 01:59 UTC",
+  "updated_at": "2026-12-05 02:15 UTC",
   "kpis": {
     "total": 84,
     "won": 53,
     "lost": 27,
-    "pending": 3,
+    "pending": 2,
     "win_rate": 66.2
   },
   "today_picks": [
@@ -115,21 +115,21 @@
       "status": "WON",
       "home_logo": "",
       "away_logo": ""
-    },
-    {
-      "id": "espn_401933715",
-      "date": "2026-12-02",
-      "home": "San Jose Earthquakes",
-      "away": "Houston Dynamo FC",
-      "league": "MLS",
-      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
-      "market_en": "Asian Total Over 2",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": ""
     }
   ],
   "live_picks": [
+    {
+      "id": "LIVE_401936434",
+      "date": "2026-12-05",
+      "home": "Universitario",
+      "away": "Sport Huancayo",
+      "league": "Playoff Semifinals   1St Sta",
+      "market_ar": "🚩 ركنيات حية (د45'): أكثر من 11.5 ركنية",
+      "market_en": "Corners - Total Over 11.5",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2685.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10318.png"
+    },
     {
       "id": "LIVE_401932621",
       "date": "2026-12-05",
@@ -138,7 +138,7 @@
       "league": "2026 Ncaa Division I Men",
       "market_ar": "🔒 إغلاق أهداف (د61'): أقل من 2.5 هدف",
       "market_en": "Total Under 2.5",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2567.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2579.png"
     },
@@ -162,7 +162,7 @@
       "league": "2026 Ncaa Division I Men",
       "market_ar": "🔒 إغلاق أهداف (د55'): أقل من 0.5 هدف",
       "market_en": "Total Under 0.5",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/84.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/204.png"
     },
