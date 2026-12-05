@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-05 01:19 UTC",
+  "updated_at": "2026-12-05 01:35 UTC",
   "kpis": {
     "total": 84,
     "won": 53,
     "lost": 27,
-    "pending": 2,
+    "pending": 3,
     "win_rate": 66.2
   },
   "today_picks": [
@@ -130,6 +130,18 @@
     }
   ],
   "live_picks": [
+    {
+      "id": "LIVE_401932621",
+      "date": "2026-12-05",
+      "home": "SMU",
+      "away": "South Carolina",
+      "league": "2026 Ncaa Division I Men",
+      "market_ar": "🔒 إغلاق أهداف (د61'): أقل من 2.5 هدف",
+      "market_en": "Total Under 2.5",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2567.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2579.png"
+    },
     {
       "id": "LIVE_401937457",
       "date": "2026-12-05",
@@ -954,18 +966,6 @@
       "league": "ALL",
       "market_ar": "🔥 هدف حي ذو قيمة (د62' | أودز ~1.53): أكثر من 3.5 هدف (Over 3.5)",
       "market_en": "Total Over 3.5",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": ""
-    },
-    {
-      "id": "LIVE_Real Sociedad_Real Madrid_Yellow Cards - Total Under 2.5",
-      "date": "2026-12-02",
-      "home": "Real Sociedad",
-      "away": "Real Madrid",
-      "league": "ALL",
-      "market_ar": "🕊️ بطاقات حية (د91'): أقل من 2.5 بطاقة (Under 2.5)",
-      "market_en": "Yellow Cards - Total Under 2.5",
       "status": "LOST",
       "home_logo": "",
       "away_logo": ""
