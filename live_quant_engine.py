@@ -370,9 +370,9 @@ class AdaptiveLiveQuantEngine:
 
     def run_live_scan(self):
         now_utc = datetime.now(timezone.utc)
-        # حصر رادار البث المباشر في ذروة المساء فقط (16:00 إلى 22:00 بتوقيت المغرب)
-        if not (16 <= now_utc.hour <= 22):
-            print(f"Live Radar Standby: Active only during Evening Peak (16:00-22:00). Current: {now_utc.hour}:00")
+        morocco_hr = (now_utc.hour + 1) % 24
+        if not (16 <= morocco_hr <= 22):
+            print(f"Live Radar Standby: Active only during Evening Peak (16:00-22:00 Morocco). Current: {morocco_hr}:00")
             return
 
         print("Starting Evening Peak Live Radar Scan (Cap: 10 Diverse Games >= 70% Prob)...")
