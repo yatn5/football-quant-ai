@@ -330,13 +330,14 @@ def run_cycle(run_pre_match=True):
     export_dashboard_json()
 
 def is_in_active_wave(hr):
-    if hr == 10:
+    morocco_hr = (hr + 1) % 24
+    if morocco_hr == 10:
         return True
-    if 12 <= hr <= 13:
+    if 12 <= morocco_hr <= 13:
         return True
-    if 16 <= hr <= 21:
+    if 16 <= morocco_hr <= 22:
         return True
-    if hr == 23 or hr == 0:
+    if morocco_hr == 23 or morocco_hr == 0:
         return True
     return False
 
@@ -347,8 +348,8 @@ if __name__ == "__main__":
         print(f"Starting Smart Wave Cycle {cycle}/8 (Hour: {hr}:00 UTC)...")
 
         try:
-            # الفحص المسبق يعمل في محطة الصباح (10:00) في الدورة الأولى فقط
-            allow_pre = (9 <= hr <= 11) and (cycle == 1)
+            morocco_hr = (hr + 1) % 24
+            allow_pre = (9 <= morocco_hr <= 11) and (cycle == 1)
             run_cycle(run_pre_match=allow_pre)
             subprocess.run(
                 'git config user.name "QuantBot" && git config user.email "bot@github.com" && git add sent_matches.db dashboard_data.json ai_learned_weights.json && git commit -m "Auto update" && git push',
