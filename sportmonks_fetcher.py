@@ -2,7 +2,7 @@ import os
 import re
 import base64
 import requests
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 class SportmonksDataFetcher:
     def __init__(self, api_token=None):
