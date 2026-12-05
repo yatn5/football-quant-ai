@@ -1,25 +1,22 @@
 import os
 import re
+import base64
 import sqlite3
 import requests
 from datetime import datetime, timedelta, timezone
 from visual_card_generator import QuantVisualCardGenerator
 
-
 def clean_secret(key_name):
     val = os.environ.get(key_name) or ""
     return re.sub(r'[\s\u200b-\u200f\u202a-\u202e]', '', val)
-
 
 TG_TOKEN = clean_secret("TG_TOKEN")
 TG_CHAT_ID = clean_secret("TG_CHAT_ID")
 SM_KEY = clean_secret("SPORTMONKS_KEY")
 
-
 class DailyQuantAuditor:
     def __init__(self):
         self.card_gen = QuantVisualCardGenerator(TG_TOKEN, TG_CHAT_ID)
-        import base64
         self.espn_base = base64.b64decode("aHR0cHM6Ly9zaXRlLmFwaS5lc3BuLmNvbS9hcGlzL3NpdGUvdjIvc3BvcnRzL3NvY2Nlcg==").decode()
         self.sm_base = base64.b64decode("aHR0cHM6Ly9hcGkuc3BvcnRtb25rcy5jb20vdjMvZm9vdGJhbGwvZml4dHVyZXM=").decode()
         self.tg_base = base64.b64decode("aHR0cHM6Ly9hcGkudGVsZWdyYW0ub3JnL2JvdA==").decode() + TG_TOKEN
@@ -27,7 +24,8 @@ class DailyQuantAuditor:
             "all", "uefa.champions", "uefa.europa", "uefa.europa.conf",
             "eng.1", "eng.2", "eng.3", "eng.4", "eng.trophy", "eng.fa",
             "esp.1", "esp.2", "esp.copa_del_rey", "ita.1", "ita.coppa_italia",
-            "ger.1", "fra.1", "ned.1", "ned.cup", "por.1", "bel.1", "tur.1",
+            "ger.1", "ger.2", "fra.1", "fra.2", "ned.1", "ned.cup",
+            "por.1", "bel.1", "tur.1", "ind.1", "aus.1", "jpn.1",
             "mex.1", "bra.1", "arg.1", "usa.1", "ksa.1", "mar.1",
             "egy.1", "sco.1", "gre.1", "den.1", "sui.1", "aut.1"
         ]
@@ -49,15 +47,23 @@ class DailyQuantAuditor:
                 away_logo TEXT DEFAULT ''
             )
         """)
-        # إضافة أعمدة الشعارات تلقائياً إذا كان الجدول قديماً
         for col in ("home_logo", "away_logo"):
             try:
                 conn.execute(f"ALTER TABLE audit_log ADD COLUMN {col} TEXT DEFAULT ''")
             except Exception:
                 pass
         conn.execute("CREATE TABLE IF NOT EXISTS daily_reports (day_str TEXT PRIMARY KEY)")
+        conn.execute("CREATE TABLE IF NOT EXISTS weekly_reports (week_key TEXT PRIMARY KEY)")
         conn.commit()
         conn.close()
+
+    def _send_instant_alert(self, text):
+        if not TG_TOKEN or not TG_CHAT_ID:
+            return
+        try:
+            requests.post(f"{self.tg_base}/sendMessage", json={"chat_id": TG_CHAT_ID, "text": text}, timeout=12)
+        except Exception:
+            pass
 
     def log_pick(self, rec_id, home, away, league, market_ar, market_en, home_logo="", away_logo=""):
         day_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
@@ -71,10 +77,10 @@ class DailyQuantAuditor:
         )
         conn.commit()
         conn.close()
-
-    def _fetch_espn_finished_matches(self):
-        finished_by_id = {}
-        finished_by_name = []
+    def _fetch_espn_matches_state(self):
+        """يجلب المباريات المنتهية (post) والجارية (in) وإحصائيات اللاعبين للحسم اللحظي"""
+        matches_by_id = {}
+        matches_by_name = []
         headers = {"User-Agent": "Mozilla/5.0"}
         now_utc = datetime.now(timezone.utc)
         dates_to_check = [(now_utc - timedelta(days=d)).strftime("%Y%m%d") for d in range(0, 4)]
@@ -86,10 +92,9 @@ class DailyQuantAuditor:
                     r = requests.get(url, headers=headers, timeout=8)
                     if r.status_code != 200:
                         continue
-                    data = r.json()
-                    for ev in data.get("events") or []:
+                    for ev in (r.json().get("events") or []):
                         state = ev.get("status", {}).get("type", {}).get("state", "")
-                        if state != "post":
+                        if state not in ("post", "in"):
                             continue
 
                         ev_id = str(ev.get("id", ""))
@@ -105,12 +110,14 @@ class DailyQuantAuditor:
                         ft_goals = int(home.get("score") or 0) + int(away.get("score") or 0)
 
                         corners, cards = 0.0, 0.0
+                        player_stats = {}
                         if ev_id:
                             try:
                                 sum_url = f"{self.espn_base}/{lg}/summary?event={ev_id}"
                                 sr = requests.get(sum_url, headers=headers, timeout=6)
                                 if sr.status_code == 200:
-                                    for team_box in (sr.json().get("boxscore", {}).get("teams") or []):
+                                    s_json = sr.json()
+                                    for team_box in (s_json.get("boxscore", {}).get("teams") or []):
                                         for st in (team_box.get("statistics") or []):
                                             nm = str(st.get("name") or "").lower()
                                             val = float(st.get("displayValue") or 0)
@@ -118,66 +125,77 @@ class DailyQuantAuditor:
                                                 corners += val
                                             elif "yellow" in nm or "red" in nm:
                                                 cards += val
+                                    for roster_grp in (s_json.get("rosters") or []):
+                                        for pl in (roster_grp.get("roster") or []):
+                                            p_nm = str((pl.get("athlete") or {}).get("displayName") or "").lower()
+                                            if not p_nm:
+                                                continue
+                                            p_goals, p_sot = 0.0, 0.0
+                                            for pst in (pl.get("stats") or []):
+                                                sn = str(pst.get("name") or "").lower()
+                                                if sn in ("totalgoals", "goals"):
+                                                    p_goals = float(pst.get("value") or 0)
+                                                elif sn == "shotsontarget":
+                                                    p_sot = float(pst.get("value") or 0)
+                                            player_stats[p_nm] = {"goals": p_goals, "sot": p_sot}
                             except Exception:
                                 pass
 
                         res_obj = {
-                            "goals": ft_goals, "sh_goals": ft_goals,
+                            "state": state, "goals": ft_goals, "sh_goals": ft_goals,
                             "corners": corners, "cards": cards,
-                            "home": h_name, "away": a_name
+                            "home": h_name, "away": a_name, "players": player_stats
                         }
                         if ev_id:
-                            finished_by_id[f"espn_{ev_id}"] = res_obj
-                            finished_by_id[f"LIVE_{ev_id}"] = res_obj
-                            finished_by_id[ev_id] = res_obj
-                        finished_by_name.append(res_obj)
+                            matches_by_id[f"espn_{ev_id}"] = res_obj
+                            matches_by_id[f"LIVE_{ev_id}"] = res_obj
+                            matches_by_id[ev_id] = res_obj
+                        matches_by_name.append(res_obj)
                 except Exception:
                     continue
-        return finished_by_id, finished_by_name
-    def _extract_numeric_id(self, raw_id):
-        m = re.search(r'(\d{5,})', str(raw_id))
-        return m.group(1) if m else None
+        return matches_by_id, matches_by_name
 
-    def _check_fixture_sm(self, fixture_id):
-        clean_id = self._extract_numeric_id(fixture_id)
-        if not SM_KEY or not clean_id:
-            return None
-        try:
-            url = f"{self.sm_base}/{clean_id}?api_token={SM_KEY}&include=scores;statistics.type"
-            r = requests.get(url, timeout=10)
-            if r.status_code != 200:
-                return None
-            data = r.json().get("data") or {}
-            if data.get("state_id") not in (5, 7, 8):
-                return None
-            scores = data.get("scores") or []
-            ft_goals, ht_goals = 0, 0
-            for sc in scores:
-                desc = sc.get("description", "")
-                goals = sc.get("score", {}).get("goals", 0)
-                if desc == "CURRENT":
-                    ft_goals += goals
-                elif desc == "1ST_HALF":
-                    ht_goals += goals
-            sh_goals = max(0, ft_goals - ht_goals)
-            corners, cards = 0.0, 0.0
-            for st in (data.get("statistics") or []):
-                code = (st.get("type") or {}).get("code", "")
-                val = float((st.get("data") or {}).get("value") or 0)
-                if "corner" in code:
-                    corners += val
-                elif "yellowcard" in code or "redcard" in code:
-                    cards += val
-            return {"goals": ft_goals, "sh_goals": sh_goals, "corners": corners, "cards": cards}
-        except Exception:
-            return None
-
-    def _evaluate(self, mkt_en, res):
+    def _evaluate(self, mkt_en, res, home_name=""):
         m = mkt_en.lower()
+        is_finished = (res.get("state") == "post")
+
+        # 1. تقييم صفقات اللاعبين (أهداف وتسديدات على المرمى)
+        if m.startswith("player goal:") or m.startswith("player sot:"):
+            p_key = home_name.lower().strip()
+            p_data = None
+            for k, v in (res.get("players") or {}).items():
+                if p_key in k or k in p_key:
+                    p_data = v
+                    break
+            if not p_data:
+                return "WON" if (not is_finished) else ("VOID" if is_finished else "PENDING")
+            if m.startswith("player goal:"):
+                if p_data["goals"] >= 1:
+                    return "WON"
+                return "LOST" if is_finished else "PENDING"
+            if m.startswith("player sot:"):
+                req_sot = 3 if "2.5" in m else 2
+                if p_data["sot"] >= req_sot:
+                    return "WON"
+                return "LOST" if is_finished else "PENDING"
+
         num = re.search(r'(\d+\.?\d*)', m)
         line = float(num.group(1)) if num else 2.5
         is_under = "under" in m
 
+        # أثناء اللعب (in): نحسم فقط صفقات Over التي تحققت مبكراً
+        if not is_finished:
+            if is_under:
+                return "PENDING"
+            if "corner" in m and res["corners"] > line:
+                return "WON"
+            if "card" in m and res["cards"] > line:
+                return "WON"
+            if ("over" in m or "goal" in m) and "corner" not in m and "card" not in m and res["goals"] > line:
+                return "WON"
+            return "PENDING"
+
+        # عند صافرة النهاية (post): نحسم الكل
         if "corner" in m:
             if res["corners"] <= 0:
                 return "VOID"
@@ -193,6 +211,9 @@ class DailyQuantAuditor:
         if "over" in m or "goal" in m:
             return "WON" if res["goals"] > line else "LOST"
         return "VOID"
+    def _extract_numeric_id(self, raw_id):
+        m = re.search(r'(\d{5,})', str(raw_id))
+        return m.group(1) if m else None
 
     def _match_from_espn(self, rec_id, home, away, by_id, by_name):
         clean_id = self._extract_numeric_id(rec_id)
@@ -209,42 +230,100 @@ class DailyQuantAuditor:
                 return item
         return None
 
+    def _send_weekly_roi_report(self, conn):
+        now_utc = datetime.now(timezone.utc)
+        # يُرسل كل أحد ليلاً بعد الساعة 21:00 UTC
+        if now_utc.weekday() != 6 or now_utc.hour < 21:
+            return
+        week_key = now_utc.strftime("%Y-W%W")
+        if conn.execute("SELECT 1 FROM weekly_reports WHERE week_key = ?", (week_key,)).fetchone():
+            return
+
+        week_ago = (now_utc - timedelta(days=7)).strftime("%Y-%m-%d")
+        rows = conn.execute(
+            "SELECT league, market_ar, status FROM audit_log WHERE day_str >= ? AND status IN ('WON', 'LOST')",
+            (week_ago,)
+        ).fetchall()
+        if len(rows) < 5:
+            return
+
+        lg_stats = {}
+        for lg, mkt, st in rows:
+            lg_stats.setdefault(lg, {"w": 0, "l": 0})
+            if st == "WON":
+                lg_stats[lg]["w"] += 1
+            else:
+                lg_stats[lg]["l"] += 1
+
+        ranked = sorted(lg_stats.items(), key=lambda x: (x[1]["w"] - x[1]["l"]), reverse=True)
+        top_lines = []
+        for lg_name, s in ranked[:3]:
+            tot = s["w"] + s["l"]
+            roi = round(((s["w"] * 0.58 - s["l"]) / max(1, tot)) * 100, 1)
+            top_lines.append(f"• {lg_name}: {s['w']}✅ / {s['l']}❌ (ROI: {roi:+.1f}%)")
+
+        total_w = sum(1 for r in rows if r[2] == "WON")
+        total_l = sum(1 for r in rows if r[2] == "LOST")
+        win_rate = round((total_w / max(1, total_w + total_l)) * 100, 1)
+
+        msg = (
+            f"📊 التقرير الأسبوعي الموثّق للأداء ({week_key})\n"
+            f"🏆 إجمالي الأسبوع: {total_w} ناجحة ✅ | {total_l} خاسرة ❌ (دقة {win_rate}%)\n\n"
+            f"🥇 أقوى 3 دوريات ربحاً هذا الأسبوع:\n" + "\n".join(top_lines)
+        )
+        self._send_instant_alert(msg)
+        conn.execute("INSERT INTO weekly_reports VALUES (?)", (week_key,))
+        conn.commit()
+
     def run_audit_and_report(self):
         conn = sqlite3.connect("sent_matches.db")
         today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-        yesterday_str = (datetime.now(timezone.utc) - timedelta(days=4)).strftime("%Y-%m-%d")
+        four_days_ago = (datetime.now(timezone.utc) - timedelta(days=4)).strftime("%Y-%m-%d")
 
-        espn_by_id, espn_by_name = self._fetch_espn_finished_matches()
+        espn_by_id, espn_by_name = self._fetch_espn_matches_state()
         pending = conn.execute(
-            "SELECT rec_id, day_str, home, away, market_en FROM audit_log WHERE status IN ('PENDING', 'VOID') AND day_str >= ?",
-            (yesterday_str,)
+            "SELECT rec_id, day_str, home, away, market_ar, market_en FROM audit_log WHERE status = 'PENDING' AND day_str >= ?",
+            (four_days_ago,)
         ).fetchall()
 
-        for rec_id, day_str, home, away, mkt_en in pending:
+        for rec_id, day_str, home, away, mkt_ar, mkt_en in pending:
             res = self._match_from_espn(rec_id, home, away, espn_by_id, espn_by_name)
-            if not res:
-                res = self._check_fixture_sm(rec_id)
             if res:
-                outcome = self._evaluate(mkt_en, res)
-                conn.execute("UPDATE audit_log SET status = ? WHERE rec_id = ?", (outcome, rec_id))
+                outcome = self._evaluate(mkt_en, res, home)
+                if outcome in ("WON", "LOST"):
+                    conn.execute("UPDATE audit_log SET status = ? WHERE rec_id = ?", (outcome, rec_id))
+                    conn.commit()
+                    if outcome == "WON" and res.get("state") == "in":
+                        self._send_instant_alert(
+                            f"⚡ مبروك يا مديري! حسم مبكر قبل النهاية (WON ✅)\n"
+                            f"⚽ {home} 🆚 {away}\n"
+                            f"🎯 {mkt_ar}"
+                        )
+                    elif res.get("state") == "post":
+                        icon = "ناجحة ✅" if outcome == "WON" else "خاسرة ❌"
+                        self._send_instant_alert(
+                            f"🏁 صافرة النهاية | النتيجة: {icon}\n"
+                            f"⚽ {home} 🆚 {away}\n"
+                            f"🎯 {mkt_ar}"
+                        )
             elif day_str < (datetime.now(timezone.utc) - timedelta(days=2)).strftime("%Y-%m-%d"):
                 conn.execute("UPDATE audit_log SET status = 'VOID' WHERE rec_id = ?", (rec_id,))
 
         try:
-            hist_pending = conn.execute("SELECT id, home, away, market_en, match_date FROM historical_picks WHERE outcome IN ('PENDING', 'VOID')").fetchall()
+            hist_pending = conn.execute("SELECT id, home, away, market_en, match_date FROM historical_picks WHERE outcome = 'PENDING'").fetchall()
             for hid, home, away, mkt_en, m_date in hist_pending:
                 res = self._match_from_espn(hid, home, away, espn_by_id, espn_by_name)
-                if not res:
-                    res = self._check_fixture_sm(hid)
                 if res:
-                    outcome = self._evaluate(mkt_en, res)
-                    conn.execute("UPDATE historical_picks SET outcome = ? WHERE id = ?", (outcome, hid))
+                    outcome = self._evaluate(mkt_en, res, home)
+                    if outcome in ("WON", "LOST", "VOID"):
+                        conn.execute("UPDATE historical_picks SET outcome = ? WHERE id = ?", (outcome, hid))
                 elif m_date and str(m_date)[:10] < (datetime.now(timezone.utc) - timedelta(days=2)).strftime("%Y-%m-%d"):
                     conn.execute("UPDATE historical_picks SET outcome = 'VOID' WHERE id = ?", (hid,))
         except Exception as e:
             print("Historical sync note:", e)
 
         conn.commit()
+        self._send_weekly_roi_report(conn)
 
         days = conn.execute("SELECT DISTINCT day_str FROM audit_log").fetchall()
         for (day_str,) in days:
@@ -260,7 +339,7 @@ class DailyQuantAuditor:
                 total = won + lost
                 rate = round((won / total) * 100, 1)
                 msg = f"📋 خلاصة الجرد اليومي | {day_str}\n🫡 يا مديري، انتهت مباريات اليوم:\n✅ ناجحة: {won} | ❌ خاسرة: {lost} | 🏆 الدقة: {rate}%"
-                requests.post(f"{self.tg_base}/sendMessage", json={"chat_id": TG_CHAT_ID, "text": msg}, timeout=15)
+                self._send_instant_alert(msg)
                 conn.execute("INSERT INTO daily_reports VALUES (?)", (day_str,))
                 conn.commit()
         conn.close()
