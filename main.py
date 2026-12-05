@@ -95,7 +95,7 @@ class UltimateWallStreetFootballAI:
         except Exception as e:
             print("Telegram text warning:", e)
     def run(self):
-        print("Starting Elite Pre-Match Quant Scan (Target: Top 15 Picks >= 70% Prob)...")
+        print("Starting Elite Pre-Match Quant Scan (Target: Top 15 Diverse Picks)...")
         today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
         conn_cap = sqlite3.connect("sent_matches.db")
@@ -123,7 +123,6 @@ class UltimateWallStreetFootballAI:
                 home_stats = self.scraper.get_team_metrics(f["home_id"], f.get("home_prob", 0.42), f["away_id"])
                 away_stats = self.scraper.get_team_metrics(f["away_id"], f.get("away_prob", 0.36), f["home_id"])
 
-                # 1. معامل الطقس وحالة الملعب + الغيابات المؤثرة
                 weather = self.scraper.get_weather_friction_factors(f["league"])
                 h_inj_m, a_inj_m, inj_note = self.scraper.get_key_absences_and_centrality(f.get("lg_code", "all"), f["raw_id"])
 
@@ -135,7 +134,6 @@ class UltimateWallStreetFootballAI:
                 )
                 is_fatigued = (home_stats["hours_rest"] < 75 or away_stats["hours_rest"] < 75)
 
-                # 2. هندسة الكسيريات (Hurst) + تحويل فورييه (FFT) + مونت كارلو
                 hurst_val = self.quantum.compute_hurst_exponent([adj_h_xg, adj_a_xg, home_stats["xg"], away_stats["xg"]])
                 if hurst_val == 0.50:
                     continue
@@ -143,7 +141,6 @@ class UltimateWallStreetFootballAI:
                 fft_peak, fft_mult = self.quantum.compute_fft_peak_window(adj_h_xg, adj_a_xg, is_fatigued)
                 mc_sim = self.ws_quant.monte_carlo_correlated_match(adj_h_xg, adj_a_xg, correlation_factor=0.15)
 
-                # 3. إنتروبيا شانون الصارمة (H <= 1.52)
                 h_p = f.get("home_prob", 0.40)
                 a_p = f.get("away_prob", 0.35)
                 d_p = max(0.15, round(1.0 - h_p - a_p, 2))
@@ -155,7 +152,6 @@ class UltimateWallStreetFootballAI:
                 ref_info = self.ref_engine.get_match_referee_profile(f["id"])
                 adj_exp_cards = round(exp_cards * ref_info["multiplier"], 2)
 
-                # 4. فحص الأسواق الخاصة المهملة (VAR + الطاقم الطبي)
                 exotic_res = self.exotic_engine.evaluate_exotic_opportunity(
                     f, adj_h_xg + adj_a_xg, adj_exp_cards, ref_info["multiplier"], is_fatigued, weather
                 )
@@ -179,16 +175,24 @@ class UltimateWallStreetFootballAI:
                     if mkt.get("is_sniper", False):
                         continue
 
-                    m_cat = "GOALS" if "goal" in mkt["linebet_name"].lower() or "over" in mkt["linebet_name"].lower() and "corner" not in mkt["linebet_name"].lower() and "card" not in mkt["linebet_name"].lower() else ("CORNERS" if "corner" in mkt["linebet_name"].lower() else "CARDS")
+                    low_lb = mkt["linebet_name"].lower()
+                    if "corner" in low_lb:
+                        m_cat = "CORNERS"
+                    elif "card" in low_lb:
+                        m_cat = "CARDS"
+                    else:
+                        m_cat = "GOALS"
+
                     if not self.quantum.check_exposure_guard(f["home_name"], f["away_name"], m_cat):
                         continue
 
-                    eval_odds = live_odds if (live_odds and live_odds > 1.50) else mkt["min_odds"]
+                    eval_odds = live_odds if (live_odds and live_odds > 1.50 and m_cat == "GOALS") else mkt["min_odds"]
                     if eval_odds <= 1.50:
                         continue
 
-                    posterior_prob = self.quantum.bayesian_posterior_probability(mkt["posterior_prob"], live_odds)
-                    if posterior_prob < 70.0:
+                    posterior_prob = self.quantum.bayesian_posterior_probability(mkt["posterior_prob"], live_odds if m_cat == "GOALS" else None)
+                    min_req_prob = 70.0 if m_cat == "GOALS" else 67.5
+                    if posterior_prob < min_req_prob:
                         continue
 
                     alpha_score = self.quantum.compute_alpha_score(posterior_prob, eval_odds, 0.45, 0.08)
@@ -247,9 +251,18 @@ class UltimateWallStreetFootballAI:
 
         if qualified_opps:
             qualified_opps.sort(key=lambda x: (x["top_market"]["posterior_prob"], x["top_market"]["alpha_score"]), reverse=True)
-            top_batch = qualified_opps[:remaining_slots]
+            cat_caps = {"GOALS": 7, "CORNERS": 4, "CARDS": 4}
+            cat_used = {"GOALS": 0, "CORNERS": 0, "CARDS": 0}
+            top_batch = []
+            for opp in qualified_opps:
+                if len(top_batch) >= remaining_slots:
+                    break
+                c_type = opp["top_market"]["cat"]
+                if cat_used.get(c_type, 0) < cat_caps.get(c_type, 4):
+                    top_batch.append(opp)
+                    cat_used[c_type] = cat_used.get(c_type, 0) + 1
 
-            lines = [f"🏛️ النخبة الكمي | أقوى {len(top_batch)} صفقات هندسية (ثقة >= 70%):"]
+            lines = [f"🏛️ النخبة الكمي | أقوى {len(top_batch)} صفقات متنوعة:"]
             combo_items = []
             combo_odds = 1.0
 
@@ -289,7 +302,7 @@ class UltimateWallStreetFootballAI:
 
             self.card_gen.create_and_send_batch_board(top_batch, "\n".join(lines))
         else:
-            print("Smart Silence: No pre-match games met the >= 70% confidence & > 1.50 odds criteria.")
+            print("Smart Silence: No pre-match games met the engineering criteria.")
 
 def run_cycle(run_pre_match=True):
     bot = UltimateWallStreetFootballAI()
@@ -345,10 +358,10 @@ if __name__ == "__main__":
     for cycle in range(1, 9):
         now_utc = datetime.now(timezone.utc)
         hr = now_utc.hour
-        print(f"Starting Smart Wave Cycle {cycle}/8 (Hour: {hr}:00 UTC)...")
+        morocco_hr = (hr + 1) % 24
+        print(f"Starting Smart Wave Cycle {cycle}/8 (Morocco Time: {morocco_hr}:00)...")
 
         try:
-            morocco_hr = (hr + 1) % 24
             allow_pre = (9 <= morocco_hr <= 11) and (cycle == 1)
             run_cycle(run_pre_match=allow_pre)
             subprocess.run(
@@ -358,9 +371,8 @@ if __name__ == "__main__":
         except Exception as e:
             print(f"Cycle error: {e}")
 
-        # في محطة الصباح (10:00) ينهي الجلسة بعد أول دورة فوراً لتوفير الدقائق المجانية
-        if 9 <= hr <= 11:
-            print("Morning Top-15 Scan complete. Closing session immediately to save free minutes.")
+        if 9 <= morocco_hr <= 11:
+            print("Morning Scan complete. Closing session immediately to save free minutes.")
             break
 
         if not is_in_active_wave(hr):
@@ -370,4 +382,3 @@ if __name__ == "__main__":
         if cycle < 8:
             print("Sleeping 15 minutes until next scan...")
             time.sleep(900)
-
