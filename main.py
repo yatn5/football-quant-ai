@@ -23,6 +23,8 @@ from player_shots_engine import PlayerShotsQuantEngine
 from referee_engine import RefereeStrictnessEngine
 from exotic_markets_engine import ExoticNicheMarketSniper
 from linebet_scanner import LinebetDirectScanner
+from correlation_shock_engine import CorrelationAndLineupShockEngine
+
 
 
 def clean_secret(key_name):
@@ -362,6 +364,7 @@ def run_cycle(run_pre_match=True):
                     )
             conn_lb.commit()
             conn_lb.close()
+        CorrelationAndLineupShockEngine().scan_correlation_and_lineup_shocks(bot.odds_comp, lb_scanner)
     except Exception as lb_err:
         print("Linebet direct scan note:", lb_err)
 
