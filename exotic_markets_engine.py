@@ -37,7 +37,18 @@ class ExoticNicheMarketSniper:
         med_boost = weather_info.get("med_boost", 1.0)
 
         pick = None
-        if is_fatigued and adj_cards >= 4.4 and med_boost >= 1.15:
+        # 1. سوق احتساب ركلة جزاء (حكم صارم جداً + ضغط هجومي عالٍ)
+        if ref_mult >= 1.15 and exp_goals >= 2.75:
+            pick = {
+                "mkt_ar": "🎯 سوق خاص مهمل: احتساب ركلة جزاء في المباراة (Penalty Awarded - Yes)",
+                "mkt_en": "Penalty Awarded in Match - Yes",
+                "mkt_cs": "Penalty Accordé - Oui",
+                "prob": 48.5,
+                "min_odds": 2.35,
+                "reason": "ضغط هجومي كثيف داخل منطقة الجزاء مع حكم مرتفع الصرامة"
+            }
+        # 2. سوق دخول الطاقم الطبي (إرهاق بدني + أمطار/احتكاك عالٍ)
+        elif is_fatigued and adj_cards >= 4.4 and med_boost >= 1.15:
             pick = {
                 "mkt_ar": "🚑 سوق خاص مهمل: دخول الطاقم الطبي للملعب (أكثر من 1.5 مرة)",
                 "mkt_en": "Medical Staff to Enter Pitch - Over 1.5",
@@ -46,6 +57,7 @@ class ExoticNicheMarketSniper:
                 "min_odds": 1.80,
                 "reason": f"إرهاق بدني عالٍ + {weather_info.get('note', 'احتكاك بدني مرتفع')}"
             }
+        # 3. سوق تقنية الفيديو VAR
         elif has_var and ref_mult >= 1.12 and exp_goals >= 2.65:
             pick = {
                 "mkt_ar": "📺 سوق خاص مهمل: اللجوء لتقنية الفيديو (VAR Review - Yes)",
@@ -53,7 +65,7 @@ class ExoticNicheMarketSniper:
                 "mkt_cs": "Intervention VAR - Oui",
                 "prob": 68.0,
                 "min_odds": 1.85,
-                "reason": "مباراة عالية السرعة داخل منطقة الجزاء مع حكم صارم في دوري معتمد للـ VAR"
+                "reason": "مباراة عالية السرعة مع حكم صارم في دوري معتمد للـ VAR"
             }
 
         if not pick:
@@ -62,10 +74,7 @@ class ExoticNicheMarketSniper:
         pair_key = f"{fixture['home_name'][:6].lower()}_{fixture['away_name'][:6].lower()}"
         conn = sqlite3.connect("sent_matches.db")
         conn.execute("INSERT OR IGNORE INTO sent VALUES (?, ?)", (rec_id, datetime.now().isoformat()))
-        conn.execute(
-            "INSERT OR IGNORE INTO daily_sent_registry VALUES (?, ?, 'EXOTIC')",
-            (today_str, pair_key)
-        )
+        conn.execute("INSERT OR IGNORE INTO daily_sent_registry VALUES (?, ?, 'EXOTIC')", (today_str, pair_key))
         conn.commit()
         conn.close()
 
