@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>QUANT AI PRO</title>
+  <title>محطة الذكاء الكمي</title>
   <link rel="manifest" href="/manifest.json" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <style>
     :root {
-      --bg: #070d19;
-      --surface: #0f192d;
-      --surface2: #16233d;
-      --border: #1e2f4f;
-      --text: #f1f5f9;
-      --muted: #8b9ec0;
-      --accent: #38bdf8;
+      --bg: #080e1a;
+      --card: #0f1829;
+      --head: #162238;
+      --line: rgba(148, 163, 184, 0.10);
+      --txt: #f1f5f9;
+      --sub: #8b9ec0;
+      --blue: #38bdf8;
       --green: #10b981;
       --red: #f43f5e;
       --amber: #f59e0b;
@@ -24,212 +24,212 @@
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 84px;
-      line-height: 1.4;
+      background: var(--bg); color: var(--txt); padding-bottom: 82px; line-height: 1.45;
     }
-    .header {
-      background: rgba(15, 25, 45, 0.94);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 100;
+    .topbar {
+      background: rgba(15, 24, 41, 0.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line); padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+      display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100;
     }
-    .brand-wrap { display: flex; align-items: center; gap: 10px; }
-    .brand-icon {
-      width: 34px; height: 34px; border-radius: 9px;
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo-mark {
+      width: 32px; height: 32px; border-radius: 9px;
       background: linear-gradient(135deg, #0ea5e9, #10b981);
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 900; font-size: 1rem; color: #fff;
+      display: flex; align-items: center; justify-content: center; font-weight: 900; color: #fff; font-size: 0.95rem;
     }
-    .brand-title { font-size: 0.95rem; font-weight: 800; letter-spacing: 0.3px; }
-    .brand-sub { font-size: 0.68rem; color: var(--accent); display: block; }
-    .hdr-btns { display: flex; gap: 8px; }
-    .pill-btn {
-      background: var(--surface2); border: 1px solid var(--border);
-      color: var(--text); padding: 6px 12px; border-radius: 8px;
-      font-size: 0.75rem; font-weight: 700; cursor: pointer;
+    .brand-name { font-size: 0.92rem; font-weight: 800; }
+    .brand-time { font-size: 0.66rem; color: var(--sub); display: block; }
+    .top-btns { display: flex; gap: 6px; }
+    .t-btn {
+      background: var(--head); border: 1px solid var(--line); color: var(--txt);
+      padding: 6px 11px; border-radius: 8px; font-size: 0.74rem; font-weight: 700; cursor: pointer;
     }
-    .pill-btn.lang { color: var(--amber); border-color: rgba(245, 158, 11, 0.35); }
-    .pill-btn.sync { color: var(--accent); border-color: rgba(56, 189, 248, 0.35); }
+    .t-btn.lang { color: var(--amber); }
+    .t-btn.sync { color: var(--blue); }
 
-    .container { max-width: 900px; margin: 0 auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 12px; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 12px; }
 
-    .stats-strip {
+    .kpi-strip {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 6px;
     }
-    .stat-box {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 11px; padding: 10px 8px; text-align: center;
-    }
-    .stat-lbl { font-size: 0.66rem; color: var(--muted); font-weight: 600; display: block; margin-bottom: 3px; }
-    .stat-val { font-size: 1.15rem; font-weight: 800; }
+    .kpi-cell { text-align: center; border-inline-end: 1px solid var(--line); }
+    .kpi-cell:last-child { border-inline-end: none; }
+    .kpi-lbl { font-size: 0.65rem; color: var(--sub); display: block; margin-bottom: 2px; }
+    .kpi-num { font-size: 1.08rem; font-weight: 800; }
 
-    .sec-banner {
-      background: var(--surface2); border: 1px solid var(--border);
-      border-radius: 10px; padding: 9px 14px;
+    .filter-bar { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .filter-bar::-webkit-scrollbar { display: none; }
+    .f-chip {
+      background: var(--card); border: 1px solid var(--line); color: var(--sub);
+      padding: 5px 12px; border-radius: 20px; font-size: 0.72rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .f-chip.active { background: rgba(56, 189, 248, 0.15); color: var(--blue); border-color: rgba(56, 189, 248, 0.35); }
+
+    .league-group {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-bottom: 10px;
+    }
+    .lg-header {
+      background: var(--head); padding: 8px 13px;
       display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.76rem; font-weight: 800; color: var(--blue);
     }
-    .sec-banner h2 { font-size: 0.85rem; font-weight: 800; color: var(--amber); text-transform: uppercase; letter-spacing: 0.4px; }
-    .count-badge {
-      background: var(--red); color: #fff; font-size: 0.72rem;
-      font-weight: 800; padding: 2px 8px; border-radius: 6px;
+    .lg-cnt {
+      background: rgba(56, 189, 248, 0.14); color: var(--blue);
+      padding: 1px 7px; border-radius: 10px; font-size: 0.68rem;
     }
+    .game-item {
+      padding: 11px 13px; border-top: 1px solid var(--line);
+      display: flex; flex-direction: column; gap: 7px; transition: background 0.15s;
+    }
+    .game-main { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .teams-stack { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 0; }
+    .t-row { display: flex; align-items: center; gap: 8px; font-size: 0.84rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .crest { width: 18px; height: 18px; object-fit: contain; border-radius: 4px; background: #fff; padding: 1px; flex-shrink: 0; }
+    .meta-side { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+    .dt-txt { font-size: 0.65rem; color: var(--sub); }
 
-    .match-list { display: flex; flex-direction: column; gap: 8px; }
-    .match-row {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 12px; padding: 11px 13px;
-      display: flex; flex-direction: column; gap: 8px;
-    }
-    .row-top {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 0.7rem; color: var(--muted);
-      border-bottom: 1px solid rgba(30, 47, 79, 0.6); padding-bottom: 6px;
-    }
-    .lg-tag { font-weight: 700; color: var(--accent); display: flex; align-items: center; gap: 5px; }
-    .row-body {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    }
-    .teams-col { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; }
-    .team-line { display: flex; align-items: center; gap: 8px; font-size: 0.86rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .team-ico { width: 20px; height: 20px; object-fit: contain; border-radius: 4px; background: #fff; padding: 1px; flex-shrink: 0; }
-    .action-col { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
-    html[dir="ltr"] .action-col { align-items: flex-end; }
+    .badge { padding: 3px 8px; border-radius: 6px; font-size: 0.68rem; font-weight: 800; }
+    .WON { background: rgba(16, 185, 129, 0.14); color: var(--green); }
+    .LOST { background: rgba(244, 63, 94, 0.14); color: var(--red); }
+    .PENDING { background: rgba(245, 158, 11, 0.14); color: var(--amber); }
 
-    .st-chip {
-      padding: 3px 9px; border-radius: 6px; font-size: 0.7rem; font-weight: 800;
-    }
-    .WON { background: rgba(16, 185, 129, 0.16); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.35); }
-    .LOST { background: rgba(244, 63, 94, 0.16); color: var(--red); border: 1px solid rgba(244, 63, 94, 0.35); }
-    .PENDING { background: rgba(245, 158, 11, 0.16); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.35); }
-
-    .row-foot {
-      background: rgba(7, 13, 25, 0.55); border: 1px solid rgba(30, 47, 79, 0.7);
-      border-radius: 8px; padding: 7px 10px;
+    .pick-bar {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      background: rgba(8, 14, 26, 0.5); padding: 6px 10px; border-radius: 8px;
     }
-    .mkt-txt { font-size: 0.78rem; font-weight: 700; color: var(--text); }
-    .copy-mini {
-      background: rgba(56, 189, 248, 0.14); color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.3); padding: 4px 10px;
-      border-radius: 6px; font-size: 0.7rem; font-weight: 800; cursor: pointer; flex-shrink: 0;
+    .pick-label { font-size: 0.76rem; font-weight: 600; color: #e2e8f0; }
+    .cp-mini {
+      background: transparent; border: 1px solid var(--line); color: var(--blue);
+      padding: 3px 9px; border-radius: 6px; font-size: 0.68rem; font-weight: 700; cursor: pointer; flex-shrink: 0;
     }
 
-    .bottom-nav {
+    .bottom-bar {
       position: fixed; bottom: 0; left: 0; right: 0;
-      background: rgba(15, 25, 45, 0.97);
-      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(5, 1fr);
-      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
-      z-index: 200;
+      background: rgba(15, 24, 41, 0.96); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); z-index: 200;
     }
-    .b-tab {
-      background: none; border: none; color: var(--muted);
-      display: flex; flex-direction: column; align-items: center; gap: 3px;
-      font-size: 0.65rem; font-weight: 700; cursor: pointer; padding: 4px 2px;
+    .nav-item {
+      background: none; border: none; color: var(--sub);
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      font-size: 0.64rem; font-weight: 700; cursor: pointer; padding: 3px 0;
     }
-    .b-tab span.ico { font-size: 1.15rem; }
-    .b-tab.active { color: var(--red); }
-    .b-tab.active-blue { color: var(--accent); }
-    .b-tab.active-green { color: var(--green); }
-    .b-tab.active-purple { color: var(--purple); }
+    .nav-item .ic { font-size: 1.12rem; }
+    .nav-item.on { color: var(--blue); }
+    .nav-item.on-live { color: var(--red); }
+    .nav-item.on-pl { color: var(--green); }
+    .nav-item.on-ex { color: var(--purple); }
 
     .learn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
-    .learn-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
-    .learn-item h4 { font-size: 0.78rem; color: var(--purple); margin-bottom: 3px; }
-    .learn-item p { font-size: 0.7rem; color: var(--muted); }
+    .learn-box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+    .learn-box h4 { font-size: 0.76rem; color: var(--purple); margin-bottom: 2px; }
+    .learn-box p { font-size: 0.68rem; color: var(--sub); }
   </style>
 </head>
 <body>
-  <header class="header">
-    <div class="brand-wrap">
-      <div class="brand-icon">Q</div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-mark">Q</div>
       <div>
-        <div class="brand-title">QUANT AI TERMINAL</div>
-        <span class="brand-sub" id="upd">...</span>
+        <div class="brand-name" data-i18n="app_title">محطة الذكاء الكمي</div>
+        <span class="brand-time" id="upd">...</span>
       </div>
     </div>
-    <div class="hdr-btns">
-      <button class="pill-btn lang" id="btn-lang" onclick="toggleLang()">EN</button>
-      <button class="pill-btn sync" id="btn-sync" onclick="sync(true)">🔄</button>
+    <div class="top-btns">
+      <button class="t-btn lang" id="btn-lang" onclick="toggleLang()">EN</button>
+      <button class="t-btn sync" id="btn-sync" onclick="sync(true)">🔄</button>
     </div>
   </header>
 
-  <main class="container">
-    <section class="stats-strip">
-      <div class="stat-box"><span class="stat-lbl" data-i18n="win_rate">الدقة</span><strong class="stat-val" id="k-rate" style="color:var(--green)">0%</strong></div>
-      <div class="stat-box"><span class="stat-lbl" data-i18n="won">ناجحة</span><strong class="stat-val" id="k-won" style="color:var(--green)">0</strong></div>
-      <div class="stat-box"><span class="stat-lbl" data-i18n="lost">خاسرة</span><strong class="stat-val" id="k-lost" style="color:var(--red)">0</strong></div>
-      <div class="stat-box"><span class="stat-lbl" data-i18n="pending">جارية</span><strong class="stat-val" id="k-pend" style="color:var(--amber)">0</strong></div>
-    </section>
+  <main class="wrap">
+    <div class="kpi-strip">
+      <div class="kpi-cell"><span class="kpi-lbl" data-i18n="win_rate">الدقة</span><strong class="kpi-num" id="k-rate" style="color:var(--green)">0%</strong></div>
+      <div class="kpi-cell"><span class="kpi-lbl" data-i18n="won">ناجحة</span><strong class="kpi-num" id="k-won" style="color:var(--green)">0</strong></div>
+      <div class="kpi-cell"><span class="kpi-lbl" data-i18n="lost">خاسرة</span><strong class="kpi-num" id="k-lost" style="color:var(--red)">0</strong></div>
+      <div class="kpi-cell"><span class="kpi-lbl" data-i18n="pending">جارية</span><strong class="kpi-num" id="k-pend" style="color:var(--amber)">0</strong></div>
+    </div>
 
-    <section id="view-today">
-      <div class="sec-banner"><h2 data-i18n="hd_today">النخبة المسبقة • TOP 15</h2><span class="count-badge" style="background:var(--accent);color:#070d19" id="cnt-today">0</span></div>
-      <div class="match-list" id="list-today"></div>
-    </section>
+    <div class="filter-bar">
+      <button class="f-chip active" id="flt-ALL" onclick="setFilter('ALL')" data-i18n="flt_all">الكل</button>
+      <button class="f-chip" id="flt-PENDING" onclick="setFilter('PENDING')" data-i18n="flt_pend">جارية ⏳</button>
+      <button class="f-chip" id="flt-WON" onclick="setFilter('WON')" data-i18n="flt_won">ناجحة ✅</button>
+      <button class="f-chip" id="flt-LOST" onclick="setFilter('LOST')" data-i18n="flt_lost">خاسرة ❌</button>
+    </div>
 
-    <section id="view-live" style="display:none;">
-      <div class="sec-banner"><h2 data-i18n="hd_live">رادار البث المباشر • LIVE</h2><span class="count-badge" id="cnt-live">0</span></div>
-      <div class="match-list" id="list-live"></div>
-    </section>
-
-    <section id="view-player" style="display:none;">
-      <div class="sec-banner"><h2 data-i18n="hd_player">قناص اللاعبين والتسديدات</h2><span class="count-badge" style="background:var(--green);color:#070d19" id="cnt-player">0</span></div>
-      <div class="match-list" id="list-player"></div>
-    </section>
-
-    <section id="view-exotic" style="display:none;">
-      <div class="sec-banner"><h2 data-i18n="hd_exotic">البورصة والأسواق المهملة</h2><span class="count-badge" style="background:var(--purple)" id="cnt-exotic">0</span></div>
-      <div class="match-list" id="list-exotic"></div>
-    </section>
-
+    <section id="view-today"><div id="list-today"></div></section>
+    <section id="view-live" style="display:none;"><div id="list-live"></div></section>
+    <section id="view-player" style="display:none;"><div id="list-player"></div></section>
+    <section id="view-exotic" style="display:none;"><div id="list-exotic"></div></section>
     <section id="view-hist" style="display:none;">
       <div class="learn-grid" id="learn-box"></div>
-      <div class="sec-banner" style="margin-bottom:8px;"><h2 data-i18n="hd_hist">الأرشيف الكامل والنتائج</h2><span class="count-badge" style="background:var(--surface2)" id="cnt-hist">0</span></div>
-      <div class="match-list" id="list-hist"></div>
+      <div id="list-hist"></div>
     </section>
   </main>
 
-  <nav class="bottom-nav">
-    <button class="b-tab active-blue" id="tab-today" onclick="switchTab('today')"><span class="ico">⚽</span><span data-i18n="tab_today">المباريات</span></button>
-    <button class="b-tab" id="tab-live" onclick="switchTab('live')"><span class="ico">📡</span><span data-i18n="tab_live">مباشر</span></button>
-    <button class="b-tab" id="tab-player" onclick="switchTab('player')"><span class="ico">🎯</span><span data-i18n="tab_player">اللاعبون</span></button>
-    <button class="b-tab" id="tab-exotic" onclick="switchTab('exotic')"><span class="ico">💎</span><span data-i18n="tab_exotic">البورصة</span></button>
-    <button class="b-tab" id="tab-hist" onclick="switchTab('hist')"><span class="ico">🏆</span><span data-i18n="tab_hist">الأرشيف</span></button>
+  <nav class="bottom-bar">
+    <button class="nav-item on" id="tab-today" onclick="switchTab('today')"><span class="ic">⚽</span><span data-i18n="tab_today">المباريات</span></button>
+    <button class="nav-item" id="tab-live" onclick="switchTab('live')"><span class="ic">📡</span><span data-i18n="tab_live">مباشر</span></button>
+    <button class="nav-item" id="tab-player" onclick="switchTab('player')"><span class="ic">🎯</span><span data-i18n="tab_player">اللاعبون</span></button>
+    <button class="nav-item" id="tab-exotic" onclick="switchTab('exotic')"><span class="ic">💎</span><span data-i18n="tab_exotic">البورصة</span></button>
+    <button class="nav-item" id="tab-hist" onclick="switchTab('hist')"><span class="ic">🏆</span><span data-i18n="tab_hist">الأرشيف</span></button>
   </nav>
   <script>
     var lang = localStorage.getItem('q_lang') || 'ar';
+    var statusFilter = 'ALL';
     var dataObj = { today_picks: [], live_picks: [], player_picks: [], exotic_picks: [], history_picks: [], learned: {} };
 
     var dict = {
       ar: {
+        app_title: 'محطة الذكاء الكمي',
         win_rate: 'الدقة', won: 'ناجحة', lost: 'خاسرة', pending: 'جارية',
+        flt_all: 'الكل', flt_pend: 'جارية ⏳', flt_won: 'ناجحة ✅', flt_lost: 'خاسرة ❌',
         tab_today: 'المباريات', tab_live: 'مباشر', tab_player: 'اللاعبون', tab_exotic: 'البورصة', tab_hist: 'الأرشيف',
-        hd_today: 'النخبة المسبقة • TOP 15', hd_live: 'رادار البث المباشر • ذروة المساء',
-        hd_player: 'قناص الهدافين وكومبو التسديدات', hd_exotic: 'فجوات البورصة والأسواق المهملة',
-        hd_hist: 'السجل التاريخي الكامل',
         st_won: 'ناجحة ✅', st_lost: 'خاسرة ❌', st_pend: 'جارية ⏳',
-        upd_lbl: 'تحديث: ', empty: 'لا توجد إشارات نشطة في هذا القسم حالياً', cp_btn: 'نسخ السوق', sync_btn: '🔄'
+        upd_lbl: 'تحديث: ', empty: 'لا توجد صفقات مطابقة في هذا القسم حالياً', cp_btn: 'نسخ'
       },
       en: {
+        app_title: 'QUANT AI TERMINAL',
         win_rate: 'Win Rate', won: 'Won', lost: 'Lost', pending: 'Live/Pend',
+        flt_all: 'All', flt_pend: 'Live ⏳', flt_won: 'Won ✅', flt_lost: 'Lost ❌',
         tab_today: 'Matches', tab_live: 'LIVE', tab_player: 'Players', tab_exotic: 'Value +EV', tab_hist: 'Archive',
-        hd_today: 'ELITE PRE-MATCH • TOP 15', hd_live: 'EVENING PEAK LIVE RADAR',
-        hd_player: 'GOALSCORERS & 3-PLAYER SOT COMBO', hd_exotic: 'PRICE LAGS & NICHE MARKETS',
-        hd_hist: 'FULL HISTORICAL LEDGER',
         st_won: 'WON ✅', st_lost: 'LOST ❌', st_pend: 'PENDING ⏳',
-        upd_lbl: 'Updated: ', empty: 'No active signals in this section yet', cp_btn: 'Copy', sync_btn: '🔄'
+        upd_lbl: 'Updated: ', empty: 'No matching signals in this section yet', cp_btn: 'Copy'
       }
     };
+
+    var leagueArMap = {
+      'english league championship': 'دوري البطولة الإنجليزي',
+      'english premier league': 'الدوري الإنجليزي الممتاز',
+      'epl': 'الدوري الإنجليزي الممتاز',
+      'spanish laliga': 'الدوري الإسباني',
+      'german bundesliga': 'الدوري الألماني',
+      'german 2. bundesliga': 'الدوري الألماني الدرجة الثانية',
+      'italian serie a': 'الدوري الإيطالي',
+      'french ligue 1': 'الدوري الفرنسي',
+      'french ligue 2': 'الدوري الفرنسي الدرجة الثانية',
+      'portuguese primeira liga': 'الدوري البرتغالي',
+      'scottish premiership': 'الدوري الاسكتلندي الممتاز',
+      'turkish super lig': 'الدوري التركي الممتاز',
+      'saudi pro league': 'دوري روشن السعودي',
+      'chilean primera división': 'الدوري التشيلي الممتاز',
+      'colombian primera a': 'الدوري الكولومبي',
+      'brazil série a': 'الدوري البرازيلي',
+      'playoff phase second leg': 'تصفيات حاسمة - الإياب'
+    };
+
+    function formatLeague(name) {
+      if (lang !== 'ar' || !name) return name;
+      var low = name.toLowerCase().trim();
+      return leagueArMap[low] || name;
+    }
+
+    function formatMarket(p) {
+      if (lang === 'en') return p.market_en || p.market_ar;
+      var txt = p.market_ar || p.market_en || '';
+      // تنظيف الكلمات الإنجليزية الزائدة بين الأقواس في الواجهة العربية
+      return txt.replace(/\s*\([A-Za-z0-9\s\.\+\-]+\)/g, '').trim();
+    }
 
     function applyLang() {
       document.documentElement.lang = lang;
@@ -252,48 +252,76 @@
       applyLang();
     }
 
-    function buildCards(list, showCopy) {
+    function setFilter(f) {
+      statusFilter = f;
+      var ids = ['ALL', 'PENDING', 'WON', 'LOST'];
+      for (var i = 0; i < ids.length; i++) {
+        document.getElementById('flt-' + ids[i]).className = 'f-chip' + (ids[i] === f ? ' active' : '');
+      }
+      renderAll();
+    }
+
+    function buildGroupedList(list, showCopy) {
       var t = dict[lang];
       var stMap = { WON: t.st_won, LOST: t.st_lost, PENDING: t.st_pend };
-      if (!list || !list.length) {
-        return '<div class="match-row" style="text-align:center;color:var(--muted);padding:22px;font-size:0.8rem;">' + t.empty + '</div>';
+      var filtered = [];
+      for (var i = 0; i < (list || []).length; i++) {
+        if (statusFilter === 'ALL' || list[i].status === statusFilter) {
+          filtered.push(list[i]);
+        }
       }
-      var html = '';
-      for (var i = 0; i < list.length; i++) {
-        var p = list[i];
-        var hIco = p.home_logo ? '<img class="team-ico" src="' + p.home_logo + '" onerror="this.style.display=\'none\'">' : '<span class="team-ico" style="display:inline-flex;align-items:center;justify-content:center;color:#070d19;font-size:0.65rem;font-weight:900;">⚽</span>';
-        var aIco = p.away_logo ? '<img class="team-ico" src="' + p.away_logo + '" onerror="this.style.display=\'none\'">' : '<span class="team-ico" style="display:inline-flex;align-items:center;justify-content:center;color:#070d19;font-size:0.65rem;font-weight:900;">🛡️</span>';
-        var mktText = (lang === 'ar') ? (p.market_ar || p.market_en) : (p.market_en || p.market_ar);
+      if (!filtered.length) {
+        return '<div class="league-group" style="padding:24px;text-align:center;color:var(--sub);font-size:0.8rem;">' + t.empty + '</div>';
+      }
 
-        html += '<div class="match-row">' +
-                  '<div class="row-top">' +
-                    '<span class="lg-tag">🏆 ' + p.league + '</span>' +
-                    '<span>' + p.date + '</span>' +
-                  '</div>' +
-                  '<div class="row-body">' +
-                    '<div class="teams-col">' +
-                      '<div class="team-line">' + hIco + '<span>' + p.home + '</span></div>' +
-                      '<div class="team-line">' + aIco + '<span>' + p.away + '</span></div>' +
+      var groups = {};
+      var order = [];
+      for (var j = 0; j < filtered.length; j++) {
+        var lg = formatLeague(filtered[j].league);
+        if (!groups[lg]) { groups[lg] = []; order.push(lg); }
+        groups[lg].push(filtered[j]);
+      }
+
+      var html = '';
+      for (var g = 0; g < order.length; g++) {
+        var lgTitle = order[g];
+        var items = groups[lgTitle];
+        html += '<div class="league-group">' +
+                  '<div class="lg-header"><span>🏆 ' + lgTitle + '</span><span class="lg-cnt">' + items.length + '</span></div>';
+
+        for (var k = 0; k < items.length; k++) {
+          var p = items[k];
+          var hIco = p.home_logo ? '<img class="crest" src="' + p.home_logo + '" onerror="this.style.display=\'none\'">' : '<span class="crest" style="display:inline-flex;align-items:center;justify-content:center;color:#080e1a;font-size:0.6rem;">⚽</span>';
+          var aIco = p.away_logo ? '<img class="crest" src="' + p.away_logo + '" onerror="this.style.display=\'none\'">' : '<span class="crest" style="display:inline-flex;align-items:center;justify-content:center;color:#080e1a;font-size:0.6rem;">🛡️</span>';
+
+          html += '<div class="game-item">' +
+                    '<div class="game-main">' +
+                      '<div class="teams-stack">' +
+                        '<div class="t-row">' + hIco + '<span>' + p.home + '</span></div>' +
+                        '<div class="t-row">' + aIco + '<span>' + p.away + '</span></div>' +
+                      '</div>' +
+                      '<div class="meta-side">' +
+                        '<span class="badge ' + p.status + '">' + (stMap[p.status] || p.status) + '</span>' +
+                        '<span class="dt-txt">' + p.date + '</span>' +
+                      '</div>' +
                     '</div>' +
-                    '<div class="action-col">' +
-                      '<span class="st-chip ' + p.status + '">' + (stMap[p.status] || p.status) + '</span>' +
+                    '<div class="pick-bar">' +
+                      '<span class="pick-label">' + formatMarket(p) + '</span>' +
+                      (showCopy ? '<button class="cp-mini" onclick="cp(\'' + p.market_en.replace(/'/g, "") + '\',this)">' + t.cp_btn + '</button>' : '') +
                     '</div>' +
-                  '</div>' +
-                  '<div class="row-foot">' +
-                    '<span class="mkt-txt">' + mktText + '</span>' +
-                    (showCopy ? '<button class="copy-mini" onclick="cp(\'' + p.market_en.replace(/'/g, "") + '\',this)">' + t.cp_btn + '</button>' : '') +
-                  '</div>' +
-                '</div>';
+                  '</div>';
+        }
+        html += '</div>';
       }
       return html;
     }
 
     function switchTab(t) {
       var tabs = ['today', 'live', 'player', 'exotic', 'hist'];
-      var activeMap = { today: 'active-blue', live: 'active', player: 'active-green', exotic: 'active-purple', hist: 'active-blue' };
+      var clsMap = { today: 'on', live: 'on-live', player: 'on-pl', exotic: 'on-ex', hist: 'on' };
       for (var i = 0; i < tabs.length; i++) {
         var name = tabs[i];
-        document.getElementById('tab-' + name).className = 'b-tab' + (t === name ? ' ' + activeMap[name] : '');
+        document.getElementById('tab-' + name).className = 'nav-item' + (t === name ? ' ' + clsMap[name] : '');
         document.getElementById('view-' + name).style.display = (t === name) ? 'block' : 'none';
       }
     }
@@ -305,24 +333,18 @@
     }
 
     function renderAll() {
-      document.getElementById('cnt-today').innerText = (dataObj.today_picks || []).length;
-      document.getElementById('cnt-live').innerText = (dataObj.live_picks || []).length;
-      document.getElementById('cnt-player').innerText = (dataObj.player_picks || []).length;
-      document.getElementById('cnt-exotic').innerText = (dataObj.exotic_picks || []).length;
-      document.getElementById('cnt-hist').innerText = (dataObj.history_picks || []).length;
-
-      document.getElementById('list-today').innerHTML = buildCards(dataObj.today_picks, true);
-      document.getElementById('list-live').innerHTML = buildCards(dataObj.live_picks, true);
-      document.getElementById('list-player').innerHTML = buildCards(dataObj.player_picks, true);
-      document.getElementById('list-exotic').innerHTML = buildCards(dataObj.exotic_picks, true);
-      document.getElementById('list-hist').innerHTML = buildCards(dataObj.history_picks, false);
+      document.getElementById('list-today').innerHTML = buildGroupedList(dataObj.today_picks, true);
+      document.getElementById('list-live').innerHTML = buildGroupedList(dataObj.live_picks, true);
+      document.getElementById('list-player').innerHTML = buildGroupedList(dataObj.player_picks, true);
+      document.getElementById('list-exotic').innerHTML = buildGroupedList(dataObj.exotic_picks, true);
+      document.getElementById('list-hist').innerHTML = buildGroupedList(dataObj.history_picks, false);
 
       var lr = dataObj.learned || {};
       var keys = Object.keys(lr);
       var h4 = '';
       for (var m = 0; m < keys.length; m++) {
         var k = keys[m];
-        h4 += '<div class="learn-item"><h4>' + k + ' • ' + lr[k].win_rate + '%</h4>' +
+        h4 += '<div class="learn-box"><h4>' + k + ' • ' + lr[k].win_rate + '%</h4>' +
               '<p>W: ' + lr[k].won + ' | L: ' + lr[k].lost + ' (×' + lr[k].multiplier + ')</p></div>';
       }
       document.getElementById('learn-box').innerHTML = h4;
