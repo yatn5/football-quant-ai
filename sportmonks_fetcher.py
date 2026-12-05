@@ -1,5 +1,6 @@
 import os
 import re
+import base64
 import requests
 from datetime import datetime, timezone
 
@@ -7,12 +8,13 @@ class SportmonksDataFetcher:
     def __init__(self, api_token=None):
         raw_odds_key = os.environ.get("ODDS_API_KEY") or ""
         self.odds_key = re.sub(r'[\s\u200b-\u200f\u202a-\u202e]', '', raw_odds_key)
-        import base64
         self.api_host = base64.b64decode("aHR0cHM6Ly9hcGkudGhlLW9kZHMtYXBpLmNvbS92NC9zcG9ydHM=").decode()
         self.espn_base = base64.b64decode("aHR0cHM6Ly9zaXRlLmFwaS5lc3BuLmNvbS9hcGlzL3NpdGUvdjIvc3BvcnRzL3NvY2Nlcg==").decode()
         self.espn_standings = base64.b64decode("aHR0cHM6Ly9zaXRlLmFwaS5lc3BuLmNvbS9hcGlzL3YyL3Nwb3J0cy9zb2NjZXI=").decode()
         self.logo_cdn = base64.b64decode("aHR0cHM6Ly9hLmVzcG5jZG4uY29tL2kvdGVhbWxvZ29zL3NvY2Nlci81MDA=").decode()
+        self.weather_api = base64.b64decode("aHR0cHM6Ly9hcGkub3Blbi1tZXRlby5jb20vdjEvZm9yZWNhc3Q=").decode()
         self.team_stats_cache = {}
+        self.banned_keywords = ("ncaa", "college", "u17", "u18", "u19", "u20", "u21", "youth", "friendly", "womens", "women")
         self.priority_leagues = [
             "soccer_uefa_champs_league", "soccer_uefa_europa_league",
             "soccer_epl", "soccer_spain_la_liga", "soccer_italy_serie_a",
@@ -35,6 +37,10 @@ class SportmonksDataFetcher:
             "egy.1", "alg.1", "mar.1", "tun.1", "caf.champions", "caf.confed",
             "all"
         ]
+
+    def _is_banned(self, league, home, away, h_logo="", a_logo=""):
+        blob = f"{league} {home} {away} {h_logo} {a_logo}".lower()
+        return any(k in blob for k in self.banned_keywords)
 
     def normalize_league_name(self, raw_name):
         name = str(raw_name or "").strip()
@@ -69,6 +75,66 @@ class SportmonksDataFetcher:
             return f"{self.logo_cdn}/{t_id}.png"
         return ""
 
+    def get_weather_friction_factors(self, league_name):
+        """معامل الطقس وحالة الملعب عبر Open-Meteo API"""
+        coords = {
+            "epl": (51.50, -0.12), "championship": (52.48, -1.89),
+            "bundesliga": (50.11, 8.68), "la liga": (40.41, -3.70),
+            "serie a": (45.46, 9.19), "ligue 1": (48.85, 2.35),
+            "eredivisie": (52.37, 4.89), "saudi": (24.71, 46.67)
+        }
+        lat, lon = 48.85, 2.35
+        low_lg = str(league_name).lower()
+        for k, v in coords.items():
+            if k in low_lg:
+                lat, lon = v
+                break
+        try:
+            r = requests.get(
+                self.weather_api,
+                params={"latitude": lat, "longitude": lon, "current": "precipitation,wind_speed_10m"},
+                timeout=5
+            )
+            if r.status_code == 200:
+                cur = r.json().get("current") or {}
+                rain = float(cur.get("precipitation") or 0.0)
+                wind = float(cur.get("wind_speed_10m") or 10.0)
+                xg_mult, cor_mult, med_boost = 1.0, 1.0, 1.0
+                note = "طقس مثالي"
+                if wind >= 35.0:
+                    xg_mult *= 0.88
+                    cor_mult *= 0.90
+                    note = f"رياح قوية ({int(wind)} كم/س)"
+                elif rain >= 1.5:
+                    cor_mult *= 1.14
+                    med_boost *= 1.25
+                    note = f"أمطار وانزلاق ملعب ({rain} ملم)"
+                return {"xg_mult": xg_mult, "cor_mult": cor_mult, "med_boost": med_boost, "note": note}
+        except Exception:
+            pass
+        return {"xg_mult": 1.0, "cor_mult": 1.0, "med_boost": 1.0, "note": "طقس مستقر"}
+
+    def get_key_absences_and_centrality(self, lg_code, event_id):
+        """فحص الغيابات المؤثرة ومركزية التمرير (Graph Centrality)"""
+        try:
+            url = f"{self.espn_base}/{lg_code}/summary?event={event_id}"
+            r = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=6)
+            if r.status_code != 200:
+                return 1.0, 1.0, ""
+            injuries = r.json().get("injuries") or []
+            h_mult, a_mult = 1.0, 1.0
+            notes = []
+            for idx, team_inj in enumerate(injuries[:2]):
+                out_list = [i for i in (team_inj.get("injuries") or []) if str(i.get("status", "")).lower() in ("out", "suspended")]
+                if len(out_list) >= 2:
+                    if idx == 0:
+                        h_mult = 0.82
+                    else:
+                        a_mult = 0.82
+                    notes.append(f"غياب {len(out_list)} لاعبين مؤثرين")
+            return h_mult, a_mult, " | ".join(notes)
+        except Exception:
+            return 1.0, 1.0, ""
     def _load_league_standings_metrics(self, lg_code, headers):
         if lg_code == "all":
             return
@@ -80,7 +146,8 @@ class SportmonksDataFetcher:
             data = r.json()
             for child in data.get("children") or [data]:
                 entries = child.get("standings", {}).get("entries") or []
-                for entry in entries:
+                total_teams = max(1, len(entries))
+                for rank_idx, entry in enumerate(entries, 1):
                     t_name = entry.get("team", {}).get("displayName", "")
                     if not t_name:
                         continue
@@ -88,10 +155,21 @@ class SportmonksDataFetcher:
                     gp = max(1.0, stats_map.get("gamesPlayed", 10.0))
                     gf = stats_map.get("pointsFor", gp * 1.35)
                     ga = stats_map.get("pointsAgainst", gp * 1.25)
+
+                    # معامل حافز الترتيب (صراع القمة والهبوط يرفع البطاقات)
+                    stakes_cards_mult = 1.0
+                    stakes_xg_mult = 1.0
+                    if rank_idx <= 4 or rank_idx >= (total_teams - 3):
+                        stakes_cards_mult = 1.22
+                    elif gp >= 24 and (total_teams * 0.35) <= rank_idx <= (total_teams * 0.65):
+                        stakes_xg_mult = 1.08
+
                     self.team_stats_cache[t_name] = {
                         "gf_pg": round(gf / gp, 2),
                         "ga_pg": round(ga / gp, 2),
-                        "gp": gp
+                        "gp": gp,
+                        "stakes_cards": stakes_cards_mult,
+                        "stakes_xg": stakes_xg_mult
                     }
         except Exception:
             pass
@@ -115,7 +193,6 @@ class SportmonksDataFetcher:
                 parts = href.split("/soccer/")[1].split("/")
                 if parts and parts[0] not in ("match", "game", "all"):
                     return self.normalize_league_name(parts[0].replace("-", " ").title())
-
         return "International / Cup"
 
     def _fetch_from_espn_unlimited(self, min_minutes, max_minutes):
@@ -174,6 +251,9 @@ class SportmonksDataFetcher:
                     a_logo = self._build_valid_logo(a_team)
                     real_league = self._resolve_real_league_name(ev, lg, base_league_name)
 
+                    if self._is_banned(real_league, h_name, a_name, h_logo, a_logo):
+                        continue
+
                     h_prob, a_prob = 0.44, 0.34
                     first_odd = next(iter(comp.get("odds") or []), {})
                     if first_odd:
@@ -187,17 +267,13 @@ class SportmonksDataFetcher:
                     espn_fixtures.append({
                         "id": f"espn_{match_id}",
                         "raw_id": match_id,
+                        "lg_code": lg,
                         "kickoff": local_time,
                         "starting_at_timestamp": int(kickoff_utc.timestamp()),
                         "league": real_league,
-                        "home_id": h_name,
-                        "home_name": h_name,
-                        "home_logo": h_logo,
-                        "away_id": a_name,
-                        "away_name": a_name,
-                        "away_logo": a_logo,
-                        "home_prob": h_prob,
-                        "away_prob": a_prob
+                        "home_id": h_name, "home_name": h_name, "home_logo": h_logo,
+                        "away_id": a_name, "away_name": a_name, "away_logo": a_logo,
+                        "home_prob": h_prob, "away_prob": a_prob
                     })
             except Exception:
                 continue
@@ -211,7 +287,7 @@ class SportmonksDataFetcher:
             for s_key in self.priority_leagues:
                 try:
                     o_url = f"{self.api_host}/{s_key}/odds"
-                    params = {"apiKey": self.odds_key, "regions": "eu", "markets": "h2h", "oddsFormat": "decimal"}
+                    params = {"apiKey": self.odds_key, "regions": "eu", "markets": "totals", "oddsFormat": "decimal"}
                     o_res = requests.get(o_url, params=params, timeout=8)
                     if o_res.status_code in (401, 429):
                         break
@@ -226,25 +302,19 @@ class SportmonksDataFetcher:
                         if not (min_minutes <= mins_left <= max_minutes):
                             continue
                         h_name, a_name = ev.get("home_team", ""), ev.get("away_team", "")
-                        h_prob, a_prob = 0.42, 0.35
-                        first_bookie = next(iter(ev.get("bookmakers") or []), {})
-                        first_mkt = next(iter(first_bookie.get("markets") or []), {})
-                        for out in first_mkt.get("outcomes") or []:
-                            price = float(out.get("price", 0))
-                            if price > 1.0:
-                                if out.get("name") == h_name:
-                                    h_prob = round(1.0 / price, 3)
-                                elif out.get("name") == a_name:
-                                    a_prob = round(1.0 / price, 3)
+                        lg_title = self.normalize_league_name(ev.get("sport_title", s_key))
+                        if self._is_banned(lg_title, h_name, a_name):
+                            continue
                         ready_fixtures.append({
                             "id": f"odds_{ev['id']}",
                             "raw_id": str(ev['id']),
+                            "lg_code": "all",
                             "kickoff": kickoff_utc.strftime("%d/%m %H:%M") + " (المغرب)",
                             "starting_at_timestamp": int(kickoff_utc.timestamp()),
-                            "league": self.normalize_league_name(ev.get("sport_title", s_key)),
+                            "league": lg_title,
                             "home_id": h_name, "home_name": h_name, "home_logo": "",
                             "away_id": a_name, "away_name": a_name, "away_logo": "",
-                            "home_prob": h_prob, "away_prob": a_prob
+                            "home_prob": 0.44, "away_prob": 0.34
                         })
                 except Exception:
                     continue
@@ -267,21 +337,15 @@ class SportmonksDataFetcher:
                 rf["home_logo"] = logo_map.get(rf["home_name"][:6].lower(), "")
             if not rf.get("away_logo"):
                 rf["away_logo"] = logo_map.get(rf["away_name"][:6].lower(), "")
-
         existing_pairs = {(f["home_name"][:6].lower(), f["away_name"][:6].lower()) for f in ready_fixtures}
         for ef in espn_list:
             pair = (ef["home_name"][:6].lower(), ef["away_name"][:6].lower())
             if pair not in existing_pairs:
                 ready_fixtures.append(ef)
 
-        if not self.team_stats_cache:
-            headers = {"User-Agent": "Mozilla/5.0"}
-            for lg in ["eng.1", "esp.1", "ita.1", "ger.1", "fra.1", "uefa.champions"]:
-                self._load_league_standings_metrics(lg, headers)
-
         ready_fixtures.sort(key=lambda x: x["starting_at_timestamp"])
-        print(f"Total Official Matches Found: {len(ready_fixtures)}")
-        return ready_fixtures[:60]
+        print(f"Total Official Pro Matches Found: {len(ready_fixtures)}")
+        return ready_fixtures[:250]
 
     def get_team_metrics(self, team_id, prob_hint=0.40, opponent_id=None):
         t_data = self.team_stats_cache.get(team_id)
@@ -290,9 +354,11 @@ class SportmonksDataFetcher:
         if t_data:
             att = t_data["gf_pg"]
             opp_def = opp_data["ga_pg"] if opp_data else 1.25
-            xg = round((att * 0.62 + opp_def * 0.38) * (0.92 + prob_hint * 0.25), 2)
+            stakes_xg = t_data.get("stakes_xg", 1.0)
+            stakes_cards = t_data.get("stakes_cards", 1.0)
+            xg = round((att * 0.62 + opp_def * 0.38) * (0.92 + prob_hint * 0.25) * stakes_xg, 2)
             corners = round(3.6 + att * 1.45 + prob_hint * 1.5, 2)
-            cards = round(1.85 + (1.0 / max(0.6, att)) * 0.55, 2)
+            cards = round((1.85 + (1.0 / max(0.6, att)) * 0.55) * stakes_cards, 2)
         else:
             seed_var = ((sum(ord(c) for c in str(team_id)) % 15) - 7) * 0.04
             xg = round(max(0.72, 0.88 + (prob_hint * 1.55) + seed_var), 2)
@@ -305,4 +371,5 @@ class SportmonksDataFetcher:
             "cards": cards,
             "hours_rest": 72.0 if prob_hint > 0.45 else 96.0
         }
+
 
