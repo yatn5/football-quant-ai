@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-05 17:17 UTC",
+  "updated_at": "2026-12-05 17:33 UTC",
   "kpis": {
     "total": 92,
     "won": 59,
     "lost": 28,
-    "pending": 11,
+    "pending": 13,
     "win_rate": 67.8
   },
   "today_picks": [
@@ -371,6 +371,30 @@
   ],
   "live_picks": [
     {
+      "id": "LIVE_401879788",
+      "date": "2026-12-05",
+      "home": "Akhmat Grozny",
+      "away": "Lokomotiv Moscow",
+      "league": "2026 27 Russian Premier Leag",
+      "market_ar": "🟨 بطاقات حية (د45'): أكثر من 3.5 بطاقة",
+      "market_en": "Yellow Cards - Total Over 3.5",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2991.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/442.png"
+    },
+    {
+      "id": "LIVE_401876384",
+      "date": "2026-12-05",
+      "home": "Lille",
+      "away": "AJ Auxerre",
+      "league": "French Ligue 1",
+      "market_ar": "🟨 بطاقات حية (د55'): أكثر من 3.5 بطاقة",
+      "market_en": "Yellow Cards - Total Over 3.5",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/166.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/172.png"
+    },
+    {
       "id": "LIVE_401932178",
       "date": "2026-12-05",
       "home": "Club Africain",
@@ -703,30 +727,6 @@
       "market_ar": "🛡️ ركنيات حية (د76'): أقل من 6.5 ركنية (Under 6.5)",
       "market_en": "Corners - Total Under 6.5",
       "status": "WON",
-      "home_logo": "",
-      "away_logo": ""
-    },
-    {
-      "id": "LIVE_Aston Villa_Everton_Corners - Total Over 16.5",
-      "date": "2026-12-02",
-      "home": "Aston Villa",
-      "away": "Everton",
-      "league": "ALL",
-      "market_ar": "🚩 ركنيات حية (د74'): أكثر من 16.5 ركنية (Over 16.5)",
-      "market_en": "Corners - Total Over 16.5",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": ""
-    },
-    {
-      "id": "LIVE_Barcelona_Atlético Madrid_Yellow Cards - Total Under 2.5",
-      "date": "2026-12-02",
-      "home": "Barcelona",
-      "away": "Atlético Madrid",
-      "league": "ALL",
-      "market_ar": "🕊️ بطاقات حية (د91'): أقل من 2.5 بطاقة (Under 2.5)",
-      "market_en": "Yellow Cards - Total Under 2.5",
-      "status": "LOST",
       "home_logo": "",
       "away_logo": ""
     }
