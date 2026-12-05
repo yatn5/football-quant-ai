@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-05 17:33 UTC",
+  "updated_at": "2026-12-05 17:48 UTC",
   "kpis": {
     "total": 92,
     "won": 59,
     "lost": 28,
-    "pending": 13,
+    "pending": 12,
     "win_rate": 67.8
   },
   "today_picks": [
@@ -390,7 +390,7 @@
       "league": "French Ligue 1",
       "market_ar": "🟨 بطاقات حية (د55'): أكثر من 3.5 بطاقة",
       "market_en": "Yellow Cards - Total Over 3.5",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/166.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/172.png"
     },
