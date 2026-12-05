@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-05 13:01 UTC",
+  "updated_at": "2026-12-05 16:58 UTC",
   "kpis": {
-    "total": 94,
-    "won": 53,
-    "lost": 27,
-    "pending": 20,
-    "win_rate": 66.2
+    "total": 93,
+    "won": 59,
+    "lost": 28,
+    "pending": 11,
+    "win_rate": 67.8
   },
   "today_picks": [
     {
@@ -28,7 +28,7 @@
       "league": "French Ligue 2",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7732.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11884.png"
     },
@@ -40,7 +40,7 @@
       "league": "Scottish Premiership",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/261.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/254.png"
     },
@@ -100,7 +100,7 @@
       "league": "German Bundesliga",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/598.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/127.png"
     },
@@ -112,21 +112,9 @@
       "league": "Spanish LALIGA",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/101.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1538.png"
-    },
-    {
-      "id": "espn_401880119",
-      "date": "2026-12-05",
-      "home": "Middlesbrough",
-      "away": "Derby County",
-      "league": "English League Championship",
-      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
-      "market_en": "Asian Total Over 2",
-      "status": "PENDING",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/369.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/374.png"
     },
     {
       "id": "espn_401880121",
@@ -136,7 +124,7 @@
       "league": "English League Championship",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/347.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/314.png"
     },
@@ -160,7 +148,7 @@
       "league": "German 2. Bundesliga",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/269.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/121.png"
     },
@@ -172,7 +160,7 @@
       "league": "English League Championship",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/380.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/376.png"
     },
@@ -367,9 +355,45 @@
       "status": "WON",
       "home_logo": "",
       "away_logo": ""
+    },
+    {
+      "id": "odds_4bd9a6fe4abb6774b3e8700b3dbe8d00",
+      "date": "2026-12-02",
+      "home": "Hull City",
+      "away": "Nottingham Forest",
+      "league": "EPL",
+      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
+      "market_en": "Total Over 1.5",
+      "status": "WON",
+      "home_logo": "",
+      "away_logo": ""
     }
   ],
   "live_picks": [
+    {
+      "id": "LIVE_401899512",
+      "date": "2026-12-05",
+      "home": "Padova",
+      "away": "Vicenza",
+      "league": "Italian Serie B",
+      "market_ar": "🚩 ركنيات حية (د39'): أكثر من 10.5 ركنية",
+      "market_en": "Corners - Total Over 10.5",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3952.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/120.png"
+    },
+    {
+      "id": "LIVE_401879210",
+      "date": "2026-12-05",
+      "home": "Manchester United",
+      "away": "Coventry City",
+      "league": "English Premier League",
+      "market_ar": "⚡ هدف الشوط الأول (د20'): أكثر من 2.5 هدف",
+      "market_en": "1st Half - Total Over 2.5",
+      "status": "WON",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png"
+    },
     {
       "id": "LIVE_401936434",
       "date": "2026-12-05",
@@ -705,33 +729,57 @@
       "status": "WON",
       "home_logo": "",
       "away_logo": ""
-    },
-    {
-      "id": "LIVE_Arosa_Celta Vigo_Total Over 0.5",
-      "date": "2026-12-02",
-      "home": "Arosa",
-      "away": "Celta Vigo",
-      "league": "ALL",
-      "market_ar": "🔥 هدف حي ذو قيمة (د75' | أودز ~2.82): أكثر من 0.5 هدف (Over 0.5)",
-      "market_en": "Total Over 0.5",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": ""
-    },
-    {
-      "id": "LIVE_Fortuna Sittard_FC Twente_Corners - Total Over 12.5",
-      "date": "2026-12-02",
-      "home": "Fortuna Sittard",
-      "away": "FC Twente",
-      "league": "ALL",
-      "market_ar": "🚩 ركنيات حية (د71'): أكثر من 12.5 ركنية (Over 12.5)",
-      "market_en": "Corners - Total Over 12.5",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": ""
     }
   ],
   "player_picks": [
+    {
+      "id": "PLAYER_SOT_401878315_Sabah_Kerjota",
+      "date": "2026-12-05",
+      "home": "Sabah Kerjota",
+      "away": "St Mirren vs Heart of Midlothian",
+      "league": "Scottish Premiership",
+      "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
+      "market_en": "Player SoT: Sabah Kerjota (401878315)",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/262.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/250.png"
+    },
+    {
+      "id": "PLAYER_SOT_401884714_Farès_Chaïbi",
+      "date": "2026-12-05",
+      "home": "Farès Chaïbi",
+      "away": "Eintracht Frankfurt vs Werder Bremen",
+      "league": "German Bundesliga",
+      "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
+      "market_en": "Player SoT: Farès Chaïbi (401884714)",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/125.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/137.png"
+    },
+    {
+      "id": "PLAYER_SOT_401882777_Mikel_Oyarzabal",
+      "date": "2026-12-05",
+      "home": "Mikel Oyarzabal",
+      "away": "Villarreal vs Real Sociedad",
+      "league": "Spanish LALIGA",
+      "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
+      "market_en": "Player SoT: Mikel Oyarzabal (401882777)",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png"
+    },
+    {
+      "id": "PLAYER_GOAL_401875523_Milan_Zonneveld",
+      "date": "2026-12-05",
+      "home": "Milan Zonneveld",
+      "away": "Sparta Rotterdam vs NEC Nijmegen",
+      "league": "Dutch Eredivisie",
+      "market_ar": "⚽ هداف في أي وقت: Milan Zonneveld",
+      "market_en": "Player Goal: Milan Zonneveld (401875523)",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/151.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/147.png"
+    },
     {
       "id": "PLAYER_SOT_401883096_Gorka_Carrera",
       "date": "2026-12-05",
@@ -740,7 +788,7 @@
       "league": "Spanish LALIGA 2",
       "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
       "market_en": "Player SoT: Gorka Carrera (401883096)",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20983.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17534.png"
     },
@@ -752,7 +800,7 @@
       "league": "Spanish LALIGA",
       "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
       "market_en": "Player SoT: Pierre-Emerick Aubameyang (401882780)",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/90.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/87.png"
     },
@@ -764,7 +812,7 @@
       "league": "Turkish Super Lig",
       "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
       "market_en": "Player SoT: Furkan Soyalp (401888365)",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132335.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9078.png"
     },
@@ -776,7 +824,7 @@
       "league": "Spanish LALIGA 2",
       "market_ar": "⚽ هداف في أي وقت: Javier Soroeta",
       "market_en": "Player Goal: Javier Soroeta (401883096)",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20983.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17534.png"
     },
@@ -788,7 +836,7 @@
       "league": "Spanish LALIGA",
       "market_ar": "⚽ هداف في أي وقت: Yassir Zabiri",
       "market_en": "Player Goal: Yassir Zabiri (401882780)",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/87.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/90.png"
     },
@@ -800,7 +848,7 @@
       "league": "French Ligue 2",
       "market_ar": "⚽ هداف في أي وقت: Arthylio Nade",
       "market_en": "Player Goal: Arthylio Nade (401876678)",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7732.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11884.png"
     },
@@ -843,7 +891,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 71.1,
       "odds": 1.61,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7732.png",
@@ -858,7 +906,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "LOST",
       "prob": 71.8,
       "odds": 1.59,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/261.png",
@@ -933,7 +981,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 72.5,
       "odds": 1.57,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/598.png",
@@ -948,26 +996,11 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 73.0,
       "odds": 1.56,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/101.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1538.png"
-    },
-    {
-      "id": "espn_401880119_GOALS_FT",
-      "date": "2026-12-05",
-      "home": "Middlesbrough",
-      "away": "Derby County",
-      "league": "English League Championship",
-      "cat": "GOALS_FT",
-      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
-      "market_en": "Asian Total Over 2",
-      "status": "PENDING",
-      "prob": 73.0,
-      "odds": 1.56,
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/369.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/374.png"
     },
     {
       "id": "espn_401880121_GOALS_FT",
@@ -978,7 +1011,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 73.7,
       "odds": 1.54,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/347.png",
@@ -1008,7 +1041,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 74.3,
       "odds": 1.53,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/269.png",
@@ -1023,7 +1056,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 75.0,
       "odds": 1.51,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/380.png",
@@ -1567,7 +1600,7 @@
       "prob": 67.5,
       "odds": 1.55,
       "home_logo": "",
-      "away_logo": ""
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png"
     },
     {
       "id": "odds_dc10f5ff4125d724e0fbfe7efe6d86aa_GOALS_FT",
@@ -2197,12 +2230,12 @@
   },
   "learned": {
     "GOALS_FT": {
-      "won": 39,
-      "lost": 18,
-      "total": 57,
-      "win_rate": 68.4,
-      "multiplier": 1.0,
-      "status_note": "توازن مستقر"
+      "won": 45,
+      "lost": 19,
+      "total": 64,
+      "win_rate": 70.3,
+      "multiplier": 1.05,
+      "status_note": "سوق عالي الكفاءة"
     },
     "GOALS_2H": {
       "won": 4,
