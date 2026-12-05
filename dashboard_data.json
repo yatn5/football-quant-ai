@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-05 10:34 UTC",
+  "updated_at": "2026-12-05 12:29 UTC",
   "kpis": {
     "total": 94,
     "won": 53,
     "lost": 27,
-    "pending": 15,
+    "pending": 20,
     "win_rate": 66.2
   },
   "today_picks": [
@@ -733,6 +733,78 @@
   ],
   "player_picks": [
     {
+      "id": "PLAYER_SOT_401883096_Gorka_Carrera",
+      "date": "2026-12-05",
+      "home": "Gorka Carrera",
+      "away": "Real Sociedad II vs Leganés",
+      "league": "Spanish LALIGA 2",
+      "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
+      "market_en": "Player SoT: Gorka Carrera (401883096)",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20983.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17534.png"
+    },
+    {
+      "id": "PLAYER_SOT_401882780_Pierre-Emerick_Aubameyang",
+      "date": "2026-12-05",
+      "home": "Pierre-Emerick Aubameyang",
+      "away": "Racing Santander vs Deportivo",
+      "league": "Spanish LALIGA",
+      "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
+      "market_en": "Player SoT: Pierre-Emerick Aubameyang (401882780)",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/90.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/87.png"
+    },
+    {
+      "id": "PLAYER_SOT_401888365_Furkan_Soyalp",
+      "date": "2026-12-05",
+      "home": "Furkan Soyalp",
+      "away": "Amed SFK vs Alanyaspor",
+      "league": "Turkish Super Lig",
+      "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
+      "market_en": "Player SoT: Furkan Soyalp (401888365)",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132335.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9078.png"
+    },
+    {
+      "id": "PLAYER_GOAL_401883096_Javier_Soroeta",
+      "date": "2026-12-05",
+      "home": "Javier Soroeta",
+      "away": "Real Sociedad II vs Leganés",
+      "league": "Spanish LALIGA 2",
+      "market_ar": "⚽ هداف في أي وقت: Javier Soroeta",
+      "market_en": "Player Goal: Javier Soroeta (401883096)",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20983.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17534.png"
+    },
+    {
+      "id": "PLAYER_GOAL_401882780_Yassir_Zabiri",
+      "date": "2026-12-05",
+      "home": "Yassir Zabiri",
+      "away": "Racing Santander vs Deportivo",
+      "league": "Spanish LALIGA",
+      "market_ar": "⚽ هداف في أي وقت: Yassir Zabiri",
+      "market_en": "Player Goal: Yassir Zabiri (401882780)",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/87.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/90.png"
+    },
+    {
+      "id": "PLAYER_GOAL_401876678_Arthylio_Nade",
+      "date": "2026-12-05",
+      "home": "Arthylio Nade",
+      "away": "Dunkerque vs Red Star FC 93",
+      "league": "French Ligue 2",
+      "market_ar": "⚽ هداف في أي وقت: Arthylio Nade",
+      "market_en": "Player Goal: Arthylio Nade (401876678)",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7732.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11884.png"
+    },
+    {
       "id": "PLAYER_GOAL_401888232_Jackson_Muleka",
       "date": "2026-12-05",
       "home": "Jackson Muleka",
@@ -740,7 +812,7 @@
       "league": "Turkish Super Lig",
       "market_ar": "⚽ هداف في أي وقت: Jackson Muleka",
       "market_en": "Player Goal: Jackson Muleka (401888232)",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7648.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20070.png"
     }
