@@ -52,4 +52,6 @@ jobs:
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Actions"
           git add sent_matches.db dashboard_data.json ai_learned_weights.json
-          git diff --staged --quiet || (git commit -m "Update sent matches log" && git push)
+          git diff --staged --quiet || git commit -m "Update sent matches log"
+          for i in 1 2 3; do git pull --rebase && git push && break || sleep 5; done
+
