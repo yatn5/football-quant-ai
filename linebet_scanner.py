@@ -1,0 +1,154 @@
+import base64
+import sqlite3
+import requests
+from datetime import datetime, timezone
+
+class LinebetDirectScanner:
+    def __init__(self):
+        self.lb_feed = base64.b64decode("aHR0cHM6Ly9saW5lYmV0LmNvbS9MaW5lRmVlZC9HZXQxXzJfeHBvcnQ=").decode()
+        self.lb_game = base64.b64decode("aHR0cHM6Ly9saW5lYmV0LmNvbS9MaW5lRmVlZC9HZXRHYW1lWmlw").decode()
+        self.headers = {
+            "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15",
+            "Accept": "application/json"
+        }
+        self.cache = {}
+
+    def fetch_all_daily_events(self):
+        """يمسح واجهة Linebet ويسحب قائمة مباريات كرة القدم الحقيقية"""
+        if "events" in self.cache:
+            return self.cache["events"]
+
+        params = {
+            "sports": "1",
+            "count": "400",
+            "lng": "en",
+            "tf": "2200000",
+            "tz": "0",
+            "mode": "4"
+        }
+        events = []
+        try:
+            r = requests.get(self.lb_feed, params=params, headers=self.headers, timeout=12)
+            if r.status_code == 200:
+                val = r.json().get("Value") or []
+                for item in val:
+                    gid = item.get("I")
+                    home = str(item.get("O1") or "").strip()
+                    away = str(item.get("O2") or "").strip()
+                    league = str(item.get("L") or "").strip()
+                    start_ts = int(item.get("S") or 0)
+                    if gid and home and away and "esports" not in league.lower() and "fifa" not in league.lower():
+                        events.append({
+                            "lb_id": gid,
+                            "home": home,
+                            "away": away,
+                            "league": league,
+                            "start_ts": start_ts
+                        })
+        except Exception as e:
+            print(f"Linebet feed note: {e}")
+
+        self.cache["events"] = events
+        return events
+
+    def get_real_market_odds_for_match(self, home_name, away_name):
+        """يسحب الأسعار الحقيقية من صفحة المباراة في Linebet للأهداف والركنيات والبطاقات"""
+        events = self.fetch_all_daily_events()
+        if not events:
+            return {}
+
+        h_tok = home_name.lower()[:5]
+        a_tok = away_name.lower()[:5]
+        target_id = None
+        for ev in events:
+            if h_tok in ev["home"].lower() and a_tok in ev["away"].lower():
+                target_id = ev["lb_id"]
+                break
+
+        if not target_id:
+            return {}
+        if target_id in self.cache:
+            return self.cache[target_id]
+
+        odds_map = {"totals": [], "corners": [], "cards": []}
+        try:
+            params = {"id": target_id, "lng": "en", "cfview": "0", "isSubGames": "true", "GroupEvents": "true"}
+            r = requests.get(self.lb_game, params=params, headers=self.headers, timeout=10)
+            if r.status_code == 200:
+                val = r.json().get("Value") or {}
+                for grp in (val.get("GE") or []):
+                    if grp.get("G") == 17:
+                        for sub in (grp.get("E") or []):
+                            for outcome in sub:
+                                t_code = outcome.get("T")
+                                coef = float(outcome.get("C") or 0)
+                                pt = float(outcome.get("P") or 0)
+                                if 1.50 < coef <= 2.60 and pt > 0:
+                                    side = "Over" if t_code == 9 else ("Under" if t_code == 10 else "")
+                                    if side:
+                                        odds_map["totals"].append({"side": side, "line": pt, "odds": coef})
+
+                for sg in (val.get("SG") or []):
+                    tg = str(sg.get("TG") or "").lower()
+                    cat = "corners" if "corner" in tg else ("cards" if ("card" in tg or "booking" in tg) else None)
+                    if cat:
+                        for grp in (sg.get("GE") or []):
+                            for sub in (grp.get("E") or []):
+                                for outcome in sub:
+                                    coef = float(outcome.get("C") or 0)
+                                    pt = float(outcome.get("P") or 0)
+                                    t_code = outcome.get("T")
+                                    if 1.50 < coef <= 2.60 and pt > 0:
+                                        side = "Over" if t_code == 9 else ("Under" if t_code == 10 else "")
+                                        if side:
+                                            odds_map[cat].append({"side": side, "line": pt, "odds": coef})
+        except Exception as e:
+            print(f"Linebet match parse note: {e}")
+
+        self.cache[target_id] = odds_map
+        return odds_map
+
+    def scan_linebet_vs_sharp_gaps(self, odds_comparator):
+        """يقارن أسعار Linebet المباشرة مع البورصة الحادة (Pinnacle) لاكتشاف الفجوات (9% - 25% EV)"""
+        sharp_games = odds_comparator._fetch_live_market()
+        if not sharp_games:
+            return []
+
+        gaps = []
+        for g in sharp_games[:35]:
+            home = g.get("home_team", "")
+            away = g.get("away_team", "")
+            league = g.get("sport_title", "")
+            kickoff = g.get("commence_time", "")[:16].replace("T", " ")
+
+            sharp_totals = {}
+            for bk in g.get("bookmakers", []):
+                if bk.get("key") in ("pinnacle", "betfair_ex_eu", "matchbook"):
+                    for m in bk.get("markets", []):
+                        if m.get("key") == "totals":
+                            for out in m.get("outcomes", []):
+                                pt = out.get("point")
+                                pr = float(out.get("price") or 0)
+                                if pt is not None and pr > 1.25:
+                                    sharp_totals[(out.get("name", ""), float(pt))] = pr
+
+            if not sharp_totals:
+                continue
+
+            lb_odds = self.get_real_market_odds_for_match(home, away)
+            for item in lb_odds.get("totals", []):
+                key = (item["side"], float(item["line"]))
+                if key in sharp_totals:
+                    s_price = sharp_totals[key]
+                    lb_price = item["odds"]
+                    ev_pct = round(((lb_price / s_price) - 1.0) * 100, 1)
+                    if 9.0 <= ev_pct <= 25.0 and lb_price > 1.50:
+                        gaps.append({
+                            "alert_id": f"LBGAP_{home}_{away}_{item['side']}_{item['line']}",
+                            "home": home, "away": away, "league": league, "kickoff": kickoff,
+                            "mkt_en": f"Total {item['side']} {item['line']}",
+                            "mkt_cs": f"{'Plus de' if item['side'] == 'Over' else 'Moins de'} {item['line']} Buts",
+                            "sharp_odds": round(s_price, 2), "lb_odds": lb_price, "ev_pct": ev_pct
+                        })
+        gaps.sort(key=lambda x: x["ev_pct"], reverse=True)
+        return gaps[:4]
