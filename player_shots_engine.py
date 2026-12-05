@@ -125,7 +125,7 @@ class PlayerShotsQuantEngine:
         lam_sot = round(base_sot_90 * home_factor * team_rank_boost * 1.12, 2)
         lam_goals = round(base_goals_90 * home_factor * team_rank_boost, 2)
         return lam_sot, lam_goals
-         def scan_confirmed_lineups(self):
+    def scan_confirmed_lineups(self):
         print("Scanning Confirmed Lineups for Goalscorers & 3-Player SoT Combo...")
         self._init_db()
         now_utc = datetime.now(timezone.utc)
