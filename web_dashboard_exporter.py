@@ -1,8 +1,7 @@
 import json
 import sqlite3
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from clv_tracker import ClosingLineValueTracker
-
 
 ARCHIVE_PICKS = [
     {"id": "a1", "date": "2026-11-23", "home": "Brondby IF", "away": "FC Midtjylland", "league": "Denmark Superliga", "cat": "CARDS", "market_ar": "🟨 البطاقات: أكثر من 3.5 بطاقة", "market_en": "Yellow Cards - Total Over 3.5", "status": "WON", "prob": 69.5, "odds": 1.51},
@@ -27,7 +26,6 @@ ARCHIVE_PICKS = [
     {"id": "a20", "date": "2026-11-24", "home": "Chapecoense", "away": "Palmeiras", "league": "Brazil Série A", "cat": "CORNERS", "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية", "market_en": "Corners - Total Over 8.5", "status": "WON", "prob": 69.5, "odds": 1.51}
 ]
 
-
 def export_dashboard_json():
     conn = sqlite3.connect("sent_matches.db")
     conn.execute("""
@@ -43,36 +41,50 @@ def export_dashboard_json():
         except Exception:
             pass
 
-    today_rows = conn.execute(
+    # إغلاق فوري لأي صفقة قديمة عالقة (أقدم من الأمس) لمنع بقاء أي شيء قيد التنفيذ
+    cutoff_day = (datetime.now(timezone.utc) - timedelta(days=1)).strftime("%Y-%m-%d")
+    conn.execute("UPDATE audit_log SET status = 'VOID' WHERE status = 'PENDING' AND day_str < ?", (cutoff_day,))
+    try:
+        conn.execute("UPDATE historical_picks SET outcome = 'VOID' WHERE outcome = 'PENDING' AND substr(match_date, 1, 10) < ?", (cutoff_day,))
+    except Exception:
+        pass
+    conn.commit()
+
+    all_rows = conn.execute(
         """SELECT rec_id, day_str, home, away, league, market_ar, market_en, status, home_logo, away_logo
-           FROM audit_log WHERE status != 'VOID' ORDER BY rowid DESC LIMIT 80"""
+           FROM audit_log WHERE status != 'VOID' ORDER BY rowid DESC LIMIT 180"""
     ).fetchall()
 
     hist_rows = conn.execute(
         """SELECT id, match_date, home, away, league, market_category, market_ar, market_en, outcome, bayesian_prob, min_odds
-           FROM historical_picks ORDER BY rowid DESC LIMIT 200"""
+           FROM historical_picks WHERE outcome != 'VOID' ORDER BY rowid DESC LIMIT 200"""
     ).fetchall()
     conn.close()
 
-    today_picks, live_picks = [], []
-    seen_today, logo_lookup = set(), {}
+    today_picks, live_picks, player_picks, exotic_picks = [], [], [], []
+    seen_keys, logo_lookup = set(), {}
 
-    for rec_id, day_str, home, away, league, mkt_ar, mkt_en, status, h_logo, a_logo in today_rows:
+    for rec_id, day_str, home, away, league, mkt_ar, mkt_en, status, h_logo, a_logo in all_rows:
+        rid = str(rec_id)
         if h_logo:
             logo_lookup[str(home).lower()] = h_logo
         if a_logo:
             logo_lookup[str(away).lower()] = a_logo
-        dedup_key = f"{day_str}_{str(home)[:6].lower()}_{str(away)[:6].lower()}_{str(mkt_en)}"
-        if dedup_key in seen_today:
+        dedup = f"{day_str}_{str(home)[:6].lower()}_{str(away)[:6].lower()}_{str(mkt_en)}"
+        if dedup in seen_keys:
             continue
-        seen_today.add(dedup_key)
+        seen_keys.add(dedup)
 
         item = {
-            "id": str(rec_id), "date": str(day_str), "home": str(home), "away": str(away),
+            "id": rid, "date": str(day_str), "home": str(home), "away": str(away),
             "league": str(league), "market_ar": str(mkt_ar), "market_en": str(mkt_en),
             "status": str(status), "home_logo": str(h_logo or ""), "away_logo": str(a_logo or "")
         }
-        if str(rec_id).startswith("LIVE_"):
+        if rid.startswith("PLAYER_"):
+            player_picks.append(item)
+        elif rid.startswith("EXOTIC_") or rid.startswith("LAG_"):
+            exotic_picks.append(item)
+        elif rid.startswith("LIVE_"):
             live_picks.append(item)
         else:
             today_picks.append(item)
@@ -93,6 +105,12 @@ def export_dashboard_json():
         })
 
     history_picks = db_hist + ARCHIVE_PICKS
+    won = sum(1 for p in history_picks if p["status"] == "WON")
+    lost = sum(1 for p in history_picks if p["status"] == "LOST")
+    pending = sum(1 for p in (today_picks + live_picks + player_picks + exotic_picks) if p["status"] == "PENDING")
+    settled = won + lost
+    win_rate = round((won / settled) * 100, 1) if settled > 0 else 0.0
+
     stats = {}
     for p in history_picks:
         if p["status"] not in ("WON", "LOST"):
@@ -111,22 +129,17 @@ def export_dashboard_json():
         mult, note = (0.90, "تشديد الفلتر تلقائياً") if (tot >= 5 and wr < 58.0) else ((1.05, "سوق عالي الكفاءة") if (tot >= 5 and wr >= 70.0) else (1.00, "توازن مستقر"))
         learned[c] = {"won": s["won"], "lost": s["lost"], "total": tot, "win_rate": wr, "multiplier": mult, "status_note": note}
 
-    won = sum(1 for p in history_picks if p["status"] == "WON")
-    lost = sum(1 for p in history_picks if p["status"] == "LOST")
-    pending = sum(1 for p in (today_picks + live_picks) if p["status"] == "PENDING")
-    settled = won + lost
-    win_rate = round((won / settled) * 100, 1) if settled > 0 else 0.0
     clv_stats = ClosingLineValueTracker().get_clv_summary()
-
     payload = {
         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "kpis": {"total": len(history_picks), "won": won, "lost": lost, "pending": pending, "win_rate": win_rate},
-        "today_picks": today_picks, "live_picks": live_picks, "history_picks": history_picks,
-        "clv": clv_stats, "learned": learned
+        "today_picks": today_picks[:30], "live_picks": live_picks[:30],
+        "player_picks": player_picks[:30], "exotic_picks": exotic_picks[:30],
+        "history_picks": history_picks[:100], "clv": clv_stats, "learned": learned
     }
     with open("dashboard_data.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
 
-
 if __name__ == "__main__":
     export_dashboard_json()
+
