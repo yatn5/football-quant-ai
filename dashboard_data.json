@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-05 02:15 UTC",
+  "updated_at": "2026-12-05 04:40 UTC",
   "kpis": {
     "total": 84,
     "won": 53,
     "lost": 27,
-    "pending": 2,
+    "pending": 0,
     "win_rate": 66.2
   },
   "today_picks": [
@@ -126,7 +126,7 @@
       "league": "Playoff Semifinals   1St Sta",
       "market_ar": "🚩 ركنيات حية (د45'): أكثر من 11.5 ركنية",
       "market_en": "Corners - Total Over 11.5",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2685.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10318.png"
     },
@@ -150,7 +150,7 @@
       "league": "Semifinals",
       "market_ar": "🚩 ركنيات حية (د54'): أكثر من 7.5 ركنية",
       "market_en": "Corners - Total Over 7.5",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131454.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131451.png"
     },
