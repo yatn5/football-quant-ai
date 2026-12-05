@@ -22,6 +22,8 @@ from clv_tracker import ClosingLineValueTracker
 from player_shots_engine import PlayerShotsQuantEngine
 from referee_engine import RefereeStrictnessEngine
 from exotic_markets_engine import ExoticNicheMarketSniper
+from linebet_scanner import LinebetDirectScanner
+
 
 def clean_secret(key_name):
     val = os.environ.get(key_name) or ""
@@ -336,6 +338,32 @@ def run_cycle(run_pre_match=True):
                 )
         conn_lag.commit()
         conn_lag.close()
+    try:
+        lb_scanner = LinebetDirectScanner()
+        lb_gaps = lb_scanner.scan_linebet_vs_sharp_gaps(bot.odds_comp)
+        if lb_gaps:
+            conn_lb = sqlite3.connect("sent_matches.db")
+            for gp in lb_gaps:
+                if not conn_lb.execute("SELECT 1 FROM sent WHERE match_id = ?", (gp["alert_id"],)).fetchone():
+                    msg = (
+                        f"🎯 فجوة مباشرة في Linebet (+{gp['ev_pct']}% EV)\n"
+                        f"🏆 {gp['league']} | ⏰ {gp['kickoff']} UTC\n"
+                        f"⚽ {gp['home']} 🆚 {gp['away']}\n"
+                        f"📉 سعر البورصة الحادة (Pinnacle): {gp['sharp_odds']}\n"
+                        f"💰 السعر المتاح حالياً في Linebet: {gp['lb_odds']}\n"
+                        f"🎰 Linebet: {gp['mkt_en']} | 🇲🇦 Côté Sport: {gp['mkt_cs']}\n"
+                        f"⚡ ادخل فوراً قبل تعديل السعر في Linebet!"
+                    )
+                    bot.send_telegram_text(msg)
+                    conn_lb.execute("INSERT OR IGNORE INTO sent VALUES (?, datetime('now'))", (gp["alert_id"],))
+                    DailyQuantAuditor().log_pick(
+                        gp["alert_id"], gp["home"], gp["away"], gp["league"],
+                        f"🎯 فجوة Linebet (+{gp['ev_pct']}% EV): {gp['mkt_en']}", gp["mkt_en"], "", ""
+                    )
+            conn_lb.commit()
+            conn_lb.close()
+    except Exception as lb_err:
+        print("Linebet direct scan note:", lb_err)
 
     DailyQuantAuditor().run_audit_and_report()
     SelfLearningQuantEngine().sync_outcomes_and_learn()
