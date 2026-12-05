@@ -330,24 +330,25 @@ def run_cycle(run_pre_match=True):
     export_dashboard_json()
 
 def is_in_active_wave(hr):
-    if 6 <= hr <= 7:
+    if hr == 10:
         return True
-    if 11 <= hr <= 15:
+    if 12 <= hr <= 13:
         return True
-    if 16 <= hr <= 22:
+    if 16 <= hr <= 21:
         return True
-    if hr >= 23 or hr <= 1:
+    if hr == 23 or hr == 0:
         return True
     return False
 
 if __name__ == "__main__":
-    for cycle in range(1, 10):
+    for cycle in range(1, 9):
         now_utc = datetime.now(timezone.utc)
         hr = now_utc.hour
-        print(f"Starting Smart Wave Cycle {cycle}/9 (Hour: {hr}:00 UTC)...")
+        print(f"Starting Smart Wave Cycle {cycle}/8 (Hour: {hr}:00 UTC)...")
 
         try:
-            allow_pre = (6 <= hr <= 8) and (cycle == 1)
+            # الفحص المسبق يعمل في محطة الصباح (10:00) في الدورة الأولى فقط
+            allow_pre = (9 <= hr <= 11) and (cycle == 1)
             run_cycle(run_pre_match=allow_pre)
             subprocess.run(
                 'git config user.name "QuantBot" && git config user.email "bot@github.com" && git add sent_matches.db dashboard_data.json ai_learned_weights.json && git commit -m "Auto update" && git push',
@@ -356,10 +357,16 @@ if __name__ == "__main__":
         except Exception as e:
             print(f"Cycle error: {e}")
 
+        # في محطة الصباح (10:00) ينهي الجلسة بعد أول دورة فوراً لتوفير الدقائق المجانية
+        if 9 <= hr <= 11:
+            print("Morning Top-15 Scan complete. Closing session immediately to save free minutes.")
+            break
+
         if not is_in_active_wave(hr):
             print("Wave window finished. Entering smart sleep.")
             break
 
-        if cycle < 9:
+        if cycle < 8:
             print("Sleeping 15 minutes until next scan...")
             time.sleep(900)
+
