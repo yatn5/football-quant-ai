@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-05 18:04 UTC",
+  "updated_at": "2026-12-05 19:50 UTC",
   "kpis": {
     "total": 92,
-    "won": 59,
+    "won": 61,
     "lost": 28,
-    "pending": 12,
-    "win_rate": 67.8
+    "pending": 5,
+    "win_rate": 68.5
   },
   "today_picks": [
     {
@@ -76,7 +76,7 @@
       "league": "Portuguese Primeira Liga",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12215.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/437.png"
     },
@@ -88,7 +88,7 @@
       "league": "Playoff Phase   Second Round",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/ned.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/svn.png"
     },
@@ -378,7 +378,7 @@
       "league": "2026 27 Russian Premier Leag",
       "market_ar": "🟨 بطاقات حية (د45'): أكثر من 3.5 بطاقة",
       "market_en": "Yellow Cards - Total Over 3.5",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2991.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/442.png"
     },
@@ -740,7 +740,7 @@
       "league": "Scottish Premiership",
       "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
       "market_en": "Player SoT: Sabah Kerjota (401878315)",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/262.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/250.png"
     },
@@ -752,7 +752,7 @@
       "league": "German Bundesliga",
       "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
       "market_en": "Player SoT: Farès Chaïbi (401884714)",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/125.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/137.png"
     },
@@ -764,7 +764,7 @@
       "league": "Spanish LALIGA",
       "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
       "market_en": "Player SoT: Mikel Oyarzabal (401882777)",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png"
     },
@@ -776,7 +776,7 @@
       "league": "Dutch Eredivisie",
       "market_ar": "⚽ هداف في أي وقت: Milan Zonneveld",
       "market_en": "Player Goal: Milan Zonneveld (401875523)",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/151.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/147.png"
     },
@@ -951,7 +951,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 72.5,
       "odds": 1.57,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12215.png",
@@ -966,7 +966,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 72.5,
       "odds": 1.57,
       "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/ned.png",
@@ -2215,10 +2215,10 @@
   },
   "learned": {
     "GOALS_FT": {
-      "won": 45,
+      "won": 47,
       "lost": 19,
-      "total": 64,
-      "win_rate": 70.3,
+      "total": 66,
+      "win_rate": 71.2,
       "multiplier": 1.05,
       "status_note": "سوق عالي الكفاءة"
     },
