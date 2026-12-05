@@ -263,7 +263,7 @@ class SportmonksDataFetcher:
                         elif a_team.get("abbreviation", "") in details:
                             h_prob, a_prob = 0.26, 0.54
 
-                    local_time = kickoff_utc.strftime("%d/%m %H:%M") + " (المغرب)"
+                    local_time = (kickoff_utc + timedelta(hours=1)).strftime("%d/%m %H:%M") + " (المغرب)"
                     espn_fixtures.append({
                         "id": f"espn_{match_id}",
                         "raw_id": match_id,
@@ -309,7 +309,7 @@ class SportmonksDataFetcher:
                             "id": f"odds_{ev['id']}",
                             "raw_id": str(ev['id']),
                             "lg_code": "all",
-                            "kickoff": kickoff_utc.strftime("%d/%m %H:%M") + " (المغرب)",
+                            "kickoff": (kickoff_utc + timedelta(hours=1)).strftime("%d/%m %H:%M") + " (المغرب)",
                             "starting_at_timestamp": int(kickoff_utc.timestamp()),
                             "league": lg_title,
                             "home_id": h_name, "home_name": h_name, "home_logo": "",
