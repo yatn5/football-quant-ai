@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-05 16:58 UTC",
+  "updated_at": "2026-12-05 17:14 UTC",
   "kpis": {
-    "total": 93,
+    "total": 92,
     "won": 59,
     "lost": 28,
     "pending": 11,
@@ -127,18 +127,6 @@
       "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/347.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/314.png"
-    },
-    {
-      "id": "espn_401916357",
-      "date": "2026-12-05",
-      "home": "Austria",
-      "away": "Switzerland",
-      "league": "Playoff Phase   Second Round",
-      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
-      "market_en": "Asian Total Over 2",
-      "status": "PENDING",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/aut.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/sui.png"
     },
     {
       "id": "espn_401885033",
@@ -367,9 +355,33 @@
       "status": "WON",
       "home_logo": "",
       "away_logo": ""
+    },
+    {
+      "id": "odds_836ad618789e171f7357649ce8e62b49",
+      "date": "2026-12-02",
+      "home": "Chelsea",
+      "away": "Crystal Palace",
+      "league": "EPL",
+      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
+      "market_en": "Total Over 2.5",
+      "status": "WON",
+      "home_logo": "",
+      "away_logo": ""
     }
   ],
   "live_picks": [
+    {
+      "id": "LIVE_401932178",
+      "date": "2026-12-05",
+      "home": "Club Africain",
+      "away": "Young Africans",
+      "league": "CAF Champions League",
+      "market_ar": "🟨 بطاقات حية (د56'): أكثر من 3.5 بطاقة",
+      "market_en": "Yellow Cards - Total Over 3.5",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18816.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19223.png"
+    },
     {
       "id": "LIVE_401899512",
       "date": "2026-12-05",
@@ -717,18 +729,6 @@
       "status": "LOST",
       "home_logo": "",
       "away_logo": ""
-    },
-    {
-      "id": "LIVE_Brentford_Arsenal_Yellow Cards - Total Over 2.5",
-      "date": "2026-12-02",
-      "home": "Brentford",
-      "away": "Arsenal",
-      "league": "ALL",
-      "market_ar": "🟨 بطاقات حية (د59'): أكثر من 2.5 بطاقة (Over 2.5)",
-      "market_en": "Yellow Cards - Total Over 2.5",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": ""
     }
   ],
   "player_picks": [
@@ -1016,21 +1016,6 @@
       "odds": 1.54,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/347.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/314.png"
-    },
-    {
-      "id": "espn_401916357_GOALS_FT",
-      "date": "2026-12-05",
-      "home": "Austria",
-      "away": "Switzerland",
-      "league": "Playoff Phase   Second Round",
-      "cat": "GOALS_FT",
-      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
-      "market_en": "Asian Total Over 2",
-      "status": "PENDING",
-      "prob": 74.3,
-      "odds": 1.53,
-      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/aut.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/sui.png"
     },
     {
       "id": "espn_401885033_GOALS_FT",
@@ -1764,8 +1749,8 @@
       "status": "LOST",
       "prob": 74.3,
       "odds": 1.53,
-      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/sui.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/aut.png"
+      "home_logo": "",
+      "away_logo": ""
     },
     {
       "id": "espn_401932564_GOALS_FT",
