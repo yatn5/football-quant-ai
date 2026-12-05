@@ -1,6 +1,7 @@
 import os
 import re
 import time
+import base64
 import sqlite3
 import subprocess
 import requests
@@ -20,19 +21,17 @@ from self_learning_engine import SelfLearningQuantEngine
 from clv_tracker import ClosingLineValueTracker
 from player_shots_engine import PlayerShotsQuantEngine
 from referee_engine import RefereeStrictnessEngine
-
+from exotic_markets_engine import ExoticNicheMarketSniper
 
 def clean_secret(key_name):
     val = os.environ.get(key_name) or ""
     return re.sub(r'[\s\u200b-\u200f\u202a-\u202e]', '', val)
-
 
 SPORTMONKS_KEY = clean_secret("SPORTMONKS_KEY")
 ODDS_API_KEY = clean_secret("ODDS_API_KEY")
 GEMINI_KEY = clean_secret("GEMINI_KEY")
 TG_TOKEN = clean_secret("TG_TOKEN")
 TG_CHAT_ID = clean_secret("TG_CHAT_ID")
-
 
 class UltimateWallStreetFootballAI:
     def __init__(self):
@@ -45,6 +44,7 @@ class UltimateWallStreetFootballAI:
         self.card_gen = QuantVisualCardGenerator(TG_TOKEN, TG_CHAT_ID)
         self.council = MultiAgentQuantCouncil()
         self.ref_engine = RefereeStrictnessEngine()
+        self.exotic_engine = ExoticNicheMarketSniper()
         self.init_db()
 
     def init_db(self):
@@ -89,15 +89,13 @@ class UltimateWallStreetFootballAI:
     def send_telegram_text(self, text):
         if not TG_TOKEN or not TG_CHAT_ID:
             return
-        import base64
         url = base64.b64decode("aHR0cHM6Ly9hcGkudGVsZWdyYW0ub3JnL2JvdA==").decode() + f"{TG_TOKEN}/sendMessage"
         try:
             requests.post(url, json={"chat_id": TG_CHAT_ID, "text": text}, timeout=15)
         except Exception as e:
             print("Telegram text warning:", e)
-
     def run(self):
-        print("Starting Elite Pre-Match Quant Scan (Target: Top 10 Picks >= 70% Prob)...")
+        print("Starting Elite Pre-Match Quant Scan (Target: Top 15 Picks >= 70% Prob)...")
         today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
         conn_cap = sqlite3.connect("sent_matches.db")
@@ -107,13 +105,13 @@ class UltimateWallStreetFootballAI:
         ).fetchone()[0]
         conn_cap.close()
 
-        remaining_slots = max(0, 10 - int(sent_pre_count))
+        remaining_slots = max(0, 15 - int(sent_pre_count))
         if remaining_slots == 0:
-            print("Daily Pre-Match Cap (10/10) already reached. Skipping pre-match scan.")
+            print("Daily Pre-Match Cap (15/15) already reached.")
             return
 
         fixtures = self.scraper.get_upcoming_fixtures(min_minutes=10, max_minutes=1440)
-        print(f"Fixtures fetched: {len(fixtures)} | Remaining Pre-Match Slots: {remaining_slots}")
+        print(f"Pro Fixtures fetched: {len(fixtures)} | Remaining Pre-Match Slots: {remaining_slots}")
 
         qualified_opps = []
 
@@ -124,34 +122,56 @@ class UltimateWallStreetFootballAI:
 
                 home_stats = self.scraper.get_team_metrics(f["home_id"], f.get("home_prob", 0.42), f["away_id"])
                 away_stats = self.scraper.get_team_metrics(f["away_id"], f.get("away_prob", 0.36), f["home_id"])
+
+                # 1. معامل الطقس وحالة الملعب + الغيابات المؤثرة
+                weather = self.scraper.get_weather_friction_factors(f["league"])
+                h_inj_m, a_inj_m, inj_note = self.scraper.get_key_absences_and_centrality(f.get("lg_code", "all"), f["raw_id"])
+
+                adj_h_xg = round(home_stats["xg"] * weather["xg_mult"] * h_inj_m, 2)
+                adj_a_xg = round(away_stats["xg"] * weather["xg_mult"] * a_inj_m, 2)
+
                 phys = self.physics.calculate_fatigue_and_markov_boost(
                     home_stats["hours_rest"], away_stats["hours_rest"]
                 )
+                is_fatigued = (home_stats["hours_rest"] < 75 or away_stats["hours_rest"] < 75)
 
-                mc_sim = self.ws_quant.monte_carlo_correlated_match(
-                    home_stats["xg"], away_stats["xg"], correlation_factor=0.15
-                )
+                # 2. هندسة الكسيريات (Hurst) + تحويل فورييه (FFT) + مونت كارلو
+                hurst_val = self.quantum.compute_hurst_exponent([adj_h_xg, adj_a_xg, home_stats["xg"], away_stats["xg"]])
+                if hurst_val == 0.50:
+                    continue
+
+                fft_peak, fft_mult = self.quantum.compute_fft_peak_window(adj_h_xg, adj_a_xg, is_fatigued)
+                mc_sim = self.ws_quant.monte_carlo_correlated_match(adj_h_xg, adj_a_xg, correlation_factor=0.15)
+
+                # 3. إنتروبيا شانون الصارمة (H <= 1.52)
                 h_p = f.get("home_prob", 0.40)
                 a_p = f.get("away_prob", 0.35)
                 d_p = max(0.15, round(1.0 - h_p - a_p, 2))
-                entropy_val = self.quantum.compute_shannon_entropy(h_p, d_p, a_p)
-                if entropy_val > 1.54:
+                if self.quantum.compute_shannon_entropy(h_p, d_p, a_p) > 1.52:
                     continue
 
-                exp_corners = home_stats.get("corners", 5.0) + away_stats.get("corners", 4.5)
+                exp_corners = round((home_stats.get("corners", 5.0) + away_stats.get("corners", 4.5)) * weather["cor_mult"], 2)
                 exp_cards = (home_stats.get("cards", 2.0) + away_stats.get("cards", 2.0)) * phys.get("cards_boost", 1.0)
                 ref_info = self.ref_engine.get_match_referee_profile(f["id"])
                 adj_exp_cards = round(exp_cards * ref_info["multiplier"], 2)
 
-                strong_markets = self.markets_engine.analyze_fixture_markets(
-                    home_stats.get("xg", 1.35),
-                    away_stats.get("xg", 1.15),
-                    exp_corners,
-                    adj_exp_cards,
+                # 4. فحص الأسواق الخاصة المهملة (VAR + الطاقم الطبي)
+                exotic_res = self.exotic_engine.evaluate_exotic_opportunity(
+                    f, adj_h_xg + adj_a_xg, adj_exp_cards, ref_info["multiplier"], is_fatigued, weather
                 )
+                if exotic_res:
+                    DailyQuantAuditor().log_pick(
+                        exotic_res["rec_id"], f["home_name"], f["away_name"], f["league"],
+                        exotic_res["pick"]["mkt_ar"], exotic_res["pick"]["mkt_en"],
+                        f.get("home_logo", ""), f.get("away_logo", "")
+                    )
 
+                strong_markets = self.markets_engine.analyze_fixture_markets(
+                    adj_h_xg, adj_a_xg, exp_corners, adj_exp_cards
+                )
                 if not strong_markets:
                     continue
+
                 live_odds, bookie_info = self.odds_comp.get_live_bookie_odds(f["home_name"], f["away_name"], 2.5)
                 qualified_list = []
 
@@ -159,8 +179,12 @@ class UltimateWallStreetFootballAI:
                     if mkt.get("is_sniper", False):
                         continue
 
-                    eval_odds = live_odds if (live_odds and live_odds >= mkt["min_odds"]) else mkt["min_odds"]
-                    if eval_odds < 1.50:
+                    m_cat = "GOALS" if "goal" in mkt["linebet_name"].lower() or "over" in mkt["linebet_name"].lower() and "corner" not in mkt["linebet_name"].lower() and "card" not in mkt["linebet_name"].lower() else ("CORNERS" if "corner" in mkt["linebet_name"].lower() else "CARDS")
+                    if not self.quantum.check_exposure_guard(f["home_name"], f["away_name"], m_cat):
+                        continue
+
+                    eval_odds = live_odds if (live_odds and live_odds > 1.50) else mkt["min_odds"]
+                    if eval_odds <= 1.50:
                         continue
 
                     posterior_prob = self.quantum.bayesian_posterior_probability(mkt["posterior_prob"], live_odds)
@@ -169,12 +193,13 @@ class UltimateWallStreetFootballAI:
 
                     alpha_score = self.quantum.compute_alpha_score(posterior_prob, eval_odds, 0.45, 0.08)
                     kl_val = self.quantum.compute_kl_divergence(posterior_prob, eval_odds)
-                    alpha_score = round(alpha_score * (1.0 + min(0.25, kl_val * 2.0)), 2)
+                    alpha_score = round(alpha_score * (1.0 + min(0.25, kl_val * 2.0)) * fft_mult, 2)
 
                     if alpha_score < 1.15:
                         continue
 
                     qualified_list.append({
+                        "cat": m_cat,
                         "market_ar": mkt["market_ar"],
                         "linebet_name": mkt["linebet_name"],
                         "cotesport_name": mkt["cotesport_name"],
@@ -183,18 +208,18 @@ class UltimateWallStreetFootballAI:
                         "min_odds": round(eval_odds, 2),
                         "is_sniper": False
                     })
-
                 if not qualified_list:
                     continue
 
                 qualified_list.sort(key=lambda x: (-x["posterior_prob"], -x["alpha_score"]))
                 top_mkt = qualified_list[0]
 
+                extra_context = f"{weather['note']} | {inj_note} | ذروة {fft_peak}".strip(" |")
                 council_res = self.council.evaluate_match_council(
                     {"home": f["home_name"], "away": f["away_name"], "league": f["league"]},
                     qualified_list,
                     bookie_note=bookie_info,
-                    physics_note=phys.get("physics_note", ""),
+                    physics_note=f"{phys.get('physics_note', '')} ({extra_context})",
                     weather_note=f"مونت كارلو +2.5: {mc_sim.get('prob_over_2_5', 55)}%"
                 )
 
@@ -202,7 +227,7 @@ class UltimateWallStreetFootballAI:
                     self.mark_sent(f["id"], f["home_name"], f["away_name"], "VETO")
                     continue
 
-                opp_entry = {
+                qualified_opps.append({
                     "id": f["id"],
                     "kickoff": f["kickoff"],
                     "league": f["league"],
@@ -215,8 +240,7 @@ class UltimateWallStreetFootballAI:
                     "council_verdict": council_res.get("council_verdict", ""),
                     "cotesport_alert": council_res.get("cotesport_alert", ""),
                     "starting_at_timestamp": f.get("starting_at_timestamp", 0)
-                }
-                qualified_opps.append(opp_entry)
+                })
 
             except Exception as match_err:
                 print(f"Error processing match {f.get('home_name')}: {match_err}")
@@ -231,11 +255,12 @@ class UltimateWallStreetFootballAI:
 
             for idx, opp in enumerate(top_batch, 1):
                 m = opp["top_market"]
-                stake_mad, _ = self.physics.calculate_stealth_mad_stake(
-                    m["posterior_prob"], m["min_odds"], is_sniper=False
-                )
+                _, barbell_mult = self.quantum.classify_barbell_tier(m["posterior_prob"], m["min_odds"])
+                stake_mad, _ = self.physics.calculate_stealth_mad_stake(m["posterior_prob"], m["min_odds"], is_sniper=False)
+                stake_mad = max(25.0, round(stake_mad * barbell_mult, 0))
                 opp["stake_mad"] = stake_mad
 
+                self.quantum.register_exposure(opp["home"], opp["away"], m["cat"])
                 DailyQuantAuditor().log_pick(
                     opp["id"], opp["home"], opp["away"], opp["league"],
                     m["market_ar"], m["linebet_name"], opp["home_logo"], opp["away_logo"]
@@ -262,10 +287,9 @@ class UltimateWallStreetFootballAI:
             if len(combo_items) >= 2:
                 lines.append(f"\n🇲🇦 تذكرة Côté Sport الذكية (~{round(combo_odds, 2)}): " + " + ".join(combo_items))
 
-            unified_caption = "\n".join(lines)
-            self.card_gen.create_and_send_batch_board(top_batch, unified_caption)
+            self.card_gen.create_and_send_batch_board(top_batch, "\n".join(lines))
         else:
-            print("Smart Silence: No pre-match games met the >= 70% confidence & >= 1.50 odds criteria.")
+            print("Smart Silence: No pre-match games met the >= 70% confidence & > 1.50 odds criteria.")
 
 def run_cycle(run_pre_match=True):
     bot = UltimateWallStreetFootballAI()
@@ -293,6 +317,10 @@ def run_cycle(run_pre_match=True):
                 )
                 bot.send_telegram_text(msg)
                 conn_lag.execute("INSERT OR IGNORE INTO sent VALUES (?, datetime('now'))", (al["alert_id"],))
+                DailyQuantAuditor().log_pick(
+                    al["alert_id"], al["home"], al["away"], al["league"],
+                    f"🚨 فجوة بورصة (+{al['ev_pct']}% EV): {al['mkt_en']}", al["mkt_en"], "", ""
+                )
         conn_lag.commit()
         conn_lag.close()
 
@@ -301,18 +329,16 @@ def run_cycle(run_pre_match=True):
     ClosingLineValueTracker().update_closing_lines()
     export_dashboard_json()
 
-
 def is_in_active_wave(hr):
     if 6 <= hr <= 7:
         return True
     if 11 <= hr <= 15:
         return True
-    if 17 <= hr <= 22:
+    if 16 <= hr <= 22:
         return True
     if hr >= 23 or hr <= 1:
         return True
     return False
-
 
 if __name__ == "__main__":
     for cycle in range(1, 10):
@@ -331,11 +357,9 @@ if __name__ == "__main__":
             print(f"Cycle error: {e}")
 
         if not is_in_active_wave(hr):
-            print("Wave window finished. Entering smart sleep to save GitHub minutes.")
+            print("Wave window finished. Entering smart sleep.")
             break
 
         if cycle < 9:
-            print("Sleeping 15 minutes until next scan inside wave...")
+            print("Sleeping 15 minutes until next scan...")
             time.sleep(900)
-
-
