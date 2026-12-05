@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-05 00:47 UTC",
+  "updated_at": "2026-12-05 01:03 UTC",
   "kpis": {
     "total": 84,
     "won": 53,
     "lost": 27,
-    "pending": 1,
+    "pending": 0,
     "win_rate": 66.2
   },
   "today_picks": [
@@ -138,7 +138,7 @@
       "league": "Paraguayan Primera División",
       "market_ar": "🔥 هدف حي (د57' | أودز ~1.64): أكثر من 1.5 هدف",
       "market_en": "Total Over 1.5",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7385.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7466.png"
     },
