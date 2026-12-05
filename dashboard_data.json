@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-05 01:03 UTC",
+  "updated_at": "2026-12-05 01:19 UTC",
   "kpis": {
     "total": 84,
     "won": 53,
     "lost": 27,
-    "pending": 0,
+    "pending": 2,
     "win_rate": 66.2
   },
   "today_picks": [
@@ -130,6 +130,30 @@
     }
   ],
   "live_picks": [
+    {
+      "id": "LIVE_401937457",
+      "date": "2026-12-05",
+      "home": "Carolina Ascent FC",
+      "away": "Lexington SC",
+      "league": "Semifinals",
+      "market_ar": "🚩 ركنيات حية (د54'): أكثر من 7.5 ركنية",
+      "market_en": "Corners - Total Over 7.5",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131454.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131451.png"
+    },
+    {
+      "id": "LIVE_401932619",
+      "date": "2026-12-05",
+      "home": "Indiana",
+      "away": "Oregon State",
+      "league": "2026 Ncaa Division I Men",
+      "market_ar": "🔒 إغلاق أهداف (د55'): أقل من 0.5 هدف",
+      "market_en": "Total Under 0.5",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/84.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/204.png"
+    },
     {
       "id": "LIVE_401888550",
       "date": "2026-12-05",
@@ -942,30 +966,6 @@
       "league": "ALL",
       "market_ar": "🕊️ بطاقات حية (د91'): أقل من 2.5 بطاقة (Under 2.5)",
       "market_en": "Yellow Cards - Total Under 2.5",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": ""
-    },
-    {
-      "id": "LIVE_El Salvador_Costa Rica_Corners - Total Under 4.5",
-      "date": "2026-12-02",
-      "home": "El Salvador",
-      "away": "Costa Rica",
-      "league": "ALL",
-      "market_ar": "🛡️ ركنيات حية (د93'): أقل من 4.5 ركنية (Under 4.5)",
-      "market_en": "Corners - Total Under 4.5",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": ""
-    },
-    {
-      "id": "LIVE_Portugalete_Deportivo_Corners - Total Under 6.5",
-      "date": "2026-12-02",
-      "home": "Portugalete",
-      "away": "Deportivo",
-      "league": "ALL",
-      "market_ar": "🛡️ ركنيات حية (د91'): أقل من 6.5 ركنية (Under 6.5)",
-      "market_en": "Corners - Total Under 6.5",
       "status": "LOST",
       "home_logo": "",
       "away_logo": ""
