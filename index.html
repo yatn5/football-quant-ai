@@ -354,7 +354,7 @@
       var btn = document.getElementById('btn-sync');
       if (manual && btn) btn.innerText = '⏳';
       try {
-        var r = await fetch('dashboard_data.json?v=' + Date.now(), { cache: 'no-store' });
+        var r = await fetch('dashboard_data.json?t=' + Date.now(), { cache: 'no-store' })
         dataObj = await r.json();
         document.getElementById('k-rate').innerText = dataObj.kpis.win_rate + '%';
         document.getElementById('k-won').innerText = dataObj.kpis.won;
