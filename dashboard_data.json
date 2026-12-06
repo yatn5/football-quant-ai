@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-06 16:04 UTC",
+  "updated_at": "2026-12-06 17:41 UTC",
   "kpis": {
-    "total": 236,
-    "won": 119,
+    "total": 235,
+    "won": 120,
     "lost": 105,
-    "pending": 13,
-    "win_rate": 53.1
+    "pending": 12,
+    "win_rate": 53.3
   },
   "today_picks": [
     {
@@ -16,7 +16,7 @@
       "league": "Danish Superliga",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/575.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11550.png"
     },
@@ -76,7 +76,7 @@
       "league": "Norwegian Eliteserien",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6672.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/987.png"
     },
@@ -370,6 +370,18 @@
     }
   ],
   "live_picks": [
+    {
+      "id": "LIVE_401874560",
+      "date": "2026-12-06",
+      "home": "AC Horsens",
+      "away": "F.C. København",
+      "league": "Danish Superliga",
+      "market_ar": "🚩 ركنيات حية (د38'): أكثر من 10.5 ركنية",
+      "market_en": "Corners - Total Over 10.5",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3585.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/909.png"
+    },
     {
       "id": "LIVE_401933792",
       "date": "2026-12-06",
@@ -717,18 +729,6 @@
       "status": "WON",
       "home_logo": "",
       "away_logo": ""
-    },
-    {
-      "id": "LIVE_The Strongest_Nacional Potosí_Asian Total Over 2.0",
-      "date": "2026-12-02",
-      "home": "The Strongest",
-      "away": "Nacional Potosí",
-      "league": "ALL",
-      "market_ar": "🛡️ خط آسيوي حي (د41'): أكثر من 2.0 هدف (Asian Over 2.0)",
-      "market_en": "Asian Total Over 2.0",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": ""
     }
   ],
   "player_picks": [
@@ -913,7 +913,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 70.4,
       "odds": 1.64,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/575.png",
@@ -988,7 +988,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 72.5,
       "odds": 1.57,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6672.png",
@@ -2712,10 +2712,10 @@
   },
   "learned": {
     "GOALS_FT": {
-      "won": 105,
+      "won": 106,
       "lost": 96,
-      "total": 201,
-      "win_rate": 52.2,
+      "total": 202,
+      "win_rate": 52.5,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
