@@ -37,7 +37,7 @@ class DailyQuantAuditor:
             "esp.1", "esp.2", "esp.copa_del_rey", "ita.1", "ita.coppa_italia",
             "ger.1", "ger.2", "fra.1", "fra.2", "ned.1", "ned.cup",
             "por.1", "bel.1", "tur.1", "ind.1", "aus.1", "jpn.1",
-            "mex.1", "bra.1", "arg.1", "usa.1", "ksa.1", "mar.1",
+            "mex.1", "bra.1", "arg.1", "chi.1", "col.1", "usa.1", "ksa.1", "mar.1",
             "egy.1", "sco.1", "gre.1", "den.1", "sui.1", "aut.1"
         ]
         self._init_tables()
