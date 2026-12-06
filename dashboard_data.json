@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-06 17:41 UTC",
+  "updated_at": "2026-12-06 17:57 UTC",
   "kpis": {
     "total": 235,
     "won": 120,
-    "lost": 105,
-    "pending": 12,
-    "win_rate": 53.3
+    "lost": 106,
+    "pending": 11,
+    "win_rate": 53.1
   },
   "today_picks": [
     {
@@ -112,7 +112,7 @@
       "league": "Austrian Bundesliga",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3746.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1382.png"
     },
@@ -1033,7 +1033,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "LOST",
       "prob": 74.1,
       "odds": 1.53,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3746.png",
@@ -2713,9 +2713,9 @@
   "learned": {
     "GOALS_FT": {
       "won": 106,
-      "lost": 96,
-      "total": 202,
-      "win_rate": 52.5,
+      "lost": 97,
+      "total": 203,
+      "win_rate": 52.2,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
