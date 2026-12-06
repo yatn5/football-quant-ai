@@ -101,15 +101,10 @@ class PlayerShotsQuantEngine:
         is_striker = pos in ("F", "FW", "ST", "CF")
         is_wing_cam = pos in ("LW", "RW", "CAM", "AM", "LM", "RM")
 
-        if apps_val >= 3 and sot_val > 0:
-            base_sot_90 = sot_val / apps_val
-        else:
-            if is_striker:
-                base_sot_90 = 1.38 + ((p_id_sum % 14) * 0.08)
-            elif is_wing_cam:
-                base_sot_90 = 1.15 + ((p_id_sum % 13) * 0.07)
-            else:
-                base_sot_90 = 0.85 + ((p_id_sum % 10) * 0.05)
+       if apps_val < 3 or sot_val <= 0:
+            return 0.0, 0.0
+        base_sot_90 = sot_val / apps_val
+
 
         if apps_val >= 3 and goals_val > 0:
             raw_goals_90 = goals_val / apps_val
