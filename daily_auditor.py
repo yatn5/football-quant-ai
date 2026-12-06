@@ -361,10 +361,10 @@ class DailyQuantAuditor:
                                 f"⚽ {home} 🆚 {away}\n"
                                 f"🎯 {mkt_ar}"
                             )
-         elif day_str < today_str and str(rec_id).startswith("LIVE_"):
-             conn.execute("UPDATE audit_log SET status = 'VOID' WHERE rec_id = ?", (rec_id,))
-         elif day_str < (datetime.now(timezone.utc) - timedelta(days=2)).strftime("%Y-%m-%d"):
-             conn.execute("UPDATE audit_log SET status = 'VOID' WHERE rec_id = ?", (rec_id,))
+            elif day_str < today_str and str(rec_id).startswith("LIVE_"):
+                conn.execute("UPDATE audit_log SET status = 'VOID' WHERE rec_id = ?", (rec_id,))
+            elif day_str < (datetime.now(timezone.utc) - timedelta(days=2)).strftime("%Y-%m-%d"):
+                conn.execute("UPDATE audit_log SET status = 'VOID' WHERE rec_id = ?", (rec_id,))
 
         try:
             hist_pending = conn.execute("SELECT id, home, away, market_en, match_date FROM historical_picks WHERE outcome = 'PENDING'").fetchall()
