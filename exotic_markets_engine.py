@@ -103,5 +103,8 @@ class ExoticNicheMarketSniper:
                 "cotesport_name": pick["mkt_cs"]
             }
         }, caption)
-
+        DailyQuantAuditor().log_pick(
+    rec_id, fixture["home_name"], fixture["away_name"], fixture["league"],
+    pick["mkt_ar"], pick["mkt_en"], fixture.get("home_logo", ""), fixture.get("away_logo", "")
+)
         return {"rec_id": rec_id, "pick": pick}
