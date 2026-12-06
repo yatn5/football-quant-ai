@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-06 19:16 UTC",
+  "updated_at": "2026-12-06 19:32 UTC",
   "kpis": {
     "total": 236,
-    "won": 121,
+    "won": 122,
     "lost": 107,
-    "pending": 9,
-    "win_rate": 53.1
+    "pending": 8,
+    "win_rate": 53.3
   },
   "today_picks": [
     {
@@ -43,18 +43,6 @@
       "status": "PENDING",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png"
-    },
-    {
-      "id": "espn_401896714",
-      "date": "2026-12-06",
-      "home": "PAOK",
-      "away": "Volos NFC",
-      "league": "Greek Super League",
-      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
-      "market_en": "Asian Total Over 2",
-      "status": "PENDING",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/605.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20043.png"
     },
     {
       "id": "espn_401936944",
@@ -365,6 +353,18 @@
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
       "status": "WON",
+      "home_logo": "",
+      "away_logo": ""
+    },
+    {
+      "id": "espn_401841347",
+      "date": "2026-12-02",
+      "home": "Grêmio",
+      "away": "Mirassol",
+      "league": "Brazilian Serie A",
+      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
+      "market_en": "Total Over 1.5",
+      "status": "LOST",
       "home_logo": "",
       "away_logo": ""
     }
@@ -948,21 +948,6 @@
       "odds": 1.61,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png"
-    },
-    {
-      "id": "espn_401896714_GOALS_FT",
-      "date": "2026-12-06",
-      "home": "PAOK",
-      "away": "Volos NFC",
-      "league": "Greek Super League",
-      "cat": "GOALS_FT",
-      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
-      "market_en": "Asian Total Over 2",
-      "status": "PENDING",
-      "prob": 71.6,
-      "odds": 1.6,
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/605.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20043.png"
     },
     {
       "id": "espn_401936944_GOALS_FT",
@@ -2703,6 +2688,21 @@
       "cat": "GOALS_FT",
       "prob": 70.0,
       "odds": 1.6
+    },
+    {
+      "id": "LIVE_401937006",
+      "date": "2026-12-04",
+      "home": "Mali U17",
+      "away": "Venezuela U17",
+      "league": "Round Of 16",
+      "market_ar": "🔥 هدف حي (د62' | أودز ~2.03): أكثر من 2.5 هدف",
+      "market_en": "Total Over 2.5",
+      "status": "LOST",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/mli.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/ven.png",
+      "cat": "GOALS_FT",
+      "prob": 70.0,
+      "odds": 1.6
     }
   ],
   "clv": {
@@ -2712,10 +2712,10 @@
   },
   "learned": {
     "GOALS_FT": {
-      "won": 107,
+      "won": 108,
       "lost": 98,
-      "total": 205,
-      "win_rate": 52.2,
+      "total": 206,
+      "win_rate": 52.4,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
