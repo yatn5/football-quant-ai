@@ -1,25 +1,13 @@
 {
-  "updated_at": "2026-12-06 03:32 UTC",
+  "updated_at": "2026-12-06 07:35 UTC",
   "kpis": {
-    "total": 92,
+    "total": 91,
     "won": 61,
-    "lost": 28,
-    "pending": 5,
-    "win_rate": 68.5
+    "lost": 30,
+    "pending": 2,
+    "win_rate": 67.0
   },
   "today_picks": [
-    {
-      "id": "espn_401850710",
-      "date": "2026-12-05",
-      "home": "Huachipato",
-      "away": "Ñublense",
-      "league": "Chilean Primera División",
-      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
-      "market_en": "Asian Total Over 2",
-      "status": "PENDING",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4134.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7427.png"
-    },
     {
       "id": "espn_401876678",
       "date": "2026-12-05",
@@ -52,7 +40,7 @@
       "league": "Colombian Primera A",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6137.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5484.png"
     },
@@ -64,7 +52,7 @@
       "league": "Chilean Primera División",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4137.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4138.png"
     },
@@ -364,6 +352,18 @@
       "league": "EPL",
       "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
       "market_en": "Total Over 2.5",
+      "status": "WON",
+      "home_logo": "",
+      "away_logo": ""
+    },
+    {
+      "id": "espn_401936433",
+      "date": "2026-12-02",
+      "home": "Eldense",
+      "away": "Tenerife",
+      "league": "Spanish Copa del Rey",
+      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
+      "market_en": "Total Over 1.5",
       "status": "WON",
       "home_logo": "",
       "away_logo": ""
@@ -868,21 +868,6 @@
   "exotic_picks": [],
   "history_picks": [
     {
-      "id": "espn_401850710_GOALS_FT",
-      "date": "2026-12-05",
-      "home": "Huachipato",
-      "away": "Ñublense",
-      "league": "Chilean Primera División",
-      "cat": "GOALS_FT",
-      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
-      "market_en": "Asian Total Over 2",
-      "status": "PENDING",
-      "prob": 70.4,
-      "odds": 1.64,
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4134.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7427.png"
-    },
-    {
       "id": "espn_401876678_GOALS_FT",
       "date": "2026-12-05",
       "home": "Dunkerque",
@@ -921,7 +906,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "LOST",
       "prob": 72.5,
       "odds": 1.57,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6137.png",
@@ -936,7 +921,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "LOST",
       "prob": 72.5,
       "odds": 1.57,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4137.png",
@@ -2216,11 +2201,11 @@
   "learned": {
     "GOALS_FT": {
       "won": 47,
-      "lost": 19,
-      "total": 66,
-      "win_rate": 71.2,
-      "multiplier": 1.05,
-      "status_note": "سوق عالي الكفاءة"
+      "lost": 21,
+      "total": 68,
+      "win_rate": 69.1,
+      "multiplier": 1.0,
+      "status_note": "توازن مستقر"
     },
     "GOALS_2H": {
       "won": 4,

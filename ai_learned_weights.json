@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06 03:32 UTC",
+  "updated_at": "2026-12-06 07:35 UTC",
   "drawdown_shield": 1.0,
   "categories": {
     "GOALS_2H": {
@@ -12,9 +12,9 @@
     },
     "GOALS_FT": {
       "won": 48,
-      "lost": 20,
-      "total": 68,
-      "win_rate": 72.2,
+      "lost": 22,
+      "total": 70,
+      "win_rate": 70.1,
       "multiplier": 1.05,
       "status_note": "سوق عالي الكفاءة"
     }
