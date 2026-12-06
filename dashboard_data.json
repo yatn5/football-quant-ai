@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-06 20:05 UTC",
+  "updated_at": "2026-12-06 22:09 UTC",
   "kpis": {
     "total": 236,
-    "won": 122,
-    "lost": 107,
-    "pending": 8,
-    "win_rate": 53.3
+    "won": 125,
+    "lost": 109,
+    "pending": 3,
+    "win_rate": 53.4
   },
   "today_picks": [
     {
@@ -28,7 +28,7 @@
       "league": "Final Stage",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4812.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1011.png"
     },
@@ -40,7 +40,7 @@
       "league": "Spanish LALIGA",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png"
     },
@@ -52,7 +52,7 @@
       "league": "2026 Bolivian Liga Profesion",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19425.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22174.png"
     },
@@ -88,7 +88,7 @@
       "league": "Italian Serie A",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/115.png"
     },
@@ -124,7 +124,7 @@
       "league": "2026 Bolivian Liga Profesion",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2681.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6046.png"
     },
@@ -928,7 +928,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "LOST",
       "prob": 70.6,
       "odds": 1.63,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4812.png",
@@ -943,7 +943,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 71.4,
       "odds": 1.61,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
@@ -958,7 +958,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 72.5,
       "odds": 1.57,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19425.png",
@@ -1003,7 +1003,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "LOST",
       "prob": 73.5,
       "odds": 1.55,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
@@ -1048,7 +1048,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 74.3,
       "odds": 1.53,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2681.png",
@@ -2712,10 +2712,10 @@
   },
   "learned": {
     "GOALS_FT": {
-      "won": 108,
-      "lost": 98,
-      "total": 206,
-      "win_rate": 52.4,
+      "won": 111,
+      "lost": 100,
+      "total": 211,
+      "win_rate": 52.6,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
