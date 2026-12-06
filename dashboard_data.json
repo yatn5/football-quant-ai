@@ -1,13 +1,97 @@
 {
-  "updated_at": "2026-12-06 07:35 UTC",
+  "updated_at": "2026-12-06 13:54 UTC",
   "kpis": {
-    "total": 91,
+    "total": 98,
     "won": 61,
     "lost": 30,
-    "pending": 2,
+    "pending": 10,
     "win_rate": 67.0
   },
   "today_picks": [
+    {
+      "id": "espn_401843503",
+      "date": "2026-12-06",
+      "home": "Kristiansund BK",
+      "away": "Lillestrom",
+      "league": "Norwegian Eliteserien",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6672.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/987.png"
+    },
+    {
+      "id": "espn_401900898",
+      "date": "2026-12-06",
+      "home": "Abha",
+      "away": "Al Kholood",
+      "league": "Saudi Pro League",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21833.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22028.png"
+    },
+    {
+      "id": "espn_401874995",
+      "date": "2026-12-06",
+      "home": "AC Milan",
+      "away": "Parma",
+      "league": "Italian Serie A",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/115.png"
+    },
+    {
+      "id": "espn_401881737",
+      "date": "2026-12-06",
+      "home": "SK Sturm Graz",
+      "away": "Austria Vienna",
+      "league": "Austrian Bundesliga",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3746.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1382.png"
+    },
+    {
+      "id": "espn_401931987",
+      "date": "2026-12-06",
+      "home": "Guadalajara",
+      "away": "Monterrey",
+      "league": "Mexican Liga BBVA MX",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/219.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/220.png"
+    },
+    {
+      "id": "espn_401936958",
+      "date": "2026-12-06",
+      "home": "Bolívar",
+      "away": "Aurora",
+      "league": "2026 Bolivian Liga Profesion",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2681.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6046.png"
+    },
+    {
+      "id": "espn_401843505",
+      "date": "2026-12-06",
+      "home": "Hamarkameratene",
+      "away": "Sandefjord",
+      "league": "Norwegian Eliteserien",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21380.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3279.png"
+    },
     {
       "id": "espn_401876678",
       "date": "2026-12-05",
@@ -283,90 +367,6 @@
       "status": "WON",
       "home_logo": "",
       "away_logo": ""
-    },
-    {
-      "id": "espn_401932277",
-      "date": "2026-12-02",
-      "home": "Boca Juniors",
-      "away": "Platense",
-      "league": "Final",
-      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
-      "market_en": "Total Over 1.5",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": ""
-    },
-    {
-      "id": "espn_401930032",
-      "date": "2026-12-02",
-      "home": "The Strongest",
-      "away": "Nacional Potosí",
-      "league": "2026 Bolivian Liga Profesi",
-      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
-      "market_en": "Total Over 1.5",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": ""
-    },
-    {
-      "id": "espn_401936416",
-      "date": "2026-12-02",
-      "home": "Arosa",
-      "away": "Celta Vigo",
-      "league": "Spanish Copa del Rey",
-      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
-      "market_en": "Total Over 1.5",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": ""
-    },
-    {
-      "id": "espn_401878324",
-      "date": "2026-12-02",
-      "home": "Heart of Midlothian",
-      "away": "Aberdeen",
-      "league": "Scottish Premiership",
-      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
-      "market_en": "Total Over 2.5",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": ""
-    },
-    {
-      "id": "odds_4bd9a6fe4abb6774b3e8700b3dbe8d00",
-      "date": "2026-12-02",
-      "home": "Hull City",
-      "away": "Nottingham Forest",
-      "league": "EPL",
-      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
-      "market_en": "Total Over 1.5",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": ""
-    },
-    {
-      "id": "odds_836ad618789e171f7357649ce8e62b49",
-      "date": "2026-12-02",
-      "home": "Chelsea",
-      "away": "Crystal Palace",
-      "league": "EPL",
-      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
-      "market_en": "Total Over 2.5",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": ""
-    },
-    {
-      "id": "espn_401936433",
-      "date": "2026-12-02",
-      "home": "Eldense",
-      "away": "Tenerife",
-      "league": "Spanish Copa del Rey",
-      "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
-      "market_en": "Total Over 1.5",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": ""
     }
   ],
   "live_picks": [
@@ -393,30 +393,6 @@
       "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/166.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/172.png"
-    },
-    {
-      "id": "LIVE_401932178",
-      "date": "2026-12-05",
-      "home": "Club Africain",
-      "away": "Young Africans",
-      "league": "CAF Champions League",
-      "market_ar": "🟨 بطاقات حية (د56'): أكثر من 3.5 بطاقة",
-      "market_en": "Yellow Cards - Total Over 3.5",
-      "status": "PENDING",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18816.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19223.png"
-    },
-    {
-      "id": "LIVE_401899512",
-      "date": "2026-12-05",
-      "home": "Padova",
-      "away": "Vicenza",
-      "league": "Italian Serie B",
-      "market_ar": "🚩 ركنيات حية (د39'): أكثر من 10.5 ركنية",
-      "market_en": "Corners - Total Over 10.5",
-      "status": "PENDING",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3952.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/120.png"
     },
     {
       "id": "LIVE_401879210",
@@ -729,6 +705,30 @@
       "status": "WON",
       "home_logo": "",
       "away_logo": ""
+    },
+    {
+      "id": "LIVE_Aston Villa_Everton_Corners - Total Over 16.5",
+      "date": "2026-12-02",
+      "home": "Aston Villa",
+      "away": "Everton",
+      "league": "ALL",
+      "market_ar": "🚩 ركنيات حية (د74'): أكثر من 16.5 ركنية (Over 16.5)",
+      "market_en": "Corners - Total Over 16.5",
+      "status": "LOST",
+      "home_logo": "",
+      "away_logo": ""
+    },
+    {
+      "id": "LIVE_Barcelona_Atlético Madrid_Yellow Cards - Total Under 2.5",
+      "date": "2026-12-02",
+      "home": "Barcelona",
+      "away": "Atlético Madrid",
+      "league": "ALL",
+      "market_ar": "🕊️ بطاقات حية (د91'): أقل من 2.5 بطاقة (Under 2.5)",
+      "market_en": "Yellow Cards - Total Under 2.5",
+      "status": "LOST",
+      "home_logo": "",
+      "away_logo": ""
     }
   ],
   "player_picks": [
@@ -865,8 +865,150 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20070.png"
     }
   ],
-  "exotic_picks": [],
+  "exotic_picks": [
+    {
+      "id": "EXOTIC_401875029",
+      "date": "2026-12-06",
+      "home": "Lazio",
+      "away": "Atalanta",
+      "league": "Italian Serie A",
+      "market_ar": "🎯 سوق خاص مهمل: احتساب ركلة جزاء في المباراة (Penalty Awarded - Yes)",
+      "market_en": "Penalty Awarded in Match - Yes",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/105.png"
+    },
+    {
+      "id": "EXOTIC_401878748",
+      "date": "2026-12-06",
+      "home": "Newcastle United",
+      "away": "Sunderland",
+      "league": "EPL",
+      "market_ar": "🚑 سوق خاص مهمل: دخول الطاقم الطبي للملعب (أكثر من 1.5 مرة)",
+      "market_en": "Medical Staff to Enter Pitch - Over 1.5",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png"
+    },
+    {
+      "id": "EXOTIC_401879212",
+      "date": "2026-12-06",
+      "home": "Everton",
+      "away": "Fulham",
+      "league": "EPL",
+      "market_ar": "🚑 سوق خاص مهمل: دخول الطاقم الطبي للملعب (أكثر من 1.5 مرة)",
+      "market_en": "Medical Staff to Enter Pitch - Over 1.5",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png"
+    }
+  ],
   "history_picks": [
+    {
+      "id": "espn_401843503_GOALS_FT",
+      "date": "2026-12-06",
+      "home": "Kristiansund BK",
+      "away": "Lillestrom",
+      "league": "Norwegian Eliteserien",
+      "cat": "GOALS_FT",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "prob": 72.5,
+      "odds": 1.57,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6672.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/987.png"
+    },
+    {
+      "id": "espn_401900898_GOALS_FT",
+      "date": "2026-12-06",
+      "home": "Abha",
+      "away": "Al Kholood",
+      "league": "Saudi Pro League",
+      "cat": "GOALS_FT",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "prob": 73.5,
+      "odds": 1.55,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21833.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22028.png"
+    },
+    {
+      "id": "espn_401874995_GOALS_FT",
+      "date": "2026-12-06",
+      "home": "AC Milan",
+      "away": "Parma",
+      "league": "Italian Serie A",
+      "cat": "GOALS_FT",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "prob": 73.5,
+      "odds": 1.55,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/115.png"
+    },
+    {
+      "id": "espn_401881737_GOALS_FT",
+      "date": "2026-12-06",
+      "home": "SK Sturm Graz",
+      "away": "Austria Vienna",
+      "league": "Austrian Bundesliga",
+      "cat": "GOALS_FT",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "prob": 74.1,
+      "odds": 1.53,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3746.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1382.png"
+    },
+    {
+      "id": "espn_401931987_GOALS_FT",
+      "date": "2026-12-06",
+      "home": "Guadalajara",
+      "away": "Monterrey",
+      "league": "Mexican Liga BBVA MX",
+      "cat": "GOALS_FT",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "prob": 74.3,
+      "odds": 1.53,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/219.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/220.png"
+    },
+    {
+      "id": "espn_401936958_GOALS_FT",
+      "date": "2026-12-06",
+      "home": "Bolívar",
+      "away": "Aurora",
+      "league": "2026 Bolivian Liga Profesion",
+      "cat": "GOALS_FT",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "prob": 74.3,
+      "odds": 1.53,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2681.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6046.png"
+    },
+    {
+      "id": "espn_401843505_GOALS_FT",
+      "date": "2026-12-06",
+      "home": "Hamarkameratene",
+      "away": "Sandefjord",
+      "league": "Norwegian Eliteserien",
+      "cat": "GOALS_FT",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "prob": 74.6,
+      "odds": 1.52,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21380.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3279.png"
+    },
     {
       "id": "espn_401876678_GOALS_FT",
       "date": "2026-12-05",
@@ -1120,7 +1262,7 @@
       "prob": 68.0,
       "odds": 1.54,
       "home_logo": "",
-      "away_logo": ""
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21833.png"
     },
     {
       "id": "espn_401841346_GOALS_FT",
@@ -1569,7 +1711,7 @@
       "status": "WON",
       "prob": 67.5,
       "odds": 1.55,
-      "home_logo": "",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png"
     },
     {
