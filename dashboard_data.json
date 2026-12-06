@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-06 18:28 UTC",
+  "updated_at": "2026-12-06 19:16 UTC",
   "kpis": {
-    "total": 235,
-    "won": 120,
-    "lost": 106,
-    "pending": 11,
+    "total": 236,
+    "won": 121,
+    "lost": 107,
+    "pending": 9,
     "win_rate": 53.1
   },
   "today_picks": [
@@ -148,7 +148,7 @@
       "league": "Norwegian Eliteserien",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21380.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3279.png"
     },
@@ -378,7 +378,7 @@
       "league": "Danish Superliga",
       "market_ar": "🚩 ركنيات حية (د38'): أكثر من 10.5 ركنية",
       "market_en": "Corners - Total Over 10.5",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3585.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/909.png"
     },
@@ -1078,7 +1078,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 74.6,
       "odds": 1.52,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21380.png",
@@ -2150,6 +2150,21 @@
       "away_logo": ""
     },
     {
+      "id": "LIVE_401874560",
+      "date": "2026-12-06",
+      "home": "AC Horsens",
+      "away": "F.C. København",
+      "league": "Danish Superliga",
+      "market_ar": "🚩 ركنيات حية (د38'): أكثر من 10.5 ركنية",
+      "market_en": "Corners - Total Over 10.5",
+      "status": "LOST",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3585.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/909.png",
+      "cat": "GOALS_FT",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
       "id": "LIVE_401933792",
       "date": "2026-12-06",
       "home": "AFC Fylde",
@@ -2688,21 +2703,6 @@
       "cat": "GOALS_FT",
       "prob": 70.0,
       "odds": 1.6
-    },
-    {
-      "id": "LIVE_401937006",
-      "date": "2026-12-04",
-      "home": "Mali U17",
-      "away": "Venezuela U17",
-      "league": "Round Of 16",
-      "market_ar": "🔥 هدف حي (د62' | أودز ~2.03): أكثر من 2.5 هدف",
-      "market_en": "Total Over 2.5",
-      "status": "LOST",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/mli.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/ven.png",
-      "cat": "GOALS_FT",
-      "prob": 70.0,
-      "odds": 1.6
     }
   ],
   "clv": {
@@ -2712,9 +2712,9 @@
   },
   "learned": {
     "GOALS_FT": {
-      "won": 106,
-      "lost": 97,
-      "total": 203,
+      "won": 107,
+      "lost": 98,
+      "total": 205,
       "win_rate": 52.2,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
