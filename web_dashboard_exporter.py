@@ -41,9 +41,11 @@ def export_dashboard_json():
         except Exception:
             pass
 
-    # إغلاق فوري لأي صفقة قديمة عالقة (أقدم من الأمس) لمنع بقاء أي شيء قيد التنفيذ
+    today_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     cutoff_day = (datetime.now(timezone.utc) - timedelta(days=1)).strftime("%Y-%m-%d")
+    # إغلاق فوري لأي صفقة قديمة عالقة ولأي صفقة مباشرة من الأمس
     conn.execute("UPDATE audit_log SET status = 'VOID' WHERE status = 'PENDING' AND day_str < ?", (cutoff_day,))
+    conn.execute("UPDATE audit_log SET status = 'VOID' WHERE status = 'PENDING' AND day_str < ? AND (rec_id LIKE 'LIVE_%' OR market_ar LIKE '%حية%')", (today_utc,))
     try:
         conn.execute("UPDATE historical_picks SET outcome = 'VOID' WHERE outcome = 'PENDING' AND substr(match_date, 1, 10) < ?", (cutoff_day,))
     except Exception:
@@ -52,16 +54,20 @@ def export_dashboard_json():
 
     all_rows = conn.execute(
         """SELECT rec_id, day_str, home, away, league, market_ar, market_en, status, home_logo, away_logo
-           FROM audit_log WHERE status != 'VOID' ORDER BY rowid DESC LIMIT 180"""
+           FROM audit_log WHERE status != 'VOID' ORDER BY rowid DESC LIMIT 220"""
     ).fetchall()
 
-    hist_rows = conn.execute(
-        """SELECT id, match_date, home, away, league, market_category, market_ar, market_en, outcome, bayesian_prob, min_odds
-           FROM historical_picks WHERE outcome != 'VOID' ORDER BY rowid DESC LIMIT 200"""
-    ).fetchall()
+    hist_rows = []
+    try:
+        hist_rows = conn.execute(
+            """SELECT id, match_date, home, away, league, market_category, market_ar, market_en, outcome, bayesian_prob, min_odds
+               FROM historical_picks WHERE outcome != 'VOID' ORDER BY rowid DESC LIMIT 200"""
+        ).fetchall()
+    except Exception:
+        pass
     conn.close()
 
-    today_picks, live_picks, player_picks, exotic_picks = [], [], [], []
+    today_picks, live_picks, player_picks, exotic_picks, finished_audit = [], [], [], [], []
     seen_keys, logo_lookup = set(), {}
 
     for rec_id, day_str, home, away, league, mkt_ar, mkt_en, status, h_logo, a_logo in all_rows:
@@ -84,10 +90,13 @@ def export_dashboard_json():
             player_picks.append(item)
         elif rid.startswith("EXOTIC_") or rid.startswith("LAG_"):
             exotic_picks.append(item)
-        elif rid.startswith("LIVE_"):
+        elif rid.startswith("LIVE_") or "حية" in str(mkt_ar):
             live_picks.append(item)
         else:
             today_picks.append(item)
+
+        if status in ("WON", "LOST"):
+            finished_audit.append({**item, "cat": "GOALS_FT", "prob": 70.0, "odds": 1.60})
 
     db_hist, seen_hist = [], set()
     for h_id, m_date, home, away, league, cat, mkt_ar, mkt_en, out, prob, odds in hist_rows:
@@ -103,6 +112,12 @@ def export_dashboard_json():
             "home_logo": logo_lookup.get(str(home).lower(), ""),
             "away_logo": logo_lookup.get(str(away).lower(), "")
         })
+
+    for fa in finished_audit:
+        f_key = f"{fa['date'][:10]}_{fa['home'][:6].lower()}_{fa['away'][:6].lower()}_{fa['market_en']}"
+        if f_key not in seen_hist:
+            seen_hist.add(f_key)
+            db_hist.append(fa)
 
     history_picks = db_hist + ARCHIVE_PICKS
     won = sum(1 for p in history_picks if p["status"] == "WON")
@@ -135,11 +150,12 @@ def export_dashboard_json():
         "kpis": {"total": len(history_picks), "won": won, "lost": lost, "pending": pending, "win_rate": win_rate},
         "today_picks": today_picks[:30], "live_picks": live_picks[:30],
         "player_picks": player_picks[:30], "exotic_picks": exotic_picks[:30],
-        "history_picks": history_picks[:100], "clv": clv_stats, "learned": learned
+        "history_picks": history_picks[:120], "clv": clv_stats, "learned": learned
     }
     with open("dashboard_data.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
 
 if __name__ == "__main__":
     export_dashboard_json()
+
 
