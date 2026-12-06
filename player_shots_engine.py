@@ -101,7 +101,7 @@ class PlayerShotsQuantEngine:
         is_striker = pos in ("F", "FW", "ST", "CF")
         is_wing_cam = pos in ("LW", "RW", "CAM", "AM", "LM", "RM")
 
-       if apps_val < 3 or sot_val <= 0:
+        if apps_val < 3 or sot_val <= 0:
             return 0.0, 0.0
         base_sot_90 = sot_val / apps_val
 
