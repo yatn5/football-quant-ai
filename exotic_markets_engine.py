@@ -37,36 +37,37 @@ class ExoticNicheMarketSniper:
         med_boost = weather_info.get("med_boost", 1.0)
 
         pick = None
-        # 1. سوق احتساب ركلة جزاء (حكم صارم جداً + ضغط هجومي عالٍ)
-        if ref_mult >= 1.15 and exp_goals >= 2.75:
+         # 1. سوق احتساب ركلة جزاء (ضغط هجومي عالٍ داخل المنطقة أو حكم صارم)
+        if (ref_mult >= 1.12 and exp_goals >= 2.75) or (has_var and exp_goals >= 3.15):
             pick = {
                 "mkt_ar": "🎯 سوق خاص مهمل: احتساب ركلة جزاء في المباراة (Penalty Awarded - Yes)",
                 "mkt_en": "Penalty Awarded in Match - Yes",
                 "mkt_cs": "Penalty Accordé - Oui",
-                "prob": 48.5,
+                "prob": 49.0,
                 "min_odds": 2.35,
-                "reason": "ضغط هجومي كثيف داخل منطقة الجزاء مع حكم مرتفع الصرامة"
+                "reason": "ضغط هجومي كثيف داخل منطقة الجزاء مع معدل أهداف مرتفع"
             }
-        # 2. سوق دخول الطاقم الطبي (إرهاق بدني + أمطار/احتكاك عالٍ)
-        elif is_fatigued and adj_cards >= 4.4 and med_boost >= 1.15:
+        # 2. سوق دخول الطاقم الطبي (احتكاك بدني عالٍ أو إرهاق + أمطار)
+        elif (is_fatigued and adj_cards >= 4.2) or (adj_cards >= 4.6 and med_boost >= 1.10):
             pick = {
                 "mkt_ar": "🚑 سوق خاص مهمل: دخول الطاقم الطبي للملعب (أكثر من 1.5 مرة)",
                 "mkt_en": "Medical Staff to Enter Pitch - Over 1.5",
                 "mkt_cs": "Intervention Médicale +1.5",
                 "prob": 71.5,
                 "min_odds": 1.80,
-                "reason": f"إرهاق بدني عالٍ + {weather_info.get('note', 'احتكاك بدني مرتفع')}"
+                "reason": f"احتكاك بدني مرتفع + {weather_info.get('note', 'ضغط بدني قوي')}"
             }
-        # 3. سوق تقنية الفيديو VAR
-        elif has_var and ref_mult >= 1.12 and exp_goals >= 2.65:
+        # 3. سوق تقنية الفيديو VAR (دوري معتمد للـ VAR + مباراة سريعة أو حكم صارم)
+        elif has_var and ((ref_mult >= 1.08 and exp_goals >= 2.65) or exp_goals >= 2.95):
             pick = {
                 "mkt_ar": "📺 سوق خاص مهمل: اللجوء لتقنية الفيديو (VAR Review - Yes)",
                 "mkt_en": "VAR Review in Match - Yes",
                 "mkt_cs": "Intervention VAR - Oui",
-                "prob": 68.0,
+                "prob": 68.5,
                 "min_odds": 1.85,
-                "reason": "مباراة عالية السرعة مع حكم صارم في دوري معتمد للـ VAR"
+                "reason": "مباراة عالية السرعة وكثيفة الهجمات في دوري معتمد للـ VAR"
             }
+
 
         if not pick:
             return None
