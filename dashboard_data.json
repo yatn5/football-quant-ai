@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-06 15:15 UTC",
+  "updated_at": "2026-12-06 15:31 UTC",
   "kpis": {
-    "total": 232,
-    "won": 117,
+    "total": 233,
+    "won": 118,
     "lost": 103,
-    "pending": 17,
-    "win_rate": 53.2
+    "pending": 16,
+    "win_rate": 53.4
   },
   "today_picks": [
     {
@@ -438,7 +438,7 @@
       "league": "Dutch Eredivisie",
       "market_ar": "🚩 ركنيات حية (د43'): أكثر من 9.5 ركنية",
       "market_en": "Corners - Total Over 9.5",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3706.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/152.png"
     },
@@ -2210,6 +2210,21 @@
       "odds": 1.6
     },
     {
+      "id": "LIVE_401875525",
+      "date": "2026-12-06",
+      "home": "Go Ahead Eagles",
+      "away": "FC Twente",
+      "league": "Dutch Eredivisie",
+      "market_ar": "🚩 ركنيات حية (د43'): أكثر من 9.5 ركنية",
+      "market_en": "Corners - Total Over 9.5",
+      "status": "WON",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3706.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/152.png",
+      "cat": "GOALS_FT",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
       "id": "LIVE_401875528",
       "date": "2026-12-06",
       "home": "Ajax Amsterdam",
@@ -2688,21 +2703,6 @@
       "cat": "GOALS_FT",
       "prob": 70.0,
       "odds": 1.6
-    },
-    {
-      "id": "LIVE_San Jose Earthquakes_Houston Dynamo FC_Corners - Total Under 6.5",
-      "date": "2026-12-03",
-      "home": "San Jose Earthquakes",
-      "away": "Houston Dynamo FC",
-      "league": "ALL",
-      "market_ar": "🛡️ ركنيات حية (د79'): أقل من 6.5 ركنية (Under 6.5)",
-      "market_en": "Corners - Total Under 6.5",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": "",
-      "cat": "GOALS_FT",
-      "prob": 70.0,
-      "odds": 1.6
     }
   ],
   "clv": {
@@ -2712,10 +2712,10 @@
   },
   "learned": {
     "GOALS_FT": {
-      "won": 103,
+      "won": 104,
       "lost": 94,
-      "total": 197,
-      "win_rate": 52.3,
+      "total": 198,
+      "win_rate": 52.5,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
