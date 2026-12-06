@@ -26,7 +26,7 @@ class AdaptiveLiveQuantEngine:
         self.logo_cdn = base64.b64decode("aHR0cHM6Ly9hLmVzcG5jZG4uY29tL2kvdGVhbWxvZ29zL3NvY2Nlci81MDA=").decode()
         self.tg_base = base64.b64decode("aHR0cHM6Ly9hcGkudGVsZWdyYW0ub3JnL2JvdA==").decode() + TG_TOKEN
         self.headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
-        self.banned_keywords = ("ncaa", "college", "u17", "u18", "u19", "u20", "u21", "youth", "friendly", "womens", "women")
+        self.banned_keywords = ("ncaa", "college", "division i", "division ii", "u17", "u18", "u19", "u20", "u21", "youth", "friendly", "womens", "women")
         self.leagues = [
             "eng.1", "esp.1", "ita.1", "ger.1", "fra.1",
             "uefa.champions", "uefa.europa", "uefa.europa.conf",
@@ -166,6 +166,10 @@ class AdaptiveLiveQuantEngine:
         elif minute >= 65 and goal_diff >= 2 and hawkes_mult <= 0.85:
             nash_boost *= 0.62  # استسلام تكتيكي وتهدئة
 
+               # فلتر ماركوف الخفي (HMM): كشف الاستحواذ العقيم بدون تسديدات خطيرة
+        danger_ratio = (sot / max(1.0, float(total_shots)))
+        is_sterile_possession = (total_shots >= 8 and sot <= 1 and danger_ratio < 0.15)
+
         rem_xg = max(0.05, (live_xg_per_min * 90.0) * time_fraction * nash_boost)
         prob_0_more = round(poisson.pmf(0, rem_xg) * 100, 1)
         prob_1_plus_more = round((1.0 - poisson.pmf(0, rem_xg)) * 100, 1)
@@ -173,12 +177,12 @@ class AdaptiveLiveQuantEngine:
 
         candidates = []
 
-        # 0. سوق الشوط الأول (الدقيقة 18' إلى 36')
-        if 18 <= minute <= 36:
+        # 0. سوق الشوط الأول مع معادلة صدمة الهدف المبكر (Early Goal Impulse)
+        if 18 <= minute <= 36 and not is_sterile_possession:
             ht_mins_left = max(4.0, 46.0 - minute)
-            ht_xg = (live_xg_per_min * ht_mins_left) * nash_boost
+            early_impulse = 1.30 if (cur_goals >= 1 and minute <= 24 and sot >= 3) else 1.0
+            ht_xg = (live_xg_per_min * ht_mins_left) * nash_boost * early_impulse
             p_ht_goal = round((1.0 - poisson.pmf(0, ht_xg)) * 100, 1)
-            p_ht_under = round(poisson.pmf(0, ht_xg) * 100, 1)
             ht_line = cur_goals + 0.5
 
             if p_ht_goal >= 71.0 and sot >= 3 and total_shots >= 7:
@@ -189,15 +193,6 @@ class AdaptiveLiveQuantEngine:
                     "cotesport": f"1ère Mi-Temps: Plus de {ht_line} Buts",
                     "prob": min(83.0, p_ht_goal),
                     "est_odds": 1.60
-                })
-            elif 26 <= minute <= 36 and p_ht_under >= 76.0 and sot == 0 and total_shots <= 3:
-                candidates.append({
-                    "cat": "GOALS",
-                    "mkt_ar": f"🔒 إغلاق الشوط الأول (د{minute}'): أقل من {ht_line} هدف",
-                    "linebet": f"1st Half - Total Under {ht_line}",
-                    "cotesport": f"1ère Mi-Temps: Moins de {ht_line} Buts",
-                    "prob": min(83.0, p_ht_under),
-                    "est_odds": 1.50
                 })
 
         # 1. النطاق الرئيسي (الدقيقة 30' إلى 74')
@@ -226,25 +221,18 @@ class AdaptiveLiveQuantEngine:
                     "est_odds": 1.55
                 })
 
-            if 48 <= minute <= 72 and prob_2_plus_more >= 71.0 and sot >= 6 and hawkes_mult >= 1.15:
+             # فجوة الشوطين غير المتماثل (0-0 رغم وجود >= 5 تسديدات على المرمى)
+            is_ht_drift_trap = (44 <= minute <= 54 and cur_goals == 0 and sot >= 5 and total_shots >= 11)
+            if (48 <= minute <= 72 and prob_2_plus_more >= 71.0 and sot >= 6 and hawkes_mult >= 1.15) or is_ht_drift_trap:
+                drift_prob = 74.5 if is_ht_drift_trap else min(82.0, prob_2_plus_more)
+                drift_odds = 1.95 if is_ht_drift_trap else 1.65
                 candidates.append({
                     "cat": "GOALS",
                     "mkt_ar": f"💥 الشوط الثاني (د{minute}'): أكثر من 1.5 هدف إضافي",
                     "linebet": "2nd Half - Total Over 1.5",
                     "cotesport": "2ème Mi-Temps: Plus de 1.5 Buts",
-                    "prob": min(82.0, prob_2_plus_more),
-                    "est_odds": 1.65
-                })
-
-            # إغلاق الأهداف فقط في آخر 22 دقيقة وعند خمول تام
-            if 68 <= minute <= 74 and prob_0_more >= 77.0 and total_shots <= 6 and sot <= 1 and hawkes_mult <= 0.85:
-                candidates.append({
-                    "cat": "GOALS",
-                    "mkt_ar": f"🔒 إغلاق أهداف (د{minute}'): أقل من {next_line} هدف",
-                    "linebet": f"Total Under {next_line}",
-                    "cotesport": f"Moins de {next_line} Buts",
-                    "prob": min(84.0, prob_0_more),
-                    "est_odds": 1.52
+                    "prob": drift_prob,
+                    "est_odds": drift_odds
                 })
 
             # الركنيات الحية (سقف أقصى 10.5، ويُمنع Under إذا بقي أكثر من 18 دقيقة!)
