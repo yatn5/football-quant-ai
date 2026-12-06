@@ -227,6 +227,10 @@ class DailyQuantAuditor:
             if ("over" in m or "goal" in m) and "corner" not in m and "card" not in m and res["goals"] > line:
                 return "WON"
             return "PENDING"
+        if "penalty" in m:
+            if res.get("has_penalty"):
+                return "WON"
+            return "LOST" if is_finished else "PENDING"
 
         if "corner" in m:
             if res["corners"] <= 0:
