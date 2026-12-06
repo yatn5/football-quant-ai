@@ -1,3 +1,4 @@
+import sqlite3
 import requests
 import statistics
 from datetime import datetime, timezone
@@ -200,3 +201,77 @@ class LiveBookieComparator:
 
         alerts.sort(key=lambda x: x["ev_pct"], reverse=True)
         return alerts[:5]
+    def scan_reverse_line_movement(self, min_drop_pct=7.0):
+        """يصطاد تدفق الأموال الذكية (RLM) في سوق الأهداف عبر مقارنة السعر الافتتاحي بالسعر قبل المباراة"""
+        games = self._fetch_live_market()
+        if not games:
+            return []
+
+        today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        conn = sqlite3.connect("sent_matches.db")
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS morning_opening_lines (
+                day_str TEXT,
+                line_key TEXT,
+                open_odds REAL,
+                PRIMARY KEY (day_str, line_key)
+            )
+        """)
+
+        rlm_alerts = []
+        for g in games:
+            if not str(g.get("sport_key", "")).startswith("soccer_"):
+                continue
+            mins_left = self._minutes_to_kickoff(g.get("commence_time", ""))
+            if mins_left < 10 or mins_left > 720:
+                continue
+
+            home = g.get("home_team", "")
+            away = g.get("away_team", "")
+            league = g.get("sport_title", "")
+            commence = g.get("commence_time", "")[:16].replace("T", " ")
+
+            for bk in g.get("bookmakers", []):
+                if bk.get("key") not in ("pinnacle", "betfair_ex_eu"):
+                    continue
+                for m in bk.get("markets", []):
+                    if m.get("key") != "totals":
+                        continue
+                    for out in m.get("outcomes", []):
+                        side = out.get("name", "")
+                        pt = out.get("point")
+                        cur_price = float(out.get("price") or 0)
+                        if pt is None or cur_price < 1.50 or cur_price > 3.20:
+                            continue
+
+                        pt_val = float(pt)
+                        l_key = f"{home[:6].lower()}_{away[:6].lower()}_totals_{side}_{pt_val}"
+                        row = conn.execute(
+                            "SELECT open_odds FROM morning_opening_lines WHERE day_str = ? AND line_key = ?",
+                            (today_str, l_key)
+                        ).fetchone()
+
+                        if not row:
+                            conn.execute(
+                                "INSERT OR IGNORE INTO morning_opening_lines VALUES (?, ?, ?)",
+                                (today_str, l_key, cur_price)
+                            )
+                        elif 15 <= mins_left <= 120:
+                            open_price = float(row[0])
+                            drop_pct = round(((open_price - cur_price) / open_price) * 100, 1)
+                            if drop_pct >= min_drop_pct:
+                                mkt_en = f"Total {side} {pt_val}"
+                                mkt_cs = f"{'Plus de' if side == 'Over' else 'Moins de'} {pt_val} Buts"
+                                rlm_alerts.append({
+                                    "alert_id": f"EXOTIC_RLM_{l_key}",
+                                    "home": home, "away": away, "league": league, "kickoff": commence,
+                                    "mkt_en": mkt_en, "mkt_cs": mkt_cs,
+                                    "open_odds": round(open_price, 2), "cur_odds": round(cur_price, 2),
+                                    "drop_pct": drop_pct
+                                })
+
+        conn.commit()
+        conn.close()
+        rlm_alerts.sort(key=lambda x: x["drop_pct"], reverse=True)
+        return rlm_alerts[:3]
+ 
