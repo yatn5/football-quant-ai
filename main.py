@@ -340,6 +340,43 @@ def run_cycle(run_pre_match=True):
                 )
         conn_lag.commit()
         conn_lag.close()
+        
+    rlm_alerts = bot.odds_comp.scan_reverse_line_movement(min_drop_pct=7.0)
+    if rlm_alerts:
+        conn_rlm = sqlite3.connect("sent_matches.db")
+        for rlm in rlm_alerts:
+            if not conn_rlm.execute("SELECT 1 FROM sent WHERE match_id = ?", (rlm["alert_id"],)).fetchone():
+                est_prob = round(min(82.0, (1.0 / rlm["cur_odds"]) * 100 + 4.5), 1)
+                cap = (
+                    f"🐋 إنذار تدفق الأموال الذكية (RLM - هبوط {rlm['drop_pct']}%)\n"
+                    f"🏆 {rlm['league']} | ⏰ {rlm['kickoff']} UTC\n"
+                    f"⚽ {rlm['home']} 🆚 {rlm['away']}\n"
+                    f"📉 تحرك السعر في البورصة: من {rlm['open_odds']} ⬅️ إلى {rlm['cur_odds']}\n"
+                    f"🎰 Linebet: {rlm['mkt_en']} | 🇲🇦 Côté Sport: {rlm['mkt_cs']}\n"
+                    f"⚡ ادخل فوراً قبل انغلاق الفجوة!"
+                )
+                bot.card_gen.create_and_send_card({
+                    "league": f"SMART MONEY RLM | {rlm['league']}",
+                    "kickoff": rlm["kickoff"],
+                    "home": rlm["home"],
+                    "away": rlm["away"],
+                    "home_logo": "",
+                    "away_logo": "",
+                    "top_market": {
+                        "linebet_name": rlm["mkt_en"],
+                        "posterior_prob": est_prob,
+                        "alpha_score": 1.85,
+                        "min_odds": rlm["cur_odds"],
+                        "cotesport_name": rlm["mkt_cs"]
+                    }
+                }, cap)
+                conn_rlm.execute("INSERT OR IGNORE INTO sent VALUES (?, datetime('now'))", (rlm["alert_id"],))
+                DailyQuantAuditor().log_pick(
+                    rlm["alert_id"], rlm["home"], rlm["away"], rlm["league"],
+                    f"🐋 أموال ذكية (-{rlm['drop_pct']}%): {rlm['mkt_en']}", rlm["mkt_en"], "", ""
+                )
+        conn_rlm.commit()
+        conn_rlm.close()
     try:
         lb_scanner = LinebetDirectScanner()
         lb_gaps = lb_scanner.scan_linebet_vs_sharp_gaps(bot.odds_comp)
