@@ -316,15 +316,16 @@
       return html;
     }
 
-    function switchTab(t) {
-      var tabs = ['today', 'live', 'player', 'exotic', 'hist'];
-      var clsMap = { today: 'on', live: 'on-live', player: 'on-pl', exotic: 'on-ex', hist: 'on' };
-      for (var i = 0; i < tabs.length; i++) {
-        var name = tabs[i];
-        document.getElementById('tab-' + name).className = 'nav-item' + (t === name ? ' ' + clsMap[name] : '');
-        document.getElementById('view-' + name).style.display = (t === name) ? 'block' : 'none';
-      }
-    }
+     function switchTab(t) {
+   if (t === 'hist' && statusFilter === 'PENDING') { setFilter('ALL'); }
+   var tabs = ['today', 'live', 'player', 'exotic', 'hist'];
+   var clsMap = { today: 'on', live: 'on-live', player: 'on-pl', exotic: 'on-ex', hist: 'on' };
+   for (var i = 0; i < tabs.length; i++) {
+     var name = tabs[i];
+     document.getElementById('tab-' + name).className = 'nav-item' + (t === name ? ' ' + clsMap[name] : '');
+     document.getElementById('view-' + name).style.display = (t === name) ? 'block' : 'none';
+   }
+ }
 
     function cp(txt, b) {
       navigator.clipboard.writeText(txt);
