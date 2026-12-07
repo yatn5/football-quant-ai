@@ -24,6 +24,7 @@ from referee_engine import RefereeStrictnessEngine
 from exotic_markets_engine import ExoticNicheMarketSniper
 from linebet_scanner import LinebetDirectScanner
 from correlation_shock_engine import CorrelationAndLineupShockEngine
+from tail_hunter_swarm import TailHunterSwarmEngine
 
 
 
@@ -269,7 +270,7 @@ class UltimateWallStreetFootballAI:
             lines = [f"🏛️ النخبة الكمي | أقوى {len(top_batch)} صفقات متنوعة:"]
             combo_items = []
             combo_odds = 1.0
-
+            TailHunterSwarmEngine().scan_prematch_swarm(qualified_opps, self.card_gen)
             for idx, opp in enumerate(top_batch, 1):
                 m = opp["top_market"]
                 _, barbell_mult = self.quantum.classify_barbell_tier(m["posterior_prob"], m["min_odds"])
