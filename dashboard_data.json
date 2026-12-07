@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-07 21:25 UTC",
+  "updated_at": "2026-12-07 21:41 UTC",
   "kpis": {
-    "total": 234,
+    "total": 236,
     "won": 127,
-    "lost": 107,
-    "pending": 2,
-    "win_rate": 54.3
+    "lost": 109,
+    "pending": 1,
+    "win_rate": 53.8
   },
   "today_picks": [
     {
@@ -371,6 +371,18 @@
   ],
   "live_picks": [
     {
+      "id": "LIVE_401885384",
+      "date": "2026-12-07",
+      "home": "Alverca",
+      "away": "Moreirense",
+      "league": "Portuguese Primeira Liga",
+      "market_ar": "🔥 هدف حي (د62' | أودز ~1.7): أكثر من 4.5 هدف",
+      "market_en": "Total Over 4.5",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21613.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3696.png"
+    },
+    {
       "id": "LIVE_401876675",
       "date": "2026-12-07",
       "home": "Hibernian",
@@ -378,7 +390,7 @@
       "league": "Scottish Premiership",
       "market_ar": "🟨 بطاقات حية (د48'): أكثر من 3.5 بطاقة",
       "market_en": "Yellow Cards - Total Over 3.5",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/258.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/257.png"
     },
@@ -717,18 +729,6 @@
       "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21829.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2276.png"
-    },
-    {
-      "id": "LIVE_401934221",
-      "date": "2026-12-04",
-      "home": "China",
-      "away": "Malawi",
-      "league": "2026 Womens International Fr",
-      "market_ar": "🕊️ بطاقات حية (د66'): أقل من 1.5 بطاقة",
-      "market_en": "Yellow Cards - Total Under 1.5",
-      "status": "LOST",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/chn.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/mwi.png"
     }
   ],
   "player_picks": [
@@ -874,7 +874,7 @@
       "league": "",
       "market_ar": "🦈 سرب المباشر (د81'): آخر حدث في المباراة هو هدف (Last To Happen: Goal)",
       "market_en": "Last To Happen: Goal",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7719.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3243.png"
     },
@@ -2144,6 +2144,36 @@
       "away_logo": ""
     },
     {
+      "id": "EXOTIC_SWARM_LASTG_401876675",
+      "date": "2026-12-07",
+      "home": "Rodez Aveyron",
+      "away": "Stade de Reims",
+      "league": "",
+      "market_ar": "🦈 سرب المباشر (د81'): آخر حدث في المباراة هو هدف (Last To Happen: Goal)",
+      "market_en": "Last To Happen: Goal",
+      "status": "LOST",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7719.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3243.png",
+      "cat": "GOALS_FT",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
+      "id": "LIVE_401876675",
+      "date": "2026-12-07",
+      "home": "Hibernian",
+      "away": "Rangers",
+      "league": "Scottish Premiership",
+      "market_ar": "🟨 بطاقات حية (د48'): أكثر من 3.5 بطاقة",
+      "market_en": "Yellow Cards - Total Over 3.5",
+      "status": "LOST",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/258.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/257.png",
+      "cat": "GOALS_FT",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
       "id": "LIVE_401874729",
       "date": "2026-12-07",
       "home": "Córdoba",
@@ -2697,36 +2727,6 @@
       "cat": "GOALS_FT",
       "prob": 70.0,
       "odds": 1.6
-    },
-    {
-      "id": "LIVE_401875826",
-      "date": "2026-12-04",
-      "home": "Helmond Sport",
-      "away": "Jong FC Utrecht",
-      "league": "2026 27 Keuken Kampioen Divi",
-      "market_ar": "🚩 ركنيات حية (د43'): أكثر من 11.5 ركنية",
-      "market_en": "Corners - Total Over 11.5",
-      "status": "WON",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3775.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18278.png",
-      "cat": "GOALS_FT",
-      "prob": 70.0,
-      "odds": 1.6
-    },
-    {
-      "id": "LIVE_401876676",
-      "date": "2026-12-04",
-      "home": "Montpellier",
-      "away": "Nantes",
-      "league": "French Ligue 2",
-      "market_ar": "🚩 ركنيات حية (د43'): أكثر من 11.5 ركنية",
-      "market_en": "Corners - Total Over 11.5",
-      "status": "LOST",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/165.png",
-      "cat": "GOALS_FT",
-      "prob": 70.0,
-      "odds": 1.6
     }
   ],
   "clv": {
@@ -2737,9 +2737,9 @@
   "learned": {
     "GOALS_FT": {
       "won": 113,
-      "lost": 98,
-      "total": 211,
-      "win_rate": 53.6,
+      "lost": 100,
+      "total": 213,
+      "win_rate": 53.1,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
