@@ -23,9 +23,10 @@ class PlayerShotsQuantEngine:
         self.card_gen = QuantVisualCardGenerator(TG_TOKEN, TG_CHAT_ID)
         self.banned_keywords = ("ncaa", "college", "u17", "u18", "u19", "u20", "u21", "youth", "friendly", "womens", "women")
         self.leagues = [
-         "eng.1", "esp.1", "ita.1", "ger.1", "fra.1",
-         "uefa.champions", "uefa.europa"," uefa.europa.conf","por.1", "ned.1", "ksa.1"
-     ]
+            "eng.1", "esp.1", "ita.1", "ger.1", "fra.1",
+            "uefa.champions", "uefa.europa", "uefa.europa.conf", "por.1", "ned.1", "ksa.1"
+      ]
+
 
     def _poisson_over(self, lam, line):
         k_max = int(math.floor(line))
