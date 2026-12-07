@@ -50,9 +50,9 @@ def export_dashboard_json():
         h_lbl = parts[0].title() if len(parts) > 0 else "Match"
         a_lbl = parts[1].title() if len(parts) > 1 else "Exotic"
         conn.execute(
-            "INSERT OR IGNORE INTO audit_log (rec_id, day_str, home, away, league, market_ar, market_en, status, created_at) VALUES (?, ?, ?, ?, 'EXOTIC RADAR', '🎯 سوق خاص: احتساب ركلة جزاء (Penalty - Yes)', 'Penalty Awarded - Yes', 'PENDING', ?)",
-            (m_id, today_utc, h_lbl, a_lbl, datetime.now().strftime("%Y-%m-%d %H:%M"))
-        )
+            "INSERT OR IGNORE INTO audit_log (rec_id, day_str, home, away, league, market_ar, market_en, status) VALUES (?, ?, ?, ?, 'EXOTIC RADAR', '🎯 سوق خاص: احتساب ركلة جزاء (Penalty - Yes)', 'Penalty Awarded - Yes', 'PENDING')",
+            (m_id, today_utc, h_lbl, a_lbl)
+    )
     conn.commit()
     cutoff_day = (datetime.now(timezone.utc) - timedelta(days=1)).strftime("%Y-%m-%d")
     # إغلاق فوري لأي صفقة قديمة عالقة ولأي صفقة مباشرة من الأمس
