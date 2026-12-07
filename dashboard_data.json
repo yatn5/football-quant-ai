@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-07 21:56 UTC",
+  "updated_at": "2026-12-07 22:40 UTC",
   "kpis": {
     "total": 237,
-    "won": 128,
-    "lost": 109,
+    "won": 127,
+    "lost": 110,
     "pending": 0,
-    "win_rate": 54.0
+    "win_rate": 53.6
   },
   "today_picks": [
     {
@@ -886,7 +886,7 @@
       "league": "EXOTIC RADAR",
       "market_ar": "🎯 سوق خاص: احتساب ركلة جزاء (Penalty - Yes)",
       "market_en": "Penalty Awarded - Yes",
-      "status": "WON",
+      "status": "LOST",
       "home_logo": "",
       "away_logo": ""
     },
@@ -2211,7 +2211,7 @@
       "league": "EXOTIC RADAR",
       "market_ar": "🎯 سوق خاص: احتساب ركلة جزاء (Penalty - Yes)",
       "market_en": "Penalty Awarded - Yes",
-      "status": "WON",
+      "status": "LOST",
       "home_logo": "",
       "away_logo": "",
       "cat": "GOALS_FT",
@@ -2736,10 +2736,10 @@
   },
   "learned": {
     "GOALS_FT": {
-      "won": 114,
-      "lost": 100,
+      "won": 113,
+      "lost": 101,
       "total": 214,
-      "win_rate": 53.3,
+      "win_rate": 52.8,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
