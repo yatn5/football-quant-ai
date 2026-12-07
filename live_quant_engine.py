@@ -201,7 +201,7 @@ class AdaptiveLiveQuantEngine:
             asian_line = cur_goals + 1.0
             est_odds_1 = round((100.0 / max(12.0, min(64.0, prob_1_plus_more * (mins_left / 48.0)))) * 0.94, 2)
 
-            if prob_1_plus_more >= 70.0 and est_odds_1 >= 1.50 and (sot >= 4 or total_shots >= 11):
+            if 48 <= minute <= 62 and prob_1_plus_more >= 75.5 and sot >= 6 and hawkes_mult >= 1.15:
                 candidates.append({
                     "cat": "GOALS",
                     "mkt_ar": f"🔥 هدف حي (د{minute}' | أودز ~{est_odds_1}): أكثر من {next_line} هدف",
