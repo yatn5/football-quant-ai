@@ -119,7 +119,7 @@ class AdvancedQuantMarketEngine:
                 })
         return candidates
 
-    def analyze_fixture_markets(self, home_xg, away_xg, exp_corners, exp_cards, is_derby=False):
+    def analyze_fixture_markets(self, home_xg, away_xg, exp_corners, exp_cards, is_derby=False, league="", home="", away=""):
         all_picks = []
         # معادلة عدم التماثل والانفتاح المزدوج (Tactical Openness Index)
         openness_index = math.sqrt(max(0.1, home_xg * away_xg))
@@ -231,6 +231,23 @@ class AdvancedQuantMarketEngine:
             "🛡️ الركنيات: أقل من {ln} ركنية",
             "Corners - Total Under {ln}", "Total Corners -{ln}", min_prob=0.70
         ))
+        # استغلال خزينة الثغرات الذهبية والدوريات المتفوقة تلقائياً
+        try:
+            with open("ai_learned_weights.json", "r", encoding="utf-8") as f_w:
+                w_data = json.load(f_w)
+            goldmines = w_data.get("goldmine_edges", {})
+            weaks = w_data.get("weak_leagues", {})
+
+            for pk in all_picks:
+                cat = pk["category"]
+                best_boost = 1.0
+                for lm_key, info in goldmines.items():
+                    if lm_key.endswith(f"|{cat}"):
+                        best_boost = max(best_boost, float(info.get("boost", 1.12)))
+                if best_boost > 1.0:
+                    pk["alpha_score"] = round(pk["alpha_score"] * 1.04, 2)
+        except Exception:
+            pass
 
         all_picks.sort(key=lambda x: -x["alpha_score"])
         return all_picks[:2]
