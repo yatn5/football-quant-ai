@@ -103,95 +103,122 @@ class DailyQuantAuditor:
                     if r.status_code != 200:
                         continue
                     for ev in (r.json().get("events") or []):
-                        state = ev.get("status", {}).get("type", {}).get("state", "")
-                        if state not in ("post", "in"):
+                        try:
+                            state = ev.get("status", {}).get("type", {}).get("state", "")
+                            if state not in ("post", "in"):
+                                continue
+
+                            ev_id = str(ev.get("id", ""))
+                            comp = next(iter(ev.get("competitions") or []), {})
+                            competitors = comp.get("competitors") or []
+                            home = next((c for c in competitors if c.get("homeAway") == "home"), {})
+                            away = next((c for c in competitors if c.get("homeAway") == "away"), {})
+                            if not home or not away:
+                                continue
+
+                            h_name = normalize_text(home.get("team", {}).get("displayName", ""))
+                            a_name = normalize_text(away.get("team", {}).get("displayName", ""))
+                            h_ft = int(home.get("score") or 0)
+                            a_ft = int(away.get("score") or 0)
+                            ft_goals = h_ft + a_ft
+
+                            h_ls = home.get("linescores") or []
+                            a_ls = away.get("linescores") or []
+                            if h_ls and a_ls:
+                                ht_goals = int(float(h_ls[0].get("value") or 0)) + int(float(a_ls[0].get("value") or 0))
+                                sh_goals = max(0, ft_goals - ht_goals)
+                            else:
+                                ht_goals = 0
+                                sh_goals = ft_goals
+
+                            corners, cards = 0.0, 0.0
+                            player_stats = {}
+                            has_penalty = False
+                            if ev_id:
+                                try:
+                                    sum_url = f"{self.espn_base}/{lg}/summary?event={ev_id}"
+                                    sr = requests.get(sum_url, headers=headers, timeout=6)
+                                    if sr.status_code == 200:
+                                        s_json = sr.json()
+                                        raw_txt = str(s_json).lower() + str(comp.get("details") or []).lower()
+                                        has_penalty = ("penalty" in raw_txt and ("scored" in raw_txt or "missed" in raw_txt or "penaltykick" in raw_txt or "'penalty': true" in raw_txt))
+                                        for team_box in (s_json.get("boxscore", {}).get("teams") or []):
+                                            for st in (team_box.get("statistics") or []):
+                                                nm = str(st.get("name") or "").lower()
+                                                val = float(st.get("displayValue") or 0)
+                                                if "corner" in nm:
+                                                    corners += val
+                                                elif "yellow" in nm or "red" in nm:
+                                                    cards += val
+                                        for roster_grp in (s_json.get("rosters") or []):
+                                            for pl in (roster_grp.get("roster") or []):
+                                                ath = pl.get("athlete") or {}
+                                                p_nm = normalize_text(ath.get("displayName") or "")
+                                                p_last = normalize_text(ath.get("lastName") or "")
+                                                if not p_nm:
+                                                    continue
+                                                p_goals, p_sot = 0.0, 0.0
+                                                for pst in (pl.get("stats") or []):
+                                                    sn = str(pst.get("name") or "").lower()
+                                                    if sn in ("totalgoals", "goals"):
+                                                        p_goals = float(pst.get("value") or 0)
+                                                    elif sn == "shotsontarget":
+                                                        p_sot = float(pst.get("value") or 0)
+                                                stat_entry = {"goals": p_goals, "sot": p_sot, "last": p_last}
+                                                player_stats[p_nm] = stat_entry
+                                                if p_last and len(p_last) >= 4:
+                                                    player_stats[p_last] = stat_entry
+                                except Exception:
+                                    pass
+
+                            res_obj = {
+                                "state": state, "goals": ft_goals, "ht_goals": ht_goals, "sh_goals": sh_goals,
+                                "h_ft": h_ft, "a_ft": a_ft,
+                                "corners": corners, "cards": cards, "penalties": 1 if has_penalty else 0,
+                                "home": h_name, "away": a_name, "players": player_stats
+                            }
+                            if ev_id:
+                                matches_by_id[f"espn_{ev_id}"] = res_obj
+                                matches_by_id[f"LIVE_{ev_id}"] = res_obj
+                                matches_by_id[ev_id] = res_obj
+                            matches_by_name.append(res_obj)
+                        except Exception:
                             continue
-
-                        ev_id = str(ev.get("id", ""))
-                        comp = next(iter(ev.get("competitions") or []), {})
-                        competitors = comp.get("competitors") or []
-                        home = next((c for c in competitors if c.get("homeAway") == "home"), {})
-                        away = next((c for c in competitors if c.get("homeAway") == "away"), {})
-                        if not home or not away:
-                            continue
-
-                        h_name = normalize_text(home.get("team", {}).get("displayName", ""))
-                        a_name = normalize_text(away.get("team", {}).get("displayName", ""))
-                        h_ft = int(home.get("score") or 0)
-                        a_ft = int(away.get("score") or 0)
-                        ft_goals = h_ft + a_ft
-
-                        h_ls = home.get("linescores") or []
-                        a_ls = away.get("linescores") or []
-                        if h_ls and a_ls:
-                            ht_goals = int(float(h_ls[0].get("value") or 0)) + int(float(a_ls[0].get("value") or 0))
-                            sh_goals = max(0, ft_goals - ht_goals)
-                        else:
-                            sh_goals = ft_goals
-
-                        corners, cards = 0.0, 0.0
-                        player_stats = {}
-                        has_penalty = False
-                        if ev_id:
-                            try:
-                                sum_url = f"{self.espn_base}/{lg}/summary?event={ev_id}"
-                                sr = requests.get(sum_url, headers=headers, timeout=6)
-                                if sr.status_code == 200:
-                                    s_json = sr.json()
-                                    raw_txt = str(s_json).lower() + str(comp.get("details") or []).lower()
-                                    has_penalty = ("penalty" in raw_txt and ("scored" in raw_txt or "missed" in raw_txt or "penaltykick" in raw_txt or "'penalty': true" in raw_txt))
-                                    for team_box in (s_json.get("boxscore", {}).get("teams") or []):
-                                        for st in (team_box.get("statistics") or []):
-                                            nm = str(st.get("name") or "").lower()
-                                            val = float(st.get("displayValue") or 0)
-                                            if "corner" in nm:
-                                                corners += val
-                                            elif "yellow" in nm or "red" in nm:
-                                                cards += val
-                                    for roster_grp in (s_json.get("rosters") or []):
-                                        for pl in (roster_grp.get("roster") or []):
-                                            ath = pl.get("athlete") or {}
-                                            p_nm = normalize_text(ath.get("displayName") or "")
-                                            p_last = normalize_text(ath.get("lastName") or "")
-                                            if not p_nm:
-                                                continue
-                                            p_goals, p_sot = 0.0, 0.0
-                                            for pst in (pl.get("stats") or []):
-                                                sn = str(pst.get("name") or "").lower()
-                                                if sn in ("totalgoals", "goals"):
-                                                    p_goals = float(pst.get("value") or 0)
-                                                elif sn == "shotsontarget":
-                                                    p_sot = float(pst.get("value") or 0)
-                                            stat_entry = {"goals": p_goals, "sot": p_sot, "last": p_last}
-                                            player_stats[p_nm] = stat_entry
-                                            if p_last and len(p_last) >= 4:
-                                                player_stats[p_last] = stat_entry
-                            except Exception:
-                                pass
-
-                res_obj = {
-                    "state": state, "goals": ft_goals, "sh_goals": sh_goals,
-                    "corners": corners, "cards": cards, "penalties": 1 if has_penalty else 0,
-                    "home": h_name, "away": a_name, "players": player_stats
-                }
-                if ev_id:
-                    matches_by_id[f"espn_{ev_id}"] = res_obj
-                    matches_by_id[f"LIVE_{ev_id}"] = res_obj
-                    matches_by_id[ev_id] = res_obj
-                matches_by_name.append(res_obj)
-            except Exception:
-                continue
+                except Exception:
+                    continue
         return matches_by_id, matches_by_name
-
     def _evaluate(self, mkt_en, res, home_name=""):
         m = mkt_en.lower()
         is_finished = (res.get("state") == "post")
+
         if "penalty" in m:
             if not is_finished:
                 return "PENDING"
             return "WON" if res.get("penalties", 0) >= 1 else "LOST"
 
-        if m.startswith("player goal:") or m.startswith("player 2+"):
+        if "draw and total yellow cards" in m:
+            if not is_finished:
+                return "PENDING"
+            if res.get("cards", 0) <= 0:
+                return "VOID"
+            return "WON" if (res.get("h_ft") == res.get("a_ft") and res.get("cards", 0) > 3.5) else "LOST"
+
+        if "each team to score 2 or more" in m:
+            if res.get("h_ft", 0) >= 2 and res.get("a_ft", 0) >= 2:
+                return "WON"
+            return "LOST" if is_finished else "PENDING"
+
+        if "46th min or after" in m:
+            if not is_finished:
+                return "PENDING"
+            return "WON" if (res.get("ht_goals", 0) == 0 and res.get("goals", 0) >= 1) else "LOST"
+
+        if "1x2 live: w1" in m:
+            if not is_finished:
+                return "PENDING"
+            return "WON" if res.get("h_ft", 0) > res.get("a_ft", 0) else "LOST"
+
+        if m.startswith("player goal:") or m.startswith("player 2+") or m.startswith("player sot:"):
             p_full = normalize_text(home_name)
             p_last = p_full.split()[-1] if p_full else ""
             p_data = None
@@ -234,10 +261,6 @@ class DailyQuantAuditor:
             if ("over" in m or "goal" in m) and "corner" not in m and "card" not in m and res["goals"] > line:
                 return "WON"
             return "PENDING"
-        if "penalty" in m:
-            if res.get("has_penalty"):
-                return "WON"
-            return "LOST" if is_finished else "PENDING"
 
         if "corner" in m:
             if res["corners"] <= 0:
