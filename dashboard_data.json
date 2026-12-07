@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-07 10:32 UTC",
+  "updated_at": "2026-12-07 17:52 UTC",
   "kpis": {
-    "total": 237,
-    "won": 127,
+    "total": 234,
+    "won": 124,
     "lost": 109,
-    "pending": 1,
-    "win_rate": 53.8
+    "pending": 2,
+    "win_rate": 53.2
   },
   "today_picks": [
     {
@@ -371,6 +371,18 @@
   ],
   "live_picks": [
     {
+      "id": "LIVE_401937011",
+      "date": "2026-12-07",
+      "home": "Burgos",
+      "away": "Cádiz",
+      "league": "Spanish LALIGA 2",
+      "market_ar": "🟨 بطاقات حية (د54'): أكثر من 3.5 بطاقة",
+      "market_en": "Yellow Cards - Total Over 3.5",
+      "status": "WON",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12597.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3842.png"
+    },
+    {
       "id": "LIVE_401874560",
       "date": "2026-12-06",
       "home": "AC Horsens",
@@ -717,18 +729,6 @@
       "status": "WON",
       "home_logo": "",
       "away_logo": ""
-    },
-    {
-      "id": "LIVE_The Strongest_Nacional Potosí_Asian Total Over 2.0",
-      "date": "2026-12-02",
-      "home": "The Strongest",
-      "away": "Nacional Potosí",
-      "league": "ALL",
-      "market_ar": "🛡️ خط آسيوي حي (د41'): أكثر من 2.0 هدف (Asian Over 2.0)",
-      "market_en": "Asian Total Over 2.0",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": ""
     }
   ],
   "player_picks": [
@@ -866,6 +866,18 @@
     }
   ],
   "exotic_picks": [
+    {
+      "id": "EXOTIC_401912578",
+      "date": "2026-12-07",
+      "home": "401912578",
+      "away": "Exotic",
+      "league": "EXOTIC RADAR",
+      "market_ar": "🎯 سوق خاص: احتساب ركلة جزاء (Penalty - Yes)",
+      "market_en": "Penalty Awarded - Yes",
+      "status": "PENDING",
+      "home_logo": "",
+      "away_logo": ""
+    },
     {
       "id": "EXOTIC_401875029",
       "date": "2026-12-06",
@@ -1712,7 +1724,7 @@
       "prob": 70.2,
       "odds": 1.64,
       "home_logo": "",
-      "away_logo": ""
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3842.png"
     },
     {
       "id": "espn_401936414_GOALS_FT",
@@ -2118,6 +2130,21 @@
       "odds": 1.6,
       "home_logo": "",
       "away_logo": ""
+    },
+    {
+      "id": "LIVE_401937011",
+      "date": "2026-12-07",
+      "home": "Burgos",
+      "away": "Cádiz",
+      "league": "Spanish LALIGA 2",
+      "market_ar": "🟨 بطاقات حية (د54'): أكثر من 3.5 بطاقة",
+      "market_en": "Yellow Cards - Total Over 3.5",
+      "status": "WON",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12597.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3842.png",
+      "cat": "GOALS_FT",
+      "prob": 70.0,
+      "odds": 1.6
     },
     {
       "id": "LIVE_401874560",
@@ -2688,21 +2715,6 @@
       "cat": "GOALS_FT",
       "prob": 70.0,
       "odds": 1.6
-    },
-    {
-      "id": "LIVE_401900863",
-      "date": "2026-12-04",
-      "home": "Neom SC",
-      "away": "Al Kholood",
-      "league": "Saudi Pro League",
-      "market_ar": "🚩 ركنيات حية (د48'): أكثر من 11.5 ركنية",
-      "market_en": "Corners - Total Over 11.5",
-      "status": "LOST",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/130899.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22028.png",
-      "cat": "GOALS_FT",
-      "prob": 70.0,
-      "odds": 1.6
     }
   ],
   "clv": {
@@ -2712,10 +2724,10 @@
   },
   "learned": {
     "GOALS_FT": {
-      "won": 113,
+      "won": 110,
       "lost": 100,
-      "total": 213,
-      "win_rate": 53.1,
+      "total": 210,
+      "win_rate": 52.4,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
