@@ -1,3 +1,4 @@
+from daily_auditor import DailyQuantAuditor
 import os
 import re
 import sqlite3
