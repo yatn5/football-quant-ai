@@ -1,7 +1,7 @@
 import json
 import sqlite3
 import requests
-from datetime import datetime
+from datetime import datetime, timedelta
 
 class SelfLearningQuantEngine:
     def __init__(self, db_path="sent_matches.db"):
@@ -80,9 +80,6 @@ class SelfLearningQuantEngine:
         return 0.0
 
     def _perform_causal_autopsy(self, home, away, market_en):
-        """
-        التشريح السببي للخسائر: يميز بين سوء الحظ العابر (Bad Beat) وخطأ النموذج الحقيقي (Model Miss)
-        """
         h_key = home.lower()[:6]
         a_key = away.lower()[:6]
         m_low = market_en.lower()
@@ -155,7 +152,6 @@ class SelfLearningQuantEngine:
         """)
         conn.commit()
 
-        # تشريح أي صفقة خاسرة جديدة لم يتم تشريحها بعد
         unautopsied = conn.execute("""
             SELECT id, home, away, market_en FROM historical_picks
             WHERE outcome = 'LOST' AND id NOT IN (SELECT pick_id FROM loss_autopsy)
@@ -170,27 +166,69 @@ class SelfLearningQuantEngine:
         conn.commit()
 
         rows = conn.execute("""
-            SELECT h.id, h.market_category, h.outcome, COALESCE(a.penalty_weight, 1.0)
+            SELECT h.id, h.match_date, h.home, h.away, h.league, h.market_category, h.outcome, COALESCE(a.penalty_weight, 1.0)
             FROM historical_picks h
             LEFT JOIN loss_autopsy a ON h.id = a.pick_id
             WHERE h.outcome IN ('WON', 'LOST')
             ORDER BY h.rowid ASC
         """).fetchall()
+
+        clv_rows = []
+        try:
+            clv_rows = conn.execute("SELECT clv_pct FROM clv_records WHERE clv_pct IS NOT NULL ORDER BY rowid DESC LIMIT 25").fetchall()
+        except Exception:
+            pass
         conn.close()
 
-        # فحص درع الحماية التلقائي (Drawdown Guard) على آخر 8 صفقات
         recent_8 = rows[-8:] if len(rows) >= 8 else []
-        recent_losses = sum(1 for r in recent_8 if "LOST" in r)
+        recent_losses = sum(1 for r in recent_8 if r[6] == "LOST")
         drawdown_shield = 0.93 if len(recent_8) == 8 and recent_losses >= 5 else 1.00
 
         stats = {}
-        for _, cat, out, pen_w in rows:
+        league_market_stats = {}
+        team_recent_losses = {}
+        cutoff_12d = (datetime.now() - timedelta(days=12)).strftime("%Y-%m-%d")
+
+        for _, m_date, home, away, league, cat, out, pen_w in rows:
             stats.setdefault(cat, {"won": 0, "lost_raw": 0, "lost_weighted": 0.0})
+            lg_clean = str(league or "").strip()
+            lm_key = f"{lg_clean}|{cat}"
+            league_market_stats.setdefault(lm_key, {"won": 0, "lost": 0, "league": lg_clean, "cat": cat})
+
             if out == "WON":
                 stats[cat]["won"] += 1
+                league_market_stats[lm_key]["won"] += 1
+                if str(m_date) >= cutoff_12d:
+                    team_recent_losses[home.lower()] = 0
+                    team_recent_losses[away.lower()] = 0
             else:
                 stats[cat]["lost_raw"] += 1
                 stats[cat]["lost_weighted"] += float(pen_w)
+                league_market_stats[lm_key]["lost"] += 1
+                if str(m_date) >= cutoff_12d and float(pen_w) >= 0.8:
+                    team_recent_losses[home.lower()] = team_recent_losses.get(home.lower(), 0) + 1
+                    team_recent_losses[away.lower()] = team_recent_losses.get(away.lower(), 0) + 1
+
+        goldmine_edges = {}
+        weak_leagues = {}
+        for lm_key, d in league_market_stats.items():
+            tot = d["won"] + d["lost"]
+            if tot >= 3 and d["league"] and d["league"] != "ALL":
+                wr = round((d["won"] / tot) * 100, 1)
+                if wr >= 72.0:
+                    goldmine_edges[lm_key] = {"win_rate": wr, "samples": tot, "boost": 1.12}
+                elif wr <= 45.0:
+                    weak_leagues[lm_key] = {"win_rate": wr, "samples": tot, "penalty": 0.88}
+
+        trap_teams = [tm for tm, cnt in team_recent_losses.items() if cnt >= 2]
+        avg_clv = sum(float(r[0]) for r in clv_rows) / len(clv_rows) if clv_rows else 0.0
+        market_agent_weight = 1.15 if avg_clv > 1.5 else (0.92 if avg_clv < -3.0 else 1.00)
+        agent_weights = {
+            "quant_xg": 1.05,
+            "sharp_market": market_agent_weight,
+            "context_weather": 1.00,
+            "gemini_critic": 1.00
+        }
 
         learned_weights = {}
         for cat, s in stats.items():
@@ -221,7 +259,13 @@ class SelfLearningQuantEngine:
             json.dump({
                 "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M UTC"),
                 "drawdown_shield": drawdown_shield,
-                "categories": learned_weights
+                "categories": learned_weights,
+                "goldmine_edges": goldmine_edges,
+                "weak_leagues": weak_leagues,
+                "trap_teams": trap_teams,
+                "agent_weights": agent_weights
             }, f, ensure_ascii=False, indent=2)
 
         return learned_weights
+
+
