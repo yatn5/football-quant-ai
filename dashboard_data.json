@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-07 21:41 UTC",
+  "updated_at": "2026-12-07 21:56 UTC",
   "kpis": {
-    "total": 236,
-    "won": 127,
+    "total": 237,
+    "won": 128,
     "lost": 109,
-    "pending": 1,
-    "win_rate": 53.8
+    "pending": 0,
+    "win_rate": 54.0
   },
   "today_picks": [
     {
@@ -378,7 +378,7 @@
       "league": "Portuguese Primeira Liga",
       "market_ar": "🔥 هدف حي (د62' | أودز ~1.7): أكثر من 4.5 هدف",
       "market_en": "Total Over 4.5",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21613.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3696.png"
     },
@@ -2144,6 +2144,21 @@
       "away_logo": ""
     },
     {
+      "id": "LIVE_401885384",
+      "date": "2026-12-07",
+      "home": "Alverca",
+      "away": "Moreirense",
+      "league": "Portuguese Primeira Liga",
+      "market_ar": "🔥 هدف حي (د62' | أودز ~1.7): أكثر من 4.5 هدف",
+      "market_en": "Total Over 4.5",
+      "status": "WON",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21613.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3696.png",
+      "cat": "GOALS_FT",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
       "id": "EXOTIC_SWARM_LASTG_401876675",
       "date": "2026-12-07",
       "home": "Rodez Aveyron",
@@ -2712,21 +2727,6 @@
       "cat": "GOALS_FT",
       "prob": 70.0,
       "odds": 1.6
-    },
-    {
-      "id": "LIVE_401876681",
-      "date": "2026-12-04",
-      "home": "Boulogne",
-      "away": "Pau",
-      "league": "French Ligue 2",
-      "market_ar": "🛡️ خط آسيوي حي (د43'): أكثر من 5.0 هدف",
-      "market_en": "Asian Total Over 5.0",
-      "status": "WON",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7869.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10678.png",
-      "cat": "GOALS_FT",
-      "prob": 70.0,
-      "odds": 1.6
     }
   ],
   "clv": {
@@ -2736,10 +2736,10 @@
   },
   "learned": {
     "GOALS_FT": {
-      "won": 113,
+      "won": 114,
       "lost": 100,
-      "total": 213,
-      "win_rate": 53.1,
+      "total": 214,
+      "win_rate": 53.3,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
