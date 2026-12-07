@@ -186,9 +186,9 @@ class DailyQuantAuditor:
     def _evaluate(self, mkt_en, res, home_name=""):
         m = mkt_en.lower()
         is_finished = (res.get("state") == "post")
-        if "penalty" in m:
+    if "penalty" in m:
         if not is_finished:
-           return "PENDING"
+            return "PENDING"
         return "WON" if res.get("penalties", 0) >= 1 else "LOST"
 
         if m.startswith("player goal:") or m.startswith("player sot:"):
