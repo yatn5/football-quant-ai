@@ -9,6 +9,8 @@ from daily_auditor import DailyQuantAuditor
 from scipy.stats import poisson
 from google import genai
 from visual_card_generator import QuantVisualCardGenerator
+from tail_hunter_swarm import TailHunterSwarmEngine
+
 
 def clean_secret(key_name):
     val = os.environ.get(key_name) or ""
@@ -508,6 +510,11 @@ class AdaptiveLiveQuantEngine:
 
                     hawkes_m, mom_note, delta = self._compute_hawkes_excitation(ev_id, minute, tot_sh, tot_sot, tot_cor)
                     quant = self.compute_dynamic_live_probabilities(minute, h_score, a_score, stats, hawkes_m, delta)
+
+                    TailHunterSwarmEngine().evaluate_live_swarm(
+                        ev_id, h_name, a_name, locals().get("league_name") or locals().get("lg_name") or "",
+                        minute, h_score, a_score, tot_sot, tot_sh, tot_cor, self.card_gen, h_logo, a_logo
+                    )
 
                     if not quant.get("best_mkt_ar") or quant.get("best_prob", 0) < 70.0:
                         continue
