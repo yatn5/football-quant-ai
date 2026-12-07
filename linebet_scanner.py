@@ -144,7 +144,7 @@ class LinebetDirectScanner:
                     ev_pct = round(((lb_price / s_price) - 1.0) * 100, 1)
                     if 9.0 <= ev_pct <= 25.0 and lb_price > 1.50:
                         gaps.append({
-                            "alert_id": f"LBGAP_{home}_{away}_{item['side']}_{item['line']}",
+                            "alert_id": f"EXOTIC_LBGAP_{home}_{away}_{item['side']}_{item['line']}",
                             "home": home, "away": away, "league": league, "kickoff": kickoff,
                             "mkt_en": f"Total {item['side']} {item['line']}",
                             "mkt_cs": f"{'Plus de' if item['side'] == 'Over' else 'Moins de'} {item['line']} Buts",
