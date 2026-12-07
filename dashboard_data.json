@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-07 21:09 UTC",
+  "updated_at": "2026-12-07 21:25 UTC",
   "kpis": {
-    "total": 235,
+    "total": 234,
     "won": 127,
-    "lost": 108,
-    "pending": 1,
-    "win_rate": 54.0
+    "lost": 107,
+    "pending": 2,
+    "win_rate": 54.3
   },
   "today_picks": [
     {
@@ -866,6 +866,18 @@
     }
   ],
   "exotic_picks": [
+    {
+      "id": "EXOTIC_SWARM_LASTG_401876675",
+      "date": "2026-12-07",
+      "home": "Rodez Aveyron",
+      "away": "Stade de Reims",
+      "league": "",
+      "market_ar": "🦈 سرب المباشر (د81'): آخر حدث في المباراة هو هدف (Last To Happen: Goal)",
+      "market_en": "Last To Happen: Goal",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7719.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3243.png"
+    },
     {
       "id": "EXOTIC_401912578",
       "date": "2026-12-07",
@@ -2725,9 +2737,9 @@
   "learned": {
     "GOALS_FT": {
       "won": 113,
-      "lost": 99,
-      "total": 212,
-      "win_rate": 53.3,
+      "lost": 98,
+      "total": 211,
+      "win_rate": 53.6,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
