@@ -259,6 +259,16 @@ class AdaptiveLiveQuantEngine:
                     "prob": fp_prob,
                     "est_odds": 1.85
                 })
+            # رادار ركلة الجزاء الحية (Live Penalty): حصار هجومي كثيف داخل منطقة الجزاء
+            if 30 <= minute <= 75 and abs(h_score - a_score) <= 1 and sot >= 6 and corners >= 7 and total_shots >= 14:
+                candidates.append({
+                    "cat": "EXOTIC_PEN",
+                    "mkt_ar": f"🎯 إنذار ركلة جزاء حية (د{minute}'): احتساب ضربة جزاء",
+                    "linebet": "Penalty Awarded in Match - Yes",
+                    "cotesport": "Penalty Accordé - Oui",
+                    "prob": 48.5,
+                    "est_odds": 2.75
+                })
 
             # الركنيات الحية (سقف أقصى 10.5، ويُمنع Under إذا بقي أكثر من 18 دقيقة!)
             rem_corners = round((corners / float(minute)) * mins_left * (1.20 if goal_diff <= 1 else 0.85) * hawkes_mult, 1)
@@ -408,12 +418,12 @@ class AdaptiveLiveQuantEngine:
             conn.close()
             return
 
-        cat_counts = {"GOALS": 0, "CORNERS": 0, "CARDS": 0}
+        cat_counts = {"GOALS": 0, "CORNERS": 0, "CARDS": 0, "EXOTIC_PEN": 0}
         for (st,) in live_rows:
             c_name = st.replace("LIVE_", "")
             if c_name in cat_counts:
                 cat_counts[c_name] += 1
-        cat_limits = {"GOALS": 4, "CORNERS": 3, "CARDS": 3}
+        cat_limits = {"GOALS": 4, "CORNERS": 3, "CARDS": 3, "EXOTIC_PEN": 5}
 
         seen_events = set()
         analyzed_matches = []
@@ -530,7 +540,7 @@ class AdaptiveLiveQuantEngine:
             if cat_counts.get(cat, 0) >= cat_limits.get(cat, 3):
                 continue
 
-            live_key = f"LIVE_{t_inf['ev_id']}"
+            live_key = f"EXOTIC_LIVE_{ev_id}" if cat == "EXOTIC_PEN" else f"LIVE_{ev_id}"
             mom_line = f"{t_inf['momentum_note']}\n" if t_inf["momentum_note"] else ""
             live_summary = (
                 f"⚡ رادار ذروة المساء (الدقيقة {t_inf['minute']}')\n"
@@ -571,7 +581,7 @@ class AdaptiveLiveQuantEngine:
                     t_q["best_mkt_ar"], t_q["best_mkt_en"], t_inf["home_logo"], t_inf["away_logo"]
                 )
                 cat_counts[cat] += 1
-                total_live_today += 1
+                if cat != "EXOTIC_PEN": total_live_today += 1
             except Exception as card_err:
                 print("Live card warning:", card_err)
 
