@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-07 17:52 UTC",
+  "updated_at": "2026-12-07 18:09 UTC",
   "kpis": {
-    "total": 234,
+    "total": 233,
     "won": 124,
-    "lost": 109,
-    "pending": 2,
-    "win_rate": 53.2
+    "lost": 108,
+    "pending": 3,
+    "win_rate": 53.4
   },
   "today_picks": [
     {
@@ -371,6 +371,18 @@
   ],
   "live_picks": [
     {
+      "id": "LIVE_401874729",
+      "date": "2026-12-07",
+      "home": "Córdoba",
+      "away": "Las Palmas",
+      "league": "Spanish LALIGA 2",
+      "market_ar": "🚩 ركنيات حية (د37'): أكثر من 10.5 ركنية",
+      "market_en": "Corners - Total Over 10.5",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8447.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/98.png"
+    },
+    {
       "id": "LIVE_401937011",
       "date": "2026-12-07",
       "home": "Burgos",
@@ -714,18 +726,6 @@
       "league": "ALL",
       "market_ar": "🛡️ ركنيات حية (د79'): أقل من 6.5 ركنية (Under 6.5)",
       "market_en": "Corners - Total Under 6.5",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": ""
-    },
-    {
-      "id": "LIVE_Deportivo Recoleta_Sportivo Luqueño_Yellow Cards - Total Over 2.5",
-      "date": "2026-12-02",
-      "home": "Deportivo Recoleta",
-      "away": "Sportivo Luqueño",
-      "league": "ALL",
-      "market_ar": "🟨 بطاقات حية (د56'): أكثر من 2.5 بطاقة (Over 2.5)",
-      "market_en": "Yellow Cards - Total Over 2.5",
       "status": "WON",
       "home_logo": "",
       "away_logo": ""
@@ -2725,9 +2725,9 @@
   "learned": {
     "GOALS_FT": {
       "won": 110,
-      "lost": 100,
-      "total": 210,
-      "win_rate": 52.4,
+      "lost": 99,
+      "total": 209,
+      "win_rate": 52.6,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
