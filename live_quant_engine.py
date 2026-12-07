@@ -121,7 +121,6 @@ class AdaptiveLiveQuantEngine:
                     d_shots = max(0, total_shots - prev_shots)
                     d_sot = max(0, sot - prev_sot)
                     d_corners = max(0, corners - prev_corners)
-                    # معادلة هوكس الأسية المتلاشية: alpha * exp(-beta * dt)
                     intensity_impulse = (d_sot * 0.16 + d_corners * 0.11 + d_shots * 0.05) * math.exp(-0.08 * elapsed)
                     if intensity_impulse >= 0.25:
                         hawkes_mult = round(min(1.38, 1.0 + intensity_impulse), 2)
@@ -162,13 +161,11 @@ class AdaptiveLiveQuantEngine:
         cur_goals = h_score + a_score
         nash_boost = 1.0 * hawkes_mult
 
-        # توازن ناش الديناميكي (Nash Equilibrium)
         if minute >= 70 and goal_diff == 0 and live_xg_per_min >= 0.020:
-            nash_boost *= 1.28  # انكسار التعادل: الطرفان يهاجمان
+            nash_boost *= 1.28
         elif minute >= 65 and goal_diff >= 2 and hawkes_mult <= 0.85:
-            nash_boost *= 0.62  # استسلام تكتيكي وتهدئة
+            nash_boost *= 0.62
 
-               # فلتر ماركوف الخفي (HMM): كشف الاستحواذ العقيم بدون تسديدات خطيرة
         danger_ratio = (sot / max(1.0, float(total_shots)))
         is_sterile_possession = (total_shots >= 8 and sot <= 1 and danger_ratio < 0.15)
 
@@ -179,7 +176,6 @@ class AdaptiveLiveQuantEngine:
 
         candidates = []
 
-        # 0. سوق الشوط الأول مع معادلة صدمة الهدف المبكر (Early Goal Impulse)
         if 18 <= minute <= 36 and not is_sterile_possession:
             ht_mins_left = max(4.0, 46.0 - minute)
             early_impulse = 1.30 if (cur_goals >= 1 and minute <= 24 and sot >= 3) else 1.0
@@ -197,7 +193,6 @@ class AdaptiveLiveQuantEngine:
                     "est_odds": 1.60
                 })
 
-        # 1. النطاق الرئيسي (الدقيقة 30' إلى 74')
         if 30 <= minute <= 74:
             next_line = cur_goals + 0.5
             asian_line = cur_goals + 1.0
@@ -223,7 +218,6 @@ class AdaptiveLiveQuantEngine:
                     "est_odds": 1.55
                 })
 
-             # فجوة الشوطين غير المتماثل (0-0 رغم وجود >= 5 تسديدات على المرمى)
             is_ht_drift_trap = (44 <= minute <= 54 and cur_goals == 0 and sot >= 5 and total_shots >= 11)
             if (48 <= minute <= 72 and prob_2_plus_more >= 71.0 and sot >= 6 and hawkes_mult >= 1.15) or is_ht_drift_trap:
                 drift_prob = 74.5 if is_ht_drift_trap else min(82.0, prob_2_plus_more)
@@ -236,7 +230,7 @@ class AdaptiveLiveQuantEngine:
                     "prob": drift_prob,
                     "est_odds": drift_odds
                 })
-             # معادلة الانتشار الزمني (Stochastic Theta Decay): انفجار الضغط المتأخر (د72'-85')
+
             if 72 <= minute <= 85 and abs(h_score - a_score) <= 1 and sot >= 7 and corners >= 8:
                 theta_prob = round(min(78.5, prob_1_plus_more * 1.18), 1)
                 if theta_prob >= 71.0:
@@ -248,7 +242,7 @@ class AdaptiveLiveQuantEngine:
                         "prob": theta_prob,
                         "est_odds": 1.95
                     })
-            # معادلة فوكر-بلانك (Fokker-Planck): انهيار التوازن الدفاعي تحت ضغط الركنيات والتسديدات
+
             fp_drift = (sot * 0.45) + (corners * 0.25)
             fp_diffusion = max(1.0, (90.0 - minute) * 0.08)
             if 55 <= minute <= 80 and (fp_drift / fp_diffusion) >= 2.85 and abs(h_score - a_score) <= 1:
@@ -261,7 +255,7 @@ class AdaptiveLiveQuantEngine:
                     "prob": fp_prob,
                     "est_odds": 1.85
                 })
-            # رادار ركلة الجزاء الحية (Live Penalty): حصار هجومي كثيف داخل منطقة الجزاء
+
             if 30 <= minute <= 75 and abs(h_score - a_score) <= 1 and sot >= 6 and corners >= 7 and total_shots >= 14:
                 candidates.append({
                     "cat": "EXOTIC_PEN",
@@ -271,8 +265,6 @@ class AdaptiveLiveQuantEngine:
                     "prob": 48.5,
                     "est_odds": 2.75
                 })
-
-            # الركنيات الحية (سقف أقصى 10.5، ويُمنع Under إذا بقي أكثر من 18 دقيقة!)
             rem_corners = round((corners / float(minute)) * mins_left * (1.20 if goal_diff <= 1 else 0.85) * hawkes_mult, 1)
             if 35 <= minute <= 74 and corners >= 4 and rem_corners >= 2.8 and goal_diff <= 1:
                 raw_target_c = int(corners + rem_corners - 0.5) + 0.5
@@ -297,7 +289,6 @@ class AdaptiveLiveQuantEngine:
                     "est_odds": 1.52
                 })
 
-            # البطاقات الحية: يُمنع Under نهائياً قبل الدقيقة 75' (إصلاح كارثة Under 1.5 في د50')
             rem_cards = round((fouls / float(minute)) * mins_left * 0.19 * (1.35 if goal_diff <= 1 else 0.80), 1)
             if 45 <= minute <= 74 and fouls >= 13 and rem_cards >= 1.6 and goal_diff <= 1:
                 target_y = max(2.5, min(4.5, int(yellows + rem_cards) + 0.5))
@@ -311,7 +302,7 @@ class AdaptiveLiveQuantEngine:
                         "prob": prob_y,
                         "est_odds": 1.55
                     })
-        # 2. وضع القنص المتأخر (الدقيقة 75' إلى 85')
+
         elif 75 <= minute <= 85:
             next_line = cur_goals + 0.5
             sniper_odds = round(1.75 + ((minute - 75) * 0.06), 2)
@@ -349,7 +340,6 @@ class AdaptiveLiveQuantEngine:
                     "est_odds": 1.75
                 })
             elif 76 <= minute <= 82 and goal_diff >= 3 and fouls <= 12 and yellows <= 2:
-                # البطاقات Under مسموحة فقط بعد الدقيقة 76' في مباراة محسومة 3-0 وبهامش +1.5
                 under_y = yellows + 1.5
                 candidates.append({
                     "cat": "CARDS",
@@ -365,7 +355,8 @@ class AdaptiveLiveQuantEngine:
 
         candidates.sort(key=lambda x: (x["prob"], x["est_odds"]), reverse=True)
         top = candidates[0]
-        if top["prob"] < 70.0 or top["est_odds"] < 1.50:
+        min_req = 48.0 if top["cat"] == "EXOTIC_PEN" else 70.0
+        if top["prob"] < min_req or top["est_odds"] < 1.50:
             return {"best_mkt_ar": "", "best_prob": 0.0, "alpha_live": 0.0}
 
         alpha_live = round((top["prob"] / 100.0) * top["est_odds"] * 2.1, 2)
@@ -392,7 +383,6 @@ class AdaptiveLiveQuantEngine:
             return res.text.strip()
         except Exception:
             return f"إيقاع الملعب يدعم خيار {quant['best_mkt_ar']} باحتمال {quant['best_prob']}%."
-
     def run_live_scan(self):
         now_utc = datetime.now(timezone.utc)
         morocco_hr = (now_utc.hour + 1) % 24
@@ -478,7 +468,6 @@ class AdaptiveLiveQuantEngine:
                     if self._is_banned_competition(real_league, h_name, a_name, h_logo, a_logo):
                         continue
 
-                    # استبعاد تام لأي مباراة أُرسلت صباحاً في القائمة المسبقة
                     pair_key = f"{h_name[:6].lower()}_{a_name[:6].lower()}"
                     if conn.execute(
                         "SELECT 1 FROM daily_sent_registry WHERE day_str = ? AND match_key = ?",
@@ -512,11 +501,11 @@ class AdaptiveLiveQuantEngine:
                     quant = self.compute_dynamic_live_probabilities(minute, h_score, a_score, stats, hawkes_m, delta)
 
                     TailHunterSwarmEngine().evaluate_live_swarm(
-                        ev_id, h_name, a_name, locals().get("league_name") or locals().get("lg_name") or "",
+                        ev_id, h_name, a_name, real_league,
                         minute, h_score, a_score, tot_sot, tot_sh, tot_cor, self.card_gen, h_logo, a_logo
                     )
 
-                    if not quant.get("best_mkt_ar") or quant.get("best_prob", 0) < 70.0:
+                    if not quant.get("best_mkt_ar") or quant.get("best_prob", 0) < 48.0:
                         continue
 
                     match_info = {
@@ -533,7 +522,7 @@ class AdaptiveLiveQuantEngine:
                 continue
 
         if not analyzed_matches:
-            print("Smart Silence: No evening live matches met the >= 70% engineering criteria.")
+            print("Smart Silence: No evening live matches met the engineering criteria.")
             conn.close()
             return
 
@@ -547,7 +536,11 @@ class AdaptiveLiveQuantEngine:
             if cat_counts.get(cat, 0) >= cat_limits.get(cat, 3):
                 continue
 
-            live_key = f"EXOTIC_LIVE_{ev_id}" if cat == "EXOTIC_PEN" else f"LIVE_{ev_id}"
+            cur_ev_id = t_inf["ev_id"]
+            live_key = f"EXOTIC_LIVE_{cur_ev_id}" if cat == "EXOTIC_PEN" else f"LIVE_{cur_ev_id}"
+            if conn.execute("SELECT 1 FROM sent WHERE match_id = ?", (live_key,)).fetchone():
+                continue
+
             mom_line = f"{t_inf['momentum_note']}\n" if t_inf["momentum_note"] else ""
             live_summary = (
                 f"⚡ رادار ذروة المساء (الدقيقة {t_inf['minute']}')\n"
@@ -588,9 +581,9 @@ class AdaptiveLiveQuantEngine:
                     t_q["best_mkt_ar"], t_q["best_mkt_en"], t_inf["home_logo"], t_inf["away_logo"]
                 )
                 cat_counts[cat] += 1
-                if cat != "EXOTIC_PEN": total_live_today += 1
+                if cat != "EXOTIC_PEN":
+                    total_live_today += 1
             except Exception as card_err:
                 print("Live card warning:", card_err)
 
         conn.close()
-
