@@ -234,6 +234,18 @@ class AdaptiveLiveQuantEngine:
                     "prob": drift_prob,
                     "est_odds": drift_odds
                 })
+             # معادلة الانتشار الزمني (Stochastic Theta Decay): انفجار الضغط المتأخر (د72'-85')
+            if 72 <= minute <= 85 and abs(h_score - a_score) <= 1 and sot >= 7 and corners >= 8:
+                theta_prob = round(min(78.5, prob_1_plus_more * 1.18), 1)
+                if theta_prob >= 71.0:
+                    candidates.append({
+                        "cat": "GOALS",
+                        "mkt_ar": f"⏱️ انفجار الدقائق القاتلة (د{minute}'): أكثر من {next_line} هدف",
+                        "linebet": f"Total Over {next_line}",
+                        "cotesport": f"Plus de {next_line} Buts",
+                        "prob": theta_prob,
+                        "est_odds": 1.95
+                    })
 
             # الركنيات الحية (سقف أقصى 10.5، ويُمنع Under إذا بقي أكثر من 18 دقيقة!)
             rem_corners = round((corners / float(minute)) * mins_left * (1.20 if goal_diff <= 1 else 0.85) * hawkes_mult, 1)
