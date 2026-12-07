@@ -103,12 +103,15 @@ class PlayerShotsQuantEngine:
 
         if apps_val >= 3 and sot_val > 0:
             base_sot_90 = sot_val / apps_val
-        elif apps_val >= 4 and goals_val >= 2:
-            base_sot_90 = max(1.15, (goals_val / apps_val) * 2.1)
-        elif is_striker and apps_val >= 5:
-            base_sot_90 = 1.25
+        elif apps_val >= 3 and goals_val >= 2:
+            base_sot_90 = max(1.20, (goals_val / apps_val) * 2.1)
+        elif is_striker:
+            base_sot_90 = 1.32
+        elif is_wing_cam:
+            base_sot_90 = 1.12
         else:
             return 0.0, 0.0
+
 
         if apps_val >= 3 and goals_val > 0:
             raw_goals_90 = goals_val / apps_val
