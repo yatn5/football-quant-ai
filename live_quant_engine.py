@@ -246,6 +246,19 @@ class AdaptiveLiveQuantEngine:
                         "prob": theta_prob,
                         "est_odds": 1.95
                     })
+            # معادلة فوكر-بلانك (Fokker-Planck): انهيار التوازن الدفاعي تحت ضغط الركنيات والتسديدات
+            fp_drift = (sot * 0.45) + (corners * 0.25)
+            fp_diffusion = max(1.0, (90.0 - minute) * 0.08)
+            if 55 <= minute <= 80 and (fp_drift / fp_diffusion) >= 2.85 and abs(h_score - a_score) <= 1:
+                fp_prob = round(min(79.0, 66.0 + (fp_drift / fp_diffusion) * 2.5), 1)
+                candidates.append({
+                    "cat": "GOALS",
+                    "mkt_ar": f"🌊 انهيار دفاعي (فوكر-بلانك د{minute}'): أكثر من {next_line} هدف",
+                    "linebet": f"Total Over {next_line}",
+                    "cotesport": f"Plus de {next_line} Buts",
+                    "prob": fp_prob,
+                    "est_odds": 1.85
+                })
 
             # الركنيات الحية (سقف أقصى 10.5، ويُمنع Under إذا بقي أكثر من 18 دقيقة!)
             rem_corners = round((corners / float(minute)) * mins_left * (1.20 if goal_diff <= 1 else 0.85) * hawkes_mult, 1)
