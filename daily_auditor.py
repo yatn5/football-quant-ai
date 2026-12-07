@@ -169,29 +169,29 @@ class DailyQuantAuditor:
                             except Exception:
                                 pass
 
-                        res_obj = {
-                            "state": state, "goals": ft_goals, "sh_goals": sh_goals,
-                            "corners": corners, "cards": cards,"penalties": 1 if has_penalty else 0,
-                            "home": h_name, "away": a_name, "players": player_stats
-                        }
-                        if ev_id:
-                            matches_by_id[f"espn_{ev_id}"] = res_obj
-                            matches_by_id[f"LIVE_{ev_id}"] = res_obj
-                            matches_by_id[ev_id] = res_obj
-                        matches_by_name.append(res_obj)
-                except Exception:
-                    continue
+                res_obj = {
+                    "state": state, "goals": ft_goals, "sh_goals": sh_goals,
+                    "corners": corners, "cards": cards, "penalties": 1 if has_penalty else 0,
+                    "home": h_name, "away": a_name, "players": player_stats
+                }
+                if ev_id:
+                    matches_by_id[f"espn_{ev_id}"] = res_obj
+                    matches_by_id[f"LIVE_{ev_id}"] = res_obj
+                    matches_by_id[ev_id] = res_obj
+                matches_by_name.append(res_obj)
+            except Exception:
+                continue
         return matches_by_id, matches_by_name
 
     def _evaluate(self, mkt_en, res, home_name=""):
         m = mkt_en.lower()
         is_finished = (res.get("state") == "post")
-    if "penalty" in m:
-        if not is_finished:
-            return "PENDING"
-        return "WON" if res.get("penalties", 0) >= 1 else "LOST"
+        if "penalty" in m:
+            if not is_finished:
+                return "PENDING"
+            return "WON" if res.get("penalties", 0) >= 1 else "LOST"
 
-        if m.startswith("player goal:") or m.startswith("player sot:"):
+        if m.startswith("player goal:") or m.startswith("player 2+"):
             p_full = normalize_text(home_name)
             p_last = p_full.split()[-1] if p_full else ""
             p_data = None
