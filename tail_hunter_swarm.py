@@ -91,13 +91,11 @@ class TailHunterSwarmEngine:
             is_derby = bool(fx.get("is_derby", False))
             home = fx.get("home_name", "")
             away = fx.get("away_name", "")
-            league = fx.get("league", "")
             ev_id = fx.get("ev_id", f"{home[:5]}_{away[:5]}")
 
             if exp_goals <= 0.5:
                 continue
 
-            # وكيل 1: التعادل + أكثر من 3.5 بطاقة (Draw And Total Yellow Cards: X And Over 3.5 @ 10.0)
             p_draw = self._prob_exact_draw(h_xg, a_xg)
             p_cards_35 = self._prob_over_line(exp_cards, 3.5)
             joint_draw_cards = p_draw * p_cards_35 * (1.12 if is_derby else 1.0)
@@ -115,7 +113,6 @@ class TailHunterSwarmEngine:
                     "fx": fx
                 })
 
-            # وكيل 2: كل فريق يسجل هدفين أو أكثر (Each Team To Score 2 Or More - Yes @ 5.80)
             p_both2 = self._prob_both_score_2_plus(h_xg, a_xg)
             ok2, ev2 = self._pass_veto(home, away, p_both2, 5.80)
             if ok2 and h_xg >= 1.75 and a_xg >= 1.65:
@@ -131,7 +128,6 @@ class TailHunterSwarmEngine:
                     "fx": fx
                 })
 
-            # وكيل 3: فوز الضيف + الضيف يحصل على +4.5 ركنية (Team 2 Win & Corners 4.5 Over @ 6.50)
             p_w2 = max(0.05, min(0.75, (a_xg / max(0.5, exp_goals)) * 0.85))
             p_a_cor45 = self._prob_over_line(exp_corners * (a_xg / max(0.5, exp_goals)), 4.5)
             joint_w2_cor = p_w2 * p_a_cor45
@@ -149,7 +145,6 @@ class TailHunterSwarmEngine:
                     "fx": fx
                 })
 
-            # وكيل 4: الشوط الأول ينتهي 0-0 والهدف الأول من الدقيقة 46 فما بعد (@ 5.50)
             p_1h_00 = math.exp(-(exp_goals * 0.43))
             p_2h_goal = 1.0 - math.exp(-(exp_goals * 0.57))
             p_first_46plus = p_1h_00 * p_2h_goal
@@ -167,7 +162,6 @@ class TailHunterSwarmEngine:
                     "fx": fx
                 })
 
-            # وكيل 5: الهدف الأول بالرأس (Goal Number 1 - Header @ 5.00)
             p_header = min(0.32, (exp_corners / 46.0))
             ok5, ev5 = self._pass_veto(home, away, p_header, 5.00)
             if ok5 and exp_corners >= 11.2 and exp_goals >= 2.65:
@@ -182,7 +176,6 @@ class TailHunterSwarmEngine:
                     "reason": f"كثافة عرضيات وركنيات عالية ({exp_corners} ركنية) | فجوة قيمة +{ev5}%",
                     "fx": fx
                 })
-
         for c in candidates:
             lg_key = f"{c['fx'].get('league', '').strip()}|GOALS_FT"
             if lg_key in goldmines:
@@ -220,69 +213,9 @@ class TailHunterSwarmEngine:
                 }
             }, cap)
             self._mark_sent(c["id"])
-                        DailyQuantAuditor().log_pick(
+            DailyQuantAuditor().log_pick(
                 c["id"], fx.get("home_name", ""), fx.get("away_name", ""), fx.get("league", ""),
                 c["mkt_ar"], c["mkt_en"], fx.get("home_logo", ""), fx.get("away_logo", "")
-            )
-            sent_now += 1
-        return sent_now
-
-    def evaluate_live_swarm(self, ev_id, home, away, league, minute, h_score, a_score, sot, total_shots, corners, card_gen, h_logo="", a_logo=""):
-        if self._get_today_count() >= self.daily_cap:
-            return False
-
-        pick = None
-        if 25 <= minute <= 45 and h_score == 0 and a_score == 1 and sot >= 5 and corners >= 5 and total_shots >= 11:
-            pick = {
-                "id": f"EXOTIC_SWARM_REM_{ev_id}",
-                "mkt_ar": f"🦈 سرب المباشر (د{minute}'): ريمونتادا وفوز المضيف (W1 Live)",
-                "mkt_en": "1X2 Live: W1 (Comeback)",
-                "mkt_cs": "Victoire 1 (Live)",
-                "prob": 25.0,
-                "est_odds": 6.50,
-                "reason": f"المضيف متأخر 0-1 عكس سير اللعب ({sot} تسديدات مؤطرة و {corners} ركنيات)"
-            }
-        elif 78 <= minute <= 86 and abs(h_score - a_score) <= 1 and sot >= 9 and corners >= 10:
-            pick = {
-                "id": f"EXOTIC_SWARM_LASTG_{ev_id}",
-                "mkt_ar": f"🦈 سرب المباشر (د{minute}'): آخر حدث في المباراة هو هدف (Last To Happen: Goal)",
-                "mkt_en": "Last To Happen: Goal",
-                "mkt_cs": "Dernier Événement: But",
-                "prob": 18.5,
-                "est_odds": 11.00,
-                "reason": f"انفجار ضغط في الدقائق القاتلة ({sot} تسديدات مؤطرة و {corners} ركنيات)"
-            }
-
-        if not pick or self._is_already_sent(pick["id"]):
-            return False
-
-        cap = (
-            f"{pick['mkt_ar']}\n"
-            f"🏆 {league} | ⏱️ الدقيقة {minute}' ({h_score}-{a_score})\n"
-            f"⚽ {home} 🆚 {away}\n"
-            f"📈 الأودز المستهدف: ~{pick['est_odds']} | الاحتمال: {pick['prob']}%\n"
-            f"🧠 التحليل: {pick['reason']}\n"
-            f"🎰 Linebet: {pick['mkt_en']}"
-        )
-        card_gen.create_and_send_card({
-            "league": f"LIVE TAIL SWARM | {league}",
-            "kickoff": f"LIVE {minute}'",
-            "home": home,
-            "away": away,
-            "home_logo": h_logo,
-            "away_logo": a_logo,
-            "top_market": {
-                "linebet_name": pick["mkt_en"],
-                "posterior_prob": pick["prob"],
-                "alpha_score": 2.50,
-                "min_odds": pick["est_odds"],
-                "cotesport_name": pick["mkt_cs"]
-            }
-        }, cap)
-        self._mark_sent(pick["id"])
-        DailyQuantAuditor().log_pick(
-            c["id"], fx.get("home_name", ""), fx.get("away_name", ""), fx.get("league", ""),
-            c["mkt_ar"], c["mkt_en"], fx.get("home_logo", ""), fx.get("away_logo", "")
             )
             sent_now += 1
         return sent_now
@@ -345,5 +278,3 @@ class TailHunterSwarmEngine:
             pick["mkt_ar"], pick["mkt_en"], h_logo, a_logo
         )
         return True
-
-
