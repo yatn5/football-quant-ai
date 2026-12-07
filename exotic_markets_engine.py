@@ -29,7 +29,7 @@ class ExoticNicheMarketSniper:
         exists = conn.execute("SELECT 1 FROM sent WHERE match_id = ?", (rec_id,)).fetchone()
         conn.close()
 
-        if count_today >= 3 or exists:
+        if count_today >= 5 or exists:
             return None
 
         lg_low = fixture["league"].lower()
