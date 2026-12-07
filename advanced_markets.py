@@ -26,6 +26,20 @@ class AdvancedQuantMarketEngine:
             return 1.0 - rho
         return 1.0
 
+    def _frank_copula_corner_boost(self, home_xg, away_xg, is_derby=False):
+        """معادلة الترابط الثنائي (Bivariate Frank Copula): تربط ضغط الأهداف المتبادل بتوليد الركنيات"""
+        tot_xg = home_xg + away_xg
+        if tot_xg < 2.60:
+            return 1.0
+        balance = min(home_xg, away_xg) / max(0.35, max(home_xg, away_xg))
+        theta = 2.4 if is_derby else 1.75
+        u = min(0.95, tot_xg / 4.2)
+        v = min(0.95, balance)
+        num = (math.exp(-theta * u) - 1.0) * (math.exp(-theta * v) - 1.0)
+        den = math.exp(-theta) - 1.0
+        copula_joint = (-1.0 / theta) * math.log(max(1e-6, 1.0 + (num / den)))
+        return round(min(1.09, 1.0 + (copula_joint * 0.11)), 3)
+
     def _dixon_coles_over_prob(self, lam_h, lam_a, line):
         max_goals = 12
         under_prob = 0.0
@@ -109,6 +123,8 @@ class AdvancedQuantMarketEngine:
         all_picks = []
         exp_goals = round(home_xg + away_xg, 2)
         dc_map = {"h": home_xg, "a": away_xg}
+        copula_boost = self._frank_copula_corner_boost(home_xg, away_xg, is_derby)
+        adj_corners = round(exp_corners * copula_boost, 2)
 
         # 1. الشوط الأول (هدف مبكر قبل د30، أو 2+ أهداف، أو شح أهداف)
         exp_1h_goals = round(exp_goals * 0.45, 2)
@@ -197,11 +213,12 @@ class AdvancedQuantMarketEngine:
             "Yellow Cards - Total Under {ln}", "Total Cartons -{ln}", min_prob=0.70
         ))
 
-        # 5. الركنيات
+        # 5. الركنيات (مدعومة بمعادلة الترابط الثنائي Frank Copula)
+        corner_min = 0.685 if copula_boost >= 1.04 else 0.71
         all_picks.extend(self._evaluate_over_lines(
-            exp_corners, [8.5, 9.5, 10.5], "CORNERS",
+            adj_corners, [8.5, 9.5, 10.5], "CORNERS",
             "🚩 الركنيات: أكثر من {ln} ركنية",
-            "Corners - Total Over {ln}", "Total Corners +{ln}", min_prob=0.71
+            "Corners - Total Over {ln}", "Total Corners +{ln}", min_prob=corner_min
         ))
         all_picks.extend(self._evaluate_under_lines(
             exp_corners, [8.5, 9.5, 10.5], "CORNERS",
@@ -211,3 +228,4 @@ class AdvancedQuantMarketEngine:
 
         all_picks.sort(key=lambda x: -x["alpha_score"])
         return all_picks[:2]
+
