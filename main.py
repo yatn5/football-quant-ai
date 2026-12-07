@@ -27,7 +27,6 @@ from correlation_shock_engine import CorrelationAndLineupShockEngine
 from tail_hunter_swarm import TailHunterSwarmEngine
 
 
-
 def clean_secret(key_name):
     val = os.environ.get(key_name) or ""
     return re.sub(r'[\s\u200b-\u200f\u202a-\u202e]', '', val)
@@ -119,6 +118,7 @@ class UltimateWallStreetFootballAI:
         print(f"Pro Fixtures fetched: {len(fixtures)} | Remaining Pre-Match Slots: {remaining_slots}")
 
         qualified_opps = []
+        swarm_pool = []
 
         for f in fixtures:
             try:
@@ -157,15 +157,24 @@ class UltimateWallStreetFootballAI:
                 ref_info = self.ref_engine.get_match_referee_profile(f["id"])
                 adj_exp_cards = round(exp_cards * ref_info["multiplier"], 2)
 
-                exotic_res = self.exotic_engine.evaluate_exotic_opportunity(
+                swarm_pool.append({
+                    "ev_id": f["raw_id"],
+                    "league": f["league"],
+                    "kickoff": f["kickoff"],
+                    "home_name": f["home_name"],
+                    "away_name": f["away_name"],
+                    "home_logo": f.get("home_logo", ""),
+                    "away_logo": f.get("away_logo", ""),
+                    "home_xg": adj_h_xg,
+                    "away_xg": adj_a_xg,
+                    "exp_corners": exp_corners,
+                    "exp_cards": adj_exp_cards,
+                    "is_derby": (ref_info["multiplier"] >= 1.18)
+                })
+
+                self.exotic_engine.evaluate_exotic_opportunity(
                     f, adj_h_xg + adj_a_xg, adj_exp_cards, ref_info["multiplier"], is_fatigued, weather
                 )
-                if exotic_res:
-                    DailyQuantAuditor().log_pick(
-                        exotic_res["rec_id"], f["home_name"], f["away_name"], f["league"],
-                        exotic_res["pick"]["mkt_ar"], exotic_res["pick"]["mkt_en"],
-                        f.get("home_logo", ""), f.get("away_logo", "")
-                    )
 
                 strong_markets = self.markets_engine.analyze_fixture_markets(
                     adj_h_xg, adj_a_xg, exp_corners, adj_exp_cards
@@ -217,6 +226,7 @@ class UltimateWallStreetFootballAI:
                         "min_odds": round(eval_odds, 2),
                         "is_sniper": False
                     })
+
                 if not qualified_list:
                     continue
 
@@ -254,6 +264,9 @@ class UltimateWallStreetFootballAI:
             except Exception as match_err:
                 print(f"Error processing match {f.get('home_name')}: {match_err}")
 
+        if swarm_pool:
+            TailHunterSwarmEngine().scan_prematch_swarm(swarm_pool, self.card_gen)
+
         if qualified_opps:
             qualified_opps.sort(key=lambda x: (x["top_market"]["posterior_prob"], x["top_market"]["alpha_score"]), reverse=True)
             cat_caps = {"GOALS": 7, "CORNERS": 4, "CARDS": 4}
@@ -270,7 +283,7 @@ class UltimateWallStreetFootballAI:
             lines = [f"🏛️ النخبة الكمي | أقوى {len(top_batch)} صفقات متنوعة:"]
             combo_items = []
             combo_odds = 1.0
-            TailHunterSwarmEngine().scan_prematch_swarm(qualified_opps, self.card_gen)
+
             for idx, opp in enumerate(top_batch, 1):
                 m = opp["top_market"]
                 _, barbell_mult = self.quantum.classify_barbell_tier(m["posterior_prob"], m["min_odds"])
@@ -323,7 +336,8 @@ def run_cycle(run_pre_match=True):
     if lag_alerts:
         conn_lag = sqlite3.connect("sent_matches.db")
         for al in lag_alerts:
-            if not conn_lag.execute("SELECT 1 FROM sent WHERE match_id = ?", (al["alert_id"],)).fetchone():
+            ex_lag_id = f"EXOTIC_{al['alert_id']}"
+            if not conn_lag.execute("SELECT 1 FROM sent WHERE match_id = ?", (ex_lag_id,)).fetchone():
                 msg = (
                     f"🚨 إنذار هبوط بورصة وتأخر أسعار (+{al['ev_pct']}% EV)\n"
                     f"🏆 {al['league']} | ⏰ {al['kickoff']} UTC\n"
@@ -334,14 +348,13 @@ def run_cycle(run_pre_match=True):
                     f"⚡ ادخل فوراً إذا بقي السعر قريباً من {al['soft_odds']}!"
                 )
                 bot.send_telegram_text(msg)
-                conn_lag.execute("INSERT OR IGNORE INTO sent VALUES (?, datetime('now'))", (al["alert_id"],))
+                conn_lag.execute("INSERT OR IGNORE INTO sent VALUES (?, datetime('now'))", (ex_lag_id,))
                 DailyQuantAuditor().log_pick(
-                    al["alert_id"], al["home"], al["away"], al["league"],
+                    ex_lag_id, al["home"], al["away"], al["league"],
                     f"🚨 فجوة بورصة (+{al['ev_pct']}% EV): {al['mkt_en']}", al["mkt_en"], "", ""
                 )
         conn_lag.commit()
         conn_lag.close()
-        
     rlm_alerts = bot.odds_comp.scan_reverse_line_movement(min_drop_pct=7.0)
     if rlm_alerts:
         conn_rlm = sqlite3.connect("sent_matches.db")
@@ -378,13 +391,15 @@ def run_cycle(run_pre_match=True):
                 )
         conn_rlm.commit()
         conn_rlm.close()
+
     try:
         lb_scanner = LinebetDirectScanner()
         lb_gaps = lb_scanner.scan_linebet_vs_sharp_gaps(bot.odds_comp)
         if lb_gaps:
             conn_lb = sqlite3.connect("sent_matches.db")
             for gp in lb_gaps:
-                if not conn_lb.execute("SELECT 1 FROM sent WHERE match_id = ?", (gp["alert_id"],)).fetchone():
+                ex_lb_id = f"EXOTIC_{gp['alert_id']}"
+                if not conn_lb.execute("SELECT 1 FROM sent WHERE match_id = ?", (ex_lb_id,)).fetchone():
                     msg = (
                         f"🎯 فجوة مباشرة في Linebet (+{gp['ev_pct']}% EV)\n"
                         f"🏆 {gp['league']} | ⏰ {gp['kickoff']} UTC\n"
@@ -395,9 +410,9 @@ def run_cycle(run_pre_match=True):
                         f"⚡ ادخل فوراً قبل تعديل السعر في Linebet!"
                     )
                     bot.send_telegram_text(msg)
-                    conn_lb.execute("INSERT OR IGNORE INTO sent VALUES (?, datetime('now'))", (gp["alert_id"],))
+                    conn_lb.execute("INSERT OR IGNORE INTO sent VALUES (?, datetime('now'))", (ex_lb_id,))
                     DailyQuantAuditor().log_pick(
-                        gp["alert_id"], gp["home"], gp["away"], gp["league"],
+                        ex_lb_id, gp["home"], gp["away"], gp["league"],
                         f"🎯 فجوة Linebet (+{gp['ev_pct']}% EV): {gp['mkt_en']}", gp["mkt_en"], "", ""
                     )
             conn_lb.commit()
@@ -431,7 +446,7 @@ if __name__ == "__main__":
         print(f"Starting Smart Wave Cycle {cycle}/4 (Morocco Time: {morocco_hr}:00)...")
 
         try:
-            allow_pre = (9 <= morocco_hr <= 16) and (cycle == 1)
+            allow_pre = (9 <= morocco_hr <= 16)
             run_cycle(run_pre_match=allow_pre)
             subprocess.run(
                 'git config user.name "QuantBot" && git config user.email "bot@github.com" && git add sent_matches.db dashboard_data.json ai_learned_weights.json && (git diff --staged --quiet || git commit -m "Auto update") && for i in 1 2 3; do git pull --rebase && git push && break || sleep 5; done',
@@ -451,3 +466,6 @@ if __name__ == "__main__":
         if cycle < 4:
             print("Sleeping 15 minutes until next scan...")
             time.sleep(900)
+
+
+
