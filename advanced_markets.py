@@ -121,6 +121,12 @@ class AdvancedQuantMarketEngine:
 
     def analyze_fixture_markets(self, home_xg, away_xg, exp_corners, exp_cards, is_derby=False):
         all_picks = []
+        # معادلة عدم التماثل والانفتاح المزدوج (Tactical Openness Index)
+        openness_index = math.sqrt(max(0.1, home_xg * away_xg))
+        if openness_index >= 1.38:
+            home_xg = round(home_xg * 1.05, 2)
+            away_xg = round(away_xg * 1.05, 2)
+
         exp_goals = round(home_xg + away_xg, 2)
         dc_map = {"h": home_xg, "a": away_xg}
         copula_boost = self._frank_copula_corner_boost(home_xg, away_xg, is_derby)
