@@ -140,22 +140,22 @@ class DailyQuantAuditor:
                                     sr = requests.get(sum_url, headers=headers, timeout=6)
                                     if sr.status_code == 200:
                                         s_json = sr.json()
-                                     has_penalty = False
-                                     for ev_item in (s_json.get("keyEvents") or s_json.get("scoringPlays") or comp.get("details") or []):
-                                         ev_txt = str(ev_item).lower()
-                                         if "penalty" in ev_txt and ("scored" in ev_txt or "missed" in ev_txt or "saved" in ev_txt or "goal" in ev_txt):
-                                             has_penalty = True
-                                             break
-                                        for team_box in (s_json.get("boxscore", {}).get("teams") or []):
-                                            for st in (team_box.get("statistics") or []):
-                                                nm = str(st.get("name") or "").lower()
-                                                val = float(st.get("displayValue") or 0)
-                                                if "corner" in nm:
-                                                    corners += val
-                                                elif "yellow" in nm or "red" in nm:
-                                                    cards += val
-                                        for roster_grp in (s_json.get("rosters") or []):
-                                            for pl in (roster_grp.get("roster") or []):
+                                         
+                                        for ev_item in (s_json.get("keyEvents") or s_json.get("scoringPlays") or comp.get("details") or []):
+                                            ev_txt = str(ev_item).lower()
+                                            if "penalty" in ev_txt and ("scored" in ev_txt or "missed" in ev_txt or "saved" in ev_txt or "goal" in ev_txt):
+                                               has_penalty = True
+                                               break
+                                       for team_box in (s_json.get("boxscore", {}).get("teams") or []):
+                                           for st in (team_box.get("statistics") or []):
+                                               nm = str(st.get("name") or "").lower()
+                                               val = float(st.get("displayValue") or 0)
+                                               if "corner" in nm:
+                                                   corners += val
+                                               elif "yellow" in nm or "red" in nm:
+                                                   cards += val
+                                       for roster_grp in (s_json.get("rosters") or []):
+                                           for pl in (roster_grp.get("roster") or []):
                                                 ath = pl.get("athlete") or {}
                                                 p_nm = normalize_text(ath.get("displayName") or "")
                                                 p_last = normalize_text(ath.get("lastName") or "")
