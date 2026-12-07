@@ -140,8 +140,12 @@ class DailyQuantAuditor:
                                     sr = requests.get(sum_url, headers=headers, timeout=6)
                                     if sr.status_code == 200:
                                         s_json = sr.json()
-                                        raw_txt = str(s_json).lower() + str(comp.get("details") or []).lower()
-                                        has_penalty = ("penalty" in raw_txt and ("scored" in raw_txt or "missed" in raw_txt or "penaltykick" in raw_txt or "'penalty': true" in raw_txt))
+                                     has_penalty = False
+                                     for ev_item in (s_json.get("keyEvents") or s_json.get("scoringPlays") or comp.get("details") or []):
+                                         ev_txt = str(ev_item).lower()
+                                         if "penalty" in ev_txt and ("scored" in ev_txt or "missed" in ev_txt or "saved" in ev_txt or "goal" in ev_txt):
+                                             has_penalty = True
+                                             break
                                         for team_box in (s_json.get("boxscore", {}).get("teams") or []):
                                             for st in (team_box.get("statistics") or []):
                                                 nm = str(st.get("name") or "").lower()
@@ -246,7 +250,7 @@ class DailyQuantAuditor:
                     return "WON"
                 return "LOST" if is_finished else "PENDING"
 
-        num = re.search(r'(\d+\.?\d*)', m)
+        num = re.search(r'(?:over|under)\s*(\d+\.?\d*)', m) or re.search(r'(\d+\.?\d*)', m)
         line = float(num.group(1)) if num else 2.5
         is_under = "under" in m
         is_asian_whole = ("asian" in m and line == int(line))
@@ -361,7 +365,7 @@ class DailyQuantAuditor:
         conn = sqlite3.connect("sent_matches.db")
         today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         three_days_ago = (datetime.now(timezone.utc) - timedelta(days=3)).strftime("%Y-%m-%d")
-        conn.execute("UPDATE audit_log SET status = 'PENDING' WHERE market_en LIKE '%Penalty%' AND day_str = '2026-12-07'")
+        conn.execute("UPDATE audit_log SET status = 'PENDING' WHERE day_str = '2026-12-07' AND (market_en LIKE '%Penalty%' OR home LIKE '%Cordoba%' OR home LIKE '%Córdoba%')")
         espn_by_id, espn_by_name = self._fetch_espn_matches_state()
         pending = conn.execute(
             "SELECT rec_id, day_str, home, away, market_ar, market_en FROM audit_log WHERE status = 'PENDING' AND day_str >= ?",
