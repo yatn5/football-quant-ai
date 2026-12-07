@@ -131,12 +131,15 @@ class DailyQuantAuditor:
 
                         corners, cards = 0.0, 0.0
                         player_stats = {}
+                        has_penalty = False
                         if ev_id:
                             try:
                                 sum_url = f"{self.espn_base}/{lg}/summary?event={ev_id}"
                                 sr = requests.get(sum_url, headers=headers, timeout=6)
                                 if sr.status_code == 200:
                                     s_json = sr.json()
+                                    raw_txt = str(s_json).lower() + str(comp.get("details") or []).lower()
+                                    has_penalty = ("penalty" in raw_txt and ("scored" in raw_txt or "missed" in raw_txt or "penaltykick" in raw_txt or "'penalty': true" in raw_txt))
                                     for team_box in (s_json.get("boxscore", {}).get("teams") or []):
                                         for st in (team_box.get("statistics") or []):
                                             nm = str(st.get("name") or "").lower()
@@ -168,7 +171,7 @@ class DailyQuantAuditor:
 
                         res_obj = {
                             "state": state, "goals": ft_goals, "sh_goals": sh_goals,
-                            "corners": corners, "cards": cards,
+                            "corners": corners, "cards": cards,"penalties": 1 if has_penalty else 0,
                             "home": h_name, "away": a_name, "players": player_stats
                         }
                         if ev_id:
@@ -183,6 +186,10 @@ class DailyQuantAuditor:
     def _evaluate(self, mkt_en, res, home_name=""):
         m = mkt_en.lower()
         is_finished = (res.get("state") == "post")
+        if "penalty" in m:
+        if not is_finished:
+           return "PENDING"
+        return "WON" if res.get("penalties", 0) >= 1 else "LOST"
 
         if m.startswith("player goal:") or m.startswith("player sot:"):
             p_full = normalize_text(home_name)
@@ -331,7 +338,7 @@ class DailyQuantAuditor:
         conn = sqlite3.connect("sent_matches.db")
         today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         three_days_ago = (datetime.now(timezone.utc) - timedelta(days=3)).strftime("%Y-%m-%d")
-
+        conn.execute("UPDATE audit_log SET status = 'PENDING' WHERE market_en LIKE '%Penalty%' AND day_str = '2026-12-07'")
         espn_by_id, espn_by_name = self._fetch_espn_matches_state()
         pending = conn.execute(
             "SELECT rec_id, day_str, home, away, market_ar, market_en FROM audit_log WHERE status = 'PENDING' AND day_str >= ?",
