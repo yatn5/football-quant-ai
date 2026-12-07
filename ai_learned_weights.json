@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07 03:50 UTC",
+  "updated_at": "2026-12-07 10:20 UTC",
   "drawdown_shield": 1.0,
   "categories": {
     "GOALS_2H": {
@@ -18,5 +18,33 @@
       "multiplier": 1.05,
       "status_note": "سوق عالي الكفاءة"
     }
+  },
+  "goldmine_edges": {
+    "EPL|GOALS_FT": {
+      "win_rate": 100.0,
+      "samples": 3,
+      "boost": 1.12
+    },
+    "French Ligue 2|GOALS_FT": {
+      "win_rate": 100.0,
+      "samples": 3,
+      "boost": 1.12
+    }
+  },
+  "weak_leagues": {
+    "Scottish Premiership|GOALS_FT": {
+      "win_rate": 33.3,
+      "samples": 3,
+      "penalty": 0.88
+    }
+  },
+  "trap_teams": [
+    "falkirk"
+  ],
+  "agent_weights": {
+    "quant_xg": 1.05,
+    "sharp_market": 1.0,
+    "context_weather": 1.0,
+    "gemini_critic": 1.0
   }
 }

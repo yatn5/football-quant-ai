@@ -1,13 +1,25 @@
 {
-  "updated_at": "2026-12-07 03:50 UTC",
+  "updated_at": "2026-12-07 10:20 UTC",
   "kpis": {
     "total": 237,
-    "won": 128,
+    "won": 127,
     "lost": 109,
-    "pending": 0,
-    "win_rate": 54.0
+    "pending": 1,
+    "win_rate": 53.8
   },
   "today_picks": [
+    {
+      "id": "espn_401875011",
+      "date": "2026-12-07",
+      "home": "Venezia",
+      "away": "Sassuolo",
+      "league": "Italian Serie A",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17530.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3997.png"
+    },
     {
       "id": "espn_401874543",
       "date": "2026-12-06",
@@ -350,18 +362,6 @@
       "home": "Cruzeiro",
       "away": "Internacional",
       "league": "Brazilian Serie A",
-      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
-      "market_en": "Asian Total Over 2",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": ""
-    },
-    {
-      "id": "espn_401933715",
-      "date": "2026-12-02",
-      "home": "San Jose Earthquakes",
-      "away": "Houston Dynamo FC",
-      "league": "MLS",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
       "status": "WON",
@@ -904,6 +904,21 @@
     }
   ],
   "history_picks": [
+    {
+      "id": "espn_401875011_GOALS_FT",
+      "date": "2026-12-07",
+      "home": "Venezia",
+      "away": "Sassuolo",
+      "league": "Italian Serie A",
+      "cat": "GOALS_FT",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "prob": 73.7,
+      "odds": 1.54,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17530.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3997.png"
+    },
     {
       "id": "espn_401874543_GOALS_FT",
       "date": "2026-12-06",
@@ -2688,21 +2703,6 @@
       "cat": "GOALS_FT",
       "prob": 70.0,
       "odds": 1.6
-    },
-    {
-      "id": "LIVE_401900866",
-      "date": "2026-12-04",
-      "home": "Al Khaleej",
-      "away": "Al Ittihad",
-      "league": "Saudi Pro League",
-      "market_ar": "🛡️ خط آسيوي حي (د37'): أكثر من 3.0 هدف",
-      "market_en": "Asian Total Over 3.0",
-      "status": "WON",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21829.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2276.png",
-      "cat": "GOALS_FT",
-      "prob": 70.0,
-      "odds": 1.6
     }
   ],
   "clv": {
@@ -2712,10 +2712,10 @@
   },
   "learned": {
     "GOALS_FT": {
-      "won": 114,
+      "won": 113,
       "lost": 100,
-      "total": 214,
-      "win_rate": 53.3,
+      "total": 213,
+      "win_rate": 53.1,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
