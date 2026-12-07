@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-07 18:43 UTC",
+  "updated_at": "2026-12-07 21:09 UTC",
   "kpis": {
-    "total": 233,
-    "won": 124,
+    "total": 235,
+    "won": 127,
     "lost": 108,
-    "pending": 3,
-    "win_rate": 53.4
+    "pending": 1,
+    "win_rate": 54.0
   },
   "today_picks": [
     {
@@ -16,7 +16,7 @@
       "league": "Italian Serie A",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17530.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3997.png"
     },
@@ -371,6 +371,18 @@
   ],
   "live_picks": [
     {
+      "id": "LIVE_401876675",
+      "date": "2026-12-07",
+      "home": "Hibernian",
+      "away": "Rangers",
+      "league": "Scottish Premiership",
+      "market_ar": "🟨 بطاقات حية (د48'): أكثر من 3.5 بطاقة",
+      "market_en": "Yellow Cards - Total Over 3.5",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/258.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/257.png"
+    },
+    {
       "id": "LIVE_401874729",
       "date": "2026-12-07",
       "home": "Córdoba",
@@ -378,7 +390,7 @@
       "league": "Spanish LALIGA 2",
       "market_ar": "🚩 ركنيات حية (د37'): أكثر من 10.5 ركنية",
       "market_en": "Corners - Total Over 10.5",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8447.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/98.png"
     },
@@ -717,18 +729,6 @@
       "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/chn.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/mwi.png"
-    },
-    {
-      "id": "LIVE_San Jose Earthquakes_Houston Dynamo FC_Corners - Total Under 6.5",
-      "date": "2026-12-03",
-      "home": "San Jose Earthquakes",
-      "away": "Houston Dynamo FC",
-      "league": "ALL",
-      "market_ar": "🛡️ ركنيات حية (د79'): أقل من 6.5 ركنية (Under 6.5)",
-      "market_en": "Corners - Total Under 6.5",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": ""
     }
   ],
   "player_picks": [
@@ -874,7 +874,7 @@
       "league": "EXOTIC RADAR",
       "market_ar": "🎯 سوق خاص: احتساب ركلة جزاء (Penalty - Yes)",
       "market_en": "Penalty Awarded - Yes",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "",
       "away_logo": ""
     },
@@ -925,7 +925,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 73.7,
       "odds": 1.54,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17530.png",
@@ -2132,6 +2132,36 @@
       "away_logo": ""
     },
     {
+      "id": "LIVE_401874729",
+      "date": "2026-12-07",
+      "home": "Córdoba",
+      "away": "Las Palmas",
+      "league": "Spanish LALIGA 2",
+      "market_ar": "🚩 ركنيات حية (د37'): أكثر من 10.5 ركنية",
+      "market_en": "Corners - Total Over 10.5",
+      "status": "WON",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8447.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/98.png",
+      "cat": "GOALS_FT",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
+      "id": "EXOTIC_401912578",
+      "date": "2026-12-07",
+      "home": "401912578",
+      "away": "Exotic",
+      "league": "EXOTIC RADAR",
+      "market_ar": "🎯 سوق خاص: احتساب ركلة جزاء (Penalty - Yes)",
+      "market_en": "Penalty Awarded - Yes",
+      "status": "WON",
+      "home_logo": "",
+      "away_logo": "",
+      "cat": "GOALS_FT",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
       "id": "LIVE_401937011",
       "date": "2026-12-07",
       "home": "Burgos",
@@ -2685,36 +2715,6 @@
       "cat": "GOALS_FT",
       "prob": 70.0,
       "odds": 1.6
-    },
-    {
-      "id": "LIVE_401875824",
-      "date": "2026-12-04",
-      "home": "MVV Maastricht",
-      "away": "FC Dordrecht",
-      "league": "2026 27 Keuken Kampioen Divi",
-      "market_ar": "🛡️ خط آسيوي حي (د41'): أكثر من 3.0 هدف",
-      "market_en": "Asian Total Over 3.0",
-      "status": "LOST",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3730.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4426.png",
-      "cat": "GOALS_FT",
-      "prob": 70.0,
-      "odds": 1.6
-    },
-    {
-      "id": "LIVE_401937006",
-      "date": "2026-12-04",
-      "home": "Mali U17",
-      "away": "Venezuela U17",
-      "league": "Round Of 16",
-      "market_ar": "🔥 هدف حي (د62' | أودز ~2.03): أكثر من 2.5 هدف",
-      "market_en": "Total Over 2.5",
-      "status": "LOST",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/mli.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/ven.png",
-      "cat": "GOALS_FT",
-      "prob": 70.0,
-      "odds": 1.6
     }
   ],
   "clv": {
@@ -2724,10 +2724,10 @@
   },
   "learned": {
     "GOALS_FT": {
-      "won": 110,
+      "won": 113,
       "lost": 99,
-      "total": 209,
-      "win_rate": 52.6,
+      "total": 212,
+      "win_rate": 53.3,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
