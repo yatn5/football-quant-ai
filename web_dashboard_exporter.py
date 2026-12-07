@@ -40,24 +40,15 @@ def export_dashboard_json():
             conn.execute(f"ALTER TABLE audit_log ADD COLUMN {col} TEXT DEFAULT ''")
         except Exception:
             pass
+
     today_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    missing_exotics = conn.execute(
-        "SELECT match_id FROM sent WHERE match_id LIKE 'EXOTIC_%' AND substr(sent_at, 1, 10) = ? AND match_id NOT IN (SELECT rec_id FROM audit_log)",
-        (today_utc,)
-    ).fetchall()
-    for (m_id,) in missing_exotics:
-        parts = m_id.replace("EXOTIC_", "").split("_")
-        h_lbl = parts[0].title() if len(parts) > 0 else "Match"
-        a_lbl = parts[1].title() if len(parts) > 1 else "Exotic"
-        conn.execute(
-            "INSERT OR IGNORE INTO audit_log (rec_id, day_str, home, away, league, market_ar, market_en, status) VALUES (?, ?, ?, ?, 'EXOTIC RADAR', '🎯 سوق خاص: احتساب ركلة جزاء (Penalty - Yes)', 'Penalty Awarded - Yes', 'PENDING')",
-            (m_id, today_utc, h_lbl, a_lbl)
-    )
-    conn.commit()
     cutoff_day = (datetime.now(timezone.utc) - timedelta(days=1)).strftime("%Y-%m-%d")
-    # إغلاق فوري لأي صفقة قديمة عالقة ولأي صفقة مباشرة من الأمس
+
     conn.execute("UPDATE audit_log SET status = 'VOID' WHERE status = 'PENDING' AND day_str < ?", (cutoff_day,))
-    conn.execute("UPDATE audit_log SET status = 'VOID' WHERE status = 'PENDING' AND day_str < ? AND (rec_id LIKE 'LIVE_%' OR market_ar LIKE '%حية%')", (today_utc,))
+    conn.execute(
+        "UPDATE audit_log SET status = 'VOID' WHERE status = 'PENDING' AND day_str < ? AND (rec_id LIKE 'LIVE_%' OR rec_id LIKE 'EXOTIC_LIVE_%' OR market_ar LIKE '%حية%')",
+        (today_utc,)
+    )
     try:
         conn.execute("UPDATE historical_picks SET outcome = 'VOID' WHERE outcome = 'PENDING' AND substr(match_date, 1, 10) < ?", (cutoff_day,))
     except Exception:
@@ -66,14 +57,14 @@ def export_dashboard_json():
 
     all_rows = conn.execute(
         """SELECT rec_id, day_str, home, away, league, market_ar, market_en, status, home_logo, away_logo
-           FROM audit_log WHERE status != 'VOID' ORDER BY rowid DESC LIMIT 220"""
+           FROM audit_log WHERE status != 'VOID' ORDER BY rowid DESC LIMIT 300"""
     ).fetchall()
 
     hist_rows = []
     try:
         hist_rows = conn.execute(
             """SELECT id, match_date, home, away, league, market_category, market_ar, market_en, outcome, bayesian_prob, min_odds
-               FROM historical_picks WHERE outcome != 'VOID' ORDER BY rowid DESC LIMIT 200"""
+               FROM historical_picks WHERE outcome != 'VOID' ORDER BY rowid DESC LIMIT 250"""
         ).fetchall()
     except Exception:
         pass
@@ -88,7 +79,8 @@ def export_dashboard_json():
             logo_lookup[str(home).lower()] = h_logo
         if a_logo:
             logo_lookup[str(away).lower()] = a_logo
-        dedup = f"{day_str}_{str(home)[:6].lower()}_{str(away)[:6].lower()}_{str(mkt_en)}"
+
+        dedup = f"{day_str}_{rid}_{str(mkt_en)}"
         if dedup in seen_keys:
             continue
         seen_keys.add(dedup)
@@ -98,11 +90,15 @@ def export_dashboard_json():
             "league": str(league), "market_ar": str(mkt_ar), "market_en": str(mkt_en),
             "status": str(status), "home_logo": str(h_logo or ""), "away_logo": str(a_logo or "")
         }
-        if rid.startswith("PLAYER_"):
+
+        rid_up = rid.upper()
+        if rid_up.startswith("PLAYER_"):
             player_picks.append(item)
-        elif rid.startswith("EXOTIC_") or rid.startswith("LAG_"):
+        elif rid_up.startswith(("EXOTIC_", "LAG_", "LBGAP_", "RLM_", "SWARM_", "SHOCK_")) or any(
+            k in str(mkt_ar) for k in ("سوق خاص", "فجوة بورصة", "فجوة Linebet", "أموال ذكية", "صدمة تشكيلة", "تناقض أسواق", "سرب الأودز", "سرب المباشر")
+        ):
             exotic_picks.append(item)
-        elif rid.startswith("LIVE_") or "حية" in str(mkt_ar):
+        elif rid_up.startswith("LIVE_") or "حية" in str(mkt_ar) or "رادار ذروة المساء" in str(mkt_ar):
             live_picks.append(item)
         else:
             today_picks.append(item)
@@ -160,20 +156,14 @@ def export_dashboard_json():
     payload = {
         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "kpis": {"total": len(history_picks), "won": won, "lost": lost, "pending": pending, "win_rate": win_rate},
-        "today_picks": today_picks[:30], "live_picks": live_picks[:30],
-        "player_picks": player_picks[:30], "exotic_picks": exotic_picks[:30],
-        "history_picks": history_picks[:120], "clv": clv_stats, "learned": learned
+        "today_picks": today_picks[:40], "live_picks": live_picks[:40],
+        "player_picks": player_picks[:40], "exotic_picks": exotic_picks[:40],
+        "history_picks": history_picks[:150], "clv": clv_stats, "learned": learned
     }
     with open("dashboard_data.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
-    import subprocess
-    try:
-        subprocess.run(["git", "add", "dashboard_data.json", "ai_learned_weights.json"], check=False)
-        subprocess.run(["git", "commit", "-m", "Live dashboard sync"], check=False)
-        subprocess.run(["git", "push"], check=False)
-    except Exception:
-        pass
+    print(f"Dashboard JSON exported cleanly: Today={len(today_picks)}, Live={len(live_picks)}, Players={len(player_picks)}, Exotic={len(exotic_picks)}")
+
 if __name__ == "__main__":
     export_dashboard_json()
-
 
