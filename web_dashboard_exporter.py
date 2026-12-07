@@ -166,7 +166,13 @@ def export_dashboard_json():
     }
     with open("dashboard_data.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
-
+    import subprocess
+    try:
+        subprocess.run(["git", "add", "dashboard_data.json", "ai_learned_weights.json"], check=False)
+        subprocess.run(["git", "commit", "-m", "Live dashboard sync"], check=False)
+        subprocess.run(["git", "push"], check=False)
+    except Exception:
+        pass
 if __name__ == "__main__":
     export_dashboard_json()
 
