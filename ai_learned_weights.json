@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08 21:16 UTC",
+  "updated_at": "2026-12-08 21:33 UTC",
   "drawdown_shield": 1.0,
   "categories": {
     "GOALS_2H": {
@@ -11,10 +11,10 @@
       "status_note": "قيد المعايرة المستمرة"
     },
     "GOALS_FT": {
-      "won": 56,
+      "won": 57,
       "lost": 26,
-      "total": 82,
-      "win_rate": 70.0,
+      "total": 83,
+      "win_rate": 70.4,
       "multiplier": 1.05,
       "status_note": "سوق عالي الكفاءة"
     }
