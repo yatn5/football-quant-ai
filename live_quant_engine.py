@@ -276,8 +276,10 @@ class AdaptiveLiveQuantEngine:
                     "est_odds": 2.75
                 })
 
-            rem_corners = round((corners / float(minute)) * mins_left * (1.20 if goal_diff <= 1 else 0.85) * hawkes_mult, 1)
-            if 40 <= minute <= 74 and corners >= 6 and rem_corners >= 2.8 and goal_diff <= 1:
+            # فلتر موت التوتر (Tension Decay Filter): يمنع بطاقات المباريات الاستعراضية
+            foul_rate = fouls / max(1.0, float(minute))
+            rem_cards = round(foul_rate * mins_left * 0.19 * (1.35 if goal_diff <= 1 else 0.65), 1)
+            if 48 <= minute <= 74 and fouls >= 16 and foul_rate >= 0.30 and rem_cards >= 1.7 and goal_diff <= 1:
                 raw_target_c = int(corners + rem_corners - 0.5) + 0.5
                 if raw_target_c <= 9.5:
                     prob_c = min(82.0, round(70.0 + (rem_corners - 2.8) * 3.0, 1))
