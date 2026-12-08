@@ -450,7 +450,7 @@ if __name__ == "__main__":
         print(f"Starting Smart Wave Cycle {cycle}/4 (Morocco Time: {morocco_hr}:00)...")
 
         try:
-            allow_pre = (9 <= morocco_hr <= 16)
+            allow_pre = (9 <= morocco_hr <= 16) or (morocco_hr >= 21)
             run_cycle(run_pre_match=allow_pre)
             subprocess.run(
                 'git config user.name "QuantBot" && git config user.email "bot@github.com" && git add sent_matches.db dashboard_data.json ai_learned_weights.json && (git diff --staged --quiet || git commit -m "Auto update") && for i in 1 2 3; do git pull --rebase && git push && break || sleep 5; done',
