@@ -44,29 +44,36 @@ class ExoticNicheMarketSniper:
         has_var = any(k in lg_low for k in self.high_var_leagues)
         med_boost = weather_info.get("med_boost", 1.0)
 
+        # معادلة احتكاك المنطقة المحرمة (Penalty Box Friction Index)
+        h_xg = float(fixture.get("home_xg") or (exp_goals * 0.52))
+        a_xg = float(fixture.get("away_xg") or (exp_goals * 0.48))
+        xg_gap = abs(h_xg - a_xg)
+        is_tight_battle = (xg_gap <= 0.45 and min(h_xg, a_xg) >= 1.15)
+
         pick = None
-        # 1. سوق احتساب ركلة جزاء (ضغط هجومي عالٍ داخل المنطقة أو حكم صارم)
-        if (ref_mult >= 1.12 and exp_goals >= 2.75) or (has_var and exp_goals >= 3.15):
+        # 1. سوق احتساب ركلة جزاء: يشترط تقارب القوة + حكم صارم + ضغط هجومي متبادل
+        if is_tight_battle and ref_mult >= 1.15 and exp_goals >= 2.65:
             pick = {
                 "mkt_ar": "🎯 سوق خاص مهمل: احتساب ركلة جزاء في المباراة (Penalty Awarded - Yes)",
                 "mkt_en": "Penalty Awarded in Match - Yes",
                 "mkt_cs": "Penalty Accordé - Oui",
-                "prob": 49.0,
+                "prob": 52.0,
                 "min_odds": 2.35,
-                "reason": "ضغط هجومي كثيف داخل منطقة الجزاء مع معدل أهداف مرتفع"
+                "reason": f"صدام متكافئ عالي الاحتكاك (فارق xG {round(xg_gap, 2)}) بقيادة حكم صارم (×{ref_mult})"
             }
-        # 2. سوق تقنية الفيديو VAR (دوري معتمد للـ VAR + مباراة سريعة أو حكم صارم)
-        elif has_var and ((ref_mult >= 1.08 and exp_goals >= 2.65) or exp_goals >= 2.95):
+        # 2. سوق تقنية الفيديو VAR: دوري معتمد للـ VAR + صدام متكافئ أو سرعة عالية
+        elif has_var and is_tight_battle and (ref_mult >= 1.10 or exp_goals >= 2.85):
             pick = {
                 "mkt_ar": "📺 سوق خاص مهمل: اللجوء لتقنية الفيديو (VAR Review - Yes)",
                 "mkt_en": "VAR Review in Match - Yes",
                 "mkt_cs": "Intervention VAR - Oui",
-                "prob": 68.5,
+                "prob": 69.5,
                 "min_odds": 1.85,
-                "reason": "مباراة عالية السرعة وكثيفة الهجمات في دوري معتمد للـ VAR"
+                "reason": "مواجهة متقاربة عالية الوتيرة في دوري معتمد للـ VAR"
             }
 
         if not pick:
+
             return None
 
         pair_key = f"{fixture['home_name'][:6].lower()}_{fixture['away_name'][:6].lower()}"
