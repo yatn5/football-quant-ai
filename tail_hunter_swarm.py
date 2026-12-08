@@ -158,11 +158,13 @@ class TailHunterSwarmEngine:
                     "fx": fx
                 })
 
-            p_w2 = max(0.05, min(0.75, (a_xg / max(0.5, exp_goals)) * 0.85))
-            p_a_cor45 = self._prob_over_line(exp_corners * (a_xg / max(0.5, exp_goals)), 4.5)
+            # معادلة مقاومة الأرض (Home Resistance Decay): خصم أفضلية الملعب للضيف
+            home_resistance = 0.72 if "champions" in str(fx.get("league", "")).lower() else 0.78
+            p_w2 = max(0.05, min(0.68, (a_xg / max(0.5, exp_goals)) * home_resistance))
+            p_a_cor45 = self._prob_over_line(exp_corners * (a_xg / max(0.5, exp_goals)) * 0.92, 4.5)
             joint_w2_cor = p_w2 * p_a_cor45
             ok3, ev3 = self._pass_veto(home, away, joint_w2_cor, 6.50)
-            if ok3 and a_xg >= 1.60 and (a_xg - h_xg) >= 0.40:
+            if ok3 and a_xg >= 1.85 and h_xg <= 1.15 and (a_xg >= h_xg * 1.45):
                 candidates.append({
                     "id": f"EXOTIC_SWARM_W2C_{ev_id}",
                     "ev": ev3,
