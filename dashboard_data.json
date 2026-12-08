@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-08 17:10 UTC",
+  "updated_at": "2026-12-08 20:02 UTC",
   "kpis": {
-    "total": 451,
-    "won": 248,
-    "lost": 200,
-    "pending": 12,
-    "win_rate": 55.4
+    "total": 454,
+    "won": 249,
+    "lost": 203,
+    "pending": 8,
+    "win_rate": 55.1
   },
   "today_picks": [
     {
@@ -40,7 +40,7 @@
       "league": "2026 27 Keuken Kampioen Divi",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3731.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/155.png"
     },
@@ -1470,7 +1470,7 @@
       "league": "Scottish Premiership",
       "market_ar": "🟨 بطاقات حية (د48'): أكثر من 3.5 بطاقة",
       "market_en": "Yellow Cards - Total Over 3.5",
-      "status": "LOST",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/258.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/257.png"
     },
@@ -1482,7 +1482,7 @@
       "league": "Spanish LALIGA 2",
       "market_ar": "🚩 ركنيات حية (د37'): أكثر من 10.5 ركنية",
       "market_en": "Corners - Total Over 10.5",
-      "status": "WON",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8447.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/98.png"
     },
@@ -3082,7 +3082,7 @@
       "league": "AFC Champions League Elite",
       "market_ar": "🦈 سرب الأودز المرتفع: فوز الضيف + الضيف يحصل على +4.5 ركنية",
       "market_en": "Team 2 To Win And To Take Corners: 4.5 Over - Yes",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/guid/a0ee48aa-0d67-c802-ac49-7492db10d894/logos/default.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/817.png"
     },
@@ -3118,7 +3118,7 @@
       "league": "UEFA Champions League",
       "market_ar": "🎯 سوق خاص مهمل: احتساب ركلة جزاء في المباراة (Penalty Awarded - Yes)",
       "market_en": "Penalty Awarded in Match - Yes",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21922.png"
     },
@@ -3130,7 +3130,7 @@
       "league": "UEFA Champions League",
       "market_ar": "🎯 سوق خاص مهمل: احتساب ركلة جزاء في المباراة (Penalty Awarded - Yes)",
       "market_en": "Penalty Awarded in Match - Yes",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/510.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/142.png"
     },
@@ -3142,7 +3142,7 @@
       "league": "AFC Champions League Elite",
       "market_ar": "🎯 سوق خاص مهمل: احتساب ركلة جزاء في المباراة (Penalty Awarded - Yes)",
       "market_en": "Penalty Awarded in Match - Yes",
-      "status": "WON",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/guid/a0ee48aa-0d67-c802-ac49-7492db10d894/logos/default.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/817.png"
     },
@@ -3166,7 +3166,7 @@
       "league": "Italian Serie A",
       "market_ar": "🎯 سوق خاص مهمل: احتساب ركلة جزاء في المباراة (Penalty Awarded - Yes)",
       "market_en": "Penalty Awarded in Match - Yes",
-      "status": "LOST",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/105.png"
     },
@@ -3235,7 +3235,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "WON",
       "prob": 75.0,
       "odds": 1.51,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3731.png",
@@ -4457,6 +4457,51 @@
       "away_logo": ""
     },
     {
+      "id": "EXOTIC_SWARM_W2C_401912567",
+      "date": "2026-12-08",
+      "home": "Al-Gharafa",
+      "away": "Al Nassr",
+      "league": "AFC Champions League Elite",
+      "market_ar": "🦈 سرب الأودز المرتفع: فوز الضيف + الضيف يحصل على +4.5 ركنية",
+      "market_en": "Team 2 To Win And To Take Corners: 4.5 Over - Yes",
+      "status": "LOST",
+      "home_logo": "https://a.espncdn.com/guid/a0ee48aa-0d67-c802-ac49-7492db10d894/logos/default.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/817.png",
+      "cat": "GOALS_FT",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
+      "id": "EXOTIC_401915372",
+      "date": "2026-12-08",
+      "home": "Villarreal",
+      "away": "Sabah FK",
+      "league": "UEFA Champions League",
+      "market_ar": "🎯 سوق خاص مهمل: احتساب ركلة جزاء في المباراة (Penalty Awarded - Yes)",
+      "market_en": "Penalty Awarded in Match - Yes",
+      "status": "LOST",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21922.png",
+      "cat": "GOALS_FT",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
+      "id": "EXOTIC_401915290",
+      "date": "2026-12-08",
+      "home": "Viking FK",
+      "away": "Feyenoord Rotterdam",
+      "league": "UEFA Champions League",
+      "market_ar": "🎯 سوق خاص مهمل: احتساب ركلة جزاء في المباراة (Penalty Awarded - Yes)",
+      "market_en": "Penalty Awarded in Match - Yes",
+      "status": "LOST",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/510.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/142.png",
+      "cat": "GOALS_FT",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
       "id": "EXOTIC_401912567",
       "date": "2026-12-08",
       "home": "Al-Gharafa",
@@ -4464,7 +4509,7 @@
       "league": "AFC Champions League Elite",
       "market_ar": "🎯 سوق خاص مهمل: احتساب ركلة جزاء في المباراة (Penalty Awarded - Yes)",
       "market_en": "Penalty Awarded in Match - Yes",
-      "status": "WON",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/guid/a0ee48aa-0d67-c802-ac49-7492db10d894/logos/default.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/817.png",
       "cat": "GOALS_FT",
@@ -4509,7 +4554,7 @@
       "league": "Scottish Premiership",
       "market_ar": "🟨 بطاقات حية (د48'): أكثر من 3.5 بطاقة",
       "market_en": "Yellow Cards - Total Over 3.5",
-      "status": "LOST",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/258.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/257.png",
       "cat": "GOALS_FT",
@@ -4524,7 +4569,7 @@
       "league": "Spanish LALIGA 2",
       "market_ar": "🚩 ركنيات حية (د37'): أكثر من 10.5 ركنية",
       "market_en": "Corners - Total Over 10.5",
-      "status": "WON",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8447.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/98.png",
       "cat": "GOALS_FT",
@@ -4689,7 +4734,7 @@
       "league": "Italian Serie A",
       "market_ar": "🎯 سوق خاص مهمل: احتساب ركلة جزاء في المباراة (Penalty Awarded - Yes)",
       "market_en": "Penalty Awarded in Match - Yes",
-      "status": "LOST",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/105.png",
       "cat": "GOALS_FT",
@@ -6150,51 +6195,6 @@
       "cat": "GOALS_FT",
       "prob": 70.0,
       "odds": 1.6
-    },
-    {
-      "id": "LIVE_Bayer Leverkusen_RB Leipzig_Corners - Total Over 16.5",
-      "date": "2026-12-02",
-      "home": "Bayer Leverkusen",
-      "away": "RB Leipzig",
-      "league": "ALL",
-      "market_ar": "🚩 ركنيات حية (د39'): أكثر من 16.5 ركنية (Over 16.5)",
-      "market_en": "Corners - Total Over 16.5",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": "",
-      "cat": "GOALS_FT",
-      "prob": 70.0,
-      "odds": 1.6
-    },
-    {
-      "id": "LIVE_Kaiserslautern_SC Freiburg_Yellow Cards - Total Over 4.5",
-      "date": "2026-12-02",
-      "home": "Kaiserslautern",
-      "away": "SC Freiburg",
-      "league": "ALL",
-      "market_ar": "🟨 بطاقات حية (د40'): أكثر من 4.5 بطاقة (Over 4.5)",
-      "market_en": "Yellow Cards - Total Over 4.5",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": "",
-      "cat": "GOALS_FT",
-      "prob": 70.0,
-      "odds": 1.6
-    },
-    {
-      "id": "LIVE_Bayer Leverkusen_RB Leipzig_Corners - Total Over 17.5",
-      "date": "2026-12-02",
-      "home": "Bayer Leverkusen",
-      "away": "RB Leipzig",
-      "league": "ALL",
-      "market_ar": "🚩 ركنيات حية (د24'): أكثر من 17.5 ركنية (Over 17.5)",
-      "market_en": "Corners - Total Over 17.5",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": "",
-      "cat": "GOALS_FT",
-      "prob": 70.0,
-      "odds": 1.6
     }
   ],
   "clv": {
@@ -6204,10 +6204,10 @@
   },
   "learned": {
     "GOALS_FT": {
-      "won": 234,
-      "lost": 191,
-      "total": 425,
-      "win_rate": 55.1,
+      "won": 235,
+      "lost": 194,
+      "total": 429,
+      "win_rate": 54.8,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
