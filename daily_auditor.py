@@ -343,6 +343,16 @@ class DailyQuantAuditor:
             if not is_finished:
                 return "PENDING"
             return "WON" if res.get("h_ft", 0) > res.get("a_ft", 0) else "LOST"
+            
+        if "last to happen: goal" in m:
+            if not is_finished:
+                return "PENDING"
+            return "WON" if res.get("goals", 0) >= 1 else "LOST"
+
+        if "header" in m:
+            if not is_finished:
+                return "PENDING"
+            return "VOID"
 
         if "1x2:" in m:
             if not is_finished:
