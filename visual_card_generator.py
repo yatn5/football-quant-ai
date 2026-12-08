@@ -1,6 +1,8 @@
 import io
+import sqlite3
+import hashlib
 import requests
-from datetime import datetime
+from datetime import datetime, timezone
 from PIL import Image, ImageDraw, ImageFont
 
 class QuantVisualCardGenerator:
@@ -10,6 +12,69 @@ class QuantVisualCardGenerator:
         self.tg_base = "".join(["https://", "api.", "telegram.org", "/bot"])
         self.logo_cache = {}
 
+    def _sync_pick_to_web_db(self, match_data, summary_text=""):
+        try:
+            home = str(match_data.get("home") or "").strip()
+            away = str(match_data.get("away") or "").strip()
+            if len(home) < 2 or len(away) < 2 or home.isdigit() or away.isdigit():
+                return
+            if away.lower() in ("exotic", "unknown", "tbd", "none"):
+                return
+
+            mkt = match_data.get("top_market") or {}
+            mkt_en = str(mkt.get("linebet_name") or "").strip()
+            if not mkt_en or "under" in mkt_en.lower():
+                return
+
+            league = str(match_data.get("league") or "ALL").strip()
+            h_logo = str(match_data.get("home_logo") or "")
+            a_logo = str(match_data.get("away_logo") or "")
+
+            mkt_ar = mkt_en
+            for line in str(summary_text).splitlines():
+                if any(k in line for k in ("🎯", "🔥", "🛡️", "🟨", "🚩", "⚡", "💥", "🌊", "🦈", "💎", "⚽")):
+                    if any(w in line for w in ("السوق:", "خط آسيوي", "هدف", "ركنيات", "بطاقات", "سوق خاص", "سرب")):
+                        mkt_ar = line.replace("🎯 السوق:", "").replace("🎯", "").strip()
+                        break
+
+            day_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+            lg_up = league.upper()
+            if "LIVE" in lg_up or "حية" in mkt_ar or "مباشر" in mkt_ar:
+                prefix = "LIVE_AUTO_"
+            elif any(k in lg_up for k in ("EXOTIC", "SWARM", "WALLSTREET", "SHOCK", "GAP")):
+                prefix = "EXOTIC_AUTO_"
+            elif "PLAYER" in lg_up:
+                prefix = "PLAYER_AUTO_"
+            else:
+                prefix = "PRE_AUTO_"
+
+            uid_raw = f"{day_str}_{home[:8].lower()}_{away[:8].lower()}_{mkt_en.lower()}"
+            rec_id = f"{prefix}{hashlib.md5(uid_raw.encode('utf-8')).hexdigest()[:12]}"
+
+            conn = sqlite3.connect("sent_matches.db")
+            conn.execute("""
+                CREATE TABLE IF NOT EXISTS audit_log (
+                    rec_id TEXT PRIMARY KEY, day_str TEXT, home TEXT, away TEXT,
+                    league TEXT, market_ar TEXT, market_en TEXT, status TEXT DEFAULT 'PENDING',
+                    home_logo TEXT DEFAULT '', away_logo TEXT DEFAULT ''
+                )
+            """)
+            exists = conn.execute(
+                "SELECT 1 FROM audit_log WHERE day_str = ? AND LOWER(home) = ? AND LOWER(away) = ? AND market_en = ?",
+                (day_str, home.lower(), away.lower(), mkt_en)
+            ).fetchone()
+            if not exists:
+                clean_lg = "Brazil Série A" if "brazil" in league.lower() else league
+                conn.execute(
+                    """INSERT OR IGNORE INTO audit_log
+                       (rec_id, day_str, home, away, league, market_ar, market_en, status, home_logo, away_logo)
+                       VALUES (?, ?, ?, ?, ?, ?, ?, 'PENDING', ?, ?)""",
+                    (rec_id, day_str, home, away, clean_lg, mkt_ar, mkt_en, h_logo, a_logo)
+                )
+                conn.commit()
+            conn.close()
+        except Exception:
+            pass
     def _get_font(self, size):
         try:
             return ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", size)
@@ -44,6 +109,9 @@ class QuantVisualCardGenerator:
         count = len(opps_list)
         if count == 0:
             return
+
+        for opp in opps_list:
+            self._sync_pick_to_web_db(opp, "")
 
         row_h = 220
         W = 2200
@@ -86,7 +154,6 @@ class QuantVisualCardGenerator:
         draw.text((1040, hdr_y + 18), "TARGET MARKET (LINEBET / COTE SPORT)", fill=(148, 163, 184), font=f_col_hdr)
         draw.text((1680, hdr_y + 18), "CONFIDENCE", fill=(148, 163, 184), font=f_col_hdr)
         draw.text((1960, hdr_y + 18), "ODDS / MAD", fill=(148, 163, 184), font=f_col_hdr)
-
         cur_y = 335
         for idx, opp in enumerate(opps_list):
             row_fill = bg_row_even if idx % 2 == 0 else bg_row_odd
@@ -149,8 +216,8 @@ class QuantVisualCardGenerator:
         data = {"chat_id": self.tg_chat_id, "caption": summary_text[:1020]}
         r = requests.post(url, files=files, data=data, timeout=25)
         print("Master Board Card Status:", r.status_code)
-
     def create_and_send_card(self, match_data, summary_text):
+        self._sync_pick_to_web_db(match_data, summary_text)
         W, H = 2000, 1180
         img = Image.new("RGB", (W, H), color=(10, 14, 26))
         draw = ImageDraw.Draw(img)
@@ -221,7 +288,3 @@ class QuantVisualCardGenerator:
         data = {"chat_id": self.tg_chat_id, "caption": summary_text[:1020]}
         r = requests.post(url, files=files, data=data, timeout=20)
         print("HD Card Status:", r.status_code)
-
-
-
-
