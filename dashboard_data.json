@@ -1,13 +1,25 @@
 {
-  "updated_at": "2026-12-08 22:06 UTC",
+  "updated_at": "2026-12-08 22:20 UTC",
   "kpis": {
-    "total": 469,
+    "total": 470,
     "won": 257,
     "lost": 212,
-    "pending": 0,
+    "pending": 1,
     "win_rate": 54.8
   },
   "today_picks": [
+    {
+      "id": "espn_401882849",
+      "date": "2026-12-08",
+      "home": "Rayo Vallecano",
+      "away": "Athletic Club",
+      "league": "Spanish LALIGA",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/101.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png"
+    },
     {
       "id": "espn_401899500",
       "date": "2026-12-08",
@@ -1435,18 +1447,6 @@
       "status": "WON",
       "home_logo": "",
       "away_logo": ""
-    },
-    {
-      "id": "espn_401878752",
-      "date": "2026-11-28",
-      "home": "Ipswich Town",
-      "away": "Aston Villa",
-      "league": "English Premier League",
-      "market_ar": "🔥 الشوط الثاني: أكثر من 1.5 هدف",
-      "market_en": "2nd Half - Total Over 1.5",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": ""
     }
   ],
   "live_picks": [
@@ -1457,18 +1457,6 @@
       "away": "Watford",
       "league": "English League Championship",
       "market_ar": "⚡ قناص متأخر (د75' | أودز ~1.75): أكثر من 5.5 هدف",
-      "market_en": "Total Over 5.5",
-      "status": "WON",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/392.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/395.png"
-    },
-    {
-      "id": "LIVE_AUTO_5b908e9be16d",
-      "date": "2026-12-08",
-      "home": "Birmingham City",
-      "away": "Watford",
-      "league": "LIVE 75' | English League Championship",
-      "market_ar": "⚡ قناص متأخر (د75' | أودز ~1.75): أكثر من 5.5 هدف | ثقة: 80.2%",
       "market_en": "Total Over 5.5",
       "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/392.png",
@@ -1487,60 +1475,12 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png"
     },
     {
-      "id": "LIVE_AUTO_39f716db223c",
-      "date": "2026-12-08",
-      "home": "Aston Villa",
-      "away": "Paris Saint-Germain",
-      "league": "LIVE 75' | UEFA Champions League",
-      "market_ar": "⚡ قناص متأخر (د75' | أودز ~1.75): أكثر من 1.5 هدف | ثقة: 80.2%",
-      "market_en": "Total Over 1.5",
-      "status": "WON",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png"
-    },
-    {
-      "id": "LIVE_AUTO_7134a311224a",
-      "date": "2026-12-08",
-      "home": "Napoli",
-      "away": "Club Brugge",
-      "league": "LIVE 58' | UEFA Champions League",
-      "market_ar": "إنذار ركلة جزاء حية (د58'): احتساب ضربة جزاء | ثقة: 48.5%",
-      "market_en": "Penalty Awarded in Match - Yes",
-      "status": "WON",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/570.png"
-    },
-    {
-      "id": "LIVE_AUTO_46a1ab9b1c7b",
-      "date": "2026-12-08",
-      "home": "Bayern Munich",
-      "away": "Slavia Prague",
-      "league": "LIVE 57' | UEFA Champions League",
-      "market_ar": "إنذار ركلة جزاء حية (د57'): احتساب ضربة جزاء | ثقة: 48.5%",
-      "market_en": "Penalty Awarded in Match - Yes",
-      "status": "LOST",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/494.png"
-    },
-    {
       "id": "LIVE_401880109",
       "date": "2026-12-08",
       "home": "Queens Park Rangers",
       "away": "Wolverhampton Wanderers",
       "league": "English League Championship",
       "market_ar": "🌊 انهيار دفاعي (فوكر-بلانك د73'): أكثر من 0.5 هدف",
-      "market_en": "Total Over 0.5",
-      "status": "WON",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/334.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/380.png"
-    },
-    {
-      "id": "LIVE_AUTO_754129991e8f",
-      "date": "2026-12-08",
-      "home": "Queens Park Rangers",
-      "away": "Wolverhampton Wanderers",
-      "league": "LIVE 73' | English League Championship",
-      "market_ar": "🌊 انهيار دفاعي (فوكر-بلانك د73'): أكثر من 0.5 هدف | ثقة: 75.1%",
       "market_en": "Total Over 0.5",
       "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/334.png",
@@ -1559,36 +1499,12 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png"
     },
     {
-      "id": "LIVE_AUTO_e4440e64f154",
-      "date": "2026-12-08",
-      "home": "Barcelona",
-      "away": "Manchester City",
-      "league": "LIVE 58' | UEFA Champions League",
-      "market_ar": "🟨 بطاقات حية (د58'): أكثر من 3.5 بطاقة | ثقة: 77.2%",
-      "market_en": "Yellow Cards - Total Over 3.5",
-      "status": "LOST",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png"
-    },
-    {
       "id": "LIVE_401915289",
       "date": "2026-12-08",
       "home": "AEK Athens",
       "away": "Galatasaray",
       "league": "UEFA Champions League",
       "market_ar": "🟨 بطاقات حية (د53'): أكثر من 3.5 بطاقة",
-      "market_en": "Yellow Cards - Total Over 3.5",
-      "status": "WON",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/887.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/432.png"
-    },
-    {
-      "id": "LIVE_AUTO_6ee9f4bad350",
-      "date": "2026-12-08",
-      "home": "AEK Athens",
-      "away": "Galatasaray",
-      "league": "LIVE 53' | UEFA Champions League",
-      "market_ar": "🟨 بطاقات حية (د53'): أكثر من 3.5 بطاقة | ثقة: 77.2%",
       "market_en": "Yellow Cards - Total Over 3.5",
       "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/887.png",
@@ -1607,36 +1523,12 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/347.png"
     },
     {
-      "id": "LIVE_AUTO_fbed85bda7d0",
-      "date": "2026-12-08",
-      "home": "West Bromwich Albion",
-      "away": "Cardiff City",
-      "league": "LIVE 72' | English League Championship",
-      "market_ar": "⏱️ انفجار الدقائق القاتلة (د72'): أكثر من 2.5 هدف | ثقة: 78.5%",
-      "market_en": "Total Over 2.5",
-      "status": "LOST",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/383.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/347.png"
-    },
-    {
       "id": "LIVE_401915288",
       "date": "2026-12-08",
       "home": "AS Roma",
       "away": "Sporting CP",
       "league": "UEFA Champions League",
       "market_ar": "🟨 بطاقات حية (د54'): أكثر من 4.5 بطاقة",
-      "market_en": "Yellow Cards - Total Over 4.5",
-      "status": "WON",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/104.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png"
-    },
-    {
-      "id": "LIVE_AUTO_744e7253d499",
-      "date": "2026-12-08",
-      "home": "AS Roma",
-      "away": "Sporting CP",
-      "league": "LIVE 54' | UEFA Champions League",
-      "market_ar": "🟨 بطاقات حية (د54'): أكثر من 4.5 بطاقة | ثقة: 81.2%",
       "market_en": "Yellow Cards - Total Over 4.5",
       "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/104.png",
@@ -2889,6 +2781,114 @@
       "status": "WON",
       "home_logo": "",
       "away_logo": ""
+    },
+    {
+      "id": "LIVE_Crawley Town_Port Vale_Corners - Total Under 6.5",
+      "date": "2026-12-01",
+      "home": "Crawley Town",
+      "away": "Port Vale",
+      "league": "ALL",
+      "market_ar": "🛡️ ركنيات حية (د79'): أقل من 6.5 ركنية (Under 6.5)",
+      "market_en": "Corners - Total Under 6.5",
+      "status": "WON",
+      "home_logo": "",
+      "away_logo": ""
+    },
+    {
+      "id": "LIVE_Chesterfield_Exeter City_Corners - Total Under 6.5",
+      "date": "2026-12-01",
+      "home": "Chesterfield",
+      "away": "Exeter City",
+      "league": "ALL",
+      "market_ar": "🛡️ ركنيات حية (د80'): أقل من 6.5 ركنية (Under 6.5)",
+      "market_en": "Corners - Total Under 6.5",
+      "status": "LOST",
+      "home_logo": "",
+      "away_logo": ""
+    },
+    {
+      "id": "LIVE_Accrington Stanley_Crewe Alexandra_Corners - Total Under 5.5",
+      "date": "2026-12-01",
+      "home": "Accrington Stanley",
+      "away": "Crewe Alexandra",
+      "league": "ALL",
+      "market_ar": "🛡️ ركنيات حية (د81'): أقل من 5.5 ركنية (Under 5.5)",
+      "market_en": "Corners - Total Under 5.5",
+      "status": "WON",
+      "home_logo": "",
+      "away_logo": ""
+    },
+    {
+      "id": "LIVE_Huddersfield Town_Stevenage_Corners - Total Under 6.5",
+      "date": "2026-12-01",
+      "home": "Huddersfield Town",
+      "away": "Stevenage",
+      "league": "ALL",
+      "market_ar": "🛡️ ركنيات حية (د81'): أقل من 6.5 ركنية (Under 6.5)",
+      "market_en": "Corners - Total Under 6.5",
+      "status": "WON",
+      "home_logo": "",
+      "away_logo": ""
+    },
+    {
+      "id": "LIVE_Burton Albion_Wigan Athletic_Corners - Total Under 5.5",
+      "date": "2026-12-01",
+      "home": "Burton Albion",
+      "away": "Wigan Athletic",
+      "league": "ALL",
+      "market_ar": "🛡️ ركنيات حية (د81'): أقل من 5.5 ركنية (Under 5.5)",
+      "market_en": "Corners - Total Under 5.5",
+      "status": "WON",
+      "home_logo": "",
+      "away_logo": ""
+    },
+    {
+      "id": "LIVE_Blackpool_Luton Town_Corners - Total Under 7.5",
+      "date": "2026-12-01",
+      "home": "Blackpool",
+      "away": "Luton Town",
+      "league": "ALL",
+      "market_ar": "🛡️ ركنيات حية (د81'): أقل من 7.5 ركنية (Under 7.5)",
+      "market_en": "Corners - Total Under 7.5",
+      "status": "WON",
+      "home_logo": "",
+      "away_logo": ""
+    },
+    {
+      "id": "LIVE_CE Europa_Rayo Vallecano_Corners - Total Under 3.5",
+      "date": "2026-12-01",
+      "home": "CE Europa",
+      "away": "Rayo Vallecano",
+      "league": "ALL",
+      "market_ar": "🛡️ ركنيات حية (د63'): أقل من 3.5 ركنية (Under 3.5)",
+      "market_en": "Corners - Total Under 3.5",
+      "status": "WON",
+      "home_logo": "",
+      "away_logo": ""
+    },
+    {
+      "id": "LIVE_Bayern Munich_Hertha Berlin_Total Over 5.5",
+      "date": "2026-12-01",
+      "home": "Bayern Munich",
+      "away": "Hertha Berlin",
+      "league": "ALL",
+      "market_ar": "🔥 هدف حي ذو قيمة (د79' | أودز ~3.49): أكثر من 5.5 هدف (Over 5.5)",
+      "market_en": "Total Over 5.5",
+      "status": "WON",
+      "home_logo": "",
+      "away_logo": ""
+    },
+    {
+      "id": "LIVE_Reading_Doncaster Rovers_Yellow Cards - Total Over 2.5",
+      "date": "2026-12-01",
+      "home": "Reading",
+      "away": "Doncaster Rovers",
+      "league": "ALL",
+      "market_ar": "🟨 بطاقات حية (د66'): أكثر من 2.5 بطاقة (Over 2.5)",
+      "market_en": "Yellow Cards - Total Over 2.5",
+      "status": "WON",
+      "home_logo": "",
+      "away_logo": ""
     }
   ],
   "player_picks": [
@@ -3220,6 +3220,21 @@
     }
   ],
   "history_picks": [
+    {
+      "id": "espn_401882849_GOALS_FT",
+      "date": "2026-12-08",
+      "home": "Rayo Vallecano",
+      "away": "Athletic Club",
+      "league": "Spanish LALIGA",
+      "cat": "GOALS_FT",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "prob": 73.0,
+      "odds": 1.56,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/101.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png"
+    },
     {
       "id": "espn_401899500_GOALS_FT",
       "date": "2026-12-08",
@@ -4521,7 +4536,7 @@
       "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/570.png",
-      "cat": "GOALS_FT",
+      "cat": "EXOTIC",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -4536,7 +4551,7 @@
       "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/494.png",
-      "cat": "GOALS_FT",
+      "cat": "EXOTIC",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -4566,7 +4581,7 @@
       "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
-      "cat": "GOALS_FT",
+      "cat": "CARDS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -4581,7 +4596,7 @@
       "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/887.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/432.png",
-      "cat": "GOALS_FT",
+      "cat": "CARDS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -4611,7 +4626,7 @@
       "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/104.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
-      "cat": "GOALS_FT",
+      "cat": "CARDS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -4626,7 +4641,7 @@
       "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/343.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/332.png",
-      "cat": "GOALS_FT",
+      "cat": "EXOTIC",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -4641,7 +4656,7 @@
       "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png",
-      "cat": "GOALS_FT",
+      "cat": "EXOTIC",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -4656,7 +4671,7 @@
       "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/570.png",
-      "cat": "GOALS_FT",
+      "cat": "EXOTIC",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -4671,7 +4686,7 @@
       "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2734.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2573.png",
-      "cat": "GOALS_FT",
+      "cat": "EXOTIC",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -4686,7 +4701,7 @@
       "status": "LOST",
       "home_logo": "https://a.espncdn.com/guid/a0ee48aa-0d67-c802-ac49-7492db10d894/logos/default.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/817.png",
-      "cat": "GOALS_FT",
+      "cat": "EXOTIC",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -4701,7 +4716,7 @@
       "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/318.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/358.png",
-      "cat": "GOALS_FT",
+      "cat": "EXOTIC",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -4716,7 +4731,7 @@
       "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/365.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/381.png",
-      "cat": "GOALS_FT",
+      "cat": "EXOTIC",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -4731,7 +4746,7 @@
       "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21922.png",
-      "cat": "GOALS_FT",
+      "cat": "EXOTIC",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -4746,7 +4761,7 @@
       "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/510.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/142.png",
-      "cat": "GOALS_FT",
+      "cat": "EXOTIC",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -4761,7 +4776,7 @@
       "status": "LOST",
       "home_logo": "https://a.espncdn.com/guid/a0ee48aa-0d67-c802-ac49-7492db10d894/logos/default.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/817.png",
-      "cat": "GOALS_FT",
+      "cat": "EXOTIC",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -4791,7 +4806,7 @@
       "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7719.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3243.png",
-      "cat": "GOALS_FT",
+      "cat": "EXOTIC",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -4806,7 +4821,7 @@
       "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/258.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/257.png",
-      "cat": "GOALS_FT",
+      "cat": "CARDS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -4821,7 +4836,7 @@
       "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8447.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/98.png",
-      "cat": "GOALS_FT",
+      "cat": "CORNERS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -4836,7 +4851,7 @@
       "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12597.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3842.png",
-      "cat": "GOALS_FT",
+      "cat": "CARDS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -4851,7 +4866,7 @@
       "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3585.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/909.png",
-      "cat": "GOALS_FT",
+      "cat": "CORNERS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -4926,7 +4941,7 @@
       "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3101.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7860.png",
-      "cat": "GOALS_FT",
+      "cat": "CARDS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -4941,7 +4956,7 @@
       "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3706.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/152.png",
-      "cat": "GOALS_FT",
+      "cat": "CORNERS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -4956,7 +4971,7 @@
       "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/139.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/153.png",
-      "cat": "GOALS_FT",
+      "cat": "CORNERS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -4971,7 +4986,7 @@
       "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132429.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5276.png",
-      "cat": "GOALS_FT",
+      "cat": "CARDS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -4986,7 +5001,7 @@
       "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/105.png",
-      "cat": "GOALS_FT",
+      "cat": "EXOTIC",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5001,7 +5016,7 @@
       "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
-      "cat": "GOALS_FT",
+      "cat": "EXOTIC",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5016,7 +5031,7 @@
       "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
-      "cat": "GOALS_FT",
+      "cat": "EXOTIC",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5031,7 +5046,7 @@
       "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2991.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/442.png",
-      "cat": "GOALS_FT",
+      "cat": "CARDS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5046,7 +5061,7 @@
       "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/166.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/172.png",
-      "cat": "GOALS_FT",
+      "cat": "CARDS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5061,7 +5076,7 @@
       "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
-      "cat": "GOALS_FT",
+      "cat": "GOALS_1H",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5076,7 +5091,7 @@
       "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/262.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/250.png",
-      "cat": "GOALS_FT",
+      "cat": "PLAYER",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5091,7 +5106,7 @@
       "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/125.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/137.png",
-      "cat": "GOALS_FT",
+      "cat": "PLAYER",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5106,7 +5121,7 @@
       "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
-      "cat": "GOALS_FT",
+      "cat": "PLAYER",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5121,7 +5136,7 @@
       "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/151.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/147.png",
-      "cat": "GOALS_FT",
+      "cat": "PLAYER",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5136,7 +5151,7 @@
       "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20983.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17534.png",
-      "cat": "GOALS_FT",
+      "cat": "PLAYER",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5151,7 +5166,7 @@
       "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/90.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/87.png",
-      "cat": "GOALS_FT",
+      "cat": "PLAYER",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5166,7 +5181,7 @@
       "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132335.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9078.png",
-      "cat": "GOALS_FT",
+      "cat": "PLAYER",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5181,7 +5196,7 @@
       "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20983.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17534.png",
-      "cat": "GOALS_FT",
+      "cat": "PLAYER",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5196,7 +5211,7 @@
       "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/87.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/90.png",
-      "cat": "GOALS_FT",
+      "cat": "PLAYER",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5211,7 +5226,7 @@
       "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7732.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11884.png",
-      "cat": "GOALS_FT",
+      "cat": "PLAYER",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5226,7 +5241,7 @@
       "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7648.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20070.png",
-      "cat": "GOALS_FT",
+      "cat": "PLAYER",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5241,7 +5256,7 @@
       "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2685.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10318.png",
-      "cat": "GOALS_FT",
+      "cat": "CORNERS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5271,7 +5286,7 @@
       "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131454.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131451.png",
-      "cat": "GOALS_FT",
+      "cat": "CORNERS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5316,7 +5331,7 @@
       "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3735.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/145.png",
-      "cat": "GOALS_FT",
+      "cat": "CARDS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5331,7 +5346,7 @@
       "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3728.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5291.png",
-      "cat": "GOALS_FT",
+      "cat": "CARDS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5361,7 +5376,7 @@
       "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3775.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18278.png",
-      "cat": "GOALS_FT",
+      "cat": "CORNERS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5376,7 +5391,7 @@
       "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/165.png",
-      "cat": "GOALS_FT",
+      "cat": "CORNERS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5421,7 +5436,7 @@
       "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/130899.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22028.png",
-      "cat": "GOALS_FT",
+      "cat": "CORNERS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5451,7 +5466,7 @@
       "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/chn.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/mwi.png",
-      "cat": "GOALS_FT",
+      "cat": "CARDS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5466,7 +5481,7 @@
       "status": "WON",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CORNERS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5481,7 +5496,7 @@
       "status": "WON",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CARDS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5511,7 +5526,7 @@
       "status": "LOST",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CARDS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5526,7 +5541,7 @@
       "status": "LOST",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CORNERS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5556,7 +5571,7 @@
       "status": "LOST",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CORNERS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5571,7 +5586,7 @@
       "status": "LOST",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CARDS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5586,7 +5601,7 @@
       "status": "LOST",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CORNERS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5601,7 +5616,7 @@
       "status": "WON",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CORNERS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5616,7 +5631,7 @@
       "status": "LOST",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CORNERS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5631,7 +5646,7 @@
       "status": "LOST",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CARDS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5646,7 +5661,7 @@
       "status": "WON",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CARDS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5676,7 +5691,7 @@
       "status": "LOST",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CORNERS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5691,7 +5706,7 @@
       "status": "WON",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CORNERS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5706,7 +5721,7 @@
       "status": "WON",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CARDS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5721,7 +5736,7 @@
       "status": "LOST",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CARDS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5751,7 +5766,7 @@
       "status": "LOST",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CARDS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5766,7 +5781,7 @@
       "status": "LOST",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CARDS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5781,7 +5796,7 @@
       "status": "WON",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CARDS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5796,7 +5811,7 @@
       "status": "WON",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CORNERS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5811,7 +5826,7 @@
       "status": "LOST",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CORNERS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5826,7 +5841,7 @@
       "status": "LOST",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CORNERS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5841,7 +5856,7 @@
       "status": "LOST",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CORNERS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5856,7 +5871,7 @@
       "status": "LOST",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CORNERS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5871,7 +5886,7 @@
       "status": "WON",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CARDS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5916,7 +5931,7 @@
       "status": "LOST",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CORNERS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5931,7 +5946,7 @@
       "status": "LOST",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CORNERS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5946,7 +5961,7 @@
       "status": "LOST",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CORNERS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5976,7 +5991,7 @@
       "status": "WON",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CARDS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -5991,7 +6006,7 @@
       "status": "LOST",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CORNERS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -6006,7 +6021,7 @@
       "status": "LOST",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CORNERS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -6036,7 +6051,7 @@
       "status": "LOST",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CORNERS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -6051,7 +6066,7 @@
       "status": "LOST",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CARDS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -6066,7 +6081,7 @@
       "status": "LOST",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CARDS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -6081,7 +6096,7 @@
       "status": "LOST",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CARDS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -6096,7 +6111,7 @@
       "status": "LOST",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CORNERS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -6126,7 +6141,7 @@
       "status": "LOST",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CORNERS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -6141,7 +6156,7 @@
       "status": "LOST",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CORNERS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -6156,7 +6171,7 @@
       "status": "LOST",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CORNERS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -6171,7 +6186,7 @@
       "status": "LOST",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CORNERS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -6186,7 +6201,7 @@
       "status": "LOST",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CORNERS",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -6201,22 +6216,7 @@
       "status": "WON",
       "home_logo": "",
       "away_logo": "",
-      "cat": "GOALS_FT",
-      "prob": 70.0,
-      "odds": 1.6
-    },
-    {
-      "id": "LIVE_Aston Villa_Everton_Corners - Total Over 17.5",
-      "date": "2026-12-02",
-      "home": "Aston Villa",
-      "away": "Everton",
-      "league": "ALL",
-      "market_ar": "🚩 ركنيات حية (د42'): أكثر من 17.5 ركنية (Over 17.5)",
-      "market_en": "Corners - Total Over 17.5",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": "",
-      "cat": "GOALS_FT",
+      "cat": "CARDS",
       "prob": 70.0,
       "odds": 1.6
     }
@@ -6228,36 +6228,60 @@
   },
   "learned": {
     "GOALS_FT": {
-      "won": 243,
-      "lost": 203,
-      "total": 446,
-      "win_rate": 54.5,
+      "won": 127,
+      "lost": 68,
+      "total": 195,
+      "win_rate": 65.1,
+      "multiplier": 1.0,
+      "status_note": "توازن مستقر"
+    },
+    "GOALS_2H": {
+      "won": 14,
+      "lost": 11,
+      "total": 25,
+      "win_rate": 56.0,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
-    "GOALS_2H": {
+    "EXOTIC": {
       "won": 4,
-      "lost": 4,
-      "total": 8,
-      "win_rate": 50.0,
+      "lost": 12,
+      "total": 16,
+      "win_rate": 25.0,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
     "CARDS": {
-      "won": 3,
-      "lost": 3,
-      "total": 6,
+      "won": 40,
+      "lost": 23,
+      "total": 63,
+      "win_rate": 63.5,
+      "multiplier": 1.0,
+      "status_note": "توازن مستقر"
+    },
+    "CORNERS": {
+      "won": 60,
+      "lost": 81,
+      "total": 141,
+      "win_rate": 42.6,
+      "multiplier": 0.9,
+      "status_note": "تشديد الفلتر تلقائياً"
+    },
+    "GOALS_1H": {
+      "won": 9,
+      "lost": 9,
+      "total": 18,
       "win_rate": 50.0,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
-    "CORNERS": {
-      "won": 7,
-      "lost": 2,
-      "total": 9,
-      "win_rate": 77.8,
-      "multiplier": 1.05,
-      "status_note": "سوق عالي الكفاءة"
+    "PLAYER": {
+      "won": 3,
+      "lost": 8,
+      "total": 11,
+      "win_rate": 27.3,
+      "multiplier": 0.9,
+      "status_note": "تشديد الفلتر تلقائياً"
     }
   }
 }
