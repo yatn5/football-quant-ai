@@ -142,7 +142,7 @@ class LinebetDirectScanner:
                     s_price = sharp_totals[key]
                     lb_price = item["odds"]
                     ev_pct = round(((lb_price / s_price) - 1.0) * 100, 1)
-                    if 9.0 <= ev_pct <= 25.0 and lb_price > 1.50:
+                    if 6.0 <= ev_pct <= 25.0 and lb_price > 1.50:
                         gaps.append({
                             "alert_id": f"EXOTIC_LBGAP_{home}_{away}_{item['side']}_{item['line']}",
                             "home": home, "away": away, "league": league, "kickoff": kickoff,
