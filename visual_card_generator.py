@@ -27,6 +27,8 @@ class QuantVisualCardGenerator:
                 return
 
             league = str(match_data.get("league") or "ALL").strip()
+            if any(k in league.upper() for k in ("LIVE", "EXOTIC", "SWARM", "SHOCK", "GOALSCORER", "SOT COMBO")):
+                return
             h_logo = str(match_data.get("home_logo") or "")
             a_logo = str(match_data.get("away_logo") or "")
 
