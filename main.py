@@ -124,7 +124,11 @@ class UltimateWallStreetFootballAI:
             try:
                 if self.is_sent(f["id"], f["home_name"], f["away_name"]):
                     continue
-
+                lg_low = str(f.get("league", "")).lower().strip()
+                if lg_low in ("", "all", "regular season") or any(
+                    k in lg_low for k in ("cup", "copa", "pokal", "trophy", "final stage", "playoff", "knockout")
+                ):
+                    continue
                 home_stats = self.scraper.get_team_metrics(f["home_id"], f.get("home_prob", 0.42), f["away_id"])
                 away_stats = self.scraper.get_team_metrics(f["away_id"], f.get("away_prob", 0.36), f["home_id"])
 
