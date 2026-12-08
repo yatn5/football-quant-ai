@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-08 21:49 UTC",
+  "updated_at": "2026-12-08 22:06 UTC",
   "kpis": {
-    "total": 465,
+    "total": 469,
     "won": 257,
-    "lost": 208,
-    "pending": 6,
-    "win_rate": 55.3
+    "lost": 212,
+    "pending": 0,
+    "win_rate": 54.8
   },
   "today_picks": [
     {
@@ -1518,7 +1518,7 @@
       "league": "LIVE 57' | UEFA Champions League",
       "market_ar": "إنذار ركلة جزاء حية (د57'): احتساب ضربة جزاء | ثقة: 48.5%",
       "market_en": "Penalty Awarded in Match - Yes",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/494.png"
     },
@@ -1554,7 +1554,7 @@
       "league": "UEFA Champions League",
       "market_ar": "🟨 بطاقات حية (د58'): أكثر من 3.5 بطاقة",
       "market_en": "Yellow Cards - Total Over 3.5",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png"
     },
@@ -1566,7 +1566,7 @@
       "league": "LIVE 58' | UEFA Champions League",
       "market_ar": "🟨 بطاقات حية (د58'): أكثر من 3.5 بطاقة | ثقة: 77.2%",
       "market_en": "Yellow Cards - Total Over 3.5",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png"
     },
@@ -3046,7 +3046,7 @@
       "league": "UEFA Champions League",
       "market_ar": "🎯 إنذار ركلة جزاء حية (د57'): احتساب ضربة جزاء",
       "market_en": "Penalty Awarded in Match - Yes",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/494.png"
     },
@@ -3070,7 +3070,7 @@
       "league": "UEFA Champions League",
       "market_ar": "🦈 سرب الأودز المرتفع: فوز الضيف + الضيف يحصل على +4.5 ركنية",
       "market_en": "Team 2 To Win And To Take Corners: 4.5 Over - Yes",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png"
     },
@@ -3082,7 +3082,7 @@
       "league": "UEFA Champions League",
       "market_ar": "🦈 سرب الأودز المرتفع: فوز الضيف + الضيف يحصل على +4.5 ركنية",
       "market_en": "Team 2 To Win And To Take Corners: 4.5 Over - Yes",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/570.png"
     },
@@ -4526,6 +4526,21 @@
       "odds": 1.6
     },
     {
+      "id": "EXOTIC_LIVE_401915284",
+      "date": "2026-12-08",
+      "home": "Bayern Munich",
+      "away": "Slavia Prague",
+      "league": "UEFA Champions League",
+      "market_ar": "🎯 إنذار ركلة جزاء حية (د57'): احتساب ضربة جزاء",
+      "market_en": "Penalty Awarded in Match - Yes",
+      "status": "LOST",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/494.png",
+      "cat": "GOALS_FT",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
       "id": "LIVE_401880109",
       "date": "2026-12-08",
       "home": "Queens Park Rangers",
@@ -4536,6 +4551,21 @@
       "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/334.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/380.png",
+      "cat": "GOALS_FT",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
+      "id": "LIVE_401915285",
+      "date": "2026-12-08",
+      "home": "Barcelona",
+      "away": "Manchester City",
+      "league": "UEFA Champions League",
+      "market_ar": "🟨 بطاقات حية (د58'): أكثر من 3.5 بطاقة",
+      "market_en": "Yellow Cards - Total Over 3.5",
+      "status": "LOST",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
       "cat": "GOALS_FT",
       "prob": 70.0,
       "odds": 1.6
@@ -4596,6 +4626,36 @@
       "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/343.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/332.png",
+      "cat": "GOALS_FT",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
+      "id": "EXOTIC_SWARM_W2C_401915286",
+      "date": "2026-12-08",
+      "home": "Aston Villa",
+      "away": "Paris Saint-Germain",
+      "league": "UEFA Champions League",
+      "market_ar": "🦈 سرب الأودز المرتفع: فوز الضيف + الضيف يحصل على +4.5 ركنية",
+      "market_en": "Team 2 To Win And To Take Corners: 4.5 Over - Yes",
+      "status": "LOST",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png",
+      "cat": "GOALS_FT",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
+      "id": "EXOTIC_SWARM_W2C_401915287",
+      "date": "2026-12-08",
+      "home": "Napoli",
+      "away": "Club Brugge",
+      "league": "UEFA Champions League",
+      "market_ar": "🦈 سرب الأودز المرتفع: فوز الضيف + الضيف يحصل على +4.5 ركنية",
+      "market_en": "Team 2 To Win And To Take Corners: 4.5 Over - Yes",
+      "status": "LOST",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/570.png",
       "cat": "GOALS_FT",
       "prob": 70.0,
       "odds": 1.6
@@ -6159,66 +6219,6 @@
       "cat": "GOALS_FT",
       "prob": 70.0,
       "odds": 1.6
-    },
-    {
-      "id": "LIVE_AFC Bournemouth_Brighton & Hove Albion_Yellow Cards - Total Over 5.5",
-      "date": "2026-12-02",
-      "home": "AFC Bournemouth",
-      "away": "Brighton & Hove Albion",
-      "league": "ALL",
-      "market_ar": "🟨 بطاقات حية (د43'): أكثر من 5.5 بطاقة (Over 5.5)",
-      "market_en": "Yellow Cards - Total Over 5.5",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": "",
-      "cat": "GOALS_FT",
-      "prob": 70.0,
-      "odds": 1.6
-    },
-    {
-      "id": "LIVE_El Salvador_Costa Rica_Yellow Cards - Total Over 2.5",
-      "date": "2026-12-02",
-      "home": "El Salvador",
-      "away": "Costa Rica",
-      "league": "ALL",
-      "market_ar": "🟨 بطاقات حية (د63'): أكثر من 2.5 بطاقة (Over 2.5)",
-      "market_en": "Yellow Cards - Total Over 2.5",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": "",
-      "cat": "GOALS_FT",
-      "prob": 70.0,
-      "odds": 1.6
-    },
-    {
-      "id": "LIVE_Portugalete_Deportivo_Corners - Total Over 10.5",
-      "date": "2026-12-02",
-      "home": "Portugalete",
-      "away": "Deportivo",
-      "league": "ALL",
-      "market_ar": "🚩 ركنيات حية (د57'): أكثر من 10.5 ركنية (Over 10.5)",
-      "market_en": "Corners - Total Over 10.5",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": "",
-      "cat": "GOALS_FT",
-      "prob": 70.0,
-      "odds": 1.6
-    },
-    {
-      "id": "LIVE_FC Eindhoven_Quick Boys_Corners - Total Over 17.5",
-      "date": "2026-12-02",
-      "home": "FC Eindhoven",
-      "away": "Quick Boys",
-      "league": "ALL",
-      "market_ar": "🚩 ركنيات حية (د17'): أكثر من 17.5 ركنية (Over 17.5)",
-      "market_en": "Corners - Total Over 17.5",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": "",
-      "cat": "GOALS_FT",
-      "prob": 70.0,
-      "odds": 1.6
     }
   ],
   "clv": {
@@ -6229,9 +6229,9 @@
   "learned": {
     "GOALS_FT": {
       "won": 243,
-      "lost": 199,
-      "total": 442,
-      "win_rate": 55.0,
+      "lost": 203,
+      "total": 446,
+      "win_rate": 54.5,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
