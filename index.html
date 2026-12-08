@@ -202,27 +202,63 @@
       'english league championship': 'دوري البطولة الإنجليزي',
       'english premier league': 'الدوري الإنجليزي الممتاز',
       'epl': 'الدوري الإنجليزي الممتاز',
+      'english efl trophy': 'كأس رابطة الأندية الإنجليزية',
+      'english fa cup': 'كأس الاتحاد الإنجليزي',
       'spanish laliga': 'الدوري الإسباني',
+      'spanish laliga 2': 'الدوري الإسباني الدرجة الثانية',
+      'spanish copa del rey': 'كأس ملك إسبانيا',
       'german bundesliga': 'الدوري الألماني',
       'german 2. bundesliga': 'الدوري الألماني الدرجة الثانية',
       'italian serie a': 'الدوري الإيطالي',
+      'italian serie b': 'الدوري الإيطالي الدرجة الثانية',
       'french ligue 1': 'الدوري الفرنسي',
       'french ligue 2': 'الدوري الفرنسي الدرجة الثانية',
-      'portuguese primeira liga': 'الدوري البرتغالي',
+      'dutch eredivisie': 'الدوري الهولندي الممتاز',
+      '2026 27 keuken kampioen divi': 'الدوري الهولندي الدرجة الثانية',
+      'portuguese primeira liga': 'الدوري البرتغالي الممتاز',
+      'belgian pro league': 'الدوري البلجيكي الممتاز',
       'scottish premiership': 'الدوري الاسكتلندي الممتاز',
+      'danish superliga': 'الدوري الدنماركي الممتاز',
+      'norwegian eliteserien': 'الدوري النرويجي الممتاز',
+      'austrian bundesliga': 'الدوري النمساوي الممتاز',
+      'greek super league': 'الدوري اليوناني الممتاز',
       'turkish super lig': 'الدوري التركي الممتاز',
+      '2026 27 russian premier leag': 'الدوري الروسي الممتاز',
+      'uefa champions league': 'دوري أبطال أوروبا',
+      'uefa europa league': 'الدوري الأوروبي',
+      'afc champions league elite': 'دوري أبطال آسيا للنخبة',
       'saudi pro league': 'دوري روشن السعودي',
+      'indian super league': 'الدوري الهندي الممتاز',
       'chilean primera división': 'الدوري التشيلي الممتاز',
       'colombian primera a': 'الدوري الكولومبي',
+      'paraguayan primera división': 'الدوري الباراغواياني',
+      '2026 bolivian liga profesion': 'الدوري البوليفي الممتاز',
+      'argentine liga profesional de fútbol': 'الدوري الأرجنتيني الممتاز',
+      'mexican liga bbva mx': 'الدوري المكسيكي الممتاز',
       'brazil série a': 'الدوري البرازيلي',
-      'playoff phase second leg': 'تصفيات حاسمة - الإياب'
+      'brazilian serie a': 'الدوري البرازيلي',
+      'mls': 'الدوري الأمريكي',
+      'regular season': 'الموسم المنتظم',
+      'final stage': 'المرحلة النهائية',
+      'semifinals': 'نصف النهائي',
+      'round of 16': 'دور الـ 16',
+      'playoff phase second round': 'تصفيات حاسمة - الجولة الثانية'
     };
 
     function formatLeague(name) {
       if (lang !== 'ar' || !name) return name;
-      var low = name.toLowerCase().trim();
-      return leagueArMap[low] || name;
+      var low = name.toLowerCase().replace(/\s+/g, ' ').trim();
+      if (leagueArMap[low]) return leagueArMap[low];
+      if (low.indexOf('live ') === 0) {
+        var parts = name.split('|');
+        if (parts.length > 1) {
+          var subLow = parts[1].toLowerCase().replace(/\s+/g, ' ').trim();
+          return parts[0].trim() + ' | ' + (leagueArMap[subLow] || parts[1].trim());
+        }
+      }
+      return name;
     }
+
 
     function formatMarket(p) {
       if (lang === 'en') return p.market_en || p.market_ar;
