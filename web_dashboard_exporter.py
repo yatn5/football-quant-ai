@@ -55,16 +55,17 @@ def export_dashboard_json():
         pass
     conn.commit()
 
+    # جلب أحدث 500 سجل مرتبة بالتاريخ ثم الأحدث إدخالاً لضمان ظهور كل صفقات اليوم
     all_rows = conn.execute(
         """SELECT rec_id, day_str, home, away, league, market_ar, market_en, status, home_logo, away_logo
-           FROM audit_log WHERE status != 'VOID' ORDER BY rowid DESC LIMIT 300"""
+           FROM audit_log WHERE status != 'VOID' ORDER BY day_str DESC, rowid DESC LIMIT 500"""
     ).fetchall()
 
     hist_rows = []
     try:
         hist_rows = conn.execute(
             """SELECT id, match_date, home, away, league, market_category, market_ar, market_en, outcome, bayesian_prob, min_odds
-               FROM historical_picks WHERE outcome != 'VOID' ORDER BY rowid DESC LIMIT 250"""
+               FROM historical_picks WHERE outcome != 'VOID' ORDER BY rowid DESC LIMIT 300"""
         ).fetchall()
     except Exception:
         pass
@@ -105,7 +106,6 @@ def export_dashboard_json():
 
         if status in ("WON", "LOST"):
             finished_audit.append({**item, "cat": "GOALS_FT", "prob": 70.0, "odds": 1.60})
-
     db_hist, seen_hist = [], set()
     for h_id, m_date, home, away, league, cat, mkt_ar, mkt_en, out, prob, odds in hist_rows:
         clean_lg = "Brazil Série A" if "brazil" in str(league).lower() else str(league)
@@ -156,9 +156,9 @@ def export_dashboard_json():
     payload = {
         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "kpis": {"total": len(history_picks), "won": won, "lost": lost, "pending": pending, "win_rate": win_rate},
-        "today_picks": today_picks[:40], "live_picks": live_picks[:40],
-        "player_picks": player_picks[:40], "exotic_picks": exotic_picks[:40],
-        "history_picks": history_picks[:150], "clv": clv_stats, "learned": learned
+        "today_picks": today_picks[:120], "live_picks": live_picks[:120],
+        "player_picks": player_picks[:120], "exotic_picks": exotic_picks[:120],
+        "history_picks": history_picks[:200], "clv": clv_stats, "learned": learned
     }
     with open("dashboard_data.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
@@ -166,4 +166,3 @@ def export_dashboard_json():
 
 if __name__ == "__main__":
     export_dashboard_json()
-
