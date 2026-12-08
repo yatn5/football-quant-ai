@@ -1,13 +1,49 @@
 {
-  "updated_at": "2026-12-08 00:12 UTC",
+  "updated_at": "2026-12-08 12:02 UTC",
   "kpis": {
-    "total": 315,
-    "won": 175,
-    "lost": 140,
-    "pending": 0,
-    "win_rate": 55.6
+    "total": 309,
+    "won": 173,
+    "lost": 133,
+    "pending": 13,
+    "win_rate": 56.5
   },
   "today_picks": [
+    {
+      "id": "espn_401899500",
+      "date": "2026-12-08",
+      "home": "Sampdoria",
+      "away": "Modena",
+      "league": "Italian Serie B",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2734.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2573.png"
+    },
+    {
+      "id": "espn_401889156",
+      "date": "2026-12-08",
+      "home": "Harrogate Town",
+      "away": "Woking",
+      "league": "Regular Season",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19262.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/290.png"
+    },
+    {
+      "id": "espn_401876061",
+      "date": "2026-12-08",
+      "home": "VVV-Venlo",
+      "away": "RKC Waalwijk",
+      "league": "2026 27 Keuken Kampioen Divi",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3731.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/155.png"
+    },
     {
       "id": "espn_401875011",
       "date": "2026-12-07",
@@ -201,18 +237,6 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/svn.png"
     },
     {
-      "id": "espn_401884712",
-      "date": "2026-12-05",
-      "home": "1. FC Union Berlin",
-      "away": "Hamburg SV",
-      "league": "German Bundesliga",
-      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
-      "market_en": "Asian Total Over 2",
-      "status": "WON",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/598.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/127.png"
-    },
-    {
       "id": "espn_401882779",
       "date": "2026-12-05",
       "home": "Rayo Vallecano",
@@ -235,18 +259,6 @@
       "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/347.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/314.png"
-    },
-    {
-      "id": "espn_401885033",
-      "date": "2026-12-05",
-      "home": "1. FC Nürnberg",
-      "away": "VfL Bochum",
-      "league": "German 2. Bundesliga",
-      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
-      "market_en": "Asian Total Over 2",
-      "status": "WON",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/269.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/121.png"
     },
     {
       "id": "espn_401880113",
@@ -472,18 +484,6 @@
       "league": "EPL",
       "market_ar": "⚽ المباراة: أكثر من 1.5 هدف",
       "market_en": "Total Over 1.5",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": ""
-    },
-    {
-      "id": "odds_836ad618789e171f7357649ce8e62b49",
-      "date": "2026-12-02",
-      "home": "Chelsea",
-      "away": "Crystal Palace",
-      "league": "EPL",
-      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
-      "market_en": "Total Over 2.5",
       "status": "WON",
       "home_logo": "",
       "away_logo": ""
@@ -1107,6 +1107,126 @@
   ],
   "exotic_picks": [
     {
+      "id": "EXOTIC_SWARM_B2_401936577",
+      "date": "2026-12-08",
+      "home": "Chesterfield",
+      "away": "Oldham Athletic",
+      "league": "English EFL Trophy",
+      "market_ar": "🦈 سرب الأودز المرتفع: كل فريق يسجل هدفين أو أكثر (2-2+)",
+      "market_en": "Each Team To Score 2 Or More - Yes",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/343.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/332.png"
+    },
+    {
+      "id": "EXOTIC_SWARM_W2C_401915286",
+      "date": "2026-12-08",
+      "home": "Aston Villa",
+      "away": "Paris Saint-Germain",
+      "league": "UEFA Champions League",
+      "market_ar": "🦈 سرب الأودز المرتفع: فوز الضيف + الضيف يحصل على +4.5 ركنية",
+      "market_en": "Team 2 To Win And To Take Corners: 4.5 Over - Yes",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png"
+    },
+    {
+      "id": "EXOTIC_SWARM_W2C_401915287",
+      "date": "2026-12-08",
+      "home": "Napoli",
+      "away": "Club Brugge",
+      "league": "UEFA Champions League",
+      "market_ar": "🦈 سرب الأودز المرتفع: فوز الضيف + الضيف يحصل على +4.5 ركنية",
+      "market_en": "Team 2 To Win And To Take Corners: 4.5 Over - Yes",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/570.png"
+    },
+    {
+      "id": "EXOTIC_SWARM_W2C_401899500",
+      "date": "2026-12-08",
+      "home": "Sampdoria",
+      "away": "Modena",
+      "league": "Italian Serie B",
+      "market_ar": "🦈 سرب الأودز المرتفع: فوز الضيف + الضيف يحصل على +4.5 ركنية",
+      "market_en": "Team 2 To Win And To Take Corners: 4.5 Over - Yes",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2734.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2573.png"
+    },
+    {
+      "id": "EXOTIC_SWARM_W2C_401912567",
+      "date": "2026-12-08",
+      "home": "Al-Gharafa",
+      "away": "Al Nassr",
+      "league": "AFC Champions League Elite",
+      "market_ar": "🦈 سرب الأودز المرتفع: فوز الضيف + الضيف يحصل على +4.5 ركنية",
+      "market_en": "Team 2 To Win And To Take Corners: 4.5 Over - Yes",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/guid/a0ee48aa-0d67-c802-ac49-7492db10d894/logos/default.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/817.png"
+    },
+    {
+      "id": "EXOTIC_401880108",
+      "date": "2026-12-08",
+      "home": "Swansea City",
+      "away": "Bolton Wanderers",
+      "league": "English League Championship",
+      "market_ar": "🎯 سوق خاص مهمل: احتساب ركلة جزاء في المباراة (Penalty Awarded - Yes)",
+      "market_en": "Penalty Awarded in Match - Yes",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/318.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/358.png"
+    },
+    {
+      "id": "EXOTIC_401880111",
+      "date": "2026-12-08",
+      "home": "Blackburn Rovers",
+      "away": "Norwich City",
+      "league": "English League Championship",
+      "market_ar": "🎯 سوق خاص مهمل: احتساب ركلة جزاء في المباراة (Penalty Awarded - Yes)",
+      "market_en": "Penalty Awarded in Match - Yes",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/365.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/381.png"
+    },
+    {
+      "id": "EXOTIC_401915372",
+      "date": "2026-12-08",
+      "home": "Villarreal",
+      "away": "Sabah FK",
+      "league": "UEFA Champions League",
+      "market_ar": "🎯 سوق خاص مهمل: احتساب ركلة جزاء في المباراة (Penalty Awarded - Yes)",
+      "market_en": "Penalty Awarded in Match - Yes",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21922.png"
+    },
+    {
+      "id": "EXOTIC_401915290",
+      "date": "2026-12-08",
+      "home": "Viking FK",
+      "away": "Feyenoord Rotterdam",
+      "league": "UEFA Champions League",
+      "market_ar": "🎯 سوق خاص مهمل: احتساب ركلة جزاء في المباراة (Penalty Awarded - Yes)",
+      "market_en": "Penalty Awarded in Match - Yes",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/510.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/142.png"
+    },
+    {
+      "id": "EXOTIC_401912567",
+      "date": "2026-12-08",
+      "home": "Al-Gharafa",
+      "away": "Al Nassr",
+      "league": "AFC Champions League Elite",
+      "market_ar": "🎯 سوق خاص مهمل: احتساب ركلة جزاء في المباراة (Penalty Awarded - Yes)",
+      "market_en": "Penalty Awarded in Match - Yes",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/guid/a0ee48aa-0d67-c802-ac49-7492db10d894/logos/default.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/817.png"
+    },
+    {
       "id": "EXOTIC_SWARM_LASTG_401876675",
       "date": "2026-12-07",
       "home": "Rodez Aveyron",
@@ -1117,42 +1237,6 @@
       "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7719.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3243.png"
-    },
-    {
-      "id": "EXOTIC_401912578",
-      "date": "2026-12-07",
-      "home": "401912578",
-      "away": "Exotic",
-      "league": "EXOTIC RADAR",
-      "market_ar": "🎯 سوق خاص: احتساب ركلة جزاء (Penalty - Yes)",
-      "market_en": "Penalty Awarded - Yes",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": ""
-    },
-    {
-      "id": "EXOTIC_401912579",
-      "date": "2026-12-07",
-      "home": "401912579",
-      "away": "Exotic",
-      "league": "EXOTIC RADAR",
-      "market_ar": "🎯 سوق خاص: احتساب ركلة جزاء (Penalty - Yes)",
-      "market_en": "Penalty Awarded - Yes",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": ""
-    },
-    {
-      "id": "EXOTIC_401912589",
-      "date": "2026-12-07",
-      "home": "401912589",
-      "away": "Exotic",
-      "league": "EXOTIC RADAR",
-      "market_ar": "🎯 سوق خاص: احتساب ركلة جزاء (Penalty - Yes)",
-      "market_en": "Penalty Awarded - Yes",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": ""
     },
     {
       "id": "EXOTIC_401875029",
@@ -1192,6 +1276,51 @@
     }
   ],
   "history_picks": [
+    {
+      "id": "espn_401899500_GOALS_FT",
+      "date": "2026-12-08",
+      "home": "Sampdoria",
+      "away": "Modena",
+      "league": "Italian Serie B",
+      "cat": "GOALS_FT",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "prob": 71.1,
+      "odds": 1.61,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2734.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2573.png"
+    },
+    {
+      "id": "espn_401889156_GOALS_FT",
+      "date": "2026-12-08",
+      "home": "Harrogate Town",
+      "away": "Woking",
+      "league": "Regular Season",
+      "cat": "GOALS_FT",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "prob": 73.0,
+      "odds": 1.56,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19262.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/290.png"
+    },
+    {
+      "id": "espn_401876061_GOALS_FT",
+      "date": "2026-12-08",
+      "home": "VVV-Venlo",
+      "away": "RKC Waalwijk",
+      "league": "2026 27 Keuken Kampioen Divi",
+      "cat": "GOALS_FT",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "prob": 75.0,
+      "odds": 1.51,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3731.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/155.png"
+    },
     {
       "id": "espn_401875011_GOALS_FT",
       "date": "2026-12-07",
@@ -1444,8 +1573,8 @@
       "status": "WON",
       "prob": 72.5,
       "odds": 1.57,
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/598.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/127.png"
+      "home_logo": "",
+      "away_logo": ""
     },
     {
       "id": "espn_401882779_GOALS_FT",
@@ -1489,8 +1618,8 @@
       "status": "WON",
       "prob": 74.3,
       "odds": 1.53,
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/269.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/121.png"
+      "home_logo": "",
+      "away_logo": ""
     },
     {
       "id": "espn_401880113_GOALS_FT",
@@ -2224,7 +2353,7 @@
       "status": "WON",
       "prob": 73.9,
       "odds": 1.54,
-      "home_logo": "",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/155.png",
       "away_logo": ""
     },
     {
@@ -2463,21 +2592,6 @@
       "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8447.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/98.png",
-      "cat": "GOALS_FT",
-      "prob": 70.0,
-      "odds": 1.6
-    },
-    {
-      "id": "EXOTIC_401912578",
-      "date": "2026-12-07",
-      "home": "401912578",
-      "away": "Exotic",
-      "league": "EXOTIC RADAR",
-      "market_ar": "🎯 سوق خاص: احتساب ركلة جزاء (Penalty - Yes)",
-      "market_en": "Penalty Awarded - Yes",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": "",
       "cat": "GOALS_FT",
       "prob": 70.0,
       "odds": 1.6
@@ -3411,36 +3525,6 @@
       "cat": "GOALS_FT",
       "prob": 70.0,
       "odds": 1.6
-    },
-    {
-      "id": "LIVE_Aston Villa_Everton_Yellow Cards - Total Under 2.5",
-      "date": "2026-12-02",
-      "home": "Aston Villa",
-      "away": "Everton",
-      "league": "ALL",
-      "market_ar": "🕊️ بطاقات حية (د94'): أقل من 2.5 بطاقة (Under 2.5)",
-      "market_en": "Yellow Cards - Total Under 2.5",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": "",
-      "cat": "GOALS_FT",
-      "prob": 70.0,
-      "odds": 1.6
-    },
-    {
-      "id": "LIVE_St Johnstone_St Mirren_Yellow Cards - Total Over 2.5",
-      "date": "2026-12-02",
-      "home": "St Johnstone",
-      "away": "St Mirren",
-      "league": "ALL",
-      "market_ar": "🟨 بطاقات حية (د74'): أكثر من 2.5 بطاقة (Over 2.5)",
-      "market_en": "Yellow Cards - Total Over 2.5",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": "",
-      "cat": "GOALS_FT",
-      "prob": 70.0,
-      "odds": 1.6
     }
   ],
   "clv": {
@@ -3450,10 +3534,10 @@
   },
   "learned": {
     "GOALS_FT": {
-      "won": 161,
-      "lost": 131,
-      "total": 292,
-      "win_rate": 55.1,
+      "won": 159,
+      "lost": 124,
+      "total": 283,
+      "win_rate": 56.2,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
