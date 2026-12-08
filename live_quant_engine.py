@@ -92,6 +92,65 @@ class AdaptiveLiveQuantEngine:
                     return 0.0
         return 0.0
 
+    def _compute_hawkes_excitation(self, ev_id, minute, tot_sh, tot_sot, tot_cor):
+        """
+        معادلة إثارة هوكس اللحظية (Hawkes Process):
+        تقيس تسارع الهجمات والضغط المتبادل مقارنة بآخر فحص مخزن للمباراة.
+        """
+        delta = {"d_shots": 0.0, "d_sot": 0.0, "d_corners": 0.0}
+        try:
+            conn = sqlite3.connect("sent_matches.db")
+            conn.execute("""
+                CREATE TABLE IF NOT EXISTS live_momentum_state (
+                    ev_id TEXT PRIMARY KEY,
+                    last_min INTEGER,
+                    shots REAL,
+                    sot REAL,
+                    corners REAL,
+                    updated_at TEXT
+                )
+            """)
+            conn.execute("DELETE FROM live_momentum_state WHERE updated_at < datetime('now', '-6 hours')")
+
+            row = conn.execute(
+                "SELECT last_min, shots, sot, corners FROM live_momentum_state WHERE ev_id = ?",
+                (str(ev_id),)
+            ).fetchone()
+
+            if row:
+                prev_min, prev_sh, prev_sot, prev_cor = row
+                if minute >= int(prev_min):
+                    delta["d_shots"] = max(0.0, float(tot_sh) - float(prev_sh))
+                    delta["d_sot"] = max(0.0, float(tot_sot) - float(prev_sot))
+                    delta["d_corners"] = max(0.0, float(tot_cor) - float(prev_cor))
+
+            conn.execute(
+                """INSERT OR REPLACE INTO live_momentum_state
+                   (ev_id, last_min, shots, sot, corners, updated_at)
+                   VALUES (?, ?, ?, ?, ?, datetime('now'))""",
+                (str(ev_id), int(minute), float(tot_sh), float(tot_sot), float(tot_cor))
+            )
+            conn.commit()
+            conn.close()
+        except Exception:
+            pass
+
+        safe_min = max(1.0, float(minute))
+        base_intensity = ((tot_sot * 1.6) + (tot_sh * 0.45) + (tot_cor * 0.55)) / safe_min
+        burst_impulse = (delta["d_sot"] * 0.14) + (delta["d_shots"] * 0.04) + (delta["d_corners"] * 0.05)
+
+        raw_mult = 0.85 + (base_intensity * 0.42) + burst_impulse
+        hawkes_mult = round(max(0.80, min(1.45, raw_mult)), 2)
+
+        mom_note = ""
+        if hawkes_mult >= 1.25 or delta["d_sot"] >= 2:
+            mom_note = f"🔥 موجة ضغط هوكس نشطة (×{hawkes_mult}) | تسارع هجومي (+{int(delta['d_shots'])} تسديدات)"
+        elif hawkes_mult >= 1.12:
+            mom_note = f"⚡ إيقاع هجومي مرتفع (×{hawkes_mult})"
+
+        return hawkes_mult, mom_note, delta
+
+    
     def compute_dynamic_live_probabilities(self, minute, h_score, a_score, stats, hawkes_mult=1.0, delta=None):
         if minute < 18 or minute > 85:
             return {"best_mkt_ar": "", "best_prob": 0.0, "alpha_live": 0.0}
