@@ -105,7 +105,23 @@ def export_dashboard_json():
             today_picks.append(item)
 
         if status in ("WON", "LOST"):
-            finished_audit.append({**item, "cat": "GOALS_FT", "prob": 70.0, "odds": 1.60})
+            m_low = str(mkt_en).lower()
+            if rid_up.startswith("PLAYER_"):
+                real_cat = "PLAYER"
+            elif rid_up.startswith(("EXOTIC_", "LAG_", "LBGAP_", "RLM_", "SWARM_", "SHOCK_")):
+                real_cat = "EXOTIC"
+            elif "corner" in m_low:
+                real_cat = "CORNERS"
+            elif "card" in m_low:
+                real_cat = "CARDS"
+            elif "1st half" in m_low or "avant 30 min" in m_low:
+                real_cat = "GOALS_1H"
+            elif "2nd half" in m_low:
+                real_cat = "GOALS_2H"
+            else:
+                real_cat = "GOALS_FT"
+            finished_audit.append({**item, "cat": real_cat, "prob": 70.0, "odds": 1.60})
+
     db_hist, seen_hist = [], set()
     for h_id, m_date, home, away, league, cat, mkt_ar, mkt_en, out, prob, odds in hist_rows:
         clean_lg = "Brazil Série A" if "brazil" in str(league).lower() else str(league)
@@ -166,3 +182,4 @@ def export_dashboard_json():
 
 if __name__ == "__main__":
     export_dashboard_json()
+
