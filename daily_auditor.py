@@ -38,15 +38,17 @@ class DailyQuantAuditor:
         self.sm_base = base64.b64decode("aHR0cHM6Ly9hcGkuc3BvcnRtb25rcy5jb20vdjMvZm9vdGJhbGwvZml4dHVyZXM=").decode()
         self.tg_base = base64.b64decode("aHR0cHM6Ly9hcGkudGVsZWdyYW0ub3JnL2JvdA==").decode() + TG_TOKEN
         self.espn_leagues = [
-            "all", "uefa.champions", "uefa.europa", "uefa.europa.conf",
+            "uefa.champions", "uefa.europa", "uefa.europa.conf",
             "eng.1", "eng.2", "eng.3", "eng.4", "eng.trophy", "eng.fa", "eng.league_cup",
             "esp.1", "esp.2", "esp.copa_del_rey", "ita.1", "ita.2", "ita.coppa_italia",
             "ger.1", "ger.2", "ger.dfb_pokal", "fra.1", "fra.2", "fra.coupe_de_france",
-            "ned.1", "ned.cup", "por.1", "bel.1", "tur.1", "ind.1", "aus.1", "jpn.1",
-            "mex.1", "bra.1", "arg.1", "chi.1", "col.1", "usa.1", "ksa.1", "mar.1",
-            "egy.1", "sco.1", "gre.1", "den.1", "sui.1", "aut.1", "swe.1", "nor.1"
+            "ned.1", "ned.2", "ned.cup", "por.1", "bel.1", "tur.1", "ind.1", "aus.1", "jpn.1",
+            "mex.1", "bra.1", "arg.1", "chi.1", "col.1", "bol.1", "usa.1", "ksa.1", "mar.1",
+            "egy.1", "sco.1", "gre.1", "den.1", "sui.1", "aut.1", "swe.1", "nor.1", "rus.1",
+            "all"
         ]
         self._init_tables()
+        self._purge_corrupted_records()
 
     def _init_tables(self):
         conn = sqlite3.connect("sent_matches.db")
@@ -74,6 +76,22 @@ class DailyQuantAuditor:
         conn.commit()
         conn.close()
 
+    def _purge_corrupted_records(self):
+        """تنظيف دائم لأي سجل مكسور يحتوي على أرقام بدل أسماء فرق أو قيم فارغة"""
+        try:
+            conn = sqlite3.connect("sent_matches.db")
+            conn.execute("""
+                DELETE FROM audit_log 
+                WHERE home IS NULL OR away IS NULL 
+                   OR TRIM(home) = '' OR TRIM(away) = ''
+                   OR home GLOB '[0-9]*' OR away GLOB '[0-9]*'
+                   OR LOWER(TRIM(away)) IN ('exotic', 'unknown', 'tbd')
+            """)
+            conn.commit()
+            conn.close()
+        except Exception:
+            pass
+
     def _send_instant_alert(self, text):
         if not TG_TOKEN or not TG_CHAT_ID:
             return
@@ -83,6 +101,12 @@ class DailyQuantAuditor:
             pass
 
     def log_pick(self, rec_id, home, away, league, market_ar, market_en, home_logo="", away_logo=""):
+        h_str = str(home or "").strip()
+        a_str = str(away or "").strip()
+        if not h_str or not a_str or h_str.isdigit() or a_str.isdigit():
+            return
+        if a_str.lower() in ("exotic", "unknown", "tbd"):
+            return
         day_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         clean_lg = "Brazil Série A" if "brazil" in str(league).lower() else str(league)
         conn = sqlite3.connect("sent_matches.db")
@@ -90,7 +114,7 @@ class DailyQuantAuditor:
             """INSERT OR IGNORE INTO audit_log
                (rec_id, day_str, home, away, league, market_ar, market_en, status, home_logo, away_logo)
                VALUES (?, ?, ?, ?, ?, ?, ?, 'PENDING', ?, ?)""",
-            (str(rec_id), day_str, home, away, clean_lg, market_ar, market_en, str(home_logo or ""), str(away_logo or ""))
+            (str(rec_id), day_str, h_str, a_str, clean_lg, market_ar, market_en, str(home_logo or ""), str(away_logo or ""))
         )
         conn.commit()
         conn.close()
@@ -115,6 +139,9 @@ class DailyQuantAuditor:
                                 continue
 
                             ev_id = str(ev.get("id", ""))
+                            if ev_id and ev_id in matches_by_id and lg == "all":
+                                continue
+
                             ev_date = str(ev.get("date", ""))[:10]
                             comp = next(iter(ev.get("competitions") or []), {})
                             competitors = comp.get("competitors") or []
@@ -151,12 +178,20 @@ class DailyQuantAuditor:
                                     sr = requests.get(sum_url, headers=headers, timeout=6)
                                     if sr.status_code == 200:
                                         s_json = sr.json()
-
-                                        for ev_item in (s_json.get("keyEvents") or s_json.get("scoringPlays") or comp.get("details") or []):
+                                        all_events = (
+                                            (s_json.get("keyEvents") or []) +
+                                            (s_json.get("scoringPlays") or []) +
+                                            (s_json.get("plays") or []) +
+                                            (comp.get("details") or [])
+                                        )
+                                        for ev_item in all_events:
                                             ev_txt = str(ev_item).lower()
-                                            if "penalty" in ev_txt and ("scored" in ev_txt or "missed" in ev_txt or "saved" in ev_txt or "goal" in ev_txt):
+                                            if any(pk in ev_txt for pk in [
+                                                "penalty", "pen.", "penalty kick", "penalty - scored",
+                                                "penalty - missed", "penalty - saved", "converts the penalty"
+                                            ]):
                                                 has_penalty = True
-                                            if "var" in ev_txt or "video" in ev_txt or "overturned" in ev_txt or "disallowed" in ev_txt:
+                                            if any(vk in ev_txt for vk in ["var", "video", "overturned", "disallowed"]):
                                                 has_var = True
                                             clk_val = str(ev_item.get("clock", {}).get("displayValue", "") if isinstance(ev_item, dict) else "")
                                             m_dig = re.sub(r'\D', '', clk_val.split("+")[0])
@@ -167,12 +202,13 @@ class DailyQuantAuditor:
                                             is_away_box = (team_box.get("homeAway") == "away") or (t_idx == 1)
                                             for st in (team_box.get("statistics") or []):
                                                 nm = str(st.get("name") or "").lower()
-                                                val = float(st.get("displayValue") or 0)
-                                                if "corner" in nm:
+                                                val_str = str(st.get("displayValue") or "0").strip()
+                                                val = float(val_str) if re.match(r'^\d+(\.\d+)?$', val_str) else 0.0
+                                                if nm in ("woncorners", "corners", "cornerkicks"):
                                                     corners += val
                                                     if is_away_box:
                                                         away_corners = val
-                                                elif "yellow" in nm or "red" in nm:
+                                                elif nm in ("yellowcards", "redcards", "yellow_cards", "red_cards"):
                                                     cards += val
 
                                         for roster_grp in (s_json.get("rosters") or []):
@@ -196,6 +232,17 @@ class DailyQuantAuditor:
                                 except Exception:
                                     pass
 
+                            prev = matches_by_id.get(ev_id)
+                            if prev:
+                                corners = max(corners, prev["corners"])
+                                away_corners = max(away_corners, prev["away_corners"])
+                                cards = max(cards, prev["cards"])
+                                has_penalty = has_penalty or bool(prev["penalties"])
+                                has_var = has_var or bool(prev["var_used"])
+                                early_30_goal = early_30_goal or prev["early_30"]
+                                if not player_stats:
+                                    player_stats = prev["players"]
+
                             res_obj = {
                                 "state": state, "date": ev_date, "goals": ft_goals,
                                 "ht_goals": ht_goals, "sh_goals": sh_goals,
@@ -206,11 +253,8 @@ class DailyQuantAuditor:
                                 "home": h_name, "away": a_name, "players": player_stats
                             }
                             if ev_id:
-                                matches_by_id[f"espn_{ev_id}"] = res_obj
-                                matches_by_id[f"LIVE_{ev_id}"] = res_obj
-                                matches_by_id[f"EXOTIC_LIVE_{ev_id}"] = res_obj
-                                matches_by_id[f"EXOTIC_SHOCK_{ev_id}"] = res_obj
-                                matches_by_id[ev_id] = res_obj
+                                for prefix in ("espn_", "LIVE_", "EXOTIC_", "EXOTIC_LIVE_", "EXOTIC_SHOCK_", ""):
+                                    matches_by_id[f"{prefix}{ev_id}"] = res_obj
                             matches_by_name.append(res_obj)
                         except Exception:
                             continue
@@ -227,9 +271,9 @@ class DailyQuantAuditor:
             return "WON" if res.get("var_used", 0) >= 1 else "VOID"
 
         if "penalty" in m:
-            if not is_finished:
-                return "PENDING"
-            return "WON" if res.get("penalties", 0) >= 1 else "LOST"
+            if res.get("penalties", 0) >= 1:
+                return "WON"
+            return "LOST" if is_finished else "PENDING"
 
         if "1 to 30 min" in m or "avant 30 min" in m:
             if res.get("early_30"):
