@@ -62,17 +62,33 @@ class TailHunterSwarmEngine:
         conn.close()
         return int(cnt)
 
-    def _is_already_sent(self, swarm_id):
+    def _is_already_sent(self, swarm_id, home="", away=""):
+        today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        pair_key = f"{str(home)[:6].lower()}_{str(away)[:6].lower()}"
         conn = sqlite3.connect(self.db_path)
         exists = conn.execute("SELECT 1 FROM sent WHERE match_id = ?", (swarm_id,)).fetchone()
+        pair_used = False
+        if home and away:
+            pair_used = bool(conn.execute(
+                "SELECT 1 FROM daily_sent_registry WHERE day_str = ? AND match_key = ?",
+                (today_str, pair_key)
+            ).fetchone())
         conn.close()
-        return bool(exists)
+        return bool(exists) or pair_used
 
-    def _mark_sent(self, swarm_id):
+    def _mark_sent(self, swarm_id, home="", away=""):
+        today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        pair_key = f"{str(home)[:6].lower()}_{str(away)[:6].lower()}"
         conn = sqlite3.connect(self.db_path)
         conn.execute("INSERT OR IGNORE INTO sent VALUES (?, datetime('now'))", (swarm_id,))
+        if home and away:
+            conn.execute(
+                "INSERT OR IGNORE INTO daily_sent_registry (day_str, match_key, source_type) VALUES (?, ?, 'SWARM')",
+                (today_str, pair_key)
+            )
         conn.commit()
         conn.close()
+
 
     def _pass_veto(self, home, away, true_prob, linebet_odds):
         traps = set(self.weights.get("trap_teams", []))
@@ -199,10 +215,11 @@ class TailHunterSwarmEngine:
         for c in candidates:
             if current_count + sent_now >= self.daily_cap:
                 break
-            if self._is_already_sent(c["id"]):
+            fx = c["fx"] 
+            if self._is_already_sent(c["id"], fx.get("home_name", ""), fx.get("away_name", "")):
                 continue
 
-            fx = c["fx"]
+            
             cap = (
                 f"{c['mkt_ar']}\n"
                 f"🏆 {fx.get('league', '')} | ⏰ {fx.get('kickoff', '')}\n"
@@ -226,7 +243,7 @@ class TailHunterSwarmEngine:
                     "cotesport_name": c["mkt_cs"]
                 }
             }, cap)
-            self._mark_sent(c["id"])
+            self._mark_sent(c["id"], fx.get("home_name", ""), fx.get("away_name", ""))
             DailyQuantAuditor().log_pick(
                 c["id"], fx.get("home_name", ""), fx.get("away_name", ""), fx.get("league", ""),
                 c["mkt_ar"], c["mkt_en"], fx.get("home_logo", ""), fx.get("away_logo", "")
