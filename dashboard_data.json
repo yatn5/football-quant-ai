@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-08 20:19 UTC",
+  "updated_at": "2026-12-08 20:35 UTC",
   "kpis": {
-    "total": 454,
+    "total": 455,
     "won": 249,
-    "lost": 203,
-    "pending": 8,
-    "win_rate": 55.1
+    "lost": 205,
+    "pending": 6,
+    "win_rate": 54.8
   },
   "today_picks": [
     {
@@ -16,7 +16,7 @@
       "league": "Italian Serie B",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2734.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2573.png"
     },
@@ -3070,7 +3070,7 @@
       "league": "Italian Serie B",
       "market_ar": "🦈 سرب الأودز المرتفع: فوز الضيف + الضيف يحصل على +4.5 ركنية",
       "market_en": "Team 2 To Win And To Take Corners: 4.5 Over - Yes",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2734.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2573.png"
     },
@@ -3205,7 +3205,7 @@
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "LOST",
       "prob": 71.1,
       "odds": 1.61,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2734.png",
@@ -4455,6 +4455,21 @@
       "odds": 1.6,
       "home_logo": "",
       "away_logo": ""
+    },
+    {
+      "id": "EXOTIC_SWARM_W2C_401899500",
+      "date": "2026-12-08",
+      "home": "Sampdoria",
+      "away": "Modena",
+      "league": "Italian Serie B",
+      "market_ar": "🦈 سرب الأودز المرتفع: فوز الضيف + الضيف يحصل على +4.5 ركنية",
+      "market_en": "Team 2 To Win And To Take Corners: 4.5 Over - Yes",
+      "status": "LOST",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2734.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2573.png",
+      "cat": "GOALS_FT",
+      "prob": 70.0,
+      "odds": 1.6
     },
     {
       "id": "EXOTIC_SWARM_W2C_401912567",
@@ -6180,21 +6195,6 @@
       "cat": "GOALS_FT",
       "prob": 70.0,
       "odds": 1.6
-    },
-    {
-      "id": "LIVE_Bayer Leverkusen_RB Leipzig_Yellow Cards - Total Under 2.5",
-      "date": "2026-12-02",
-      "home": "Bayer Leverkusen",
-      "away": "RB Leipzig",
-      "league": "ALL",
-      "market_ar": "🕊️ بطاقات حية (د94'): أقل من 2.5 بطاقة (Under 2.5)",
-      "market_en": "Yellow Cards - Total Under 2.5",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": "",
-      "cat": "GOALS_FT",
-      "prob": 70.0,
-      "odds": 1.6
     }
   ],
   "clv": {
@@ -6205,9 +6205,9 @@
   "learned": {
     "GOALS_FT": {
       "won": 235,
-      "lost": 194,
-      "total": 429,
-      "win_rate": 54.8,
+      "lost": 196,
+      "total": 431,
+      "win_rate": 54.5,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },

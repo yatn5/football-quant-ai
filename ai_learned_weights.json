@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08 20:19 UTC",
+  "updated_at": "2026-12-08 20:35 UTC",
   "drawdown_shield": 1.0,
   "categories": {
     "GOALS_2H": {
@@ -12,9 +12,9 @@
     },
     "GOALS_FT": {
       "won": 56,
-      "lost": 25,
-      "total": 81,
-      "win_rate": 70.9,
+      "lost": 26,
+      "total": 82,
+      "win_rate": 70.0,
       "multiplier": 1.05,
       "status_note": "سوق عالي الكفاءة"
     }
@@ -39,7 +39,8 @@
     }
   },
   "trap_teams": [
-    "falkirk"
+    "falkirk",
+    "sampdoria"
   ],
   "agent_weights": {
     "quant_xg": 1.05,
