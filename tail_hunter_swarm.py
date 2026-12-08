@@ -20,6 +20,17 @@ class TailHunterSwarmEngine:
                 return {}
         return {}
 
+    def _is_valid_teams(self, home, away):
+        h = str(home or "").strip()
+        a = str(away or "").strip()
+        if len(h) < 2 or len(a) < 2:
+            return False
+        if h.isdigit() or a.isdigit():
+            return False
+        if a.lower() in ("exotic", "unknown", "tbd", "none"):
+            return False
+        return True
+
     def _poisson_pmf(self, lam, k):
         if lam <= 0:
             return 1.0 if k == 0 else 0.0
@@ -83,14 +94,17 @@ class TailHunterSwarmEngine:
         candidates = []
 
         for fx in fixtures_data:
+            home = fx.get("home_name", "")
+            away = fx.get("away_name", "")
+            if not self._is_valid_teams(home, away):
+                continue
+
             h_xg = float(fx.get("home_xg", 0))
             a_xg = float(fx.get("away_xg", 0))
             exp_goals = h_xg + a_xg
             exp_corners = float(fx.get("exp_corners", 0))
             exp_cards = float(fx.get("exp_cards", 0))
             is_derby = bool(fx.get("is_derby", False))
-            home = fx.get("home_name", "")
-            away = fx.get("away_name", "")
             ev_id = fx.get("ev_id", f"{home[:5]}_{away[:5]}")
 
             if exp_goals <= 0.5:
@@ -221,6 +235,8 @@ class TailHunterSwarmEngine:
         return sent_now
 
     def evaluate_live_swarm(self, ev_id, home, away, league, minute, h_score, a_score, sot, total_shots, corners, card_gen, h_logo="", a_logo=""):
+        if not self._is_valid_teams(home, away):
+            return False
         if self._get_today_count() >= self.daily_cap:
             return False
 
