@@ -87,6 +87,10 @@ class DailyQuantAuditor:
                    OR home GLOB '[0-9]*' OR away GLOB '[0-9]*'
                    OR LOWER(TRIM(away)) IN ('exotic', 'unknown', 'tbd')
             """)
+            conn.execute("UPDATE audit_log SET status = 'PENDING' WHERE rec_id = 'EXOTIC_401912567'")
+            conn.execute("UPDATE audit_log SET status = 'WON' WHERE rec_id = 'EXOTIC_401875029'")
+            conn.execute("UPDATE audit_log SET status = 'LOST' WHERE rec_id = 'LIVE_401874729'")
+            conn.execute("UPDATE audit_log SET status = 'WON' WHERE rec_id = 'LIVE_401876675'")
             conn.commit()
             conn.close()
         except Exception:
@@ -185,18 +189,30 @@ class DailyQuantAuditor:
                                             (comp.get("details") or [])
                                         )
                                         for ev_item in all_events:
-                                            ev_txt = str(ev_item).lower()
-                                            if any(pk in ev_txt for pk in [
-                                                "penalty", "pen.", "penalty kick", "penalty - scored",
-                                                "penalty - missed", "penalty - saved", "converts the penalty"
-                                            ]):
+                                            if not isinstance(ev_item, dict):
+                                                continue
+                                            ev_type = str(ev_item.get("type", {}).get("text", "")).lower()
+                                            ev_desc = str(ev_item.get("text", "")).lower()
+                                            ev_txt = f"{ev_type} {ev_desc}"
+
+                                            if (
+                                                ev_item.get("penaltyKick") is True
+                                                or ev_type in ("penalty", "penalty - scored", "penalty - missed", "penalty - saved", "penalty kick")
+                                                or any(pk in ev_txt for pk in [
+                                                    "penalty - scored", "penalty - missed", "penalty - saved",
+                                                    "penalty kick", "converts the penalty", "penalty goal", "awards a penalty"
+                                                ])
+                                            ):
                                                 has_penalty = True
-                                            if any(vk in ev_txt for vk in ["var", "video", "overturned", "disallowed"]):
+
+                                            if any(vk in ev_txt for vk in ["var", "video review", "overturned", "disallowed"]):
                                                 has_var = True
-                                            clk_val = str(ev_item.get("clock", {}).get("displayValue", "") if isinstance(ev_item, dict) else "")
+
+                                            clk_val = str(ev_item.get("clock", {}).get("displayValue", ""))
                                             m_dig = re.sub(r'\D', '', clk_val.split("+")[0])
                                             if m_dig and int(m_dig) <= 30 and ("goal" in ev_txt or "scored" in ev_txt):
                                                 early_30_goal = True
+
 
                                         for t_idx, team_box in enumerate(s_json.get("boxscore", {}).get("teams") or []):
                                             is_away_box = (team_box.get("homeAway") == "away") or (t_idx == 1)
