@@ -92,54 +92,6 @@ class AdaptiveLiveQuantEngine:
                     return 0.0
         return 0.0
 
-    def _compute_hawkes_excitation(self, event_id, minute, total_shots, sot, corners):
-        """عمليات هوكس ذاتية التحفيز (Hawkes Process): تقيس موجة العدوى اللحظية"""
-        try:
-            conn = sqlite3.connect("sent_matches.db")
-            conn.execute("""
-                CREATE TABLE IF NOT EXISTS live_snapshots (
-                    event_id TEXT PRIMARY KEY,
-                    last_min INTEGER,
-                    shots INTEGER,
-                    sot INTEGER,
-                    corners INTEGER
-                )
-            """)
-            row = conn.execute(
-                "SELECT last_min, shots, sot, corners FROM live_snapshots WHERE event_id = ?",
-                (str(event_id),)
-            ).fetchone()
-
-            hawkes_mult = 1.0
-            momentum_note = ""
-            d_shots, d_sot, d_corners = 0, 0, 0
-
-            if row:
-                prev_min, prev_shots, prev_sot, prev_corners = row
-                elapsed = max(1, minute - prev_min)
-                if 4 <= elapsed <= 20:
-                    d_shots = max(0, total_shots - prev_shots)
-                    d_sot = max(0, sot - prev_sot)
-                    d_corners = max(0, corners - prev_corners)
-                    intensity_impulse = (d_sot * 0.16 + d_corners * 0.11 + d_shots * 0.05) * math.exp(-0.08 * elapsed)
-                    if intensity_impulse >= 0.25:
-                        hawkes_mult = round(min(1.38, 1.0 + intensity_impulse), 2)
-                        momentum_note = f"⚡ موجة هوكس نشطة (+{int(d_shots)} تسديدات، +{int(d_corners)} ركنيات في {elapsed}د)"
-                    elif d_shots == 0 and d_corners == 0 and elapsed >= 10:
-                        hawkes_mult = 0.70
-                        momentum_note = "🧊 تلاشي الزخم وتهدئة اللعب"
-
-            last_recorded_min = row[0] if row else 0
-            if not row or (minute - last_recorded_min) >= 8:
-                conn.execute(
-                    "INSERT OR REPLACE INTO live_snapshots VALUES (?, ?, ?, ?, ?)",
-                    (str(event_id), int(minute), int(total_shots), int(sot), int(corners))
-                )
-                conn.commit()
-            conn.close()
-            return hawkes_mult, momentum_note, {"d_shots": d_shots, "d_sot": d_sot, "d_corners": d_corners}
-        except Exception:
-            return 1.0, "", {"d_shots": 0, "d_sot": 0, "d_corners": 0}
     def compute_dynamic_live_probabilities(self, minute, h_score, a_score, stats, hawkes_mult=1.0, delta=None):
         if minute < 18 or minute > 85:
             return {"best_mkt_ar": "", "best_prob": 0.0, "alpha_live": 0.0}
@@ -170,7 +122,6 @@ class AdaptiveLiveQuantEngine:
         is_sterile_possession = (total_shots >= 8 and sot <= 1 and danger_ratio < 0.15)
 
         rem_xg = max(0.05, (live_xg_per_min * 90.0) * time_fraction * nash_boost)
-        prob_0_more = round(poisson.pmf(0, rem_xg) * 100, 1)
         prob_1_plus_more = round((1.0 - poisson.pmf(0, rem_xg)) * 100, 1)
         prob_2_plus_more = round((1.0 - poisson.cdf(1, rem_xg)) * 100, 1)
 
@@ -265,10 +216,11 @@ class AdaptiveLiveQuantEngine:
                     "prob": 48.5,
                     "est_odds": 2.75
                 })
+
             rem_corners = round((corners / float(minute)) * mins_left * (1.20 if goal_diff <= 1 else 0.85) * hawkes_mult, 1)
-            if 35 <= minute <= 74 and corners >= 4 and rem_corners >= 2.8 and goal_diff <= 1:
+            if 40 <= minute <= 74 and corners >= 6 and rem_corners >= 2.8 and goal_diff <= 1:
                 raw_target_c = int(corners + rem_corners - 0.5) + 0.5
-                if raw_target_c <= 10.5:
+                if raw_target_c <= 9.5:
                     prob_c = min(82.0, round(70.0 + (rem_corners - 2.8) * 3.0, 1))
                     candidates.append({
                         "cat": "CORNERS",
@@ -278,16 +230,6 @@ class AdaptiveLiveQuantEngine:
                         "prob": prob_c,
                         "est_odds": 1.55
                     })
-            elif 72 <= minute <= 78 and corners <= 5 and rem_corners <= 1.0 and delta["d_corners"] == 0:
-                under_c = int(corners + 2.5) + 0.5
-                candidates.append({
-                    "cat": "CORNERS",
-                    "mkt_ar": f"🛡️ ركنيات حية (د{minute}'): أقل من {under_c} ركنية",
-                    "linebet": f"Corners - Total Under {under_c}",
-                    "cotesport": f"Total Corners -{under_c}",
-                    "prob": 75.0,
-                    "est_odds": 1.52
-                })
 
             rem_cards = round((fouls / float(minute)) * mins_left * 0.19 * (1.35 if goal_diff <= 1 else 0.80), 1)
             if 45 <= minute <= 74 and fouls >= 13 and rem_cards >= 1.6 and goal_diff <= 1:
@@ -318,7 +260,7 @@ class AdaptiveLiveQuantEngine:
                     "est_odds": sniper_odds
                 })
 
-            if goal_diff <= 1 and delta["d_corners"] >= 2 and (corners + 0.5) <= 10.5:
+            if goal_diff <= 1 and delta["d_corners"] >= 2 and (corners + 0.5) <= 9.5:
                 c_line = corners + 0.5
                 candidates.append({
                     "cat": "CORNERS",
@@ -339,16 +281,8 @@ class AdaptiveLiveQuantEngine:
                     "prob": 73.0,
                     "est_odds": 1.75
                 })
-            elif 76 <= minute <= 82 and goal_diff >= 3 and fouls <= 12 and yellows <= 2:
-                under_y = yellows + 1.5
-                candidates.append({
-                    "cat": "CARDS",
-                    "mkt_ar": f"🕊️ قناص هدوء بطاقات (د{minute}'): أقل من {under_y} بطاقة",
-                    "linebet": f"Yellow Cards - Total Under {under_y}",
-                    "cotesport": f"Total Cartons -{under_y}",
-                    "prob": 76.0,
-                    "est_odds": 1.50
-                })
+
+        candidates = [c for c in candidates if "under" not in c["linebet"].lower()]
 
         if not candidates:
             return {"best_mkt_ar": "", "best_prob": 0.0, "alpha_live": 0.0}
