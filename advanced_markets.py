@@ -173,7 +173,7 @@ class AdvancedQuantMarketEngine:
             "2nd Half - Total Under {ln}", "2ème Mi-temps -{ln} Buts", min_prob=0.69
         ))
 
-        # 3. أهداف المباراة الكاملة + خط آسيوي Over 2.0
+        # 3. أهداف المباراة الكاملة + خط آسيوي Over 2.0 (محفوظ بقوته الكاملة)
         eff_asian_2, raw_over_2_5 = self._asian_over_2_0_prob(home_xg, away_xg)
         if eff_asian_2 >= 0.69 and 0.52 <= raw_over_2_5 <= 0.64:
             asian_odds = round((1.0 / raw_over_2_5) * 0.88, 2)
@@ -185,7 +185,7 @@ class AdvancedQuantMarketEngine:
                     "cotesport_name": "Plus de 2.0 Buts (Asiatique)",
                     "posterior_prob": round(eff_asian_2 * 100, 1),
                     "min_odds": asian_odds,
-                    "alpha_score": round((eff_asian_2 * asian_odds - 1.0) * 21.0, 2),
+                    "alpha_score": round((eff_asian_2 * asian_odds - 1.0) * 19.5, 2),
                     "is_sniper": False
                 })
 
@@ -206,8 +206,8 @@ class AdvancedQuantMarketEngine:
                 "Total Over {ln}", "Plus de {ln} Buts", min_prob=0.56, dc_split=dc_map
             ))
 
-        # 4. البطاقات
-        card_min_prob = 0.68 if is_derby else 0.70
+        # 4. البطاقات (تفعيل الفرص القوية لتنافس الأهداف)
+        card_min_prob = 0.66 if is_derby else 0.675
         all_picks.extend(self._evaluate_over_lines(
             exp_cards, [3.5, 4.5, 5.5], "CARDS",
             "🟨 البطاقات: أكثر من {ln} بطاقة",
@@ -216,11 +216,11 @@ class AdvancedQuantMarketEngine:
         all_picks.extend(self._evaluate_under_lines(
             exp_cards, [3.5, 4.5], "CARDS",
             "🕊️ البطاقات: أقل من {ln} بطاقة",
-            "Yellow Cards - Total Under {ln}", "Total Cartons -{ln}", min_prob=0.70
+            "Yellow Cards - Total Under {ln}", "Total Cartons -{ln}", min_prob=0.685
         ))
 
         # 5. الركنيات (مدعومة بمعادلة الترابط الثنائي Frank Copula)
-        corner_min = 0.685 if copula_boost >= 1.04 else 0.71
+        corner_min = 0.665 if copula_boost >= 1.03 else 0.675
         all_picks.extend(self._evaluate_over_lines(
             adj_corners, [8.5, 9.5, 10.5], "CORNERS",
             "🚩 الركنيات: أكثر من {ln} ركنية",
@@ -229,26 +229,30 @@ class AdvancedQuantMarketEngine:
         all_picks.extend(self._evaluate_under_lines(
             exp_corners, [8.5, 9.5, 10.5], "CORNERS",
             "🛡️ الركنيات: أقل من {ln} ركنية",
-            "Corners - Total Under {ln}", "Total Corners -{ln}", min_prob=0.70
+            "Corners - Total Under {ln}", "Total Corners -{ln}", min_prob=0.685
         ))
+
         # استغلال خزينة الثغرات الذهبية والدوريات المتفوقة تلقائياً
         try:
             with open("ai_learned_weights.json", "r", encoding="utf-8") as f_w:
                 w_data = json.load(f_w)
             goldmines = w_data.get("goldmine_edges", {})
-            weaks = w_data.get("weak_leagues", {})
+            lg_clean = str(league or "").strip()
 
             for pk in all_picks:
                 cat = pk["category"]
-                best_boost = 1.0
-                for lm_key, info in goldmines.items():
-                    if lm_key.endswith(f"|{cat}"):
-                        best_boost = max(best_boost, float(info.get("boost", 1.12)))
-                if best_boost > 1.0:
-                    pk["alpha_score"] = round(pk["alpha_score"] * 1.04, 2)
+                if cat == "CORNERS":
+                    pk["alpha_score"] = round(pk["alpha_score"] * 1.15, 2)
+                elif cat == "CARDS":
+                    pk["alpha_score"] = round(pk["alpha_score"] * 1.10, 2)
+
+                lm_key = f"{lg_clean}|{cat}"
+                if lm_key in goldmines:
+                    pk["alpha_score"] = round(pk["alpha_score"] * 1.06, 2)
         except Exception:
             pass
 
         all_picks.sort(key=lambda x: -x["alpha_score"])
         return all_picks[:2]
+
 
