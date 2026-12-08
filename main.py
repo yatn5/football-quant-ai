@@ -336,7 +336,7 @@ def run_cycle(run_pre_match=True):
     live_bot = AdaptiveLiveQuantEngine()
     live_bot.run_live_scan()
 
-    lag_alerts = bot.odds_comp.scan_price_lag_alerts(min_ev_pct=9.0, max_ev_pct=25.0)
+    lag_alerts = bot.odds_comp.scan_price_lag_alerts(min_ev_pct=6.0, max_ev_pct=25.0)
     if lag_alerts:
         conn_lag = sqlite3.connect("sent_matches.db")
         for al in lag_alerts:
@@ -359,7 +359,7 @@ def run_cycle(run_pre_match=True):
                 )
         conn_lag.commit()
         conn_lag.close()
-    rlm_alerts = bot.odds_comp.scan_reverse_line_movement(min_drop_pct=7.0)
+    rlm_alerts = bot.odds_comp.scan_reverse_line_movement(min_drop_pct=5.5)
     if rlm_alerts:
         conn_rlm = sqlite3.connect("sent_matches.db")
         for rlm in rlm_alerts:
