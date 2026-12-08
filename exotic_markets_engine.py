@@ -21,6 +21,7 @@ class ExoticNicheMarketSniper:
         today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         rec_id = f"EXOTIC_{fixture['raw_id']}"
 
+        pair_key = f"{fixture['home_name'][:6].lower()}_{fixture['away_name'][:6].lower()}"
         conn = sqlite3.connect("sent_matches.db")
         count_row = conn.execute(
             "SELECT COUNT(*) FROM daily_sent_registry WHERE day_str = ? AND source_type = 'EXOTIC'",
@@ -28,9 +29,15 @@ class ExoticNicheMarketSniper:
         ).fetchone()
         count_today = count_row[0] if count_row else 0
         exists = conn.execute("SELECT 1 FROM sent WHERE match_id = ?", (rec_id,)).fetchone()
+        pair_used = conn.execute(
+            "SELECT 1 FROM daily_sent_registry WHERE day_str = ? AND match_key = ?",
+            (today_str, pair_key)
+        ).fetchone()
         conn.close()
 
-        if count_today >= 5 or exists:
+        if count_today >= 3 or exists or pair_used:
+            return None
+
             return None
 
         lg_low = fixture["league"].lower()
