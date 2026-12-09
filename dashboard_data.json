@@ -1,25 +1,13 @@
 {
-  "updated_at": "2026-12-08 23:09 UTC",
+  "updated_at": "2026-12-09 01:14 UTC",
   "kpis": {
-    "total": 470,
+    "total": 469,
     "won": 257,
     "lost": 212,
-    "pending": 1,
+    "pending": 0,
     "win_rate": 54.8
   },
   "today_picks": [
-    {
-      "id": "espn_401882849",
-      "date": "2026-12-08",
-      "home": "Rayo Vallecano",
-      "away": "Athletic Club",
-      "league": "Spanish LALIGA",
-      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
-      "market_en": "Asian Total Over 2",
-      "status": "PENDING",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/101.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png"
-    },
     {
       "id": "espn_401899500",
       "date": "2026-12-08",
@@ -1444,6 +1432,18 @@
       "league": "Spanish LALIGA",
       "market_ar": "⚡ الشوط الأول: أكثر من 0.5 هدف",
       "market_en": "1st Half - Total Over 0.5",
+      "status": "WON",
+      "home_logo": "",
+      "away_logo": ""
+    },
+    {
+      "id": "espn_401878752",
+      "date": "2026-11-28",
+      "home": "Ipswich Town",
+      "away": "Aston Villa",
+      "league": "English Premier League",
+      "market_ar": "🔥 الشوط الثاني: أكثر من 1.5 هدف",
+      "market_en": "2nd Half - Total Over 1.5",
       "status": "WON",
       "home_logo": "",
       "away_logo": ""
@@ -3220,21 +3220,6 @@
     }
   ],
   "history_picks": [
-    {
-      "id": "espn_401882849_GOALS_FT",
-      "date": "2026-12-08",
-      "home": "Rayo Vallecano",
-      "away": "Athletic Club",
-      "league": "Spanish LALIGA",
-      "cat": "GOALS_FT",
-      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
-      "market_en": "Asian Total Over 2",
-      "status": "PENDING",
-      "prob": 73.0,
-      "odds": 1.56,
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/101.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png"
-    },
     {
       "id": "espn_401899500_GOALS_FT",
       "date": "2026-12-08",
@@ -6217,6 +6202,21 @@
       "home_logo": "",
       "away_logo": "",
       "cat": "CARDS",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
+      "id": "LIVE_Aston Villa_Everton_Corners - Total Over 17.5",
+      "date": "2026-12-02",
+      "home": "Aston Villa",
+      "away": "Everton",
+      "league": "ALL",
+      "market_ar": "🚩 ركنيات حية (د42'): أكثر من 17.5 ركنية (Over 17.5)",
+      "market_en": "Corners - Total Over 17.5",
+      "status": "LOST",
+      "home_logo": "",
+      "away_logo": "",
+      "cat": "CORNERS",
       "prob": 70.0,
       "odds": 1.6
     }
