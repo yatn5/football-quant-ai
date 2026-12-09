@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-09 21:50 UTC",
+  "updated_at": "2026-12-09 22:09 UTC",
   "kpis": {
-    "total": 483,
-    "won": 263,
-    "lost": 214,
-    "pending": 15,
+    "total": 485,
+    "won": 264,
+    "lost": 215,
+    "pending": 13,
     "win_rate": 55.1
   },
   "daily_only_picks": [
@@ -100,7 +100,7 @@
       "league": "UEFA Champions League",
       "market_ar": "🚩 ركنيات حية (د51'): أكثر من 8.5 ركنية",
       "market_en": "Corners - Total Over 8.5",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/175.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2980.png"
     },
@@ -112,7 +112,7 @@
       "league": "UEFA Champions League",
       "market_ar": "🚩 ركنيات حية (د52'): أكثر من 8.5 ركنية",
       "market_en": "Corners - Total Over 8.5",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4411.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/436.png"
     },
@@ -1760,7 +1760,7 @@
       "league": "UEFA Champions League",
       "market_ar": "🚩 ركنيات حية (د51'): أكثر من 8.5 ركنية",
       "market_en": "Corners - Total Over 8.5",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/175.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2980.png"
     },
@@ -1772,7 +1772,7 @@
       "league": "UEFA Champions League",
       "market_ar": "🚩 ركنيات حية (د52'): أكثر من 8.5 ركنية",
       "market_en": "Corners - Total Over 8.5",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4411.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/436.png"
     },
@@ -4984,6 +4984,36 @@
       "odds": 1.6
     },
     {
+      "id": "LIVE_401915370",
+      "date": "2026-12-09",
+      "home": "Lens",
+      "away": "Bodo/Glimt",
+      "league": "UEFA Champions League",
+      "market_ar": "🚩 ركنيات حية (د51'): أكثر من 8.5 ركنية",
+      "market_en": "Corners - Total Over 8.5",
+      "status": "WON",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/175.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2980.png",
+      "cat": "CORNERS",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
+      "id": "LIVE_401915281",
+      "date": "2026-12-09",
+      "home": "LASK Linz",
+      "away": "Fenerbahce",
+      "league": "UEFA Champions League",
+      "market_ar": "🚩 ركنيات حية (د52'): أكثر من 8.5 ركنية",
+      "market_en": "Corners - Total Over 8.5",
+      "status": "LOST",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4411.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/436.png",
+      "cat": "CORNERS",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
       "id": "LIVE_401899501",
       "date": "2026-12-09",
       "home": "Palermo",
@@ -6587,36 +6617,6 @@
       "cat": "CARDS",
       "prob": 70.0,
       "odds": 1.6
-    },
-    {
-      "id": "LIVE_Sestao_Villarreal_Corners - Total Under 7.5",
-      "date": "2026-12-02",
-      "home": "Sestao",
-      "away": "Villarreal",
-      "league": "ALL",
-      "market_ar": "🛡️ ركنيات حية (د93'): أقل من 7.5 ركنية (Under 7.5)",
-      "market_en": "Corners - Total Under 7.5",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": "",
-      "cat": "CORNERS",
-      "prob": 70.0,
-      "odds": 1.6
-    },
-    {
-      "id": "LIVE_Arosa_Celta Vigo_Corners - Total Under 6.5",
-      "date": "2026-12-02",
-      "home": "Arosa",
-      "away": "Celta Vigo",
-      "league": "ALL",
-      "market_ar": "🛡️ ركنيات حية (د91'): أقل من 6.5 ركنية (Under 6.5)",
-      "market_en": "Corners - Total Under 6.5",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": "",
-      "cat": "CORNERS",
-      "prob": 70.0,
-      "odds": 1.6
     }
   ],
   "clv": {
@@ -6642,10 +6642,10 @@
       "status_note": "تشديد الفلتر تلقائياً"
     },
     "CORNERS": {
-      "won": 61,
-      "lost": 81,
-      "total": 142,
-      "win_rate": 43.0,
+      "won": 62,
+      "lost": 82,
+      "total": 144,
+      "win_rate": 43.1,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
