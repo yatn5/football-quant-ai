@@ -208,7 +208,7 @@ class PlayerShotsQuantEngine:
 
                             p_goal_1 = self._poisson_over(lam_goals, 0.5)
                             fair_goal_1 = round((1.0 / max(0.10, p_goal_1)) * 1.08, 2)
-                            if lam_goals >= 0.68 and p_goal_1 >= 0.49 and fair_goal_1 >= 1.85:
+                            if lam_goals >= 0.56 and p_goal_1 >= 0.43:
                                 g_pick_id = f"PLAYER_GOAL_{ev_id}_{p_name.replace(' ', '_')}"
                                 if not self._is_sent_or_match_used(g_pick_id, ev_id, "PLAYER_GOAL"):
                                     prob_pct = round(p_goal_1 * 100, 1)
@@ -226,7 +226,7 @@ class PlayerShotsQuantEngine:
 
                             p_sot_1_5 = self._poisson_over(lam_sot, 1.5)
                             fair_sot_1_5 = round((1.0 / max(0.10, p_sot_1_5)) * 1.05, 2)
-                            if lam_sot >= 2.05 and p_sot_1_5 >= 0.62 and fair_sot_1_5 >= 1.55:
+                            if lam_sot >= 1.75 and p_sot_1_5 >= 0.53:
                                 prob_pct = round(p_sot_1_5 * 100, 1)
                                 req_odds = max(1.55, fair_sot_1_5)
                                 sot_sel = {
