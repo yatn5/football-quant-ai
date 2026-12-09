@@ -151,11 +151,13 @@
     </div>
 
     <div class="filter-bar">
-      <button class="f-chip active" id="flt-ALL" onclick="setFilter('ALL')" data-i18n="flt_all">الكل</button>
+      <button class="f-chip active" id="flt-DAILY" onclick="setFilter('DAILY')"><span data-i18n="flt_daily">🔥 اليوم فقط</span> (<span id="cnt-daily">0</span>)</button>
+      <button class="f-chip" id="flt-ALL" onclick="setFilter('ALL')" data-i18n="flt_all">الكل</button>
       <button class="f-chip" id="flt-PENDING" onclick="setFilter('PENDING')" data-i18n="flt_pend">جارية ⏳</button>
       <button class="f-chip" id="flt-WON" onclick="setFilter('WON')" data-i18n="flt_won">ناجحة ✅</button>
       <button class="f-chip" id="flt-LOST" onclick="setFilter('LOST')" data-i18n="flt_lost">خاسرة ❌</button>
     </div>
+
 
     <section id="view-today"><div id="list-today"></div></section>
     <section id="view-live" style="display:none;"><div id="list-live"></div></section>
@@ -176,11 +178,12 @@
   </nav>
   <script>
     var lang = localStorage.getItem('q_lang') || 'ar';
-    var statusFilter = 'ALL';
+    var statusFilter = 'DAILY';
     var dataObj = { today_picks: [], live_picks: [], player_picks: [], exotic_picks: [], history_picks: [], learned: {} };
 
     var dict = {
       ar: {
+        flt_daily: '🔥 اليوم فقط', flt_all: 'الكل', flt_pend: 'جارية ⏳', flt_won: 'ناجحة ✅', flt_lost: 'خاسرة ❌',
         app_title: 'محطة الذكاء الكمي',
         win_rate: 'الدقة', won: 'ناجحة', lost: 'خاسرة', pending: 'جارية',
         flt_all: 'الكل', flt_pend: 'جارية ⏳', flt_won: 'ناجحة ✅', flt_lost: 'خاسرة ❌',
@@ -189,6 +192,7 @@
         upd_lbl: 'تحديث: ', empty: 'لا توجد صفقات مطابقة في هذا القسم حالياً', cp_btn: 'نسخ'
       },
       en: {
+        flt_daily: '🔥 Today Only', flt_all: 'All', flt_pend: 'Live ⏳', flt_won: 'Won ✅', flt_lost: 'Lost ❌',
         app_title: 'QUANT AI TERMINAL',
         win_rate: 'Win Rate', won: 'Won', lost: 'Lost', pending: 'Live/Pend',
         flt_all: 'All', flt_pend: 'Live ⏳', flt_won: 'Won ✅', flt_lost: 'Lost ❌',
@@ -287,22 +291,31 @@
       localStorage.setItem('q_lang', lang);
       applyLang();
     }
-
+    
     function setFilter(f) {
       statusFilter = f;
-      var ids = ['ALL', 'PENDING', 'WON', 'LOST'];
+      var ids = ['DAILY', 'ALL', 'PENDING', 'WON', 'LOST'];
       for (var i = 0; i < ids.length; i++) {
-        document.getElementById('flt-' + ids[i]).className = 'f-chip' + (ids[i] === f ? ' active' : '');
+        var el = document.getElementById('flt-' + ids[i]);
+        if (el) el.className = 'f-chip' + (ids[i] === f ? ' active' : '');
       }
       renderAll();
+    }
+
+    function getTodayDateStr() {
+      var d = new Date();
+      return d.toISOString().slice(0, 10);
     }
 
     function buildGroupedList(list, showCopy) {
       var t = dict[lang];
       var stMap = { WON: t.st_won, LOST: t.st_lost, PENDING: t.st_pend };
+      var todayStr = getTodayDateStr();
       var filtered = [];
       for (var i = 0; i < (list || []).length; i++) {
-        if (statusFilter === 'ALL' || list[i].status === statusFilter) {
+        if (statusFilter === 'DAILY') {
+          if (String(list[i].date || '').indexOf(todayStr) === 0) filtered.push(list[i]);
+        } else if (statusFilter === 'ALL' || list[i].status === statusFilter) {
           filtered.push(list[i]);
         }
       }
@@ -352,16 +365,16 @@
       return html;
     }
 
-     function switchTab(t) {
-   if (t === 'hist' && statusFilter === 'PENDING') { setFilter('ALL'); }
-   var tabs = ['today', 'live', 'player', 'exotic', 'hist'];
-   var clsMap = { today: 'on', live: 'on-live', player: 'on-pl', exotic: 'on-ex', hist: 'on' };
-   for (var i = 0; i < tabs.length; i++) {
-     var name = tabs[i];
-     document.getElementById('tab-' + name).className = 'nav-item' + (t === name ? ' ' + clsMap[name] : '');
-     document.getElementById('view-' + name).style.display = (t === name) ? 'block' : 'none';
-   }
- }
+    function switchTab(t) {
+      if (t === 'hist' && (statusFilter === 'PENDING' || statusFilter === 'DAILY')) { setFilter('ALL'); }
+      var tabs = ['today', 'live', 'player', 'exotic', 'hist'];
+      var clsMap = { today: 'on', live: 'on-live', player: 'on-pl', exotic: 'on-ex', hist: 'on' };
+      for (var i = 0; i < tabs.length; i++) {
+        var name = tabs[i];
+        document.getElementById('tab-' + name).className = 'nav-item' + (t === name ? ' ' + clsMap[name] : '');
+        document.getElementById('view-' + name).style.display = (t === name) ? 'block' : 'none';
+      }
+    }
 
     function cp(txt, b) {
       navigator.clipboard.writeText(txt);
@@ -370,6 +383,15 @@
     }
 
     function renderAll() {
+      var todayStr = getTodayDateStr();
+      var allToday = [].concat(dataObj.today_picks || [], dataObj.live_picks || [], dataObj.player_picks || [], dataObj.exotic_picks || []);
+      var dailyCount = 0;
+      for (var x = 0; x < allToday.length; x++) {
+        if (String(allToday[x].date || '').indexOf(todayStr) === 0) dailyCount++;
+      }
+      var cntEl = document.getElementById('cnt-daily');
+      if (cntEl) cntEl.innerText = dailyCount;
+
       document.getElementById('list-today').innerHTML = buildGroupedList(dataObj.today_picks, true);
       document.getElementById('list-live').innerHTML = buildGroupedList(dataObj.live_picks, true);
       document.getElementById('list-player').innerHTML = buildGroupedList(dataObj.player_picks, true);
@@ -387,7 +409,7 @@
       document.getElementById('learn-box').innerHTML = h4;
     }
 
-    async function sync(manual) {
+        async function sync(manual) {
       var btn = document.getElementById('btn-sync');
       if (manual && btn) btn.innerText = '⏳';
       try {
