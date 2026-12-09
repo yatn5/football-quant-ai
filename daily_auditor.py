@@ -528,12 +528,17 @@ class DailyQuantAuditor:
         ).fetchall()
 
         for rec_id, day_str, home, away, mkt_ar, mkt_en in pending:
+            if conn.execute("SELECT 1 FROM sent WHERE match_id = ?", (f"AUDIT_{rec_id}",)).fetchone():
+                conn.execute("UPDATE audit_log SET status = 'VOID' WHERE rec_id = ? AND status = 'PENDING'", (rec_id,))
+                            conn.commit()
+                                 continue
             res = self._match_from_espn(rec_id, home, away, espn_by_id, espn_by_name, mkt_en, day_str)
             if res:
                 outcome = self._evaluate(mkt_en, res, home)
                 if outcome in ("WON", "LOST", "VOID"):
                     conn.execute("UPDATE audit_log SET status = ? WHERE rec_id = ?", (outcome, rec_id))
                     conn.execute("INSERT OR IGNORE INTO sent VALUES (?, datetime('now'))", (rec_id,))
+                    conn.execute("INSERT OR IGNORE INTO sent VALUES (?, datetime('now'))", (f"AUDIT_{rec_id}",))
                     conn.commit()
                     if outcome == "WON" and res.get("state") == "in":
                         self._send_instant_alert(
