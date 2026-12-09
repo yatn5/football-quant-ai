@@ -46,6 +46,7 @@ def export_dashboard_json():
 
     conn.execute("UPDATE audit_log SET status = 'VOID' WHERE status = 'PENDING' AND day_str < ?", (cutoff_day,))
     conn.execute("DELETE FROM audit_log WHERE rec_id LIKE 'LIVE_AUTO_%' OR rec_id LIKE 'EXOTIC_AUTO_%' OR rec_id LIKE 'PLAYER_AUTO_%'")
+    conn.execute("UPDATE audit_log SET day_str = date('now') WHERE status = 'PENDING' AND day_str < date('now') AND rec_id NOT LIKE 'LIVE_%'")
     conn.execute(
         "UPDATE audit_log SET status = 'VOID' WHERE status = 'PENDING' AND day_str < ? AND (rec_id LIKE 'LIVE_%' OR rec_id LIKE 'EXOTIC_LIVE_%' OR market_ar LIKE '%حية%')",
         (today_utc,)
