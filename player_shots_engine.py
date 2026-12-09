@@ -161,7 +161,7 @@ class PlayerShotsQuantEngine:
                     kickoff_utc = datetime.strptime(date_str[:16], "%Y-%m-%dT%H:%M").replace(tzinfo=timezone.utc)
                     mins_left = (kickoff_utc - now_utc).total_seconds() / 60.0
 
-                    if not (5 <= mins_left <= 65):
+                    if not (1<= mins_left <= 75):
                         continue
 
                     ev_id = str(ev.get("id", ""))
