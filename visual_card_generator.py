@@ -290,3 +290,10 @@ class QuantVisualCardGenerator:
         data = {"chat_id": self.tg_chat_id, "caption": summary_text[:1020]}
         r = requests.post(url, files=files, data=data, timeout=20)
         print("HD Card Status:", r.status_code)
+        try:
+            from web_dashboard_exporter import export_dashboard_json
+            export_dashboard_json()
+        except Exception:
+            pass
+
+
