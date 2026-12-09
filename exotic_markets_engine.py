@@ -40,7 +40,7 @@ class ExoticNicheMarketSniper:
 
         lg_low = fixture["league"].lower()
         has_var = any(k in lg_low for k in self.high_var_leagues)
-        med_boost = weather_info.get("med_boost", 
+        med_boost = weather_info.get("med_boost", 1.0) if isinstance(weather_info, dict) else 1.0
                                      
         # معادلة احتكاك المنطقة المحرمة (Penalty Box Friction Index)
         h_xg = float(fixture.get("home_xg") or (exp_goals * 0.52))
