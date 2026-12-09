@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-09 21:11 UTC",
+  "updated_at": "2026-12-09 21:30 UTC",
   "kpis": {
-    "total": 482,
-    "won": 262,
+    "total": 483,
+    "won": 263,
     "lost": 214,
-    "pending": 16,
-    "win_rate": 55.0
+    "pending": 15,
+    "win_rate": 55.1
   },
   "daily_only_picks": [
     {
@@ -88,7 +88,7 @@
       "league": "UEFA Champions League",
       "market_ar": "🚩 ركنيات حية (د53'): أكثر من 8.5 ركنية",
       "market_en": "Corners - Total Over 8.5",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/166.png"
     },
@@ -1748,7 +1748,7 @@
       "league": "UEFA Champions League",
       "market_ar": "🚩 ركنيات حية (د53'): أكثر من 8.5 ركنية",
       "market_en": "Corners - Total Over 8.5",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/166.png"
     },
@@ -4969,6 +4969,21 @@
       "away_logo": ""
     },
     {
+      "id": "LIVE_401915365",
+      "date": "2026-12-09",
+      "home": "VfB Stuttgart",
+      "away": "Lille",
+      "league": "UEFA Champions League",
+      "market_ar": "🚩 ركنيات حية (د53'): أكثر من 8.5 ركنية",
+      "market_en": "Corners - Total Over 8.5",
+      "status": "WON",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/166.png",
+      "cat": "CORNERS",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
       "id": "LIVE_401899501",
       "date": "2026-12-09",
       "home": "Palermo",
@@ -6602,21 +6617,6 @@
       "cat": "CORNERS",
       "prob": 70.0,
       "odds": 1.6
-    },
-    {
-      "id": "LIVE_Chelsea_Crystal Palace_Total Over 1.5",
-      "date": "2026-12-02",
-      "home": "Chelsea",
-      "away": "Crystal Palace",
-      "league": "ALL",
-      "market_ar": "🔥 هدف حي ذو قيمة (د70' | أودز ~2.25): أكثر من 1.5 هدف (Over 1.5)",
-      "market_en": "Total Over 1.5",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": "",
-      "cat": "GOALS_FT",
-      "prob": 70.0,
-      "odds": 1.6
     }
   ],
   "clv": {
@@ -6641,6 +6641,14 @@
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
+    "CORNERS": {
+      "won": 61,
+      "lost": 81,
+      "total": 142,
+      "win_rate": 43.0,
+      "multiplier": 0.9,
+      "status_note": "تشديد الفلتر تلقائياً"
+    },
     "EXOTIC": {
       "won": 5,
       "lost": 13,
@@ -6656,14 +6664,6 @@
       "win_rate": 63.1,
       "multiplier": 1.0,
       "status_note": "توازن مستقر"
-    },
-    "CORNERS": {
-      "won": 60,
-      "lost": 81,
-      "total": 141,
-      "win_rate": 42.6,
-      "multiplier": 0.9,
-      "status_note": "تشديد الفلتر تلقائياً"
     },
     "GOALS_1H": {
       "won": 9,
