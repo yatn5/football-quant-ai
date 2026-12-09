@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-09 17:49 UTC",
+  "updated_at": "2026-12-09 18:05 UTC",
   "kpis": {
-    "total": 469,
+    "total": 471,
     "won": 257,
-    "lost": 212,
-    "pending": 2,
-    "win_rate": 54.8
+    "lost": 214,
+    "pending": 1,
+    "win_rate": 54.6
   },
   "today_picks": [
     {
@@ -1451,6 +1451,18 @@
   ],
   "live_picks": [
     {
+      "id": "LIVE_401915282",
+      "date": "2026-12-09",
+      "home": "Slovan Bratislava",
+      "away": "Shakhtar Donetsk",
+      "league": "UEFA Champions League",
+      "market_ar": "⚡ هدف الشوط الأول (د19'): أكثر من 1.5 هدف",
+      "market_en": "1st Half - Total Over 1.5",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/521.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/493.png"
+    },
+    {
       "id": "LIVE_401912687",
       "date": "2026-12-09",
       "home": "Al-Khaldiya SC",
@@ -1458,7 +1470,7 @@
       "league": "AFC Champions League Two",
       "market_ar": "🟨 بطاقات حية (د54'): أكثر من 3.5 بطاقة",
       "market_en": "Yellow Cards - Total Over 3.5",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22354.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21008.png"
     },
@@ -2877,18 +2889,6 @@
       "status": "WON",
       "home_logo": "",
       "away_logo": ""
-    },
-    {
-      "id": "LIVE_Bayern Munich_Hertha Berlin_Total Over 5.5",
-      "date": "2026-12-01",
-      "home": "Bayern Munich",
-      "away": "Hertha Berlin",
-      "league": "ALL",
-      "market_ar": "🔥 هدف حي ذو قيمة (د79' | أودز ~3.49): أكثر من 5.5 هدف (Over 5.5)",
-      "market_en": "Total Over 5.5",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": ""
     }
   ],
   "player_picks": [
@@ -3034,7 +3034,7 @@
       "league": "AFC Champions League Two",
       "market_ar": "🎯 إنذار ركلة جزاء حية (د59'): احتساب ضربة جزاء",
       "market_en": "Penalty Awarded in Match - Yes",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21994.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21024.png"
     },
@@ -4491,6 +4491,36 @@
       "odds": 1.6,
       "home_logo": "",
       "away_logo": ""
+    },
+    {
+      "id": "EXOTIC_LIVE_401912685",
+      "date": "2026-12-09",
+      "home": "Al-Nahda Club",
+      "away": "Al-Faisaly SC",
+      "league": "AFC Champions League Two",
+      "market_ar": "🎯 إنذار ركلة جزاء حية (د59'): احتساب ضربة جزاء",
+      "market_en": "Penalty Awarded in Match - Yes",
+      "status": "LOST",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21994.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21024.png",
+      "cat": "EXOTIC",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
+      "id": "LIVE_401912687",
+      "date": "2026-12-09",
+      "home": "Al-Khaldiya SC",
+      "away": "Kuwait SC",
+      "league": "AFC Champions League Two",
+      "market_ar": "🟨 بطاقات حية (د54'): أكثر من 3.5 بطاقة",
+      "market_en": "Yellow Cards - Total Over 3.5",
+      "status": "LOST",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22354.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21008.png",
+      "cat": "CARDS",
+      "prob": 70.0,
+      "odds": 1.6
     },
     {
       "id": "LIVE_401880112",
@@ -6201,36 +6231,6 @@
       "cat": "CORNERS",
       "prob": 70.0,
       "odds": 1.6
-    },
-    {
-      "id": "LIVE_Newcastle United_Manchester United_Yellow Cards - Total Over 4.5",
-      "date": "2026-12-02",
-      "home": "Newcastle United",
-      "away": "Manchester United",
-      "league": "ALL",
-      "market_ar": "🟨 بطاقات حية (د43'): أكثر من 4.5 بطاقة (Over 4.5)",
-      "market_en": "Yellow Cards - Total Over 4.5",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": "",
-      "cat": "CARDS",
-      "prob": 70.0,
-      "odds": 1.6
-    },
-    {
-      "id": "LIVE_Aston Villa_Everton_Corners - Total Over 17.5",
-      "date": "2026-12-02",
-      "home": "Aston Villa",
-      "away": "Everton",
-      "league": "ALL",
-      "market_ar": "🚩 ركنيات حية (د42'): أكثر من 17.5 ركنية (Over 17.5)",
-      "market_en": "Corners - Total Over 17.5",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": "",
-      "cat": "CORNERS",
-      "prob": 70.0,
-      "odds": 1.6
     }
   ],
   "clv": {
@@ -6257,17 +6257,17 @@
     },
     "EXOTIC": {
       "won": 4,
-      "lost": 12,
-      "total": 16,
-      "win_rate": 25.0,
+      "lost": 13,
+      "total": 17,
+      "win_rate": 23.5,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
     "CARDS": {
       "won": 40,
-      "lost": 23,
-      "total": 63,
-      "win_rate": 63.5,
+      "lost": 24,
+      "total": 64,
+      "win_rate": 62.5,
       "multiplier": 1.0,
       "status_note": "توازن مستقر"
     },
