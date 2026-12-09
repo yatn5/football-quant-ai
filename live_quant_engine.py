@@ -10,6 +10,8 @@ from scipy.stats import poisson
 from google import genai
 from visual_card_generator import QuantVisualCardGenerator
 from tail_hunter_swarm import TailHunterSwarmEngine
+from zoneinfo import ZoneInfo
+
 
 
 def clean_secret(key_name):
@@ -380,8 +382,8 @@ class AdaptiveLiveQuantEngine:
             return f"إيقاع الملعب يدعم خيار {quant['best_mkt_ar']} باحتمال {quant['best_prob']}%."
     def run_live_scan(self):
         now_utc = datetime.now(timezone.utc)
-        morocco_hr = (now_utc.hour + 1) % 24
-        if not (15 <= morocco_hr <= 23 or morocco_hr == 0):
+        morocco_hr = datetime.now(ZoneInfo("Africa/Casablanca")).hour
+        if not (14 <= morocco_hr <= 23 or morocco_hr == 0):
             print(f"Live Radar Standby: Active only during Evening Peak (16:00-22:00 Morocco). Current: {morocco_hr}:00")
             return
 
