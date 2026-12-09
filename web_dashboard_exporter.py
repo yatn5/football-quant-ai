@@ -170,9 +170,19 @@ def export_dashboard_json():
         learned[c] = {"won": s["won"], "lost": s["lost"], "total": tot, "win_rate": wr, "multiplier": mult, "status_note": note}
 
     clv_stats = ClosingLineValueTracker().get_clv_summary()
+    today_date_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    daily_only_picks = []
+    seen_daily = set()
+    for p in (today_picks + live_picks + player_picks + exotic_picks):
+        if str(p.get("date", "")).startswith(today_date_str) and p["id"] not in seen_daily:
+            seen_daily.add(p["id"])
+            daily_only_picks.append(p)
+
+    clv_stats = ClosingLineValueTracker().get_clv_summary()
     payload = {
         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "kpis": {"total": len(history_picks), "won": won, "lost": lost, "pending": pending, "win_rate": win_rate},
+        "daily_only_picks": daily_only_picks,
         "today_picks": today_picks[:120], "live_picks": live_picks[:120],
         "player_picks": player_picks[:120], "exotic_picks": exotic_picks[:120],
         "history_picks": history_picks[:200], "clv": clv_stats, "learned": learned
