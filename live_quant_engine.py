@@ -293,21 +293,23 @@ class AdaptiveLiveQuantEngine:
                     "est_odds": 1.55
                 })
 
+        # فلتر موت التوتر (Tension Decay Filter): يمنع بطاقات المباريات الاستعراضية
+        foul_rate = fouls / max(1.0, float(minute))
+        rem_cards = round(foul_rate * mins_left * 0.19 * (1.35 if goal_diff <= 1 else 0.65), 1)
+        if 48 <= minute <= 74 and fouls >= 16 and foul_rate >= 0.30 and rem_cards >= 1.7 and goal_diff <= 1:
+            target_y = max(2.5, min(4.5, int(yellows + rem_cards) + 0.5))
+            if target_y > yellows:
+                prob_y = min(82.0, round(70.0 + (rem_cards - 1.5) * 6.5, 1))
+                candidates.append({
+                    "cat": "CARDS",
+                    "mkt_ar": f"🟨 بطاقات حية (د{minute}'): أكثر من {target_y} بطاقة",
+                    "linebet": f"Yellow Cards - Total Over {target_y}",
+                    "cotesport": f"Total Cartons +{target_y}",
+                    "prob": prob_y,
+                    "est_odds": 1.55
+                })
 
-                foul_rate = fouls / max(1.0, float(minute))
-                rem_cards = round(foul_rate * mins_left * 0.19 * (1.35 if goal_diff <= 1 else 0.65), 1)
-                if 48 <= minute <= 74 and fouls >= 16 and foul_rate >= 0.30 and rem_cards >= 1.7 and goal_diff <= 1:
-                target_y = max(2.5, min(4.5, int(yellows + rem_cards) + 0.5))
-                if target_y > yellows:
-                    prob_y = min(82.0, round(70.0 + (rem_cards - 1.5) * 4.0, 1))
-                    candidates.append({
-                        "cat": "CARDS",
-                        "mkt_ar": f"🟨 بطاقات حية (د{minute}'): أكثر من {target_y} بطاقة",
-                        "linebet": f"Yellow Cards - Total Over {target_y}",
-                        "cotesport": f"Total Cartons +{target_y}",
-                        "prob": prob_y,
-                        "est_odds": 1.55
-                    })
+        
 
         elif 75 <= minute <= 85:
             next_line = cur_goals + 0.5
