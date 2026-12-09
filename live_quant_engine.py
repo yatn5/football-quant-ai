@@ -279,19 +279,20 @@ class AdaptiveLiveQuantEngine:
                 })
 
             # فلتر موت التوتر (Tension Decay Filter): يمنع بطاقات المباريات الاستعراضية
-                rem_corners = round((corners / float(minute)) * mins_left * hawkes_mult, 1)
-                if 35 <= minute <= 75 and corners >= 4 and rem_corners >= 3.2:
-                    raw_target_c = int(corners + rem_corners - 0.5) + 0.5
-                    if raw_target_c <= 9.5:
-                    prob_c = min(82.0, round(70.0 + (rem_corners - 2.8) * 3.0, 1))
-                    candidates.append({
-                        "cat": "CORNERS",
-                        "mkt_ar": f"🚩 ركنيات حية (د{minute}'): أكثر من {raw_target_c} ركنية",
-                        "linebet": f"Corners - Total Over {raw_target_c}",
-                        "cotesport": f"Total Corners +{raw_target_c}",
-                        "prob": prob_c,
-                        "est_odds": 1.55
-                    })
+        rem_corners = round((corners / float(minute)) * mins_left * hawkes_mult, 1)
+        if 35 <= minute <= 75 and corners >= 4 and rem_corners >= 3.2:
+            raw_target_c = int(corners + rem_corners - 0.5) + 0.5
+            if raw_target_c <= 9.5:
+                prob_c = min(82.0, round(70.0 + (rem_corners - 2.8) * 3.0, 1))
+                candidates.append({
+                    "cat": "CORNERS",
+                    "mkt_ar": f"🚩 ركنيات حية (د{minute}'): أكثر من {raw_target_c} ركنية",
+                    "linebet": f"Corners - Total Over {raw_target_c}",
+                    "cotesport": f"Total Corners +{raw_target_c}",
+                    "prob": prob_c,
+                    "est_odds": 1.55
+                })
+
 
                 foul_rate = fouls / max(1.0, float(minute))
                 rem_cards = round(foul_rate * mins_left * 0.19 * (1.35 if goal_diff <= 1 else 0.65), 1)
