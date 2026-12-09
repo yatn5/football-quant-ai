@@ -25,6 +25,8 @@ from exotic_markets_engine import ExoticNicheMarketSniper
 from linebet_scanner import LinebetDirectScanner
 from correlation_shock_engine import CorrelationAndLineupShockEngine
 from tail_hunter_swarm import TailHunterSwarmEngine
+from zoneinfo import ZoneInfo
+
 
 
 def clean_secret(key_name):
@@ -430,27 +432,23 @@ def run_cycle(run_pre_match=True):
     ClosingLineValueTracker().update_closing_lines()
     export_dashboard_json()
 
-def is_in_active_wave(hr):
-    morocco_hr = (hr + 1) % 24
-    if morocco_hr == 10:
+def is_in_active_wave(morocco_hr):
+    if morocco_hr in (9, 10):
         return True
-    if 12 <= morocco_hr <= 13:
+    if 11 <= morocco_hr <= 13:
         return True
-    if 16 <= morocco_hr <= 22:
-        return True
-    if morocco_hr == 23 or morocco_hr == 0:
+    if 15 <= morocco_hr <= 23 or morocco_hr == 0:
         return True
     return False
 
 if __name__ == "__main__":
     for cycle in range(1, 5):
-        now_utc = datetime.now(timezone.utc)
-        hr = now_utc.hour
-        morocco_hr = (hr + 1) % 24
-        print(f"Starting Smart Wave Cycle {cycle}/4 (Morocco Time: {morocco_hr}:00)...")
+        now_morocco = datetime.now(ZoneInfo("Africa/Casablanca"))
+        morocco_hr = now_morocco.hour
+        print(f"Starting Smart Wave Cycle {cycle}/4 (Morocco Time: {now_morocco.strftime('%H:%M')})...")
 
         try:
-            allow_pre = (9 <= morocco_hr <= 16) or (morocco_hr >= 21)
+            allow_pre = (8 <= morocco_hr <= 18) or (morocco_hr >= 20)
             run_cycle(run_pre_match=allow_pre)
             subprocess.run(
                 'git config user.name "QuantBot" && git config user.email "bot@github.com" && git add sent_matches.db dashboard_data.json ai_learned_weights.json && (git diff --staged --quiet || git commit -m "Auto update") && for i in 1 2 3; do git pull --rebase && git push && break || sleep 5; done',
@@ -459,17 +457,18 @@ if __name__ == "__main__":
         except Exception as e:
             print(f"Cycle error: {e}")
 
-        if 9 <= morocco_hr <= 11:
+        if 8 <= morocco_hr <= 10:
             print("Morning Scan complete. Closing session immediately to save free minutes.")
             break
 
-        if not is_in_active_wave(hr):
+        if not is_in_active_wave(morocco_hr):
             print("Wave window finished. Entering smart sleep.")
             break
 
         if cycle < 4:
             print("Sleeping 15 minutes until next scan...")
             time.sleep(900)
+
 
 
 
