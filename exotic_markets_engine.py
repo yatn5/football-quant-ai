@@ -38,20 +38,19 @@ class ExoticNicheMarketSniper:
         if count_today >= 3 or exists or pair_used:
             return None
 
-            return None
-
         lg_low = fixture["league"].lower()
         has_var = any(k in lg_low for k in self.high_var_leagues)
-        med_boost = weather_info.get("med_boost", 1.0)
-
+        med_boost = weather_info.get("med_boost", 
+                                     
         # معادلة احتكاك المنطقة المحرمة (Penalty Box Friction Index)
         h_xg = float(fixture.get("home_xg") or (exp_goals * 0.52))
         a_xg = float(fixture.get("away_xg") or (exp_goals * 0.48))
         xg_gap = abs(h_xg - a_xg)
         is_tight_battle = (xg_gap <= 0.45 and min(h_xg, a_xg) >= 1.15)
+        is_competitive = (xg_gap <= 0.65 and min(h_xg, a_xg) >= 1.00)
 
         pick = None
-        # 1. سوق احتساب ركلة جزاء: يشترط تقارب القوة + حكم صارم + ضغط هجومي متبادل
+        # 1. سوق احتساب ركلة جزاء: صارم جداً (صدام متكافئ + حكم صارم)
         if is_tight_battle and ref_mult >= 1.15 and exp_goals >= 2.65:
             pick = {
                 "mkt_ar": "🎯 سوق خاص مهمل: احتساب ركلة جزاء في المباراة (Penalty Awarded - Yes)",
@@ -61,20 +60,20 @@ class ExoticNicheMarketSniper:
                 "min_odds": 2.35,
                 "reason": f"صدام متكافئ عالي الاحتكاك (فارق xG {round(xg_gap, 2)}) بقيادة حكم صارم (×{ref_mult})"
             }
-        # 2. سوق تقنية الفيديو VAR: دوري معتمد للـ VAR + صدام متكافئ أو سرعة عالية
-        elif has_var and is_tight_battle and (ref_mult >= 1.10 or exp_goals >= 2.85):
+        # 2. سوق تقنية الفيديو VAR: نشط في الدوريات الكبرى للمباريات المتنافسة عالية الإيقاع
+        elif has_var and is_competitive and (ref_mult >= 1.05 or exp_goals >= 2.65):
             pick = {
                 "mkt_ar": "📺 سوق خاص مهمل: اللجوء لتقنية الفيديو (VAR Review - Yes)",
                 "mkt_en": "VAR Review in Match - Yes",
                 "mkt_cs": "Intervention VAR - Oui",
-                "prob": 69.5,
-                "min_odds": 1.85,
-                "reason": "مواجهة متقاربة عالية الوتيرة في دوري معتمد للـ VAR"
+                "prob": 71.0,
+                "min_odds": 1.80,
+                "reason": "مواجهة متنافسة عالية الإيقاع في دوري معتمد للـ VAR"
             }
 
         if not pick:
-
             return None
+            
 
         pair_key = f"{fixture['home_name'][:6].lower()}_{fixture['away_name'][:6].lower()}"
         conn = sqlite3.connect("sent_matches.db")
