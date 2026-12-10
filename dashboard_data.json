@@ -1,13 +1,49 @@
 {
-  "updated_at": "2026-12-10 19:07 UTC",
+  "updated_at": "2026-12-10 19:22 UTC",
   "kpis": {
-    "total": 488,
-    "won": 271,
+    "total": 483,
+    "won": 266,
     "lost": 214,
-    "pending": 36,
-    "win_rate": 55.9
+    "pending": 42,
+    "win_rate": 55.4
   },
   "daily_only_picks": [
+    {
+      "id": "PRE_AUTO_6f95a57b227e",
+      "date": "2026-12-10",
+      "home": "Yannick Agnero",
+      "away": "Ferencvaros",
+      "league": "UEFA Europa League",
+      "market_ar": "Yannick Agnero - Over 1.5 Shots on Target",
+      "market_en": "Yannick Agnero - Over 1.5 Shots on Target",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2990.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/622.png"
+    },
+    {
+      "id": "PRE_AUTO_3bc56cf6ce24",
+      "date": "2026-12-10",
+      "home": "Vangelis Pavlidis",
+      "away": "OFI Crete",
+      "league": "UEFA Europa League",
+      "market_ar": "Vangelis Pavlidis - Over 1.5 Shots on Target",
+      "market_en": "Vangelis Pavlidis - Over 1.5 Shots on Target",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1010.png"
+    },
+    {
+      "id": "PRE_AUTO_068ef7eca09b",
+      "date": "2026-12-10",
+      "home": "Álvaro Rodríguez",
+      "away": "Viktoria Plzen",
+      "league": "UEFA Europa League",
+      "market_ar": "Álvaro Rodríguez - Over 1.5 Shots on Target",
+      "market_en": "Álvaro Rodríguez - Over 1.5 Shots on Target",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11706.png"
+    },
     {
       "id": "PRE_AUTO_5ea3e78aeeaf",
       "date": "2026-12-10",
@@ -223,6 +259,42 @@
       "status": "PENDING",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/617.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/256.png"
+    },
+    {
+      "id": "PLAYER_SOT_401915486_Yannick_Agnero",
+      "date": "2026-12-10",
+      "home": "Yannick Agnero",
+      "away": "Lech Poznan vs Ferencvaros",
+      "league": "UEFA Europa League",
+      "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
+      "market_en": "Player SoT: Yannick Agnero (401915486)",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2990.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/622.png"
+    },
+    {
+      "id": "PLAYER_SOT_401915491_Vangelis_Pavlidis",
+      "date": "2026-12-10",
+      "home": "Vangelis Pavlidis",
+      "away": "Benfica vs OFI Crete",
+      "league": "UEFA Europa League",
+      "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
+      "market_en": "Player SoT: Vangelis Pavlidis (401915491)",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1010.png"
+    },
+    {
+      "id": "PLAYER_SOT_401915488_Álvaro_Rodríguez",
+      "date": "2026-12-10",
+      "home": "Álvaro Rodríguez",
+      "away": "AFC Bournemouth vs Viktoria Plzen",
+      "league": "UEFA Europa League",
+      "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
+      "market_en": "Player SoT: Álvaro Rodríguez (401915488)",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11706.png"
     },
     {
       "id": "PLAYER_SOT_401915492_Patrik_Schick",
@@ -490,6 +562,42 @@
     }
   ],
   "today_picks": [
+    {
+      "id": "PRE_AUTO_6f95a57b227e",
+      "date": "2026-12-10",
+      "home": "Yannick Agnero",
+      "away": "Ferencvaros",
+      "league": "UEFA Europa League",
+      "market_ar": "Yannick Agnero - Over 1.5 Shots on Target",
+      "market_en": "Yannick Agnero - Over 1.5 Shots on Target",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2990.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/622.png"
+    },
+    {
+      "id": "PRE_AUTO_3bc56cf6ce24",
+      "date": "2026-12-10",
+      "home": "Vangelis Pavlidis",
+      "away": "OFI Crete",
+      "league": "UEFA Europa League",
+      "market_ar": "Vangelis Pavlidis - Over 1.5 Shots on Target",
+      "market_en": "Vangelis Pavlidis - Over 1.5 Shots on Target",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1010.png"
+    },
+    {
+      "id": "PRE_AUTO_068ef7eca09b",
+      "date": "2026-12-10",
+      "home": "Álvaro Rodríguez",
+      "away": "Viktoria Plzen",
+      "league": "UEFA Europa League",
+      "market_ar": "Álvaro Rodríguez - Over 1.5 Shots on Target",
+      "market_en": "Álvaro Rodríguez - Over 1.5 Shots on Target",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11706.png"
+    },
     {
       "id": "PRE_AUTO_5ea3e78aeeaf",
       "date": "2026-12-10",
@@ -1890,42 +1998,6 @@
       "league": "Dutch Eredivisie",
       "market_ar": "⚽ المباراة: أكثر من 3.5 هدف",
       "market_en": "Total Over 3.5",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": ""
-    },
-    {
-      "id": "espn_401882789",
-      "date": "2026-11-28",
-      "home": "Real Madrid",
-      "away": "Alavés",
-      "league": "Spanish LALIGA",
-      "market_ar": "⚽ المباراة: أكثر من 3.5 هدف",
-      "market_en": "Total Over 3.5",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": ""
-    },
-    {
-      "id": "espn_401878933",
-      "date": "2026-11-28",
-      "home": "Royal Charleroi SC",
-      "away": "Waasland-Beveren",
-      "league": "Belgian Pro League",
-      "market_ar": "🔥 الشوط الثاني: أكثر من 1.5 هدف",
-      "market_en": "2nd Half - Total Over 1.5",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": ""
-    },
-    {
-      "id": "espn_401878931",
-      "date": "2026-11-28",
-      "home": "Lommel SK",
-      "away": "Zulte-Waregem",
-      "league": "Belgian Pro League",
-      "market_ar": "🔒 المباراة: أقل من 3.5 هدف",
-      "market_en": "Total Under 3.5",
       "status": "WON",
       "home_logo": "",
       "away_logo": ""
@@ -3374,6 +3446,42 @@
     }
   ],
   "player_picks": [
+    {
+      "id": "PLAYER_SOT_401915486_Yannick_Agnero",
+      "date": "2026-12-10",
+      "home": "Yannick Agnero",
+      "away": "Lech Poznan vs Ferencvaros",
+      "league": "UEFA Europa League",
+      "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
+      "market_en": "Player SoT: Yannick Agnero (401915486)",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2990.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/622.png"
+    },
+    {
+      "id": "PLAYER_SOT_401915491_Vangelis_Pavlidis",
+      "date": "2026-12-10",
+      "home": "Vangelis Pavlidis",
+      "away": "Benfica vs OFI Crete",
+      "league": "UEFA Europa League",
+      "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
+      "market_en": "Player SoT: Vangelis Pavlidis (401915491)",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1010.png"
+    },
+    {
+      "id": "PLAYER_SOT_401915488_Álvaro_Rodríguez",
+      "date": "2026-12-10",
+      "home": "Álvaro Rodríguez",
+      "away": "AFC Bournemouth vs Viktoria Plzen",
+      "league": "UEFA Europa League",
+      "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
+      "market_en": "Player SoT: Álvaro Rodríguez (401915488)",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11706.png"
+    },
     {
       "id": "PLAYER_SOT_401915492_Patrik_Schick",
       "date": "2026-12-10",
@@ -7002,10 +7110,10 @@
       "status_note": "تشديد الفلتر تلقائياً"
     },
     "CORNERS": {
-      "won": 62,
+      "won": 61,
       "lost": 82,
-      "total": 144,
-      "win_rate": 43.1,
+      "total": 143,
+      "win_rate": 42.7,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
@@ -7018,10 +7126,10 @@
       "status_note": "تشديد الفلتر تلقائياً"
     },
     "CARDS": {
-      "won": 41,
+      "won": 37,
       "lost": 24,
-      "total": 65,
-      "win_rate": 63.1,
+      "total": 61,
+      "win_rate": 60.7,
       "multiplier": 1.0,
       "status_note": "توازن مستقر"
     },
