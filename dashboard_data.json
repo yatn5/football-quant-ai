@@ -1,13 +1,49 @@
 {
-  "updated_at": "2026-12-10 18:51 UTC",
+  "updated_at": "2026-12-10 19:07 UTC",
   "kpis": {
     "total": 488,
-    "won": 270,
-    "lost": 215,
-    "pending": 26,
-    "win_rate": 55.7
+    "won": 271,
+    "lost": 214,
+    "pending": 36,
+    "win_rate": 55.9
   },
   "daily_only_picks": [
+    {
+      "id": "PRE_AUTO_5ea3e78aeeaf",
+      "date": "2026-12-10",
+      "home": "Patrik Schick",
+      "away": "Besiktas",
+      "league": "UEFA Europa League",
+      "market_ar": "Patrik Schick - Over 1.5 Shots on Target",
+      "market_en": "Patrik Schick - Over 1.5 Shots on Target",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1895.png"
+    },
+    {
+      "id": "PRE_AUTO_a51361121c57",
+      "date": "2026-12-10",
+      "home": "Junior Kroupi",
+      "away": "Viktoria Plzen",
+      "league": "UEFA Europa League",
+      "market_ar": "Junior Kroupi - Over 1.5 Shots on Target",
+      "market_en": "Junior Kroupi - Over 1.5 Shots on Target",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11706.png"
+    },
+    {
+      "id": "PRE_AUTO_dd0d6bd53543",
+      "date": "2026-12-10",
+      "home": "Gonçalo Ramos",
+      "away": "Sunderland",
+      "league": "UEFA Europa League",
+      "market_ar": "Gonçalo Ramos - Over 1.5 Shots on Target",
+      "market_en": "Gonçalo Ramos - Over 1.5 Shots on Target",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png"
+    },
     {
       "id": "espn_401915796",
       "date": "2026-12-10",
@@ -172,7 +208,7 @@
       "league": "UEFA Conference League",
       "market_ar": "🛡️ خط آسيوي حي (د47'): أكثر من 2.0 هدف",
       "market_en": "Asian Total Over 2.0",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20703.png"
     },
@@ -187,6 +223,102 @@
       "status": "PENDING",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/617.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/256.png"
+    },
+    {
+      "id": "PLAYER_SOT_401915492_Patrik_Schick",
+      "date": "2026-12-10",
+      "home": "Patrik Schick",
+      "away": "Bayer Leverkusen vs Besiktas",
+      "league": "UEFA Europa League",
+      "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
+      "market_en": "Player SoT: Patrik Schick (401915492)",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1895.png"
+    },
+    {
+      "id": "PLAYER_SOT_401915488_Junior_Kroupi",
+      "date": "2026-12-10",
+      "home": "Junior Kroupi",
+      "away": "AFC Bournemouth vs Viktoria Plzen",
+      "league": "UEFA Europa League",
+      "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
+      "market_en": "Player SoT: Junior Kroupi (401915488)",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11706.png"
+    },
+    {
+      "id": "PLAYER_SOT_401915493_Gonçalo_Ramos",
+      "date": "2026-12-10",
+      "home": "Gonçalo Ramos",
+      "away": "AC Milan vs Sunderland",
+      "league": "UEFA Europa League",
+      "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
+      "market_en": "Player SoT: Gonçalo Ramos (401915493)",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png"
+    },
+    {
+      "id": "PLAYER_GOAL_401915486_Yannick_Agnero",
+      "date": "2026-12-10",
+      "home": "Yannick Agnero",
+      "away": "Lech Poznan vs Ferencvaros",
+      "league": "UEFA Europa League",
+      "market_ar": "⚽ هداف في أي وقت: Yannick Agnero",
+      "market_en": "Player Goal: Yannick Agnero (401915486)",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2990.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/622.png"
+    },
+    {
+      "id": "PLAYER_GOAL_401915492_Patrik_Schick",
+      "date": "2026-12-10",
+      "home": "Patrik Schick",
+      "away": "Bayer Leverkusen vs Besiktas",
+      "league": "UEFA Europa League",
+      "market_ar": "⚽ هداف في أي وقت: Patrik Schick",
+      "market_en": "Player Goal: Patrik Schick (401915492)",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1895.png"
+    },
+    {
+      "id": "PLAYER_GOAL_401915488_Junior_Kroupi",
+      "date": "2026-12-10",
+      "home": "Junior Kroupi",
+      "away": "AFC Bournemouth vs Viktoria Plzen",
+      "league": "UEFA Europa League",
+      "market_ar": "⚽ هداف في أي وقت: Junior Kroupi",
+      "market_en": "Player Goal: Junior Kroupi (401915488)",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11706.png"
+    },
+    {
+      "id": "PLAYER_GOAL_401915493_Gonçalo_Ramos",
+      "date": "2026-12-10",
+      "home": "Gonçalo Ramos",
+      "away": "AC Milan vs Sunderland",
+      "league": "UEFA Europa League",
+      "market_ar": "⚽ هداف في أي وقت: Gonçalo Ramos",
+      "market_en": "Player Goal: Gonçalo Ramos (401915493)",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png"
+    },
+    {
+      "id": "EXOTIC_LIVE_401915494",
+      "date": "2026-12-10",
+      "home": "AZ Alkmaar",
+      "away": "SK Sturm Graz",
+      "league": "UEFA Europa League",
+      "market_ar": "🎯 إنذار ركلة جزاء حية (د65'): احتساب ضربة جزاء",
+      "market_en": "Penalty Awarded in Match - Yes",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/140.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3746.png"
     },
     {
       "id": "EXOTIC_SWARM_DC_401938871",
@@ -355,21 +487,45 @@
       "status": "PENDING",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/441.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7911.png"
-    },
-    {
-      "id": "EXOTIC_401912567",
-      "date": "2026-12-10",
-      "home": "Al-Gharafa",
-      "away": "Al Nassr",
-      "league": "AFC Champions League Elite",
-      "market_ar": "🎯 سوق خاص مهمل: احتساب ركلة جزاء في المباراة (Penalty Awarded - Yes)",
-      "market_en": "Penalty Awarded in Match - Yes",
-      "status": "LOST",
-      "home_logo": "https://a.espncdn.com/guid/a0ee48aa-0d67-c802-ac49-7492db10d894/logos/default.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/817.png"
     }
   ],
   "today_picks": [
+    {
+      "id": "PRE_AUTO_5ea3e78aeeaf",
+      "date": "2026-12-10",
+      "home": "Patrik Schick",
+      "away": "Besiktas",
+      "league": "UEFA Europa League",
+      "market_ar": "Patrik Schick - Over 1.5 Shots on Target",
+      "market_en": "Patrik Schick - Over 1.5 Shots on Target",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1895.png"
+    },
+    {
+      "id": "PRE_AUTO_a51361121c57",
+      "date": "2026-12-10",
+      "home": "Junior Kroupi",
+      "away": "Viktoria Plzen",
+      "league": "UEFA Europa League",
+      "market_ar": "Junior Kroupi - Over 1.5 Shots on Target",
+      "market_en": "Junior Kroupi - Over 1.5 Shots on Target",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11706.png"
+    },
+    {
+      "id": "PRE_AUTO_dd0d6bd53543",
+      "date": "2026-12-10",
+      "home": "Gonçalo Ramos",
+      "away": "Sunderland",
+      "league": "UEFA Europa League",
+      "market_ar": "Gonçalo Ramos - Over 1.5 Shots on Target",
+      "market_en": "Gonçalo Ramos - Over 1.5 Shots on Target",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png"
+    },
     {
       "id": "espn_401915796",
       "date": "2026-12-10",
@@ -1773,42 +1929,6 @@
       "status": "WON",
       "home_logo": "",
       "away_logo": ""
-    },
-    {
-      "id": "espn_401876391",
-      "date": "2026-11-28",
-      "home": "Le Havre AC",
-      "away": "Strasbourg",
-      "league": "French Ligue 1",
-      "market_ar": "⚽ المباراة: أكثر من 2.5 هدف",
-      "market_en": "Total Over 2.5",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": ""
-    },
-    {
-      "id": "espn_401874977",
-      "date": "2026-11-28",
-      "home": "Internazionale",
-      "away": "Genoa",
-      "league": "Italian Serie A",
-      "market_ar": "🔒 المباراة: أقل من 3.5 هدف",
-      "market_en": "Total Under 3.5",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": ""
-    },
-    {
-      "id": "espn_401933724",
-      "date": "2026-11-28",
-      "home": "Houston Dynamo FC",
-      "away": "San Jose Earthquakes",
-      "league": "MLS",
-      "market_ar": "🔒 المباراة: أقل من 3.5 هدف",
-      "market_en": "Total Under 3.5",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": ""
     }
   ],
   "live_picks": [
@@ -1904,7 +2024,7 @@
       "league": "UEFA Conference League",
       "market_ar": "🛡️ خط آسيوي حي (د47'): أكثر من 2.0 هدف",
       "market_en": "Asian Total Over 2.0",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20703.png"
     },
@@ -3255,6 +3375,90 @@
   ],
   "player_picks": [
     {
+      "id": "PLAYER_SOT_401915492_Patrik_Schick",
+      "date": "2026-12-10",
+      "home": "Patrik Schick",
+      "away": "Bayer Leverkusen vs Besiktas",
+      "league": "UEFA Europa League",
+      "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
+      "market_en": "Player SoT: Patrik Schick (401915492)",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1895.png"
+    },
+    {
+      "id": "PLAYER_SOT_401915488_Junior_Kroupi",
+      "date": "2026-12-10",
+      "home": "Junior Kroupi",
+      "away": "AFC Bournemouth vs Viktoria Plzen",
+      "league": "UEFA Europa League",
+      "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
+      "market_en": "Player SoT: Junior Kroupi (401915488)",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11706.png"
+    },
+    {
+      "id": "PLAYER_SOT_401915493_Gonçalo_Ramos",
+      "date": "2026-12-10",
+      "home": "Gonçalo Ramos",
+      "away": "AC Milan vs Sunderland",
+      "league": "UEFA Europa League",
+      "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
+      "market_en": "Player SoT: Gonçalo Ramos (401915493)",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png"
+    },
+    {
+      "id": "PLAYER_GOAL_401915486_Yannick_Agnero",
+      "date": "2026-12-10",
+      "home": "Yannick Agnero",
+      "away": "Lech Poznan vs Ferencvaros",
+      "league": "UEFA Europa League",
+      "market_ar": "⚽ هداف في أي وقت: Yannick Agnero",
+      "market_en": "Player Goal: Yannick Agnero (401915486)",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2990.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/622.png"
+    },
+    {
+      "id": "PLAYER_GOAL_401915492_Patrik_Schick",
+      "date": "2026-12-10",
+      "home": "Patrik Schick",
+      "away": "Bayer Leverkusen vs Besiktas",
+      "league": "UEFA Europa League",
+      "market_ar": "⚽ هداف في أي وقت: Patrik Schick",
+      "market_en": "Player Goal: Patrik Schick (401915492)",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1895.png"
+    },
+    {
+      "id": "PLAYER_GOAL_401915488_Junior_Kroupi",
+      "date": "2026-12-10",
+      "home": "Junior Kroupi",
+      "away": "AFC Bournemouth vs Viktoria Plzen",
+      "league": "UEFA Europa League",
+      "market_ar": "⚽ هداف في أي وقت: Junior Kroupi",
+      "market_en": "Player Goal: Junior Kroupi (401915488)",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11706.png"
+    },
+    {
+      "id": "PLAYER_GOAL_401915493_Gonçalo_Ramos",
+      "date": "2026-12-10",
+      "home": "Gonçalo Ramos",
+      "away": "AC Milan vs Sunderland",
+      "league": "UEFA Europa League",
+      "market_ar": "⚽ هداف في أي وقت: Gonçalo Ramos",
+      "market_en": "Player Goal: Gonçalo Ramos (401915493)",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png"
+    },
+    {
       "id": "PLAYER_SOT_401878315_Sabah_Kerjota",
       "date": "2026-12-05",
       "home": "Sabah Kerjota",
@@ -3388,6 +3592,18 @@
     }
   ],
   "exotic_picks": [
+    {
+      "id": "EXOTIC_LIVE_401915494",
+      "date": "2026-12-10",
+      "home": "AZ Alkmaar",
+      "away": "SK Sturm Graz",
+      "league": "UEFA Europa League",
+      "market_ar": "🎯 إنذار ركلة جزاء حية (د65'): احتساب ضربة جزاء",
+      "market_en": "Penalty Awarded in Match - Yes",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/140.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3746.png"
+    },
     {
       "id": "EXOTIC_SWARM_DC_401938871",
       "date": "2026-12-10",
@@ -3555,18 +3771,6 @@
       "status": "PENDING",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/441.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7911.png"
-    },
-    {
-      "id": "EXOTIC_401912567",
-      "date": "2026-12-10",
-      "home": "Al-Gharafa",
-      "away": "Al Nassr",
-      "league": "AFC Champions League Elite",
-      "market_ar": "🎯 سوق خاص مهمل: احتساب ركلة جزاء في المباراة (Penalty Awarded - Yes)",
-      "market_en": "Penalty Awarded in Match - Yes",
-      "status": "LOST",
-      "home_logo": "https://a.espncdn.com/guid/a0ee48aa-0d67-c802-ac49-7492db10d894/logos/default.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/817.png"
     },
     {
       "id": "EXOTIC_SWARM_REM_401899509",
@@ -5125,6 +5329,21 @@
       "away_logo": ""
     },
     {
+      "id": "LIVE_401915736",
+      "date": "2026-12-10",
+      "home": "Getafe",
+      "away": "Inter D'Escaldes",
+      "league": "UEFA Conference League",
+      "market_ar": "🛡️ خط آسيوي حي (د47'): أكثر من 2.0 هدف",
+      "market_en": "Asian Total Over 2.0",
+      "status": "WON",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20703.png",
+      "cat": "GOALS_FT",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
       "id": "espn_401915511",
       "date": "2026-12-10",
       "home": "Anderlecht",
@@ -5166,21 +5385,6 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21446.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21829.png",
       "cat": "GOALS_FT",
-      "prob": 70.0,
-      "odds": 1.6
-    },
-    {
-      "id": "EXOTIC_401912567",
-      "date": "2026-12-10",
-      "home": "Al-Gharafa",
-      "away": "Al Nassr",
-      "league": "AFC Champions League Elite",
-      "market_ar": "🎯 سوق خاص مهمل: احتساب ركلة جزاء في المباراة (Penalty Awarded - Yes)",
-      "market_en": "Penalty Awarded in Match - Yes",
-      "status": "LOST",
-      "home_logo": "https://a.espncdn.com/guid/a0ee48aa-0d67-c802-ac49-7492db10d894/logos/default.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/817.png",
-      "cat": "EXOTIC",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -6782,10 +6986,10 @@
   },
   "learned": {
     "GOALS_FT": {
-      "won": 136,
+      "won": 137,
       "lost": 68,
-      "total": 204,
-      "win_rate": 66.7,
+      "total": 205,
+      "win_rate": 66.8,
       "multiplier": 1.0,
       "status_note": "توازن مستقر"
     },
@@ -6797,19 +7001,19 @@
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
-    "EXOTIC": {
-      "won": 5,
-      "lost": 13,
-      "total": 18,
-      "win_rate": 27.8,
-      "multiplier": 0.9,
-      "status_note": "تشديد الفلتر تلقائياً"
-    },
     "CORNERS": {
       "won": 62,
       "lost": 82,
       "total": 144,
       "win_rate": 43.1,
+      "multiplier": 0.9,
+      "status_note": "تشديد الفلتر تلقائياً"
+    },
+    "EXOTIC": {
+      "won": 5,
+      "lost": 12,
+      "total": 17,
+      "win_rate": 29.4,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
