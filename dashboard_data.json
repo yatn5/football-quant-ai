@@ -1,13 +1,25 @@
 {
-  "updated_at": "2026-12-10 19:38 UTC",
+  "updated_at": "2026-12-10 23:55 UTC",
   "kpis": {
-    "total": 493,
-    "won": 273,
-    "lost": 219,
-    "pending": 32,
-    "win_rate": 55.5
+    "total": 514,
+    "won": 284,
+    "lost": 229,
+    "pending": 11,
+    "win_rate": 55.4
   },
   "daily_only_picks": [
+    {
+      "id": "espn_401876668",
+      "date": "2026-12-10",
+      "home": "Nantes",
+      "away": "Annecy",
+      "league": "French Ligue 2",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/165.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18066.png"
+    },
     {
       "id": "PRE_AUTO_6f95a57b227e",
       "date": "2026-12-10",
@@ -81,18 +93,6 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png"
     },
     {
-      "id": "espn_401915796",
-      "date": "2026-12-10",
-      "home": "Trabzonspor",
-      "away": "Jablonec",
-      "league": "UEFA Conference League",
-      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
-      "market_en": "Asian Total Over 2",
-      "status": "PENDING",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/997.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7922.png"
-    },
-    {
       "id": "espn_401915511",
       "date": "2026-12-10",
       "home": "Anderlecht",
@@ -124,7 +124,7 @@
       "league": "UEFA Conference League",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8169.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10834.png"
     },
@@ -160,7 +160,7 @@
       "league": "UEFA Europa League",
       "market_ar": "🚩 ركنيات حية (د48'): أكثر من 7.5 ركنية",
       "market_en": "Corners - Total Over 7.5",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20024.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/147.png"
     },
@@ -213,18 +213,6 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10834.png"
     },
     {
-      "id": "LIVE_401915796",
-      "date": "2026-12-10",
-      "home": "Trabzonspor",
-      "away": "Jablonec",
-      "league": "UEFA Conference League",
-      "market_ar": "🛡️ خط آسيوي حي (د46'): أكثر من 2.0 هدف",
-      "market_en": "Asian Total Over 2.0",
-      "status": "PENDING",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/997.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7922.png"
-    },
-    {
       "id": "LIVE_401915736",
       "date": "2026-12-10",
       "home": "Getafe",
@@ -256,7 +244,7 @@
       "league": "UEFA Europa League",
       "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
       "market_en": "Player SoT: Yannick Agnero (401915486)",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2990.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/622.png"
     },
@@ -268,7 +256,7 @@
       "league": "UEFA Europa League",
       "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
       "market_en": "Player SoT: Vangelis Pavlidis (401915491)",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1010.png"
     },
@@ -280,7 +268,7 @@
       "league": "UEFA Europa League",
       "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
       "market_en": "Player SoT: Álvaro Rodríguez (401915488)",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11706.png"
     },
@@ -292,7 +280,7 @@
       "league": "UEFA Europa League",
       "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
       "market_en": "Player SoT: Patrik Schick (401915492)",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1895.png"
     },
@@ -304,7 +292,7 @@
       "league": "UEFA Europa League",
       "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
       "market_en": "Player SoT: Junior Kroupi (401915488)",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11706.png"
     },
@@ -316,7 +304,7 @@
       "league": "UEFA Europa League",
       "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
       "market_en": "Player SoT: Gonçalo Ramos (401915493)",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png"
     },
@@ -328,7 +316,7 @@
       "league": "UEFA Europa League",
       "market_ar": "⚽ هداف في أي وقت: Yannick Agnero",
       "market_en": "Player Goal: Yannick Agnero (401915486)",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2990.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/622.png"
     },
@@ -340,7 +328,7 @@
       "league": "UEFA Europa League",
       "market_ar": "⚽ هداف في أي وقت: Patrik Schick",
       "market_en": "Player Goal: Patrik Schick (401915492)",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1895.png"
     },
@@ -352,7 +340,7 @@
       "league": "UEFA Europa League",
       "market_ar": "⚽ هداف في أي وقت: Junior Kroupi",
       "market_en": "Player Goal: Junior Kroupi (401915488)",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11706.png"
     },
@@ -364,7 +352,7 @@
       "league": "UEFA Europa League",
       "market_ar": "⚽ هداف في أي وقت: Gonçalo Ramos",
       "market_en": "Player Goal: Gonçalo Ramos (401915493)",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png"
     },
@@ -436,21 +424,9 @@
       "league": "UEFA Europa League",
       "market_ar": "🦈 سرب الأودز المرتفع: تعادل المباراة + أكثر من 3.5 بطاقة",
       "market_en": "Draw And Total Yellow Cards: X And Over 3.5 - Yes",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/490.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/987.png"
-    },
-    {
-      "id": "EXOTIC_401915492",
-      "date": "2026-12-10",
-      "home": "Bayer Leverkusen",
-      "away": "Besiktas",
-      "league": "UEFA Europa League",
-      "market_ar": "📺 سوق خاص مهمل: اللجوء لتقنية الفيديو (VAR Review - Yes)",
-      "market_en": "VAR Review in Match - Yes",
-      "status": "PENDING",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1895.png"
     },
     {
       "id": "EXOTIC_401915488",
@@ -460,21 +436,9 @@
       "league": "UEFA Europa League",
       "market_ar": "📺 سوق خاص مهمل: اللجوء لتقنية الفيديو (VAR Review - Yes)",
       "market_en": "VAR Review in Match - Yes",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11706.png"
-    },
-    {
-      "id": "EXOTIC_401915493",
-      "date": "2026-12-10",
-      "home": "AC Milan",
-      "away": "Sunderland",
-      "league": "UEFA Europa League",
-      "market_ar": "📺 سوق خاص مهمل: اللجوء لتقنية الفيديو (VAR Review - Yes)",
-      "market_en": "VAR Review in Match - Yes",
-      "status": "PENDING",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png"
     },
     {
       "id": "EXOTIC_SWARM_W2C_401915485",
@@ -484,7 +448,7 @@
       "league": "UEFA Europa League",
       "market_ar": "🦈 سرب الأودز المرتفع: فوز الضيف + الضيف يحصل على +4.5 ركنية",
       "market_en": "Team 2 To Win And To Take Corners: 4.5 Over - Yes",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/167.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5807.png"
     },
@@ -508,7 +472,7 @@
       "league": "UEFA Europa League",
       "market_ar": "🦈 سرب الأودز المرتفع: فوز الضيف + الضيف يحصل على +4.5 ركنية",
       "market_en": "Team 2 To Win And To Take Corners: 4.5 Over - Yes",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2990.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/622.png"
     },
@@ -520,7 +484,7 @@
       "league": "UEFA Europa League",
       "market_ar": "🦈 سرب الأودز المرتفع: فوز الضيف + الضيف يحصل على +4.5 ركنية",
       "market_en": "Team 2 To Win And To Take Corners: 4.5 Over - Yes",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/13083.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png"
     },
@@ -532,7 +496,7 @@
       "league": "UEFA Europa League",
       "market_ar": "📺 سوق خاص مهمل: اللجوء لتقنية الفيديو (VAR Review - Yes)",
       "market_en": "VAR Review in Match - Yes",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20024.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/147.png"
     },
@@ -550,6 +514,18 @@
     }
   ],
   "today_picks": [
+    {
+      "id": "espn_401876668",
+      "date": "2026-12-10",
+      "home": "Nantes",
+      "away": "Annecy",
+      "league": "French Ligue 2",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/165.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18066.png"
+    },
     {
       "id": "PRE_AUTO_6f95a57b227e",
       "date": "2026-12-10",
@@ -623,18 +599,6 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png"
     },
     {
-      "id": "espn_401915796",
-      "date": "2026-12-10",
-      "home": "Trabzonspor",
-      "away": "Jablonec",
-      "league": "UEFA Conference League",
-      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
-      "market_en": "Asian Total Over 2",
-      "status": "PENDING",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/997.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7922.png"
-    },
-    {
       "id": "espn_401915511",
       "date": "2026-12-10",
       "home": "Anderlecht",
@@ -666,7 +630,7 @@
       "league": "UEFA Conference League",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8169.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10834.png"
     },
@@ -2012,7 +1976,7 @@
       "league": "UEFA Europa League",
       "market_ar": "🚩 ركنيات حية (د48'): أكثر من 7.5 ركنية",
       "market_en": "Corners - Total Over 7.5",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20024.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/147.png"
     },
@@ -2063,18 +2027,6 @@
       "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8169.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10834.png"
-    },
-    {
-      "id": "LIVE_401915796",
-      "date": "2026-12-10",
-      "home": "Trabzonspor",
-      "away": "Jablonec",
-      "league": "UEFA Conference League",
-      "market_ar": "🛡️ خط آسيوي حي (د46'): أكثر من 2.0 هدف",
-      "market_en": "Asian Total Over 2.0",
-      "status": "PENDING",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/997.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7922.png"
     },
     {
       "id": "LIVE_401915736",
@@ -3431,6 +3383,18 @@
       "status": "LOST",
       "home_logo": "",
       "away_logo": ""
+    },
+    {
+      "id": "LIVE_Bayer Leverkusen_RB Leipzig_Yellow Cards - Total Under 2.5",
+      "date": "2026-12-02",
+      "home": "Bayer Leverkusen",
+      "away": "RB Leipzig",
+      "league": "ALL",
+      "market_ar": "🕊️ بطاقات حية (د94'): أقل من 2.5 بطاقة (Under 2.5)",
+      "market_en": "Yellow Cards - Total Under 2.5",
+      "status": "LOST",
+      "home_logo": "",
+      "away_logo": ""
     }
   ],
   "player_picks": [
@@ -3442,7 +3406,7 @@
       "league": "UEFA Europa League",
       "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
       "market_en": "Player SoT: Yannick Agnero (401915486)",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2990.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/622.png"
     },
@@ -3454,7 +3418,7 @@
       "league": "UEFA Europa League",
       "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
       "market_en": "Player SoT: Vangelis Pavlidis (401915491)",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1010.png"
     },
@@ -3466,7 +3430,7 @@
       "league": "UEFA Europa League",
       "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
       "market_en": "Player SoT: Álvaro Rodríguez (401915488)",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11706.png"
     },
@@ -3478,7 +3442,7 @@
       "league": "UEFA Europa League",
       "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
       "market_en": "Player SoT: Patrik Schick (401915492)",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1895.png"
     },
@@ -3490,7 +3454,7 @@
       "league": "UEFA Europa League",
       "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
       "market_en": "Player SoT: Junior Kroupi (401915488)",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11706.png"
     },
@@ -3502,7 +3466,7 @@
       "league": "UEFA Europa League",
       "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
       "market_en": "Player SoT: Gonçalo Ramos (401915493)",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png"
     },
@@ -3514,7 +3478,7 @@
       "league": "UEFA Europa League",
       "market_ar": "⚽ هداف في أي وقت: Yannick Agnero",
       "market_en": "Player Goal: Yannick Agnero (401915486)",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2990.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/622.png"
     },
@@ -3526,7 +3490,7 @@
       "league": "UEFA Europa League",
       "market_ar": "⚽ هداف في أي وقت: Patrik Schick",
       "market_en": "Player Goal: Patrik Schick (401915492)",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1895.png"
     },
@@ -3538,7 +3502,7 @@
       "league": "UEFA Europa League",
       "market_ar": "⚽ هداف في أي وقت: Junior Kroupi",
       "market_en": "Player Goal: Junior Kroupi (401915488)",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11706.png"
     },
@@ -3550,7 +3514,7 @@
       "league": "UEFA Europa League",
       "market_ar": "⚽ هداف في أي وقت: Gonçalo Ramos",
       "market_en": "Player Goal: Gonçalo Ramos (401915493)",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png"
     },
@@ -3756,21 +3720,9 @@
       "league": "UEFA Europa League",
       "market_ar": "🦈 سرب الأودز المرتفع: تعادل المباراة + أكثر من 3.5 بطاقة",
       "market_en": "Draw And Total Yellow Cards: X And Over 3.5 - Yes",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/490.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/987.png"
-    },
-    {
-      "id": "EXOTIC_401915492",
-      "date": "2026-12-10",
-      "home": "Bayer Leverkusen",
-      "away": "Besiktas",
-      "league": "UEFA Europa League",
-      "market_ar": "📺 سوق خاص مهمل: اللجوء لتقنية الفيديو (VAR Review - Yes)",
-      "market_en": "VAR Review in Match - Yes",
-      "status": "PENDING",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1895.png"
     },
     {
       "id": "EXOTIC_401915488",
@@ -3780,21 +3732,9 @@
       "league": "UEFA Europa League",
       "market_ar": "📺 سوق خاص مهمل: اللجوء لتقنية الفيديو (VAR Review - Yes)",
       "market_en": "VAR Review in Match - Yes",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11706.png"
-    },
-    {
-      "id": "EXOTIC_401915493",
-      "date": "2026-12-10",
-      "home": "AC Milan",
-      "away": "Sunderland",
-      "league": "UEFA Europa League",
-      "market_ar": "📺 سوق خاص مهمل: اللجوء لتقنية الفيديو (VAR Review - Yes)",
-      "market_en": "VAR Review in Match - Yes",
-      "status": "PENDING",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png"
     },
     {
       "id": "EXOTIC_SWARM_W2C_401915485",
@@ -3804,7 +3744,7 @@
       "league": "UEFA Europa League",
       "market_ar": "🦈 سرب الأودز المرتفع: فوز الضيف + الضيف يحصل على +4.5 ركنية",
       "market_en": "Team 2 To Win And To Take Corners: 4.5 Over - Yes",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/167.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5807.png"
     },
@@ -3828,7 +3768,7 @@
       "league": "UEFA Europa League",
       "market_ar": "🦈 سرب الأودز المرتفع: فوز الضيف + الضيف يحصل على +4.5 ركنية",
       "market_en": "Team 2 To Win And To Take Corners: 4.5 Over - Yes",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2990.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/622.png"
     },
@@ -3840,7 +3780,7 @@
       "league": "UEFA Europa League",
       "market_ar": "🦈 سرب الأودز المرتفع: فوز الضيف + الضيف يحصل على +4.5 ركنية",
       "market_en": "Team 2 To Win And To Take Corners: 4.5 Over - Yes",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/13083.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png"
     },
@@ -3852,7 +3792,7 @@
       "league": "UEFA Europa League",
       "market_ar": "📺 سوق خاص مهمل: اللجوء لتقنية الفيديو (VAR Review - Yes)",
       "market_en": "VAR Review in Match - Yes",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20024.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/147.png"
     },
@@ -4075,19 +4015,19 @@
   ],
   "history_picks": [
     {
-      "id": "espn_401915796_GOALS_FT",
-      "date": "2026-12-09",
-      "home": "Trabzonspor",
-      "away": "Jablonec",
-      "league": "UEFA Conference League",
+      "id": "espn_401876668_GOALS_FT",
+      "date": "2026-12-10",
+      "home": "Nantes",
+      "away": "Annecy",
+      "league": "French Ligue 2",
       "cat": "GOALS_FT",
       "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
       "market_en": "Asian Total Over 2",
       "status": "PENDING",
-      "prob": 70.4,
-      "odds": 1.64,
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/997.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7922.png"
+      "prob": 73.7,
+      "odds": 1.54,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/165.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18066.png"
     },
     {
       "id": "espn_401915487_GOALS_FT",
@@ -5425,6 +5365,51 @@
       "away_logo": ""
     },
     {
+      "id": "PLAYER_SOT_401915486_Yannick_Agnero",
+      "date": "2026-12-10",
+      "home": "Yannick Agnero",
+      "away": "Lech Poznan vs Ferencvaros",
+      "league": "UEFA Europa League",
+      "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
+      "market_en": "Player SoT: Yannick Agnero (401915486)",
+      "status": "LOST",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2990.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/622.png",
+      "cat": "PLAYER",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
+      "id": "PLAYER_SOT_401915491_Vangelis_Pavlidis",
+      "date": "2026-12-10",
+      "home": "Vangelis Pavlidis",
+      "away": "Benfica vs OFI Crete",
+      "league": "UEFA Europa League",
+      "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
+      "market_en": "Player SoT: Vangelis Pavlidis (401915491)",
+      "status": "WON",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1010.png",
+      "cat": "PLAYER",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
+      "id": "PLAYER_SOT_401915488_Álvaro_Rodríguez",
+      "date": "2026-12-10",
+      "home": "Álvaro Rodríguez",
+      "away": "AFC Bournemouth vs Viktoria Plzen",
+      "league": "UEFA Europa League",
+      "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
+      "market_en": "Player SoT: Álvaro Rodríguez (401915488)",
+      "status": "LOST",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11706.png",
+      "cat": "PLAYER",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
       "id": "EXOTIC_LIVE_401915494",
       "date": "2026-12-10",
       "home": "AZ Alkmaar",
@@ -5440,6 +5425,111 @@
       "odds": 1.6
     },
     {
+      "id": "PLAYER_SOT_401915492_Patrik_Schick",
+      "date": "2026-12-10",
+      "home": "Patrik Schick",
+      "away": "Bayer Leverkusen vs Besiktas",
+      "league": "UEFA Europa League",
+      "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
+      "market_en": "Player SoT: Patrik Schick (401915492)",
+      "status": "LOST",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1895.png",
+      "cat": "PLAYER",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
+      "id": "PLAYER_SOT_401915488_Junior_Kroupi",
+      "date": "2026-12-10",
+      "home": "Junior Kroupi",
+      "away": "AFC Bournemouth vs Viktoria Plzen",
+      "league": "UEFA Europa League",
+      "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
+      "market_en": "Player SoT: Junior Kroupi (401915488)",
+      "status": "LOST",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11706.png",
+      "cat": "PLAYER",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
+      "id": "PLAYER_SOT_401915493_Gonçalo_Ramos",
+      "date": "2026-12-10",
+      "home": "Gonçalo Ramos",
+      "away": "AC Milan vs Sunderland",
+      "league": "UEFA Europa League",
+      "market_ar": "🎯 كومبو تسديدات: 2+ تسديدات على المرمى (Over 1.5 SoT)",
+      "market_en": "Player SoT: Gonçalo Ramos (401915493)",
+      "status": "WON",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
+      "cat": "PLAYER",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
+      "id": "PLAYER_GOAL_401915486_Yannick_Agnero",
+      "date": "2026-12-10",
+      "home": "Yannick Agnero",
+      "away": "Lech Poznan vs Ferencvaros",
+      "league": "UEFA Europa League",
+      "market_ar": "⚽ هداف في أي وقت: Yannick Agnero",
+      "market_en": "Player Goal: Yannick Agnero (401915486)",
+      "status": "WON",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2990.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/622.png",
+      "cat": "PLAYER",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
+      "id": "PLAYER_GOAL_401915492_Patrik_Schick",
+      "date": "2026-12-10",
+      "home": "Patrik Schick",
+      "away": "Bayer Leverkusen vs Besiktas",
+      "league": "UEFA Europa League",
+      "market_ar": "⚽ هداف في أي وقت: Patrik Schick",
+      "market_en": "Player Goal: Patrik Schick (401915492)",
+      "status": "LOST",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1895.png",
+      "cat": "PLAYER",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
+      "id": "PLAYER_GOAL_401915488_Junior_Kroupi",
+      "date": "2026-12-10",
+      "home": "Junior Kroupi",
+      "away": "AFC Bournemouth vs Viktoria Plzen",
+      "league": "UEFA Europa League",
+      "market_ar": "⚽ هداف في أي وقت: Junior Kroupi",
+      "market_en": "Player Goal: Junior Kroupi (401915488)",
+      "status": "WON",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11706.png",
+      "cat": "PLAYER",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
+      "id": "PLAYER_GOAL_401915493_Gonçalo_Ramos",
+      "date": "2026-12-10",
+      "home": "Gonçalo Ramos",
+      "away": "AC Milan vs Sunderland",
+      "league": "UEFA Europa League",
+      "market_ar": "⚽ هداف في أي وقت: Gonçalo Ramos",
+      "market_en": "Player Goal: Gonçalo Ramos (401915493)",
+      "status": "WON",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
+      "cat": "PLAYER",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
       "id": "LIVE_401915800",
       "date": "2026-12-10",
       "home": "F.C. København",
@@ -5450,6 +5540,21 @@
       "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/909.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7672.png",
+      "cat": "CORNERS",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
+      "id": "LIVE_401915500",
+      "date": "2026-12-10",
+      "home": "Ararat-Armenia",
+      "away": "NEC Nijmegen",
+      "league": "UEFA Europa League",
+      "market_ar": "🚩 ركنيات حية (د48'): أكثر من 7.5 ركنية",
+      "market_en": "Corners - Total Over 7.5",
+      "status": "LOST",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20024.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/147.png",
       "cat": "CORNERS",
       "prob": 70.0,
       "odds": 1.6
@@ -5545,6 +5650,36 @@
       "odds": 1.6
     },
     {
+      "id": "EXOTIC_SWARM_DC_401915510",
+      "date": "2026-12-10",
+      "home": "Levski Sofia",
+      "away": "Lillestrom",
+      "league": "UEFA Europa League",
+      "market_ar": "🦈 سرب الأودز المرتفع: تعادل المباراة + أكثر من 3.5 بطاقة",
+      "market_en": "Draw And Total Yellow Cards: X And Over 3.5 - Yes",
+      "status": "WON",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/490.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/987.png",
+      "cat": "EXOTIC",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
+      "id": "EXOTIC_401915488",
+      "date": "2026-12-10",
+      "home": "AFC Bournemouth",
+      "away": "Viktoria Plzen",
+      "league": "UEFA Europa League",
+      "market_ar": "📺 سوق خاص مهمل: اللجوء لتقنية الفيديو (VAR Review - Yes)",
+      "market_en": "VAR Review in Match - Yes",
+      "status": "WON",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11706.png",
+      "cat": "EXOTIC",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
       "id": "espn_401915511",
       "date": "2026-12-10",
       "home": "Anderlecht",
@@ -5575,6 +5710,21 @@
       "odds": 1.6
     },
     {
+      "id": "espn_401915735",
+      "date": "2026-12-10",
+      "home": "KuPS Kuopio",
+      "away": "CSKA Sofia",
+      "league": "UEFA Conference League",
+      "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+      "market_en": "Asian Total Over 2",
+      "status": "LOST",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8169.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10834.png",
+      "cat": "GOALS_FT",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
       "id": "espn_401900439",
       "date": "2026-12-10",
       "home": "Al Faisaly",
@@ -5590,6 +5740,21 @@
       "odds": 1.6
     },
     {
+      "id": "EXOTIC_SWARM_W2C_401915485",
+      "date": "2026-12-10",
+      "home": "Lyon",
+      "away": "Union St.-Gilloise",
+      "league": "UEFA Europa League",
+      "market_ar": "🦈 سرب الأودز المرتفع: فوز الضيف + الضيف يحصل على +4.5 ركنية",
+      "market_en": "Team 2 To Win And To Take Corners: 4.5 Over - Yes",
+      "status": "LOST",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/167.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5807.png",
+      "cat": "EXOTIC",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
       "id": "EXOTIC_SWARM_W2C_401915487",
       "date": "2026-12-10",
       "home": "NK Celje",
@@ -5600,6 +5765,51 @@
       "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3362.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/435.png",
+      "cat": "EXOTIC",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
+      "id": "EXOTIC_SWARM_W2C_401915486",
+      "date": "2026-12-10",
+      "home": "Lech Poznan",
+      "away": "Ferencvaros",
+      "league": "UEFA Europa League",
+      "market_ar": "🦈 سرب الأودز المرتفع: فوز الضيف + الضيف يحصل على +4.5 ركنية",
+      "market_en": "Team 2 To Win And To Take Corners: 4.5 Over - Yes",
+      "status": "LOST",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2990.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/622.png",
+      "cat": "EXOTIC",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
+      "id": "EXOTIC_SWARM_W2C_401915499",
+      "date": "2026-12-10",
+      "home": "Hapoel Be'er",
+      "away": "Juventus",
+      "league": "UEFA Europa League",
+      "market_ar": "🦈 سرب الأودز المرتفع: فوز الضيف + الضيف يحصل على +4.5 ركنية",
+      "market_en": "Team 2 To Win And To Take Corners: 4.5 Over - Yes",
+      "status": "LOST",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/13083.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+      "cat": "EXOTIC",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
+      "id": "EXOTIC_401915500",
+      "date": "2026-12-10",
+      "home": "Ararat-Armenia",
+      "away": "NEC Nijmegen",
+      "league": "UEFA Europa League",
+      "market_ar": "📺 سوق خاص مهمل: اللجوء لتقنية الفيديو (VAR Review - Yes)",
+      "market_en": "VAR Review in Match - Yes",
+      "status": "WON",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20024.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/147.png",
       "cat": "EXOTIC",
       "prob": 70.0,
       "odds": 1.6
@@ -6803,276 +7013,6 @@
       "cat": "CORNERS",
       "prob": 70.0,
       "odds": 1.6
-    },
-    {
-      "id": "LIVE_The Strongest_Nacional Potosí_Asian Total Over 1.0",
-      "date": "2026-12-02",
-      "home": "The Strongest",
-      "away": "Nacional Potosí",
-      "league": "ALL",
-      "market_ar": "🛡️ خط آسيوي حي (د25'): أكثر من 1.0 هدف (Asian Over 1.0)",
-      "market_en": "Asian Total Over 1.0",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": "",
-      "cat": "GOALS_FT",
-      "prob": 70.0,
-      "odds": 1.6
-    },
-    {
-      "id": "LIVE_Panama_Haiti_Corners - Total Under 4.5",
-      "date": "2026-12-02",
-      "home": "Panama",
-      "away": "Haiti",
-      "league": "ALL",
-      "market_ar": "🛡️ ركنيات حية (د91'): أقل من 4.5 ركنية (Under 4.5)",
-      "market_en": "Corners - Total Under 4.5",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": "",
-      "cat": "CORNERS",
-      "prob": 70.0,
-      "odds": 1.6
-    },
-    {
-      "id": "LIVE_Panama_Haiti_Yellow Cards - Total Over 5.5",
-      "date": "2026-12-02",
-      "home": "Panama",
-      "away": "Haiti",
-      "league": "ALL",
-      "market_ar": "🟨 بطاقات حية (د29'): أكثر من 5.5 بطاقة (Over 5.5)",
-      "market_en": "Yellow Cards - Total Over 5.5",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": "",
-      "cat": "CARDS",
-      "prob": 70.0,
-      "odds": 1.6
-    },
-    {
-      "id": "LIVE_Arosa_Celta Vigo_Corners - Total Under 7.5",
-      "date": "2026-12-02",
-      "home": "Arosa",
-      "away": "Celta Vigo",
-      "league": "ALL",
-      "market_ar": "🛡️ ركنيات حية (د92'): أقل من 7.5 ركنية (Under 7.5)",
-      "market_en": "Corners - Total Under 7.5",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": "",
-      "cat": "CORNERS",
-      "prob": 70.0,
-      "odds": 1.6
-    },
-    {
-      "id": "LIVE_Brentford_Arsenal_Corners - Total Under 6.5",
-      "date": "2026-12-02",
-      "home": "Brentford",
-      "away": "Arsenal",
-      "league": "ALL",
-      "market_ar": "🛡️ ركنيات حية (د76'): أقل من 6.5 ركنية (Under 6.5)",
-      "market_en": "Corners - Total Under 6.5",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": "",
-      "cat": "CORNERS",
-      "prob": 70.0,
-      "odds": 1.6
-    },
-    {
-      "id": "LIVE_Aston Villa_Everton_Corners - Total Over 16.5",
-      "date": "2026-12-02",
-      "home": "Aston Villa",
-      "away": "Everton",
-      "league": "ALL",
-      "market_ar": "🚩 ركنيات حية (د74'): أكثر من 16.5 ركنية (Over 16.5)",
-      "market_en": "Corners - Total Over 16.5",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": "",
-      "cat": "CORNERS",
-      "prob": 70.0,
-      "odds": 1.6
-    },
-    {
-      "id": "LIVE_Barcelona_Atlético Madrid_Yellow Cards - Total Under 2.5",
-      "date": "2026-12-02",
-      "home": "Barcelona",
-      "away": "Atlético Madrid",
-      "league": "ALL",
-      "market_ar": "🕊️ بطاقات حية (د91'): أقل من 2.5 بطاقة (Under 2.5)",
-      "market_en": "Yellow Cards - Total Under 2.5",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": "",
-      "cat": "CARDS",
-      "prob": 70.0,
-      "odds": 1.6
-    },
-    {
-      "id": "LIVE_Brentford_Arsenal_Yellow Cards - Total Over 2.5",
-      "date": "2026-12-02",
-      "home": "Brentford",
-      "away": "Arsenal",
-      "league": "ALL",
-      "market_ar": "🟨 بطاقات حية (د59'): أكثر من 2.5 بطاقة (Over 2.5)",
-      "market_en": "Yellow Cards - Total Over 2.5",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": "",
-      "cat": "CARDS",
-      "prob": 70.0,
-      "odds": 1.6
-    },
-    {
-      "id": "LIVE_Arosa_Celta Vigo_Total Over 0.5",
-      "date": "2026-12-02",
-      "home": "Arosa",
-      "away": "Celta Vigo",
-      "league": "ALL",
-      "market_ar": "🔥 هدف حي ذو قيمة (د75' | أودز ~2.82): أكثر من 0.5 هدف (Over 0.5)",
-      "market_en": "Total Over 0.5",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": "",
-      "cat": "GOALS_FT",
-      "prob": 70.0,
-      "odds": 1.6
-    },
-    {
-      "id": "LIVE_Fortuna Sittard_FC Twente_Corners - Total Over 12.5",
-      "date": "2026-12-02",
-      "home": "Fortuna Sittard",
-      "away": "FC Twente",
-      "league": "ALL",
-      "market_ar": "🚩 ركنيات حية (د71'): أكثر من 12.5 ركنية (Over 12.5)",
-      "market_en": "Corners - Total Over 12.5",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": "",
-      "cat": "CORNERS",
-      "prob": 70.0,
-      "odds": 1.6
-    },
-    {
-      "id": "LIVE_Como_Cremonese_Corners - Total Over 14.5",
-      "date": "2026-12-02",
-      "home": "Como",
-      "away": "Cremonese",
-      "league": "ALL",
-      "market_ar": "🚩 ركنيات حية (د75'): أكثر من 14.5 ركنية (Over 14.5)",
-      "market_en": "Corners - Total Over 14.5",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": "",
-      "cat": "CORNERS",
-      "prob": 70.0,
-      "odds": 1.6
-    },
-    {
-      "id": "LIVE_Newcastle United_Manchester United_Yellow Cards - Total Over 3.5",
-      "date": "2026-12-02",
-      "home": "Newcastle United",
-      "away": "Manchester United",
-      "league": "ALL",
-      "market_ar": "🟨 بطاقات حية (د60'): أكثر من 3.5 بطاقة (Over 3.5)",
-      "market_en": "Yellow Cards - Total Over 3.5",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": "",
-      "cat": "CARDS",
-      "prob": 70.0,
-      "odds": 1.6
-    },
-    {
-      "id": "LIVE_AFC Bournemouth_Brighton & Hove Albion_Yellow Cards - Total Over 4.5",
-      "date": "2026-12-02",
-      "home": "AFC Bournemouth",
-      "away": "Brighton & Hove Albion",
-      "league": "ALL",
-      "market_ar": "🟨 بطاقات حية (د61'): أكثر من 4.5 بطاقة (Over 4.5)",
-      "market_en": "Yellow Cards - Total Over 4.5",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": "",
-      "cat": "CARDS",
-      "prob": 70.0,
-      "odds": 1.6
-    },
-    {
-      "id": "LIVE_Kilmarnock_Hibernian_Total Over 1.5",
-      "date": "2026-12-02",
-      "home": "Kilmarnock",
-      "away": "Hibernian",
-      "league": "ALL",
-      "market_ar": "🔥 هدف حي ذو قيمة (د74' | أودز ~2.79): أكثر من 1.5 هدف (Over 1.5)",
-      "market_en": "Total Over 1.5",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": "",
-      "cat": "GOALS_FT",
-      "prob": 70.0,
-      "odds": 1.6
-    },
-    {
-      "id": "LIVE_VfL Bochum_FC Augsburg_Yellow Cards - Total Under 2.5",
-      "date": "2026-12-02",
-      "home": "VfL Bochum",
-      "away": "FC Augsburg",
-      "league": "ALL",
-      "market_ar": "🕊️ بطاقات حية (د64'): أقل من 2.5 بطاقة (Under 2.5)",
-      "market_en": "Yellow Cards - Total Under 2.5",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": "",
-      "cat": "CARDS",
-      "prob": 70.0,
-      "odds": 1.6
-    },
-    {
-      "id": "LIVE_Aston Villa_Everton_Yellow Cards - Total Under 2.5",
-      "date": "2026-12-02",
-      "home": "Aston Villa",
-      "away": "Everton",
-      "league": "ALL",
-      "market_ar": "🕊️ بطاقات حية (د94'): أقل من 2.5 بطاقة (Under 2.5)",
-      "market_en": "Yellow Cards - Total Under 2.5",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": "",
-      "cat": "CARDS",
-      "prob": 70.0,
-      "odds": 1.6
-    },
-    {
-      "id": "LIVE_St Johnstone_St Mirren_Yellow Cards - Total Over 2.5",
-      "date": "2026-12-02",
-      "home": "St Johnstone",
-      "away": "St Mirren",
-      "league": "ALL",
-      "market_ar": "🟨 بطاقات حية (د74'): أكثر من 2.5 بطاقة (Over 2.5)",
-      "market_en": "Yellow Cards - Total Over 2.5",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": "",
-      "cat": "CARDS",
-      "prob": 70.0,
-      "odds": 1.6
-    },
-    {
-      "id": "LIVE_Rangers_Dundee United_Corners - Total Under 7.5",
-      "date": "2026-12-02",
-      "home": "Rangers",
-      "away": "Dundee United",
-      "league": "ALL",
-      "market_ar": "🛡️ ركنيات حية (د71'): أقل من 7.5 ركنية (Under 7.5)",
-      "market_en": "Corners - Total Under 7.5",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": "",
-      "cat": "CORNERS",
-      "prob": 70.0,
-      "odds": 1.6
     }
   ],
   "clv": {
@@ -7083,9 +7023,9 @@
   "learned": {
     "GOALS_FT": {
       "won": 140,
-      "lost": 69,
-      "total": 209,
-      "win_rate": 67.0,
+      "lost": 70,
+      "total": 210,
+      "win_rate": 66.7,
       "multiplier": 1.0,
       "status_note": "توازن مستقر"
     },
@@ -7097,27 +7037,35 @@
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
+    "PLAYER": {
+      "won": 8,
+      "lost": 13,
+      "total": 21,
+      "win_rate": 38.1,
+      "multiplier": 0.9,
+      "status_note": "تشديد الفلتر تلقائياً"
+    },
     "EXOTIC": {
-      "won": 6,
-      "lost": 14,
-      "total": 20,
-      "win_rate": 30.0,
+      "won": 9,
+      "lost": 17,
+      "total": 26,
+      "win_rate": 34.6,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
     "CORNERS": {
       "won": 63,
-      "lost": 83,
-      "total": 146,
-      "win_rate": 43.2,
+      "lost": 84,
+      "total": 147,
+      "win_rate": 42.9,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
     "CARDS": {
-      "won": 38,
+      "won": 41,
       "lost": 25,
-      "total": 63,
-      "win_rate": 60.3,
+      "total": 66,
+      "win_rate": 62.1,
       "multiplier": 1.0,
       "status_note": "توازن مستقر"
     },
@@ -7126,14 +7074,6 @@
       "lost": 9,
       "total": 18,
       "win_rate": 50.0,
-      "multiplier": 0.9,
-      "status_note": "تشديد الفلتر تلقائياً"
-    },
-    "PLAYER": {
-      "won": 3,
-      "lost": 8,
-      "total": 11,
-      "win_rate": 27.3,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     }
