@@ -637,6 +637,14 @@ class DailyQuantAuditor:
                 if p_data["goals"] >= 1:
                     return "WON"
                 return "LOST" if is_finished else "PENDING"
+            if m.startswith("player 2+"):
+                if "shot" in m or "sot" in m:
+                    if p_data["sot"] >= 2:
+                        return "WON"
+                    return "LOST" if is_finished else "PENDING"
+                if p_data["goals"] >= 2:
+                    return "WON"
+                return "LOST" if is_finished else "PENDING"
             if m.startswith("player sot"):
                 req_sot = 3 if "2.5" in m else (1 if "0.5" in m else 2)
                 if p_data["sot"] >= req_sot:
@@ -648,7 +656,7 @@ class DailyQuantAuditor:
         )
         line = float(num.group(1)) if num else 2.5
         is_under = "under" in m
-        is_asian_whole = "asian" in m and line == int(line)
+        is_asian_whole = (line == int(line)) and ("corner" not in m) and ("card" not in m) and ("2nd half" not in m) and ("1st half" not in m)
 
         if not is_finished:
             if is_under:
