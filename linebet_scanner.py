@@ -160,12 +160,23 @@ class LinebetDirectScanner:
         return odds_map
 
     def scan_linebet_vs_sharp_gaps(self, odds_comparator):
-        """يقارن أسعار Linebet المباشرة مع البورصة الحادة (Pinnacle) لاكتشاف الفجوات الحقيقية"""
+        """يقارن أسعار Linebet المباشرة مع البورصة الحادة مع التحقق الزمني من التأخر الحقيقي"""
         sharp_games = odds_comparator._fetch_live_market()
         if not sharp_games:
             return []
 
         now_ts = int(datetime.now(timezone.utc).timestamp())
+        conn = sqlite3.connect("sent_matches.db")
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS lb_lag_tracker (
+                gap_key TEXT PRIMARY KEY,
+                first_sharp REAL,
+                first_lb REAL,
+                first_ts INTEGER,
+                last_ts INTEGER
+            )
+        """)
+
         gaps = []
         for g in sharp_games[:35]:
             home = g.get("home_team", "")
@@ -174,15 +185,19 @@ class LinebetDirectScanner:
             kickoff = g.get("commence_time", "")[:16].replace("T", " ")
 
             sharp_totals = {}
+            sharp_sources = {}
             for bk in g.get("bookmakers", []):
-                if bk.get("key") in ("pinnacle", "betfair_ex_eu", "matchbook"):
+                b_key = bk.get("key", "")
+                if b_key in ("pinnacle", "betfair_ex_eu", "matchbook"):
                     for m in bk.get("markets", []):
                         if m.get("key") == "totals":
                             for out in m.get("outcomes", []):
                                 pt = out.get("point")
                                 pr = float(out.get("price") or 0)
                                 if pt is not None and pr > 1.25:
-                                    sharp_totals[(out.get("name", ""), float(pt))] = pr
+                                    k = (out.get("name", ""), float(pt))
+                                    sharp_totals[k] = pr
+                                    sharp_sources[k] = b_key
 
             if not sharp_totals:
                 continue
@@ -199,9 +214,36 @@ class LinebetDirectScanner:
                     lb_price = item["odds"]
                     ev_pct = round(((lb_price / s_price) - 1.0) * 100, 1)
                     if 6.0 <= ev_pct <= 25.0 and lb_price > 1.50:
+                        g_key = f"{home[:6].lower()}_{away[:6].lower()}_{item['side']}_{item['line']}"
+                        row = conn.execute(
+                            "SELECT first_sharp, first_lb, first_ts FROM lb_lag_tracker WHERE gap_key = ?",
+                            (g_key,),
+                        ).fetchone()
+
+                        if not row:
+                            conn.execute(
+                                "INSERT INTO lb_lag_tracker VALUES (?, ?, ?, ?, ?)",
+                                (g_key, s_price, lb_price, now_ts, now_ts),
+                            )
+                            lag_status = "POTENTIAL_NEW_GAP"
+                            lag_mins = 0
+                        else:
+                            f_sharp, f_lb, f_ts = row
+                            conn.execute(
+                                "UPDATE lb_lag_tracker SET last_ts = ? WHERE gap_key = ?",
+                                (now_ts, g_key),
+                            )
+                            lag_mins = max(0, int((now_ts - int(f_ts)) / 60))
+                            # تأخر مؤكد: البورصة انخفضت أو بقيت منخفضة بينما Linebet لم يعدل سعره القديم
+                            if lag_mins >= 5 and lb_price >= float(f_lb):
+                                lag_status = "CONFIRMED_LAG"
+                            else:
+                                lag_status = "POTENTIAL_GAP"
+
                         gaps.append(
                             {
                                 "alert_id": f"EXOTIC_LBGAP_{home}_{away}_{item['side']}_{item['line']}",
+                                "lag_status": lag_status,
                                 "home": home,
                                 "away": away,
                                 "league": league,
@@ -211,9 +253,17 @@ class LinebetDirectScanner:
                                 "sharp_odds": round(s_price, 2),
                                 "lb_odds": lb_price,
                                 "ev_pct": ev_pct,
-                                "data_quality": "LIVE_SYNCED",
+                                "lag_mins": lag_mins,
+                                "ref_bookie": sharp_sources.get(key, "Pinnacle"),
+                                "data_quality": f"{lag_status} ({lag_mins}m)",
                                 "detected_ts": now_ts,
                             }
                         )
-        gaps.sort(key=lambda x: x["ev_pct"], reverse=True)
+        conn.commit()
+        conn.close()
+        gaps.sort(
+            key=lambda x: (1 if x["lag_status"] == "CONFIRMED_LAG" else 0, x["ev_pct"]),
+            reverse=True,
+        )
         return gaps[:4]
+
