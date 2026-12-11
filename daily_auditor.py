@@ -691,11 +691,17 @@ class DailyQuantAuditor:
                 if is_under
                 else ("WON" if res["sh_goals"] > line else "LOST")
             )
-        if is_asian_whole and not is_under:
+                if is_asian_whole and not is_under:
             if res["goals"] > line:
                 return "WON"
             elif res["goals"] == line:
-                return "VOID"
+                return "PUSH"
+            return "LOST"
+        if is_asian_whole and is_under:
+            if res["goals"] < line:
+                return "WON"
+            elif res["goals"] == line:
+                return "PUSH"
             return "LOST"
         if "under" in m:
             return "WON" if res["goals"] < line else "LOST"
