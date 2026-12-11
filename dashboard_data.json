@@ -1,28 +1,41 @@
 {
-  "updated_at": "2026-12-11 17:59 UTC",
+  "updated_at": "2026-12-11 18:17 UTC",
   "kpis": {
     "total": 496,
     "won": 270,
     "lost": 226,
-    "pending": 6,
+    "pending": 7,
     "win_rate": 54.4
   },
   "diagnostics": {
     "scanned_fixtures": 75,
-    "detected_opportunities": 5,
+    "detected_opportunities": 0,
     "accepted_opportunities": 0,
     "rejected_opportunities": 75,
     "rejection_reasons": {
       "no_market_above_prob_threshold": 38,
-      "already_sent_today": 12,
+      "already_sent_today": 17,
       "failed_odds_or_alpha_filter": 18,
-      "cup_or_unclassified_league": 2,
-      "multi_agent_council_veto": 5
+      "cup_or_unclassified_league": 2
     },
     "odds_feed_freshness_sec": -1,
-    "scan_latency_sec": 183.63
+    "scan_latency_sec": 131.52
   },
   "daily_only_picks": [
+    {
+      "id": "LIVE_401888364",
+      "date": "2026-12-11",
+      "home": "Çorum FK",
+      "away": "Amed SFK",
+      "league": "Turkish Super Lig",
+      "market_ar": "🛡️ خط آسيوي حي (د54'): أكثر من 4.0 هدف",
+      "market_en": "Asian Total Over 4.0",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132334.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132335.png",
+      "prob": 70.0,
+      "odds": 1.6
+    },
     {
       "id": "EXOTIC_SWARM_DC_401885375",
       "date": "2026-12-11",
@@ -1834,6 +1847,20 @@
   ],
   "live_picks": [
     {
+      "id": "LIVE_401888364",
+      "date": "2026-12-11",
+      "home": "Çorum FK",
+      "away": "Amed SFK",
+      "league": "Turkish Super Lig",
+      "market_ar": "🛡️ خط آسيوي حي (د54'): أكثر من 4.0 هدف",
+      "market_en": "Asian Total Over 4.0",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132334.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132335.png",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
       "id": "LIVE_401915800",
       "date": "2026-12-10",
       "home": "F.C. København",
@@ -3493,20 +3520,6 @@
       "league": "ALL",
       "market_ar": "🚩 ركنيات حية (د27'): أكثر من 17.5 ركنية (Over 17.5)",
       "market_en": "Corners - Total Over 17.5",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": "",
-      "prob": 70.0,
-      "odds": 1.6
-    },
-    {
-      "id": "LIVE_Bayer Leverkusen_RB Leipzig_Yellow Cards - Total Under 2.5",
-      "date": "2026-12-02",
-      "home": "Bayer Leverkusen",
-      "away": "RB Leipzig",
-      "league": "ALL",
-      "market_ar": "🕊️ بطاقات حية (د94'): أقل من 2.5 بطاقة (Under 2.5)",
-      "market_en": "Yellow Cards - Total Under 2.5",
       "status": "LOST",
       "home_logo": "",
       "away_logo": "",
