@@ -16,7 +16,6 @@ on:
     - cron: '45 22 * * *'
   workflow_dispatch:
 
-
 permissions:
   contents: write
 
@@ -38,7 +37,14 @@ jobs:
           cache: 'pip'
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: |
+          pip install -r requirements.txt
+          pip install ruff
+
+      - name: Auto-format and verify Python syntax
+        run: |
+          ruff format .
+          ruff check --select E9,F63,F7,F82 .
 
       - name: Run AI Football System
         env:
@@ -53,7 +59,6 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Actions"
-          git add sent_matches.db dashboard_data.json ai_learned_weights.json
+          git add -A
           git diff --staged --quiet || git commit -m "Update sent matches log"
           for i in 1 2 3; do git pull --rebase && git push && break || sleep 5; done
-
