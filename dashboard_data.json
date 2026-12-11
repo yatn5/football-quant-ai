@@ -1,25 +1,26 @@
 {
-  "updated_at": "2026-12-11 12:46 UTC",
+  "updated_at": "2026-12-11 17:59 UTC",
   "kpis": {
-    "total": 495,
-    "won": 269,
+    "total": 496,
+    "won": 270,
     "lost": 226,
-    "pending": 8,
-    "win_rate": 54.3
+    "pending": 6,
+    "win_rate": 54.4
   },
   "diagnostics": {
-    "scanned_fixtures": 45,
-    "detected_opportunities": 0,
+    "scanned_fixtures": 75,
+    "detected_opportunities": 5,
     "accepted_opportunities": 0,
-    "rejected_opportunities": 45,
+    "rejected_opportunities": 75,
     "rejection_reasons": {
-      "already_sent_today": 14,
-      "failed_odds_or_alpha_filter": 10,
-      "no_market_above_prob_threshold": 19,
-      "cup_or_unclassified_league": 2
+      "no_market_above_prob_threshold": 38,
+      "already_sent_today": 12,
+      "failed_odds_or_alpha_filter": 18,
+      "cup_or_unclassified_league": 2,
+      "multi_agent_council_veto": 5
     },
     "odds_feed_freshness_sec": -1,
-    "scan_latency_sec": 150.87
+    "scan_latency_sec": 183.63
   },
   "daily_only_picks": [
     {
@@ -90,34 +91,6 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3267.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3171.png",
       "prob": 27.3,
-      "odds": 1.6
-    },
-    {
-      "id": "EXOTIC_401900859",
-      "date": "2026-12-11",
-      "home": "Al Kholood",
-      "away": "Al Hilal",
-      "league": "Saudi Pro League",
-      "market_ar": "📺 سوق خاص مهمل: اللجوء لتقنية الفيديو (VAR Review - Yes)",
-      "market_en": "VAR Review in Match - Yes",
-      "status": "PENDING",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22028.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/929.png",
-      "prob": 70.0,
-      "odds": 1.6
-    },
-    {
-      "id": "EXOTIC_401900857",
-      "date": "2026-12-11",
-      "home": "Al Qadsiah",
-      "away": "Al Fateh",
-      "league": "Saudi Pro League",
-      "market_ar": "📺 سوق خاص مهمل: اللجوء لتقنية الفيديو (VAR Review - Yes)",
-      "market_en": "VAR Review in Match - Yes",
-      "status": "PENDING",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22022.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/13033.png",
-      "prob": 70.0,
       "odds": 1.6
     },
     {
@@ -3909,34 +3882,6 @@
       "odds": 1.6
     },
     {
-      "id": "EXOTIC_401900859",
-      "date": "2026-12-11",
-      "home": "Al Kholood",
-      "away": "Al Hilal",
-      "league": "Saudi Pro League",
-      "market_ar": "📺 سوق خاص مهمل: اللجوء لتقنية الفيديو (VAR Review - Yes)",
-      "market_en": "VAR Review in Match - Yes",
-      "status": "PENDING",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22028.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/929.png",
-      "prob": 70.0,
-      "odds": 1.6
-    },
-    {
-      "id": "EXOTIC_401900857",
-      "date": "2026-12-11",
-      "home": "Al Qadsiah",
-      "away": "Al Fateh",
-      "league": "Saudi Pro League",
-      "market_ar": "📺 سوق خاص مهمل: اللجوء لتقنية الفيديو (VAR Review - Yes)",
-      "market_en": "VAR Review in Match - Yes",
-      "status": "PENDING",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22022.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/13033.png",
-      "prob": 70.0,
-      "odds": 1.6
-    },
-    {
       "id": "EXOTIC_SWARM_DC_401938871",
       "date": "2026-12-11",
       "home": "Cruz Azul",
@@ -7406,10 +7351,10 @@
       "status_note": "تشديد الفلتر تلقائياً"
     },
     "CARDS": {
-      "won": 38,
+      "won": 39,
       "lost": 22,
-      "total": 60,
-      "win_rate": 63.3,
+      "total": 61,
+      "win_rate": 63.9,
       "multiplier": 1.0,
       "status_note": "توازن مستقر"
     },
