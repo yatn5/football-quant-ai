@@ -376,11 +376,38 @@
       }
     }
 
-    function cp(txt, b) {
-      navigator.clipboard.writeText(txt);
-      b.innerText = '✓';
-      setTimeout(function() { b.innerText = dict[lang].cp_btn; }, 1200);
+    function fallbackCopyText(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
     }
+
+    function cp(txt, b) {
+      var showSuccess = function() {
+        b.innerText = '✓';
+        setTimeout(function() { b.innerText = dict[lang].cp_btn; }, 1200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(showSuccess).catch(function() {
+          if (fallbackCopyText(txt)) showSuccess();
+        });
+      } else {
+        if (fallbackCopyText(txt)) showSuccess();
+      }
+    }
+
+
 
     function renderAll() {
       var todayStr = getTodayDateStr();
