@@ -63,12 +63,19 @@ class DailyQuantAuditor:
                 market_en TEXT,
                 status TEXT DEFAULT 'PENDING',
                 home_logo TEXT DEFAULT '',
-                away_logo TEXT DEFAULT ''
+                away_logo TEXT DEFAULT '',
+                prob REAL DEFAULT 70.0,
+                odds REAL DEFAULT 1.60
             )
         """)
-        for col in ("home_logo", "away_logo"):
+        for col, col_def in [
+            ("home_logo", "TEXT DEFAULT ''"),
+            ("away_logo", "TEXT DEFAULT ''"),
+            ("prob", "REAL DEFAULT 70.0"),
+            ("odds", "REAL DEFAULT 1.60")
+        ]:
             try:
-                conn.execute(f"ALTER TABLE audit_log ADD COLUMN {col} TEXT DEFAULT ''")
+                conn.execute(f"ALTER TABLE audit_log ADD COLUMN {col} {col_def}")
             except Exception:
                 pass
         conn.execute("CREATE TABLE IF NOT EXISTS daily_reports (day_str TEXT PRIMARY KEY)")
@@ -77,7 +84,6 @@ class DailyQuantAuditor:
         conn.close()
 
     def _purge_corrupted_records(self):
-        """تنظيف دائم لأي سجل مكسور يحتوي على أرقام بدل أسماء فرق أو قيم فارغة"""
         try:
             conn = sqlite3.connect("sent_matches.db")
             conn.execute("""
@@ -87,10 +93,6 @@ class DailyQuantAuditor:
                    OR home GLOB '[0-9]*' OR away GLOB '[0-9]*'
                    OR LOWER(TRIM(away)) IN ('exotic', 'unknown', 'tbd')
             """)
-            conn.execute("UPDATE audit_log SET status = 'PENDING' WHERE rec_id = 'EXOTIC_401912567'")
-            conn.execute("UPDATE audit_log SET status = 'WON' WHERE rec_id = 'EXOTIC_401875029'")
-            conn.execute("UPDATE audit_log SET status = 'LOST' WHERE rec_id = 'LIVE_401874729'")
-            conn.execute("UPDATE audit_log SET status = 'WON' WHERE rec_id = 'LIVE_401876675'")
             conn.commit()
             conn.close()
         except Exception:
@@ -104,7 +106,7 @@ class DailyQuantAuditor:
         except Exception:
             pass
 
-    def log_pick(self, rec_id, home, away, league, market_ar, market_en, home_logo="", away_logo=""):
+    def log_pick(self, rec_id, home, away, league, market_ar, market_en, home_logo="", away_logo="", prob=70.0, odds=1.60):
         h_str = str(home or "").strip()
         a_str = str(away or "").strip()
         if not h_str or not a_str or h_str.isdigit() or a_str.isdigit():
@@ -116,9 +118,9 @@ class DailyQuantAuditor:
         conn = sqlite3.connect("sent_matches.db")
         conn.execute(
             """INSERT OR IGNORE INTO audit_log
-               (rec_id, day_str, home, away, league, market_ar, market_en, status, home_logo, away_logo)
-               VALUES (?, ?, ?, ?, ?, ?, ?, 'PENDING', ?, ?)""",
-            (str(rec_id), day_str, h_str, a_str, clean_lg, market_ar, market_en, str(home_logo or ""), str(away_logo or ""))
+               (rec_id, day_str, home, away, league, market_ar, market_en, status, home_logo, away_logo, prob, odds)
+               VALUES (?, ?, ?, ?, ?, ?, ?, 'PENDING', ?, ?, ?, ?)""",
+            (str(rec_id), day_str, h_str, a_str, clean_lg, market_ar, market_en, str(home_logo or ""), str(away_logo or ""), float(prob or 70.0), float(odds or 1.60))
         )
         conn.commit()
         conn.close()
@@ -212,8 +214,6 @@ class DailyQuantAuditor:
                                             m_dig = re.sub(r'\D', '', clk_val.split("+")[0])
                                             if m_dig and int(m_dig) <= 30 and ("goal" in ev_txt or "scored" in ev_txt):
                                                 early_30_goal = True
-
-
                                         for t_idx, team_box in enumerate(s_json.get("boxscore", {}).get("teams") or []):
                                             is_away_box = (team_box.get("homeAway") == "away") or (t_idx == 1)
                                             for st in (team_box.get("statistics") or []):
@@ -343,7 +343,7 @@ class DailyQuantAuditor:
             if not is_finished:
                 return "PENDING"
             return "WON" if res.get("h_ft", 0) > res.get("a_ft", 0) else "LOST"
-            
+
         if "last to happen: goal" in m:
             if not is_finished:
                 return "PENDING"
@@ -364,7 +364,7 @@ class DailyQuantAuditor:
             if "x (draw)" in m:
                 return "WON" if res.get("h_ft", 0) == res.get("a_ft", 0) else "LOST"
 
-        if m.startswith("player goal:") or m.startswith("player 2+") or m.startswith("player sot:"):
+        if m.startswith("player goal:") or m.startswith("player 2+") or m.startswith("player sot"):
             p_full = normalize_text(home_name)
             p_last = p_full.split()[-1] if p_full else ""
             p_data = None
@@ -386,8 +386,8 @@ class DailyQuantAuditor:
                 if p_data["goals"] >= 1:
                     return "WON"
                 return "LOST" if is_finished else "PENDING"
-            if m.startswith("player sot:"):
-                req_sot = 3 if "2.5" in m else 2
+            if m.startswith("player sot"):
+                req_sot = 3 if "2.5" in m else (1 if "0.5" in m else 2)
                 if p_data["sot"] >= req_sot:
                     return "WON"
                 return "LOST" if is_finished else "PENDING"
