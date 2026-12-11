@@ -516,19 +516,21 @@ class AdaptiveLiveQuantEngine:
         candidates.sort(key=lambda x: (x["prob"], x["est_odds"]), reverse=True)
         top = candidates[0]
         min_req = 48.0 if top["cat"] == "EXOTIC_PEN" else 70.0
-        if top["prob"] < min_req or top["est_odds"] < 1.50:
+        if top["prob"] < min_req:
             return {"best_mkt_ar": "", "best_prob": 0.0, "alpha_live": 0.0}
 
-        alpha_live = round((top["prob"] / 100.0) * top["est_odds"] * 2.1, 2)
+        stat_edge = round((top["prob"] / 100.0) * 2.1, 2)
         return {
             "cat": top["cat"],
             "best_mkt_ar": top["mkt_ar"],
             "best_mkt_en": top["linebet"],
             "best_mkt_cs": top["cotesport"],
             "best_prob": top["prob"],
-            "min_odds": top["est_odds"],
-            "alpha_live": alpha_live,
+            "min_odds": 0.0,
+            "odds_status": "UNAVAILABLE (Stat Signal Only)",
+            "alpha_live": stat_edge,
         }
+
 
     def get_ai_tactical_verdict(self, match_info, quant):
         if not self.client:
@@ -761,7 +763,8 @@ class AdaptiveLiveQuantEngine:
                 f"🎯 السوق: {t_q['best_mkt_ar']} | ثقة: {t_q['best_prob']}%\n"
                 f"🎰 Linebet: {t_q['best_mkt_en']} | 🇲🇦 Côté Sport: {t_q['best_mkt_cs']}\n"
                 f"🧠 {item['ai']}\n"
-                f"⚠️ شرط الدخول: العبها عند أودز >= {t_q['min_odds']}"
+                f"⚠️ حالة السعر: {t_q.get('odds_status', 'تحقق من السعر المباشر >= 1.50')}"
+
             )
             try:
                 self.card_gen.create_and_send_card(
