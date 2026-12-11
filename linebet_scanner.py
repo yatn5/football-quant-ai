@@ -3,6 +3,7 @@ import sqlite3
 import requests
 from datetime import datetime, timezone
 
+
 class LinebetDirectScanner:
     def __init__(self):
         self.lb_feed = base64.b64decode("aHR0cHM6Ly9saW5lYmV0LmNvbS9MaW5lRmVlZC9HZXQxXzJfeHBvcnQ=").decode()
@@ -12,10 +13,17 @@ class LinebetDirectScanner:
             "Accept": "application/json"
         }
         self.cache = {}
+        self.cache_ts = {}
+
+    def _is_fresh(self, key, max_age_sec=240):
+        ts = self.cache_ts.get(key, 0)
+        if ts <= 0:
+            return False
+        return (int(datetime.now(timezone.utc).timestamp()) - ts) <= max_age_sec
 
     def fetch_all_daily_events(self):
-        """يمسح واجهة Linebet ويسحب قائمة مباريات كرة القدم الحقيقية"""
-        if "events" in self.cache:
+        """يمسح واجهة Linebet ويسحب قائمة مباريات كرة القدم الحقيقية مع الطابع الزمني"""
+        if "events" in self.cache and self._is_fresh("events", 300):
             return self.cache["events"]
 
         params = {
@@ -27,6 +35,7 @@ class LinebetDirectScanner:
             "mode": "4"
         }
         events = []
+        now_ts = int(datetime.now(timezone.utc).timestamp())
         try:
             r = requests.get(self.lb_feed, params=params, headers=self.headers, timeout=12)
             if r.status_code == 200:
@@ -43,12 +52,14 @@ class LinebetDirectScanner:
                             "home": home,
                             "away": away,
                             "league": league,
-                            "start_ts": start_ts
+                            "start_ts": start_ts,
+                            "fetched_ts": now_ts
                         })
         except Exception as e:
             print(f"Linebet feed note: {e}")
 
         self.cache["events"] = events
+        self.cache_ts["events"] = now_ts
         return events
 
     def get_real_market_odds_for_match(self, home_name, away_name):
@@ -67,10 +78,11 @@ class LinebetDirectScanner:
 
         if not target_id:
             return {}
-        if target_id in self.cache:
+        if target_id in self.cache and self._is_fresh(target_id, 180):
             return self.cache[target_id]
 
-        odds_map = {"totals": [], "corners": [], "cards": []}
+        now_ts = int(datetime.now(timezone.utc).timestamp())
+        odds_map = {"totals": [], "corners": [], "cards": [], "fetched_ts": now_ts}
         try:
             params = {"id": target_id, "lng": "en", "cfview": "0", "isSubGames": "true", "GroupEvents": "true"}
             r = requests.get(self.lb_game, params=params, headers=self.headers, timeout=10)
@@ -106,14 +118,16 @@ class LinebetDirectScanner:
             print(f"Linebet match parse note: {e}")
 
         self.cache[target_id] = odds_map
+        self.cache_ts[target_id] = now_ts
         return odds_map
 
     def scan_linebet_vs_sharp_gaps(self, odds_comparator):
-        """يقارن أسعار Linebet المباشرة مع البورصة الحادة (Pinnacle) لاكتشاف الفجوات (9% - 25% EV)"""
+        """يقارن أسعار Linebet المباشرة مع البورصة الحادة (Pinnacle) لاكتشاف الفجوات الحقيقية"""
         sharp_games = odds_comparator._fetch_live_market()
         if not sharp_games:
             return []
 
+        now_ts = int(datetime.now(timezone.utc).timestamp())
         gaps = []
         for g in sharp_games[:35]:
             home = g.get("home_team", "")
@@ -136,6 +150,10 @@ class LinebetDirectScanner:
                 continue
 
             lb_odds = self.get_real_market_odds_for_match(home, away)
+            fetched_ts = int(lb_odds.get("fetched_ts", 0))
+            if not lb_odds or (now_ts - fetched_ts) > 240:
+                continue
+
             for item in lb_odds.get("totals", []):
                 key = (item["side"], float(item["line"]))
                 if key in sharp_totals:
@@ -148,7 +166,10 @@ class LinebetDirectScanner:
                             "home": home, "away": away, "league": league, "kickoff": kickoff,
                             "mkt_en": f"Total {item['side']} {item['line']}",
                             "mkt_cs": f"{'Plus de' if item['side'] == 'Over' else 'Moins de'} {item['line']} Buts",
-                            "sharp_odds": round(s_price, 2), "lb_odds": lb_price, "ev_pct": ev_pct
+                            "sharp_odds": round(s_price, 2), "lb_odds": lb_price, "ev_pct": ev_pct,
+                            "data_quality": "LIVE_SYNCED",
+                            "detected_ts": now_ts
                         })
         gaps.sort(key=lambda x: x["ev_pct"], reverse=True)
         return gaps[:4]
+
