@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11 09:10 UTC",
+  "updated_at": "2026-12-11 10:12 UTC",
   "kpis": {
     "total": 493,
     "won": 269,
@@ -20,7 +20,7 @@
       "cup_or_unclassified_league": 2
     },
     "odds_feed_freshness_sec": -1,
-    "scan_latency_sec": 136.1
+    "scan_latency_sec": 68.13
   },
   "daily_only_picks": [
     {
