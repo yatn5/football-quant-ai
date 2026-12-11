@@ -489,7 +489,7 @@ def export_dashboard_json():
             seen_hist.add(f_key)
             db_hist.append(fa)
 
-    history_picks = db_hist + ARCHIVE_PICKS
+    history_picks = db_hist
     won = sum(1 for p in history_picks if p["status"] == "WON")
     lost = sum(1 for p in history_picks if p["status"] == "LOST")
     pending = sum(
