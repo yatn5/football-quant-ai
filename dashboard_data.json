@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11 22:13 UTC",
+  "updated_at": "2026-12-11 23:45 UTC",
   "kpis": {
     "total": 501,
     "won": 271,
@@ -8,18 +8,18 @@
     "win_rate": 54.1
   },
   "diagnostics": {
-    "scanned_fixtures": 52,
+    "scanned_fixtures": 51,
     "detected_opportunities": 0,
     "accepted_opportunities": 0,
-    "rejected_opportunities": 52,
+    "rejected_opportunities": 51,
     "rejection_reasons": {
-      "failed_odds_or_alpha_filter": 14,
+      "failed_odds_or_alpha_filter": 13,
       "no_market_above_prob_threshold": 30,
       "already_sent_today": 7,
       "cup_or_unclassified_league": 1
     },
     "odds_feed_freshness_sec": -1,
-    "scan_latency_sec": 100.68
+    "scan_latency_sec": 281.96
   },
   "daily_only_picks": [
     {
