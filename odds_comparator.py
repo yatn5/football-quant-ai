@@ -390,11 +390,12 @@ class LiveBookieComparator:
                         )
 
             for (side, pt_val), bk_map in line_bookie_prices.items():
-                sharp_vals = [
-                    bk_map[k]
+                sharp_sources = [
+                    k
                     for k in ("pinnacle", "betfair_ex_eu", "matchbook")
                     if k in bk_map
                 ]
+                sharp_vals = [bk_map[k] for k in sharp_sources]
                 if not sharp_vals:
                     continue
 
@@ -403,53 +404,79 @@ class LiveBookieComparator:
                 market_median = round(statistics.median(all_vals), 2)
 
                 l_key = f"{home[:6].lower()}_{away[:6].lower()}_totals_{side}_{pt_val}"
-                open_price, open_ts, _, _ = self._record_odds_movement(
-                    conn, today_str, l_key, sharp_cur, pt_val, now_ts
+                first_seen_price, first_seen_ts, prev_price, prev_ts = (
+                    self._record_odds_movement(
+                        conn, today_str, l_key, sharp_cur, pt_val, now_ts
+                    )
                 )
 
-                elapsed_mins = max(0, int((now_ts - open_ts) / 60))
-                if 15 <= mins_left <= 150 and elapsed_mins >= 25 and open_price > 1.0:
-                    drop_pct = round(((open_price - sharp_cur) / open_price) * 100, 1)
+                elapsed_mins = max(0, int((now_ts - first_seen_ts) / 60))
+                if (
+                    15 <= mins_left <= 180
+                    and elapsed_mins >= 30
+                    and first_seen_price > 1.0
+                    and len(all_vals) >= 4
+                ):
+                    drop_pct = round(
+                        ((first_seen_price - sharp_cur) / first_seen_price) * 100, 1
+                    )
                     is_sharp_leading = sharp_cur <= market_median * 0.975
                     multi_sharp_confirmed = len(sharp_vals) >= 2
 
-                    if (
-                        drop_pct >= min_drop_pct
-                        and is_sharp_leading
-                        and len(all_vals) >= 4
-                    ):
-                        conf_score = round(
-                            min(
-                                92.0,
-                                62.0
-                                + (drop_pct * 1.4)
-                                + (6.0 if multi_sharp_confirmed else 0.0),
-                            ),
-                            1,
-                        )
-                        mkt_en = f"Total {side} {pt_val}"
-                        mkt_cs = f"{'Plus de' if side == 'Over' else 'Moins de'} {pt_val} Buts"
-                        rlm_alerts.append(
-                            {
-                                "alert_id": f"EXOTIC_RLM_{l_key}",
-                                "home": home,
-                                "away": away,
-                                "league": league,
-                                "kickoff": commence,
-                                "mkt_en": mkt_en,
-                                "mkt_cs": mkt_cs,
-                                "open_odds": round(open_price, 2),
-                                "cur_odds": sharp_cur,
-                                "drop_pct": drop_pct,
-                                "confidence_score": conf_score,
-                                "elapsed_mins": elapsed_mins,
-                                "confirmed_sharps": len(sharp_vals),
-                            }
-                        )
+                    # تصنيف صارم: CONFIRMED يتطلب شركتين حادتين + هبوط >= 6.5% + قيادة السوق
+                    if drop_pct >= min_drop_pct and is_sharp_leading and multi_sharp_confirmed:
+                        rlm_status = "CONFIRMED"
+                    elif drop_pct >= (min_drop_pct - 1.5) and is_sharp_leading:
+                        rlm_status = "POTENTIAL"
+                    else:
+                        rlm_status = "UNVERIFIED"
+
+                    # عدم إطلاق تنبيه للحالات غير المؤكدة (UNVERIFIED)
+                    if rlm_status == "UNVERIFIED":
+                        continue
+
+                    conf_score = round(
+                        min(
+                            92.0,
+                            62.0
+                            + (drop_pct * 1.4)
+                            + (6.0 if multi_sharp_confirmed else 0.0),
+                        ),
+                        1,
+                    )
+                    mkt_en = f"Total {side} {pt_val}"
+                    mkt_cs = f"{'Plus de' if side == 'Over' else 'Moins de'} {pt_val} Buts"
+                    sources_lbl = ", ".join(sharp_sources)
+                    rlm_alerts.append(
+                        {
+                            "alert_id": f"EXOTIC_RLM_{l_key}",
+                            "rlm_status": rlm_status,
+                            "home": home,
+                            "away": away,
+                            "league": league,
+                            "kickoff": commence,
+                            "mkt_en": mkt_en,
+                            "mkt_cs": mkt_cs,
+                            "open_odds": round(first_seen_price, 2),
+                            "cur_odds": sharp_cur,
+                            "drop_pct": drop_pct,
+                            "confidence_score": conf_score,
+                            "elapsed_mins": elapsed_mins,
+                            "confirmed_sharps": len(sharp_vals),
+                            "data_source": f"First-Seen Tracked ({sources_lbl})",
+                            "signal_reason": f"[{rlm_status}] هبوط {drop_pct}% خلال {elapsed_mins}د في {sources_lbl} مقارنة بمتوسط السوق ({market_median})",
+                        }
+                    )
 
         conn.commit()
         conn.close()
         rlm_alerts.sort(
-            key=lambda x: (x["confidence_score"], x["drop_pct"]), reverse=True
+            key=lambda x: (
+                1 if x["rlm_status"] == "CONFIRMED" else 0,
+                x["confidence_score"],
+                x["drop_pct"],
+            ),
+            reverse=True,
         )
         return rlm_alerts[:3]
+
