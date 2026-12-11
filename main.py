@@ -669,7 +669,8 @@ if __name__ == "__main__":
         'git config user.email "bot@github.com" && '
         "git add sent_matches.db dashboard_data.json ai_learned_weights.json && "
         '(git diff --staged --quiet || git commit -m "Auto update") && '
-        "for i in 1 2 3; do git pull --rebase && git push && break || sleep 5; done"
+        "for i in 1 2 3; do git pull --rebase --autostash && git push && break || sleep 5; done"
+
     )
     for cycle in range(1, 5):
         now_morocco = datetime.now(ZoneInfo("Africa/Casablanca"))
