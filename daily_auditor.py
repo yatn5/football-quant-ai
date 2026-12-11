@@ -834,7 +834,7 @@ class DailyQuantAuditor:
             )
             if res:
                 outcome = self._evaluate(mkt_en, res, home)
-                if outcome in ("WON", "LOST", "VOID"):
+                if outcome in ("WON", "LOST", "VOID","PUSH"):
                     conn.execute(
                         "UPDATE audit_log SET status = ? WHERE rec_id = ?",
                         (outcome, rec_id),
