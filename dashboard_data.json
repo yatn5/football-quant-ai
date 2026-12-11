@@ -1,27 +1,41 @@
 {
-  "updated_at": "2026-12-11 20:06 UTC",
+  "updated_at": "2026-12-11 20:24 UTC",
   "kpis": {
     "total": 493,
-    "won": 267,
-    "lost": 226,
+    "won": 268,
+    "lost": 225,
     "pending": 9,
-    "win_rate": 54.2
+    "win_rate": 54.4
   },
   "diagnostics": {
-    "scanned_fixtures": 53,
+    "scanned_fixtures": 51,
     "detected_opportunities": 0,
     "accepted_opportunities": 0,
-    "rejected_opportunities": 53,
+    "rejected_opportunities": 51,
     "rejection_reasons": {
-      "already_sent_today": 8,
-      "cup_or_unclassified_league": 2,
       "failed_odds_or_alpha_filter": 14,
-      "no_market_above_prob_threshold": 29
+      "no_market_above_prob_threshold": 29,
+      "already_sent_today": 7,
+      "cup_or_unclassified_league": 1
     },
     "odds_feed_freshness_sec": -1,
-    "scan_latency_sec": 108.93
+    "scan_latency_sec": 115.17
   },
   "daily_only_picks": [
+    {
+      "id": "LIVE_401876668",
+      "date": "2026-12-11",
+      "home": "Nantes",
+      "away": "Annecy",
+      "league": "French Ligue 2",
+      "market_ar": "🟨 بطاقات حية (د63'): أكثر من 2.5 بطاقة",
+      "market_en": "Yellow Cards - Total Over 2.5",
+      "status": "WON",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/165.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18066.png",
+      "prob": 70.0,
+      "odds": 1.6
+    },
     {
       "id": "LIVE_401876071",
       "date": "2026-12-11",
@@ -1931,6 +1945,20 @@
   ],
   "live_picks": [
     {
+      "id": "LIVE_401876668",
+      "date": "2026-12-11",
+      "home": "Nantes",
+      "away": "Annecy",
+      "league": "French Ligue 2",
+      "market_ar": "🟨 بطاقات حية (د63'): أكثر من 2.5 بطاقة",
+      "market_en": "Yellow Cards - Total Over 2.5",
+      "status": "WON",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/165.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18066.png",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
       "id": "LIVE_401876071",
       "date": "2026-12-11",
       "home": "TOP Oss",
@@ -3590,20 +3618,6 @@
       "league": "ALL",
       "market_ar": "🛡️ ركنيات حية (د93'): أقل من 4.5 ركنية (Under 4.5)",
       "market_en": "Corners - Total Under 4.5",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": "",
-      "prob": 70.0,
-      "odds": 1.6
-    },
-    {
-      "id": "LIVE_Portugalete_Deportivo_Corners - Total Under 6.5",
-      "date": "2026-12-02",
-      "home": "Portugalete",
-      "away": "Deportivo",
-      "league": "ALL",
-      "market_ar": "🛡️ ركنيات حية (د91'): أقل من 6.5 ركنية (Under 6.5)",
-      "market_en": "Corners - Total Under 6.5",
       "status": "LOST",
       "home_logo": "",
       "away_logo": "",
@@ -5781,6 +5795,21 @@
       "away_logo": ""
     },
     {
+      "id": "LIVE_401876668",
+      "date": "2026-12-11",
+      "home": "Nantes",
+      "away": "Annecy",
+      "league": "French Ligue 2",
+      "market_ar": "🟨 بطاقات حية (د63'): أكثر من 2.5 بطاقة",
+      "market_en": "Yellow Cards - Total Over 2.5",
+      "status": "WON",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/165.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18066.png",
+      "prob": 70.0,
+      "odds": 1.6,
+      "cat": "CARDS"
+    },
+    {
       "id": "LIVE_401900860",
       "date": "2026-12-11",
       "home": "Al Ittihad",
@@ -7384,21 +7413,6 @@
       "prob": 70.0,
       "odds": 1.6,
       "cat": "CARDS"
-    },
-    {
-      "id": "LIVE_San Jose Earthquakes_Houston Dynamo FC_Corners - Total Under 6.5",
-      "date": "2026-12-03",
-      "home": "San Jose Earthquakes",
-      "away": "Houston Dynamo FC",
-      "league": "ALL",
-      "market_ar": "🛡️ ركنيات حية (د79'): أقل من 6.5 ركنية (Under 6.5)",
-      "market_en": "Corners - Total Under 6.5",
-      "status": "WON",
-      "home_logo": "",
-      "away_logo": "",
-      "prob": 70.0,
-      "odds": 1.6,
-      "cat": "CORNERS"
     }
   ],
   "clv": {
@@ -7409,9 +7423,9 @@
   "learned": {
     "GOALS_FT": {
       "won": 138,
-      "lost": 70,
-      "total": 208,
-      "win_rate": 66.3,
+      "lost": 69,
+      "total": 207,
+      "win_rate": 66.7,
       "multiplier": 1.0,
       "status_note": "توازن مستقر"
     },
@@ -7424,10 +7438,10 @@
       "status_note": "تشديد الفلتر تلقائياً"
     },
     "CARDS": {
-      "won": 36,
+      "won": 37,
       "lost": 22,
-      "total": 58,
-      "win_rate": 62.1,
+      "total": 59,
+      "win_rate": 62.7,
       "multiplier": 1.0,
       "status_note": "توازن مستقر"
     },
