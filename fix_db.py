@@ -2,6 +2,7 @@ import sqlite3
 
 DB_PATH = "sent_matches.db"
 
+
 def fix_database():
     conn = sqlite3.connect(DB_PATH)
     c = conn.cursor()
@@ -32,6 +33,7 @@ def fix_database():
     conn.commit()
     print(f"✅ تم تحديث وحذف السجلات بنجاح! عدد التعديلات: {conn.total_changes}")
     conn.close()
+
 
 if __name__ == "__main__":
     fix_database()

@@ -5,6 +5,7 @@ import sqlite3
 from datetime import datetime, timezone
 from daily_auditor import DailyQuantAuditor
 
+
 class TailHunterSwarmEngine:
     def __init__(self, db_path="sent_matches.db"):
         self.db_path = db_path
@@ -32,11 +33,14 @@ class TailHunterSwarmEngine:
         now_ts = int(datetime.now(timezone.utc).timestamp())
         try:
             conn = sqlite3.connect(self.db_path)
-            conn.execute("""
+            conn.execute(
+                """
                 INSERT INTO swarm_lifecycle (swarm_id, first_seen_ts, last_seen_ts, status)
                 VALUES (?, ?, ?, 'ACTIVE')
                 ON CONFLICT(swarm_id) DO UPDATE SET last_seen_ts = excluded.last_seen_ts
-            """, (swarm_id, now_ts, now_ts))
+            """,
+                (swarm_id, now_ts, now_ts),
+            )
             conn.commit()
             conn.close()
         except Exception:
@@ -61,10 +65,11 @@ class TailHunterSwarmEngine:
         if a.lower() in ("exotic", "unknown", "tbd", "none"):
             return False
         return True
+
     def _poisson_pmf(self, lam, k):
         if lam <= 0:
             return 1.0 if k == 0 else 0.0
-        return (math.exp(-lam) * (lam ** k)) / math.factorial(k)
+        return (math.exp(-lam) * (lam**k)) / math.factorial(k)
 
     def _prob_exact_draw(self, h_xg, a_xg):
         p_draw = 0.0
@@ -87,7 +92,7 @@ class TailHunterSwarmEngine:
         conn = sqlite3.connect(self.db_path)
         cnt = conn.execute(
             "SELECT COUNT(*) FROM sent WHERE match_id LIKE 'EXOTIC_SWARM_%' AND substr(sent_at, 1, 10) = ?",
-            (today_str,)
+            (today_str,),
         ).fetchone()[0]
         conn.close()
         return int(cnt)
@@ -96,13 +101,17 @@ class TailHunterSwarmEngine:
         today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         pair_key = f"{str(home)[:6].lower()}_{str(away)[:6].lower()}"
         conn = sqlite3.connect(self.db_path)
-        exists = conn.execute("SELECT 1 FROM sent WHERE match_id = ?", (swarm_id,)).fetchone()
+        exists = conn.execute(
+            "SELECT 1 FROM sent WHERE match_id = ?", (swarm_id,)
+        ).fetchone()
         pair_used = False
         if home and away:
-            pair_used = bool(conn.execute(
-                "SELECT 1 FROM daily_sent_registry WHERE day_str = ? AND match_key = ?",
-                (today_str, pair_key)
-            ).fetchone())
+            pair_used = bool(
+                conn.execute(
+                    "SELECT 1 FROM daily_sent_registry WHERE day_str = ? AND match_key = ?",
+                    (today_str, pair_key),
+                ).fetchone()
+            )
         conn.close()
         return bool(exists) or pair_used
 
@@ -110,12 +119,17 @@ class TailHunterSwarmEngine:
         today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         pair_key = f"{str(home)[:6].lower()}_{str(away)[:6].lower()}"
         conn = sqlite3.connect(self.db_path)
-        conn.execute("INSERT OR IGNORE INTO sent VALUES (?, datetime('now'))", (swarm_id,))
-        conn.execute("UPDATE swarm_lifecycle SET status = 'EXECUTED' WHERE swarm_id = ?", (swarm_id,))
+        conn.execute(
+            "INSERT OR IGNORE INTO sent VALUES (?, datetime('now'))", (swarm_id,)
+        )
+        conn.execute(
+            "UPDATE swarm_lifecycle SET status = 'EXECUTED' WHERE swarm_id = ?",
+            (swarm_id,),
+        )
         if home and away:
             conn.execute(
                 "INSERT OR IGNORE INTO daily_sent_registry (day_str, match_key, source_type) VALUES (?, ?, 'SWARM')",
-                (today_str, pair_key)
+                (today_str, pair_key),
             )
         conn.commit()
         conn.close()
@@ -129,6 +143,7 @@ class TailHunterSwarmEngine:
         if true_prob <= (implied_prob * 1.18) or ev_pct < 18.0:
             return False, ev_pct
         return True, round(ev_pct, 1)
+
     def scan_prematch_swarm(self, fixtures_data, card_gen):
         sent_now = 0
         current_count = self._get_today_count()
@@ -160,43 +175,55 @@ class TailHunterSwarmEngine:
             joint_draw_cards = p_draw * p_cards_35 * (1.12 if is_derby else 1.0)
             ok1, ev1 = self._pass_veto(home, away, joint_draw_cards, 10.0)
             if ok1 and abs(h_xg - a_xg) <= 0.25 and exp_cards >= 4.4:
-                candidates.append({
-                    "id": f"EXOTIC_SWARM_DC_{ev_id}", "ev": ev1,
-                    "mkt_ar": "🦈 سرب الأودز المرتفع: تعادل المباراة + أكثر من 3.5 بطاقة",
-                    "mkt_en": "Draw And Total Yellow Cards: X And Over 3.5 - Yes",
-                    "mkt_cs": "Match Nul + Plus de 3.5 Cartons",
-                    "prob": round(joint_draw_cards * 100, 1), "est_odds": 10.0,
-                    "reason": f"تكافؤ هجومي ({h_xg} vs {a_xg}) + حكم صارم ({exp_cards} بطاقة) | فجوة قيمة +{ev1}%",
-                    "fx": fx
-                })
+                candidates.append(
+                    {
+                        "id": f"EXOTIC_SWARM_DC_{ev_id}",
+                        "ev": ev1,
+                        "mkt_ar": "🦈 سرب الأودز المرتفع: تعادل المباراة + أكثر من 3.5 بطاقة",
+                        "mkt_en": "Draw And Total Yellow Cards: X And Over 3.5 - Yes",
+                        "mkt_cs": "Match Nul + Plus de 3.5 Cartons",
+                        "prob": round(joint_draw_cards * 100, 1),
+                        "est_odds": 10.0,
+                        "reason": f"تكافؤ هجومي ({h_xg} vs {a_xg}) + حكم صارم ({exp_cards} بطاقة) | فجوة قيمة +{ev1}%",
+                        "fx": fx,
+                    }
+                )
 
             p_both2 = self._prob_both_score_2_plus(h_xg, a_xg)
             ok2, ev2 = self._pass_veto(home, away, p_both2, 5.80)
             if ok2 and h_xg >= 1.80 and a_xg >= 1.70:
-                candidates.append({
-                    "id": f"EXOTIC_SWARM_B2_{ev_id}", "ev": ev2,
-                    "mkt_ar": "🦈 سرب الأودز المرتفع: كل فريق يسجل هدفين أو أكثر (2-2+)",
-                    "mkt_en": "Each Team To Score 2 Or More - Yes",
-                    "mkt_cs": "Chaque Équipe Marque 2+ Buts - Oui",
-                    "prob": round(p_both2 * 100, 1), "est_odds": 5.80,
-                    "reason": f"مهرجان أهداف متبادل ({h_xg} vs {a_xg} xG) | فجوة قيمة +{ev2}%",
-                    "fx": fx
-                })
+                candidates.append(
+                    {
+                        "id": f"EXOTIC_SWARM_B2_{ev_id}",
+                        "ev": ev2,
+                        "mkt_ar": "🦈 سرب الأودز المرتفع: كل فريق يسجل هدفين أو أكثر (2-2+)",
+                        "mkt_en": "Each Team To Score 2 Or More - Yes",
+                        "mkt_cs": "Chaque Équipe Marque 2+ Buts - Oui",
+                        "prob": round(p_both2 * 100, 1),
+                        "est_odds": 5.80,
+                        "reason": f"مهرجان أهداف متبادل ({h_xg} vs {a_xg} xG) | فجوة قيمة +{ev2}%",
+                        "fx": fx,
+                    }
+                )
 
             p_1h_00 = math.exp(-(exp_goals * 0.43))
             p_2h_goal = 1.0 - math.exp(-(exp_goals * 0.57))
             p_first_46plus = p_1h_00 * p_2h_goal
             ok4, ev4 = self._pass_veto(home, away, p_first_46plus, 5.50)
             if ok4 and 1.75 <= exp_goals <= 2.35:
-                candidates.append({
-                    "id": f"EXOTIC_SWARM_46M_{ev_id}", "ev": ev4,
-                    "mkt_ar": "🦈 سرب الأودز المرتفع: الهدف الأول في المباراة من الدقيقة 46 فما بعد",
-                    "mkt_en": "First Goal Time: 46th Min Or After",
-                    "mkt_cs": "1er But: 46e Minute ou Après",
-                    "prob": round(p_first_46plus * 100, 1), "est_odds": 5.50,
-                    "reason": f"تحفظ تكتيكي في الشوط الأول وانفجار في الثاني | فجوة قيمة +{ev4}%",
-                    "fx": fx
-                })
+                candidates.append(
+                    {
+                        "id": f"EXOTIC_SWARM_46M_{ev_id}",
+                        "ev": ev4,
+                        "mkt_ar": "🦈 سرب الأودز المرتفع: الهدف الأول في المباراة من الدقيقة 46 فما بعد",
+                        "mkt_en": "First Goal Time: 46th Min Or After",
+                        "mkt_cs": "1er But: 46e Minute ou Après",
+                        "prob": round(p_first_46plus * 100, 1),
+                        "est_odds": 5.50,
+                        "reason": f"تحفظ تكتيكي في الشوط الأول وانفجار في الثاني | فجوة قيمة +{ev4}%",
+                        "fx": fx,
+                    }
+                )
 
         for c in candidates:
             self._track_opportunity_window(c["id"])
@@ -209,7 +236,9 @@ class TailHunterSwarmEngine:
             if current_count + sent_now >= self.daily_cap:
                 break
             fx = c["fx"]
-            if self._is_already_sent(c["id"], fx.get("home_name", ""), fx.get("away_name", "")):
+            if self._is_already_sent(
+                c["id"], fx.get("home_name", ""), fx.get("away_name", "")
+            ):
                 continue
 
             cap = (
@@ -220,43 +249,79 @@ class TailHunterSwarmEngine:
                 f"🧠 التحليل: {c['reason']}\n"
                 f"🎰 Linebet: {c['mkt_en']}"
             )
-            card_gen.create_and_send_card({
-                "league": f"TAIL SWARM 5.0+ | {fx.get('league', '')}",
-                "kickoff": fx.get("kickoff", ""),
-                "home": fx.get("home_name", ""),
-                "away": fx.get("away_name", ""),
-                "home_logo": fx.get("home_logo", ""),
-                "away_logo": fx.get("away_logo", ""),
-                "top_market": {
-                    "linebet_name": c["mkt_en"],
-                    "posterior_prob": c["prob"],
-                    "alpha_score": 2.45,
-                    "min_odds": c["est_odds"],
-                    "cotesport_name": c["mkt_cs"]
-                }
-            }, cap)
+            card_gen.create_and_send_card(
+                {
+                    "league": f"TAIL SWARM 5.0+ | {fx.get('league', '')}",
+                    "kickoff": fx.get("kickoff", ""),
+                    "home": fx.get("home_name", ""),
+                    "away": fx.get("away_name", ""),
+                    "home_logo": fx.get("home_logo", ""),
+                    "away_logo": fx.get("away_logo", ""),
+                    "top_market": {
+                        "linebet_name": c["mkt_en"],
+                        "posterior_prob": c["prob"],
+                        "alpha_score": 2.45,
+                        "min_odds": c["est_odds"],
+                        "cotesport_name": c["mkt_cs"],
+                    },
+                },
+                cap,
+            )
             self._mark_sent(c["id"], fx.get("home_name", ""), fx.get("away_name", ""))
             DailyQuantAuditor().log_pick(
-                c["id"], fx.get("home_name", ""), fx.get("away_name", ""), fx.get("league", ""),
-                c["mkt_ar"], c["mkt_en"], fx.get("home_logo", ""), fx.get("away_logo", ""),
-                prob=c["prob"], odds=c["est_odds"]
+                c["id"],
+                fx.get("home_name", ""),
+                fx.get("away_name", ""),
+                fx.get("league", ""),
+                c["mkt_ar"],
+                c["mkt_en"],
+                fx.get("home_logo", ""),
+                fx.get("away_logo", ""),
+                prob=c["prob"],
+                odds=c["est_odds"],
             )
             sent_now += 1
         return sent_now
 
-    def evaluate_live_swarm(self, ev_id, home, away, league, minute, h_score, a_score, sot, total_shots, corners, card_gen, h_logo="", a_logo=""):
-        if not self._is_valid_teams(home, away) or self._get_today_count() >= self.daily_cap:
+    def evaluate_live_swarm(
+        self,
+        ev_id,
+        home,
+        away,
+        league,
+        minute,
+        h_score,
+        a_score,
+        sot,
+        total_shots,
+        corners,
+        card_gen,
+        h_logo="",
+        a_logo="",
+    ):
+        if (
+            not self._is_valid_teams(home, away)
+            or self._get_today_count() >= self.daily_cap
+        ):
             return False
 
         pick = None
-        if 25 <= minute <= 45 and h_score == 0 and a_score == 1 and sot >= 5 and corners >= 5 and total_shots >= 11:
+        if (
+            25 <= minute <= 45
+            and h_score == 0
+            and a_score == 1
+            and sot >= 5
+            and corners >= 5
+            and total_shots >= 11
+        ):
             pick = {
                 "id": f"EXOTIC_SWARM_REM_{ev_id}",
                 "mkt_ar": f"🦈 سرب المباشر (د{minute}'): ريمونتادا وفوز المضيف (W1 Live)",
                 "mkt_en": "1X2 Live: W1 (Comeback)",
                 "mkt_cs": "Victoire 1 (Live)",
-                "prob": 25.0, "est_odds": 6.50,
-                "reason": f"المضيف متأخر 0-1 عكس سير اللعب ({sot} تسديدات مؤطرة و {corners} ركنيات)"
+                "prob": 25.0,
+                "est_odds": 6.50,
+                "reason": f"المضيف متأخر 0-1 عكس سير اللعب ({sot} تسديدات مؤطرة و {corners} ركنيات)",
             }
 
         if not pick or self._is_already_sent(pick["id"]):
@@ -271,23 +336,35 @@ class TailHunterSwarmEngine:
             f"🧠 التحليل: {pick['reason']}\n"
             f"🎰 Linebet: {pick['mkt_en']}"
         )
-        card_gen.create_and_send_card({
-            "league": f"LIVE TAIL SWARM | {league}",
-            "kickoff": f"LIVE {minute}'",
-            "home": home, "away": away,
-            "home_logo": h_logo, "away_logo": a_logo,
-            "top_market": {
-                "linebet_name": pick["mkt_en"],
-                "posterior_prob": pick["prob"],
-                "alpha_score": 2.50,
-                "min_odds": pick["est_odds"],
-                "cotesport_name": pick["mkt_cs"]
-            }
-        }, cap)
+        card_gen.create_and_send_card(
+            {
+                "league": f"LIVE TAIL SWARM | {league}",
+                "kickoff": f"LIVE {minute}'",
+                "home": home,
+                "away": away,
+                "home_logo": h_logo,
+                "away_logo": a_logo,
+                "top_market": {
+                    "linebet_name": pick["mkt_en"],
+                    "posterior_prob": pick["prob"],
+                    "alpha_score": 2.50,
+                    "min_odds": pick["est_odds"],
+                    "cotesport_name": pick["mkt_cs"],
+                },
+            },
+            cap,
+        )
         self._mark_sent(pick["id"])
         DailyQuantAuditor().log_pick(
-            pick["id"], home, away, league,
-            pick["mkt_ar"], pick["mkt_en"], h_logo, a_logo,
-            prob=pick["prob"], odds=pick["est_odds"]
+            pick["id"],
+            home,
+            away,
+            league,
+            pick["mkt_ar"],
+            pick["mkt_en"],
+            h_logo,
+            a_logo,
+            prob=pick["prob"],
+            odds=pick["est_odds"],
         )
         return True

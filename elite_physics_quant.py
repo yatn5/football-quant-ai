@@ -2,6 +2,7 @@ import math
 import json
 import os
 
+
 class ElitePhysicsAndStealthEngine:
     def __init__(self, bankroll_mad=1000.0):
         self.bankroll_mad = float(bankroll_mad)
@@ -42,11 +43,15 @@ class ElitePhysicsAndStealthEngine:
         if abs(h_rest - a_rest) >= 48.0:
             notes.append("فارق راحة بدني حاد")
 
-        physics_note = " | ".join(notes) if notes else f"جاهزية بدنية متوازنة ({int(min_rest)}س راحة)"
+        physics_note = (
+            " | ".join(notes)
+            if notes
+            else f"جاهزية بدنية متوازنة ({int(min_rest)}س راحة)"
+        )
         return {
             "cards_boost": round(min(1.25, cards_boost), 3),
             "late_goals_boost": round(min(1.20, late_goals_boost), 3),
-            "physics_note": physics_note
+            "physics_note": physics_note,
         }
 
     def calculate_stealth_mad_stake(self, posterior_prob, min_odds, is_sniper=False):

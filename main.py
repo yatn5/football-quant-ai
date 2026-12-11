@@ -28,15 +28,18 @@ from correlation_shock_engine import CorrelationAndLineupShockEngine
 from tail_hunter_swarm import TailHunterSwarmEngine
 from zoneinfo import ZoneInfo
 
+
 def clean_secret(key_name):
     val = os.environ.get(key_name) or ""
-    return re.sub(r'[\s\u200b-\u200f\u202a-\u202e]', '', val)
+    return re.sub(r"[\s\u200b-\u200f\u202a-\u202e]", "", val)
+
 
 SPORTMONKS_KEY = clean_secret("SPORTMONKS_KEY")
 ODDS_API_KEY = clean_secret("ODDS_API_KEY")
 GEMINI_KEY = clean_secret("GEMINI_KEY")
 TG_TOKEN = clean_secret("TG_TOKEN")
 TG_CHAT_ID = clean_secret("TG_CHAT_ID")
+
 
 class UltimateWallStreetFootballAI:
     def __init__(self):
@@ -54,7 +57,9 @@ class UltimateWallStreetFootballAI:
 
     def init_db(self):
         conn = sqlite3.connect("sent_matches.db")
-        conn.execute("CREATE TABLE IF NOT EXISTS sent (match_id TEXT PRIMARY KEY, sent_at TEXT)")
+        conn.execute(
+            "CREATE TABLE IF NOT EXISTS sent (match_id TEXT PRIMARY KEY, sent_at TEXT)"
+        )
         conn.execute("""
             CREATE TABLE IF NOT EXISTS daily_sent_registry (
                 day_str TEXT,
@@ -76,10 +81,12 @@ class UltimateWallStreetFootballAI:
         today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         pair_key = f"{home[:6].lower()}_{away[:6].lower()}"
         conn = sqlite3.connect("sent_matches.db")
-        res1 = conn.execute("SELECT 1 FROM sent WHERE match_id = ?", (str(match_id),)).fetchone()
+        res1 = conn.execute(
+            "SELECT 1 FROM sent WHERE match_id = ?", (str(match_id),)
+        ).fetchone()
         res2 = conn.execute(
             "SELECT 1 FROM daily_sent_registry WHERE day_str = ? AND match_key = ?",
-            (today_str, pair_key)
+            (today_str, pair_key),
         ).fetchone()
         conn.close()
         return (res1 is not None) or (res2 is not None)
@@ -88,11 +95,14 @@ class UltimateWallStreetFootballAI:
         today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         pair_key = f"{home[:6].lower()}_{away[:6].lower()}"
         conn = sqlite3.connect("sent_matches.db")
-        conn.execute("INSERT OR IGNORE INTO sent VALUES (?, ?)", (str(match_id), datetime.now().isoformat()))
+        conn.execute(
+            "INSERT OR IGNORE INTO sent VALUES (?, ?)",
+            (str(match_id), datetime.now().isoformat()),
+        )
         if home and away:
             conn.execute(
                 "INSERT OR IGNORE INTO daily_sent_registry (day_str, match_key, source_type) VALUES (?, ?, ?)",
-                (today_str, pair_key, source_type)
+                (today_str, pair_key, source_type),
             )
         conn.commit()
         conn.close()
@@ -100,7 +110,10 @@ class UltimateWallStreetFootballAI:
     def send_telegram_text(self, text):
         if not TG_TOKEN or not TG_CHAT_ID:
             return
-        url = base64.b64decode("aHR0cHM6Ly9hcGkudGVsZWdyYW0ub3JnL2JvdA==").decode() + f"{TG_TOKEN}/sendMessage"
+        url = (
+            base64.b64decode("aHR0cHM6Ly9hcGkudGVsZWdyYW0ub3JnL2JvdA==").decode()
+            + f"{TG_TOKEN}/sendMessage"
+        )
         try:
             requests.post(url, json={"chat_id": TG_CHAT_ID, "text": text}, timeout=15)
         except Exception as e:
@@ -109,21 +122,26 @@ class UltimateWallStreetFootballAI:
     def _save_diagnostics(self, today_str, diag):
         try:
             conn = sqlite3.connect("sent_matches.db")
-            conn.execute("INSERT OR REPLACE INTO engine_diagnostics VALUES (?, ?)", (today_str, json.dumps(diag, ensure_ascii=False)))
+            conn.execute(
+                "INSERT OR REPLACE INTO engine_diagnostics VALUES (?, ?)",
+                (today_str, json.dumps(diag, ensure_ascii=False)),
+            )
             conn.commit()
             conn.close()
         except Exception:
             pass
 
     def run(self):
-        print("Starting Elite Pre-Match Quant Scan (Priority: Over 2.0 | Max 15 Quality Picks)...")
+        print(
+            "Starting Elite Pre-Match Quant Scan (Priority: Over 2.0 | Max 15 Quality Picks)..."
+        )
         t_start = time.time()
         today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
         conn_cap = sqlite3.connect("sent_matches.db")
         sent_pre_count = conn_cap.execute(
             "SELECT COUNT(*) FROM daily_sent_registry WHERE day_str = ? AND source_type = 'PRE'",
-            (today_str,)
+            (today_str,),
         ).fetchone()[0]
         conn_cap.close()
 
@@ -140,14 +158,18 @@ class UltimateWallStreetFootballAI:
             "rejected_opportunities": 0,
             "rejection_reasons": {},
             "odds_feed_freshness_sec": self.odds_comp.get_feed_freshness_seconds(),
-            "scan_latency_sec": 0.0
+            "scan_latency_sec": 0.0,
         }
 
         def _reject(reason):
             diag["rejected_opportunities"] += 1
-            diag["rejection_reasons"][reason] = diag["rejection_reasons"].get(reason, 0) + 1
+            diag["rejection_reasons"][reason] = (
+                diag["rejection_reasons"].get(reason, 0) + 1
+            )
 
-        print(f"Pro Fixtures fetched: {len(fixtures)} | Remaining Pre-Match Slots: {remaining_slots}")
+        print(
+            f"Pro Fixtures fetched: {len(fixtures)} | Remaining Pre-Match Slots: {remaining_slots}"
+        )
         qualified_opps = []
         swarm_pool = []
 
@@ -158,16 +180,33 @@ class UltimateWallStreetFootballAI:
                     continue
                 lg_low = str(f.get("league", "")).lower().strip()
                 if lg_low in ("", "all", "regular season") or any(
-                    k in lg_low for k in ("cup", "copa", "pokal", "trophy", "final stage", "playoff", "knockout")
+                    k in lg_low
+                    for k in (
+                        "cup",
+                        "copa",
+                        "pokal",
+                        "trophy",
+                        "final stage",
+                        "playoff",
+                        "knockout",
+                    )
                 ):
                     _reject("cup_or_unclassified_league")
                     continue
 
-                home_stats = self.scraper.get_team_metrics(f["home_id"], f.get("home_prob", 0.42), f["away_id"])
-                away_stats = self.scraper.get_team_metrics(f["away_id"], f.get("away_prob", 0.36), f["home_id"])
+                home_stats = self.scraper.get_team_metrics(
+                    f["home_id"], f.get("home_prob", 0.42), f["away_id"]
+                )
+                away_stats = self.scraper.get_team_metrics(
+                    f["away_id"], f.get("away_prob", 0.36), f["home_id"]
+                )
 
                 weather = self.scraper.get_weather_friction_factors(f["league"])
-                h_inj_m, a_inj_m, inj_note = self.scraper.get_key_absences_and_centrality(f.get("lg_code", "all"), f["raw_id"])
+                h_inj_m, a_inj_m, inj_note = (
+                    self.scraper.get_key_absences_and_centrality(
+                        f.get("lg_code", "all"), f["raw_id"]
+                    )
+                )
 
                 adj_h_xg = round(home_stats["xg"] * weather["xg_mult"] * h_inj_m, 2)
                 adj_a_xg = round(away_stats["xg"] * weather["xg_mult"] * a_inj_m, 2)
@@ -175,15 +214,23 @@ class UltimateWallStreetFootballAI:
                 phys = self.physics.calculate_fatigue_and_markov_boost(
                     home_stats["hours_rest"], away_stats["hours_rest"]
                 )
-                is_fatigued = (home_stats["hours_rest"] < 75 or away_stats["hours_rest"] < 75)
+                is_fatigued = (
+                    home_stats["hours_rest"] < 75 or away_stats["hours_rest"] < 75
+                )
 
-                hurst_val = self.quantum.compute_hurst_exponent([adj_h_xg, adj_a_xg, home_stats["xg"], away_stats["xg"]])
+                hurst_val = self.quantum.compute_hurst_exponent(
+                    [adj_h_xg, adj_a_xg, home_stats["xg"], away_stats["xg"]]
+                )
                 if hurst_val == 0.50:
                     _reject("hurst_random_walk_0.50")
                     continue
 
-                fft_peak, fft_mult = self.quantum.compute_fft_peak_window(adj_h_xg, adj_a_xg, is_fatigued)
-                mc_sim = self.ws_quant.monte_carlo_correlated_match(adj_h_xg, adj_a_xg, correlation_factor=0.15)
+                fft_peak, fft_mult = self.quantum.compute_fft_peak_window(
+                    adj_h_xg, adj_a_xg, is_fatigued
+                )
+                mc_sim = self.ws_quant.monte_carlo_correlated_match(
+                    adj_h_xg, adj_a_xg, correlation_factor=0.15
+                )
 
                 h_p = f.get("home_prob", 0.40)
                 a_p = f.get("away_prob", 0.35)
@@ -192,22 +239,41 @@ class UltimateWallStreetFootballAI:
                     _reject("high_shannon_entropy")
                     continue
 
-                exp_corners = round((home_stats.get("corners", 5.0) + away_stats.get("corners", 4.5)) * weather["cor_mult"], 2)
-                exp_cards = (home_stats.get("cards", 2.0) + away_stats.get("cards", 2.0)) * phys.get("cards_boost", 1.0)
+                exp_corners = round(
+                    (home_stats.get("corners", 5.0) + away_stats.get("corners", 4.5))
+                    * weather["cor_mult"],
+                    2,
+                )
+                exp_cards = (
+                    home_stats.get("cards", 2.0) + away_stats.get("cards", 2.0)
+                ) * phys.get("cards_boost", 1.0)
                 ref_info = self.ref_engine.get_match_referee_profile(f["id"])
                 adj_exp_cards = round(exp_cards * ref_info["multiplier"], 2)
 
-                swarm_pool.append({
-                    "ev_id": f["raw_id"], "league": f["league"], "kickoff": f["kickoff"],
-                    "home_name": f["home_name"], "away_name": f["away_name"],
-                    "home_logo": f.get("home_logo", ""), "away_logo": f.get("away_logo", ""),
-                    "home_xg": adj_h_xg, "away_xg": adj_a_xg,
-                    "exp_corners": exp_corners, "exp_cards": adj_exp_cards,
-                    "is_derby": (ref_info["multiplier"] >= 1.18)
-                })
+                swarm_pool.append(
+                    {
+                        "ev_id": f["raw_id"],
+                        "league": f["league"],
+                        "kickoff": f["kickoff"],
+                        "home_name": f["home_name"],
+                        "away_name": f["away_name"],
+                        "home_logo": f.get("home_logo", ""),
+                        "away_logo": f.get("away_logo", ""),
+                        "home_xg": adj_h_xg,
+                        "away_xg": adj_a_xg,
+                        "exp_corners": exp_corners,
+                        "exp_cards": adj_exp_cards,
+                        "is_derby": (ref_info["multiplier"] >= 1.18),
+                    }
+                )
 
                 self.exotic_engine.evaluate_exotic_opportunity(
-                    f, adj_h_xg + adj_a_xg, adj_exp_cards, ref_info["multiplier"], is_fatigued, weather
+                    f,
+                    adj_h_xg + adj_a_xg,
+                    adj_exp_cards,
+                    ref_info["multiplier"],
+                    is_fatigued,
+                    weather,
                 )
 
                 strong_markets = self.markets_engine.analyze_fixture_markets(
@@ -217,7 +283,9 @@ class UltimateWallStreetFootballAI:
                     _reject("no_market_above_prob_threshold")
                     continue
 
-                live_odds, bookie_info = self.odds_comp.get_live_bookie_odds(f["home_name"], f["away_name"], 2.5)
+                live_odds, bookie_info = self.odds_comp.get_live_bookie_odds(
+                    f["home_name"], f["away_name"], 2.5
+                )
                 qualified_list = []
 
                 for mkt in strong_markets:
@@ -232,51 +300,80 @@ class UltimateWallStreetFootballAI:
                     else:
                         m_cat = "GOALS"
 
-                    if not self.quantum.check_exposure_guard(f["home_name"], f["away_name"], m_cat):
+                    if not self.quantum.check_exposure_guard(
+                        f["home_name"], f["away_name"], m_cat
+                    ):
                         continue
 
-                    eval_odds = live_odds if (live_odds and live_odds > 1.50 and m_cat == "GOALS") else mkt["min_odds"]
+                    eval_odds = (
+                        live_odds
+                        if (live_odds and live_odds > 1.50 and m_cat == "GOALS")
+                        else mkt["min_odds"]
+                    )
                     if eval_odds <= 1.50:
                         continue
 
-                    posterior_prob = self.quantum.bayesian_posterior_probability(mkt["posterior_prob"], live_odds if m_cat == "GOALS" else None)
+                    posterior_prob = self.quantum.bayesian_posterior_probability(
+                        mkt["posterior_prob"], live_odds if m_cat == "GOALS" else None
+                    )
                     min_req_prob = 70.0 if m_cat == "GOALS" else 68.0
                     if posterior_prob < min_req_prob:
                         continue
 
-                    alpha_score = self.quantum.compute_alpha_score(posterior_prob, eval_odds, 0.45, 0.08)
-                    kl_val = self.quantum.compute_kl_divergence(posterior_prob, eval_odds)
-                    alpha_score = round(alpha_score * (1.0 + min(0.25, kl_val * 2.0)) * fft_mult, 2)
+                    alpha_score = self.quantum.compute_alpha_score(
+                        posterior_prob, eval_odds, 0.45, 0.08
+                    )
+                    kl_val = self.quantum.compute_kl_divergence(
+                        posterior_prob, eval_odds
+                    )
+                    alpha_score = round(
+                        alpha_score * (1.0 + min(0.25, kl_val * 2.0)) * fft_mult, 2
+                    )
 
                     if alpha_score < 1.15:
                         continue
 
-                    qualified_list.append({
-                        "cat": m_cat,
-                        "market_ar": mkt["market_ar"],
-                        "linebet_name": mkt["linebet_name"],
-                        "cotesport_name": mkt["cotesport_name"],
-                        "posterior_prob": posterior_prob,
-                        "alpha_score": alpha_score,
-                        "min_odds": round(eval_odds, 2),
-                        "is_sniper": False
-                    })
+                    qualified_list.append(
+                        {
+                            "cat": m_cat,
+                            "market_ar": mkt["market_ar"],
+                            "linebet_name": mkt["linebet_name"],
+                            "cotesport_name": mkt["cotesport_name"],
+                            "posterior_prob": posterior_prob,
+                            "alpha_score": alpha_score,
+                            "min_odds": round(eval_odds, 2),
+                            "is_sniper": False,
+                        }
+                    )
 
                 if not qualified_list:
                     _reject("failed_odds_or_alpha_filter")
                     continue
 
                 diag["detected_opportunities"] += 1
-                qualified_list.sort(key=lambda x: (1 if x["linebet_name"] == "Asian Total Over 2" else 0, x["posterior_prob"], x["alpha_score"]), reverse=True)
+                qualified_list.sort(
+                    key=lambda x: (
+                        1 if x["linebet_name"] == "Asian Total Over 2" else 0,
+                        x["posterior_prob"],
+                        x["alpha_score"],
+                    ),
+                    reverse=True,
+                )
                 top_mkt = qualified_list[0]
 
-                extra_context = f"{weather['note']} | {inj_note} | ذروة {fft_peak}".strip(" |")
+                extra_context = (
+                    f"{weather['note']} | {inj_note} | ذروة {fft_peak}".strip(" |")
+                )
                 council_res = self.council.evaluate_match_council(
-                    {"home": f["home_name"], "away": f["away_name"], "league": f["league"]},
+                    {
+                        "home": f["home_name"],
+                        "away": f["away_name"],
+                        "league": f["league"],
+                    },
                     qualified_list,
                     bookie_note=bookie_info,
                     physics_note=f"{phys.get('physics_note', '')} ({extra_context})",
-                    weather_note=f"مونت كارلو +2.5: {mc_sim.get('prob_over_2_5', 55)}%"
+                    weather_note=f"مونت كارلو +2.5: {mc_sim.get('prob_over_2_5', 55)}%",
                 )
 
                 if not council_res.get("approved", True):
@@ -284,16 +381,24 @@ class UltimateWallStreetFootballAI:
                     self.mark_sent(f["id"], f["home_name"], f["away_name"], "VETO")
                     continue
 
-                qualified_opps.append({
-                    "id": f["id"], "kickoff": f["kickoff"], "league": f["league"],
-                    "home": f["home_name"], "away": f["away_name"],
-                    "home_logo": f.get("home_logo", ""), "away_logo": f.get("away_logo", ""),
-                    "top_market": top_mkt,
-                    "second_market": qualified_list[1] if len(qualified_list) > 1 else None,
-                    "council_verdict": council_res.get("council_verdict", ""),
-                    "cotesport_alert": council_res.get("cotesport_alert", ""),
-                    "starting_at_timestamp": f.get("starting_at_timestamp", 0)
-                })
+                qualified_opps.append(
+                    {
+                        "id": f["id"],
+                        "kickoff": f["kickoff"],
+                        "league": f["league"],
+                        "home": f["home_name"],
+                        "away": f["away_name"],
+                        "home_logo": f.get("home_logo", ""),
+                        "away_logo": f.get("away_logo", ""),
+                        "top_market": top_mkt,
+                        "second_market": qualified_list[1]
+                        if len(qualified_list) > 1
+                        else None,
+                        "council_verdict": council_res.get("council_verdict", ""),
+                        "cotesport_alert": council_res.get("cotesport_alert", ""),
+                        "starting_at_timestamp": f.get("starting_at_timestamp", 0),
+                    }
+                )
 
             except Exception as match_err:
                 _reject("processing_exception")
@@ -304,8 +409,12 @@ class UltimateWallStreetFootballAI:
 
         if qualified_opps:
             qualified_opps.sort(
-                key=lambda x: (1 if x["top_market"]["linebet_name"] == "Asian Total Over 2" else 0, x["top_market"]["posterior_prob"], x["top_market"]["alpha_score"]),
-                reverse=True
+                key=lambda x: (
+                    1 if x["top_market"]["linebet_name"] == "Asian Total Over 2" else 0,
+                    x["top_market"]["posterior_prob"],
+                    x["top_market"]["alpha_score"],
+                ),
+                reverse=True,
             )
             cat_caps = {"GOALS": 10, "CORNERS": 3, "CARDS": 3}
             cat_used = {"GOALS": 0, "CORNERS": 0, "CARDS": 0}
@@ -325,24 +434,44 @@ class UltimateWallStreetFootballAI:
 
             for idx, opp in enumerate(top_batch, 1):
                 m = opp["top_market"]
-                _, barbell_mult = self.quantum.classify_barbell_tier(m["posterior_prob"], m["min_odds"])
-                stake_mad, _ = self.physics.calculate_stealth_mad_stake(m["posterior_prob"], m["min_odds"], is_sniper=False)
+                _, barbell_mult = self.quantum.classify_barbell_tier(
+                    m["posterior_prob"], m["min_odds"]
+                )
+                stake_mad, _ = self.physics.calculate_stealth_mad_stake(
+                    m["posterior_prob"], m["min_odds"], is_sniper=False
+                )
                 stake_mad = max(25.0, round(stake_mad * barbell_mult, 0))
                 opp["stake_mad"] = stake_mad
 
                 self.quantum.register_exposure(opp["home"], opp["away"], m["cat"])
                 DailyQuantAuditor().log_pick(
-                    opp["id"], opp["home"], opp["away"], opp["league"],
-                    m["market_ar"], m["linebet_name"], opp["home_logo"], opp["away_logo"],
-                    prob=m["posterior_prob"], odds=m["min_odds"]
+                    opp["id"],
+                    opp["home"],
+                    opp["away"],
+                    opp["league"],
+                    m["market_ar"],
+                    m["linebet_name"],
+                    opp["home_logo"],
+                    opp["away_logo"],
+                    prob=m["posterior_prob"],
+                    odds=m["min_odds"],
                 )
                 SelfLearningQuantEngine().record_selection(
-                    opp["id"], opp["home"], opp["away"], opp["league"],
-                    m["market_ar"], m["linebet_name"], m["posterior_prob"], m["min_odds"]
+                    opp["id"],
+                    opp["home"],
+                    opp["away"],
+                    opp["league"],
+                    m["market_ar"],
+                    m["linebet_name"],
+                    m["posterior_prob"],
+                    m["min_odds"],
                 )
                 ClosingLineValueTracker().register_opening_odds(
-                    opp["id"], f"{opp['home']} vs {opp['away']}",
-                    m["linebet_name"], m["min_odds"], opp["starting_at_timestamp"]
+                    opp["id"],
+                    f"{opp['home']} vs {opp['away']}",
+                    m["linebet_name"],
+                    m["min_odds"],
+                    opp["starting_at_timestamp"],
                 )
 
                 lines.append(
@@ -350,13 +479,18 @@ class UltimateWallStreetFootballAI:
                     f"   🎯 {m['market_ar']} | ثقة {m['posterior_prob']}% | أودز >={m['min_odds']} | 🛡️ {stake_mad} MAD"
                 )
                 if len(combo_items) < 3:
-                    combo_items.append(f"{opp['home']} vs {opp['away']} ({m['cotesport_name']})")
+                    combo_items.append(
+                        f"{opp['home']} vs {opp['away']} ({m['cotesport_name']})"
+                    )
                     combo_odds *= m["min_odds"]
 
                 self.mark_sent(opp["id"], opp["home"], opp["away"], "PRE")
 
             if len(combo_items) >= 2:
-                lines.append(f"\n🇲🇦 تذكرة Côté Sport الذكية (~{round(combo_odds, 2)}): " + " + ".join(combo_items))
+                lines.append(
+                    f"\n🇲🇦 تذكرة Côté Sport الذكية (~{round(combo_odds, 2)}): "
+                    + " + ".join(combo_items)
+                )
 
             self.card_gen.create_and_send_batch_board(top_batch, "\n".join(lines))
         else:
@@ -365,6 +499,7 @@ class UltimateWallStreetFootballAI:
         diag["scan_latency_sec"] = round(time.time() - t_start, 2)
         diag["odds_feed_freshness_sec"] = self.odds_comp.get_feed_freshness_seconds()
         self._save_diagnostics(today_str, diag)
+
 
 def run_cycle(run_pre_match=True):
     bot = UltimateWallStreetFootballAI()
@@ -381,7 +516,9 @@ def run_cycle(run_pre_match=True):
         conn_lag = sqlite3.connect("sent_matches.db")
         for al in lag_alerts:
             ex_lag_id = f"EXOTIC_{al['alert_id']}"
-            if not conn_lag.execute("SELECT 1 FROM sent WHERE match_id = ?", (ex_lag_id,)).fetchone():
+            if not conn_lag.execute(
+                "SELECT 1 FROM sent WHERE match_id = ?", (ex_lag_id,)
+            ).fetchone():
                 est_p = round(min(82.0, (1.0 / al["sharp_odds"]) * 100), 1)
                 msg = (
                     f"🚨 إنذار هبوط بورصة وتأخر أسعار (+{al['ev_pct']}% EV)\n"
@@ -393,11 +530,21 @@ def run_cycle(run_pre_match=True):
                     f"⚡ ادخل فوراً إذا بقي السعر قريباً من {al['soft_odds']}!"
                 )
                 bot.send_telegram_text(msg)
-                conn_lag.execute("INSERT OR IGNORE INTO sent VALUES (?, datetime('now'))", (ex_lag_id,))
+                conn_lag.execute(
+                    "INSERT OR IGNORE INTO sent VALUES (?, datetime('now'))",
+                    (ex_lag_id,),
+                )
                 DailyQuantAuditor().log_pick(
-                    ex_lag_id, al["home"], al["away"], al["league"],
-                    f"🚨 فجوة بورصة (+{al['ev_pct']}% EV): {al['mkt_en']}", al["mkt_en"], "", "",
-                    prob=est_p, odds=al["soft_odds"]
+                    ex_lag_id,
+                    al["home"],
+                    al["away"],
+                    al["league"],
+                    f"🚨 فجوة بورصة (+{al['ev_pct']}% EV): {al['mkt_en']}",
+                    al["mkt_en"],
+                    "",
+                    "",
+                    prob=est_p,
+                    odds=al["soft_odds"],
                 )
         conn_lag.commit()
         conn_lag.close()
@@ -406,7 +553,9 @@ def run_cycle(run_pre_match=True):
     if rlm_alerts:
         conn_rlm = sqlite3.connect("sent_matches.db")
         for rlm in rlm_alerts:
-            if not conn_rlm.execute("SELECT 1 FROM sent WHERE match_id = ?", (rlm["alert_id"],)).fetchone():
+            if not conn_rlm.execute(
+                "SELECT 1 FROM sent WHERE match_id = ?", (rlm["alert_id"],)
+            ).fetchone():
                 est_prob = rlm.get("confidence_score", 72.0)
                 cap = (
                     f"🐋 إنذار تدفق الأموال الذكية (RLM - هبوط {rlm['drop_pct']}% | ثقة {est_prob}%)\n"
@@ -416,21 +565,39 @@ def run_cycle(run_pre_match=True):
                     f"🎰 Linebet: {rlm['mkt_en']} | 🇲🇦 Côté Sport: {rlm['mkt_cs']}\n"
                     f"⚡ ادخل فوراً قبل انغلاق الفجوة!"
                 )
-                bot.card_gen.create_and_send_card({
-                    "league": f"SMART MONEY RLM | {rlm['league']}",
-                    "kickoff": rlm["kickoff"], "home": rlm["home"], "away": rlm["away"],
-                    "home_logo": "", "away_logo": "",
-                    "top_market": {
-                        "linebet_name": rlm["mkt_en"], "posterior_prob": est_prob,
-                        "alpha_score": 1.85, "min_odds": rlm["cur_odds"],
-                        "cotesport_name": rlm["mkt_cs"]
-                    }
-                }, cap)
-                conn_rlm.execute("INSERT OR IGNORE INTO sent VALUES (?, datetime('now'))", (rlm["alert_id"],))
+                bot.card_gen.create_and_send_card(
+                    {
+                        "league": f"SMART MONEY RLM | {rlm['league']}",
+                        "kickoff": rlm["kickoff"],
+                        "home": rlm["home"],
+                        "away": rlm["away"],
+                        "home_logo": "",
+                        "away_logo": "",
+                        "top_market": {
+                            "linebet_name": rlm["mkt_en"],
+                            "posterior_prob": est_prob,
+                            "alpha_score": 1.85,
+                            "min_odds": rlm["cur_odds"],
+                            "cotesport_name": rlm["mkt_cs"],
+                        },
+                    },
+                    cap,
+                )
+                conn_rlm.execute(
+                    "INSERT OR IGNORE INTO sent VALUES (?, datetime('now'))",
+                    (rlm["alert_id"],),
+                )
                 DailyQuantAuditor().log_pick(
-                    rlm["alert_id"], rlm["home"], rlm["away"], rlm["league"],
-                    f"🐋 أموال ذكية (-{rlm['drop_pct']}%): {rlm['mkt_en']}", rlm["mkt_en"], "", "",
-                    prob=est_prob, odds=rlm["cur_odds"]
+                    rlm["alert_id"],
+                    rlm["home"],
+                    rlm["away"],
+                    rlm["league"],
+                    f"🐋 أموال ذكية (-{rlm['drop_pct']}%): {rlm['mkt_en']}",
+                    rlm["mkt_en"],
+                    "",
+                    "",
+                    prob=est_prob,
+                    odds=rlm["cur_odds"],
                 )
         conn_rlm.commit()
         conn_rlm.close()
@@ -442,7 +609,9 @@ def run_cycle(run_pre_match=True):
             conn_lb = sqlite3.connect("sent_matches.db")
             for gp in lb_gaps:
                 ex_lb_id = f"EXOTIC_{gp['alert_id']}"
-                if not conn_lb.execute("SELECT 1 FROM sent WHERE match_id = ?", (ex_lb_id,)).fetchone():
+                if not conn_lb.execute(
+                    "SELECT 1 FROM sent WHERE match_id = ?", (ex_lb_id,)
+                ).fetchone():
                     est_p = round(min(82.0, (1.0 / gp["sharp_odds"]) * 100), 1)
                     msg = (
                         f"🎯 فجوة مباشرة في Linebet (+{gp['ev_pct']}% EV)\n"
@@ -454,15 +623,27 @@ def run_cycle(run_pre_match=True):
                         f"⚡ ادخل فوراً قبل تعديل السعر في Linebet!"
                     )
                     bot.send_telegram_text(msg)
-                    conn_lb.execute("INSERT OR IGNORE INTO sent VALUES (?, datetime('now'))", (ex_lb_id,))
+                    conn_lb.execute(
+                        "INSERT OR IGNORE INTO sent VALUES (?, datetime('now'))",
+                        (ex_lb_id,),
+                    )
                     DailyQuantAuditor().log_pick(
-                        ex_lb_id, gp["home"], gp["away"], gp["league"],
-                        f"🎯 فجوة Linebet (+{gp['ev_pct']}% EV): {gp['mkt_en']}", gp["mkt_en"], "", "",
-                        prob=est_p, odds=gp["lb_odds"]
+                        ex_lb_id,
+                        gp["home"],
+                        gp["away"],
+                        gp["league"],
+                        f"🎯 فجوة Linebet (+{gp['ev_pct']}% EV): {gp['mkt_en']}",
+                        gp["mkt_en"],
+                        "",
+                        "",
+                        prob=est_p,
+                        odds=gp["lb_odds"],
                     )
             conn_lb.commit()
             conn_lb.close()
-        CorrelationAndLineupShockEngine().scan_correlation_and_lineup_shocks(bot.odds_comp, lb_scanner)
+        CorrelationAndLineupShockEngine().scan_correlation_and_lineup_shocks(
+            bot.odds_comp, lb_scanner
+        )
     except Exception as lb_err:
         print("Linebet direct scan note:", lb_err)
 
@@ -470,6 +651,7 @@ def run_cycle(run_pre_match=True):
     SelfLearningQuantEngine().sync_outcomes_and_learn()
     ClosingLineValueTracker().update_closing_lines()
     export_dashboard_json()
+
 
 def is_in_active_wave(morocco_hr):
     if morocco_hr in (9, 10):
@@ -479,6 +661,8 @@ def is_in_active_wave(morocco_hr):
     if 15 <= morocco_hr <= 23 or morocco_hr == 0:
         return True
     return False
+
+
 if __name__ == "__main__":
     git_cmd = (
         'git config user.name "QuantBot" && '
@@ -490,7 +674,9 @@ if __name__ == "__main__":
     for cycle in range(1, 5):
         now_morocco = datetime.now(ZoneInfo("Africa/Casablanca"))
         morocco_hr = now_morocco.hour
-        print(f"Starting Smart Wave Cycle {cycle}/4 (Morocco Time: {now_morocco.strftime('%H:%M')})...")
+        print(
+            f"Starting Smart Wave Cycle {cycle}/4 (Morocco Time: {now_morocco.strftime('%H:%M')})..."
+        )
 
         try:
             allow_pre = (8 <= morocco_hr <= 18) or (morocco_hr >= 20)
@@ -500,7 +686,9 @@ if __name__ == "__main__":
             print(f"Cycle error: {e}")
 
         if 8 <= morocco_hr <= 10:
-            print("Morning Scan complete. Closing session immediately to save free minutes.")
+            print(
+                "Morning Scan complete. Closing session immediately to save free minutes."
+            )
             break
 
         if not is_in_active_wave(morocco_hr):
@@ -510,5 +698,3 @@ if __name__ == "__main__":
         if cycle < 4:
             print("Sleeping 15 minutes until next scan...")
             time.sleep(900)
-
- 

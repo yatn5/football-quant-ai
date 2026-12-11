@@ -3,15 +3,43 @@ import sqlite3
 import requests
 from datetime import datetime, timedelta
 
+
 class SelfLearningQuantEngine:
     def __init__(self, db_path="sent_matches.db"):
         self.db_path = db_path
-        self.espn_base = "".join(["https://", "site", ".", "api", ".", "espn", ".", "com", "/apis/site/v2/sports/", "soccer/"])
+        self.espn_base = "".join(
+            [
+                "https://",
+                "site",
+                ".",
+                "api",
+                ".",
+                "espn",
+                ".",
+                "com",
+                "/apis/site/v2/sports/",
+                "soccer/",
+            ]
+        )
         self.headers = {"User-Agent": "Mozilla/5.0"}
         self.leagues = [
-            "eng.1", "esp.1", "ita.1", "ger.1", "fra.1",
-            "uefa.champions", "uefa.europa", "por.1", "ned.1",
-            "bel.1", "tur.1", "eng.2", "bra.1", "arg.1", "mex.1", "usa.1", "ksa.1"
+            "eng.1",
+            "esp.1",
+            "ita.1",
+            "ger.1",
+            "fra.1",
+            "uefa.champions",
+            "uefa.europa",
+            "por.1",
+            "ned.1",
+            "bel.1",
+            "tur.1",
+            "eng.2",
+            "bra.1",
+            "arg.1",
+            "mex.1",
+            "usa.1",
+            "ksa.1",
         ]
         self._init_history_table()
 
@@ -44,7 +72,9 @@ class SelfLearningQuantEngine:
         conn.commit()
         conn.close()
 
-    def record_selection(self, match_id, home, away, league, market_ar, market_en, prob, odds):
+    def record_selection(
+        self, match_id, home, away, league, market_ar, market_en, prob, odds
+    ):
         m_low = market_en.lower()
         if "corner" in m_low:
             cat = "CORNERS"
@@ -56,17 +86,26 @@ class SelfLearningQuantEngine:
             cat = "GOALS_FT"
 
         conn = sqlite3.connect(self.db_path)
-        conn.execute("""
+        conn.execute(
+            """
             INSERT OR IGNORE INTO historical_picks
             (id, match_date, home, away, league, market_category, market_ar, market_en, bayesian_prob, min_odds, outcome, created_at)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'PENDING', ?)
-        """, (
-            f"{match_id}_{cat}",
-            datetime.now().strftime("%Y-%m-%d"),
-            home, away, league, cat, market_ar, market_en,
-            float(prob), float(odds),
-            datetime.now().strftime("%Y-%m-%d %H:%M")
-        ))
+        """,
+            (
+                f"{match_id}_{cat}",
+                datetime.now().strftime("%Y-%m-%d"),
+                home,
+                away,
+                league,
+                cat,
+                market_ar,
+                market_en,
+                float(prob),
+                float(odds),
+                datetime.now().strftime("%Y-%m-%d %H:%M"),
+            ),
+        )
         conn.commit()
         conn.close()
 
@@ -95,29 +134,61 @@ class SelfLearningQuantEngine:
                         continue
                     comp = next(iter(ev.get("competitions") or []), {})
                     competitors = comp.get("competitors") or []
-                    h_obj = next((c for c in competitors if c.get("homeAway") == "home"), {})
-                    a_obj = next((c for c in competitors if c.get("homeAway") == "away"), {})
+                    h_obj = next(
+                        (c for c in competitors if c.get("homeAway") == "home"), {}
+                    )
+                    a_obj = next(
+                        (c for c in competitors if c.get("homeAway") == "away"), {}
+                    )
                     hn = h_obj.get("team", {}).get("displayName", "").lower()
                     an = a_obj.get("team", {}).get("displayName", "").lower()
 
                     if h_key in hn or a_key in an:
                         hs = h_obj.get("statistics") or []
                         as_ = a_obj.get("statistics") or []
-                        tot_shots = self._extract_stat(hs, "totalShots") + self._extract_stat(as_, "totalShots")
-                        tot_sot = self._extract_stat(hs, "shotsOnTarget") + self._extract_stat(as_, "shotsOnTarget")
-                        tot_cor = self._extract_stat(hs, "wonCorners") + self._extract_stat(as_, "wonCorners")
-                        tot_reds = self._extract_stat(hs, "redCards") + self._extract_stat(as_, "redCards")
+                        tot_shots = self._extract_stat(
+                            hs, "totalShots"
+                        ) + self._extract_stat(as_, "totalShots")
+                        tot_sot = self._extract_stat(
+                            hs, "shotsOnTarget"
+                        ) + self._extract_stat(as_, "shotsOnTarget")
+                        tot_cor = self._extract_stat(
+                            hs, "wonCorners"
+                        ) + self._extract_stat(as_, "wonCorners")
+                        tot_reds = self._extract_stat(
+                            hs, "redCards"
+                        ) + self._extract_stat(as_, "redCards")
 
-                        if "over" in m_low and "corner" not in m_low and "card" not in m_low:
+                        if (
+                            "over" in m_low
+                            and "corner" not in m_low
+                            and "card" not in m_low
+                        ):
                             if tot_shots >= 16 or tot_sot >= 6:
-                                return "BAD_BEAT", 0.50, f"سوء حظ عابر ({int(tot_shots)} تسديدة و {int(tot_sot)} على المرمى)"
+                                return (
+                                    "BAD_BEAT",
+                                    0.50,
+                                    f"سوء حظ عابر ({int(tot_shots)} تسديدة و {int(tot_sot)} على المرمى)",
+                                )
                             elif tot_reds >= 1:
-                                return "BAD_BEAT", 0.60, "تأثير طرد غير متوقع غيّر نسق المباراة"
+                                return (
+                                    "BAD_BEAT",
+                                    0.60,
+                                    "تأثير طرد غير متوقع غيّر نسق المباراة",
+                                )
                             else:
-                                return "MODEL_MISS", 1.00, f"خطأ تقدير هجومي ({int(tot_shots)} تسديدة فقط)"
+                                return (
+                                    "MODEL_MISS",
+                                    1.00,
+                                    f"خطأ تقدير هجومي ({int(tot_shots)} تسديدة فقط)",
+                                )
                         elif "corner" in m_low and "over" in m_low:
                             if tot_cor >= 8:
-                                return "BAD_BEAT", 0.55, f"قريبة جداً ({int(tot_cor)} ركنيات مسجلة)"
+                                return (
+                                    "BAD_BEAT",
+                                    0.55,
+                                    f"قريبة جداً ({int(tot_cor)} ركنيات مسجلة)",
+                                )
                         return "MODEL_MISS", 1.00, "تقدير قياسي"
             except Exception:
                 continue
@@ -126,7 +197,9 @@ class SelfLearningQuantEngine:
     def sync_outcomes_and_learn(self):
         conn = sqlite3.connect(self.db_path)
         conn.execute("DELETE FROM historical_picks WHERE match_date < '2026-11-30'")
-        conn.execute("DELETE FROM loss_autopsy WHERE pick_id NOT IN (SELECT id FROM historical_picks)")
+        conn.execute(
+            "DELETE FROM loss_autopsy WHERE pick_id NOT IN (SELECT id FROM historical_picks)"
+        )
         conn.commit()
 
         conn.execute("""
@@ -161,7 +234,7 @@ class SelfLearningQuantEngine:
             l_type, p_weight, rsn = self._perform_causal_autopsy(hm, aw, m_en)
             conn.execute(
                 "INSERT OR IGNORE INTO loss_autopsy VALUES (?, ?, ?, ?)",
-                (pid, l_type, p_weight, rsn)
+                (pid, l_type, p_weight, rsn),
             )
         conn.commit()
 
@@ -175,7 +248,9 @@ class SelfLearningQuantEngine:
 
         clv_rows = []
         try:
-            clv_rows = conn.execute("SELECT clv_pct FROM clv_records WHERE clv_pct IS NOT NULL ORDER BY rowid DESC LIMIT 25").fetchall()
+            clv_rows = conn.execute(
+                "SELECT clv_pct FROM clv_records WHERE clv_pct IS NOT NULL ORDER BY rowid DESC LIMIT 25"
+            ).fetchall()
         except Exception:
             pass
         conn.close()
@@ -193,7 +268,9 @@ class SelfLearningQuantEngine:
             stats.setdefault(cat, {"won": 0, "lost_raw": 0, "lost_weighted": 0.0})
             lg_clean = str(league or "").strip()
             lm_key = f"{lg_clean}|{cat}"
-            league_market_stats.setdefault(lm_key, {"won": 0, "lost": 0, "league": lg_clean, "cat": cat})
+            league_market_stats.setdefault(
+                lm_key, {"won": 0, "lost": 0, "league": lg_clean, "cat": cat}
+            )
 
             if out == "WON":
                 stats[cat]["won"] += 1
@@ -206,8 +283,12 @@ class SelfLearningQuantEngine:
                 stats[cat]["lost_weighted"] += float(pen_w)
                 league_market_stats[lm_key]["lost"] += 1
                 if str(m_date) >= cutoff_12d and float(pen_w) >= 0.8:
-                    team_recent_losses[home.lower()] = team_recent_losses.get(home.lower(), 0) + 1
-                    team_recent_losses[away.lower()] = team_recent_losses.get(away.lower(), 0) + 1
+                    team_recent_losses[home.lower()] = (
+                        team_recent_losses.get(home.lower(), 0) + 1
+                    )
+                    team_recent_losses[away.lower()] = (
+                        team_recent_losses.get(away.lower(), 0) + 1
+                    )
 
         goldmine_edges = {}
         weak_leagues = {}
@@ -216,25 +297,39 @@ class SelfLearningQuantEngine:
             if tot >= 3 and d["league"] and d["league"] != "ALL":
                 wr = round((d["won"] / tot) * 100, 1)
                 if wr >= 72.0:
-                    goldmine_edges[lm_key] = {"win_rate": wr, "samples": tot, "boost": 1.12}
+                    goldmine_edges[lm_key] = {
+                        "win_rate": wr,
+                        "samples": tot,
+                        "boost": 1.12,
+                    }
                 elif wr <= 45.0:
-                    weak_leagues[lm_key] = {"win_rate": wr, "samples": tot, "penalty": 0.88}
+                    weak_leagues[lm_key] = {
+                        "win_rate": wr,
+                        "samples": tot,
+                        "penalty": 0.88,
+                    }
 
         trap_teams = [tm for tm, cnt in team_recent_losses.items() if cnt >= 2]
-        avg_clv = sum(float(r[0]) for r in clv_rows) / len(clv_rows) if clv_rows else 0.0
-        market_agent_weight = 1.15 if avg_clv > 1.5 else (0.92 if avg_clv < -3.0 else 1.00)
+        avg_clv = (
+            sum(float(r[0]) for r in clv_rows) / len(clv_rows) if clv_rows else 0.0
+        )
+        market_agent_weight = (
+            1.15 if avg_clv > 1.5 else (0.92 if avg_clv < -3.0 else 1.00)
+        )
         agent_weights = {
             "quant_xg": 1.05,
             "sharp_market": market_agent_weight,
             "context_weather": 1.00,
-            "gemini_critic": 1.00
+            "gemini_critic": 1.00,
         }
 
         learned_weights = {}
         for cat, s in stats.items():
             total_raw = s["won"] + s["lost_raw"]
             eff_total = s["won"] + s["lost_weighted"]
-            adj_win_rate = round((s["won"] / eff_total) * 100, 1) if eff_total > 0 else 0.0
+            adj_win_rate = (
+                round((s["won"] / eff_total) * 100, 1) if eff_total > 0 else 0.0
+            )
 
             if total_raw >= 5 and adj_win_rate < 55.0:
                 multiplier = round(0.88 * drawdown_shield, 2)
@@ -244,7 +339,11 @@ class SelfLearningQuantEngine:
                 advice = "سوق عالي الكفاءة"
             else:
                 multiplier = round(1.00 * drawdown_shield, 2)
-                advice = "درع الحماية نشط" if drawdown_shield < 1.0 else "قيد المعايرة المستمرة"
+                advice = (
+                    "درع الحماية نشط"
+                    if drawdown_shield < 1.0
+                    else "قيد المعايرة المستمرة"
+                )
 
             learned_weights[cat] = {
                 "won": s["won"],
@@ -252,20 +351,23 @@ class SelfLearningQuantEngine:
                 "total": total_raw,
                 "win_rate": adj_win_rate,
                 "multiplier": multiplier,
-                "status_note": advice
+                "status_note": advice,
             }
 
         with open("ai_learned_weights.json", "w", encoding="utf-8") as f:
-            json.dump({
-                "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M UTC"),
-                "drawdown_shield": drawdown_shield,
-                "categories": learned_weights,
-                "goldmine_edges": goldmine_edges,
-                "weak_leagues": weak_leagues,
-                "trap_teams": trap_teams,
-                "agent_weights": agent_weights
-            }, f, ensure_ascii=False, indent=2)
+            json.dump(
+                {
+                    "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M UTC"),
+                    "drawdown_shield": drawdown_shield,
+                    "categories": learned_weights,
+                    "goldmine_edges": goldmine_edges,
+                    "weak_leagues": weak_leagues,
+                    "trap_teams": trap_teams,
+                    "agent_weights": agent_weights,
+                },
+                f,
+                ensure_ascii=False,
+                indent=2,
+            )
 
         return learned_weights
-
-

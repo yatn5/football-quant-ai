@@ -8,10 +8,23 @@ from datetime import datetime, timezone
 class LiveBookieComparator:
     def __init__(self, odds_api_key):
         self.api_key = odds_api_key
-        self.base_url = base64.b64decode("aHR0cHM6Ly9hcGkudGhlLW9kZHMtYXBpLmNvbS92NC9zcG9ydHMvdXBjb21pbmcvb2Rkcw==").decode()
+        self.base_url = base64.b64decode(
+            "aHR0cHM6Ly9hcGkudGhlLW9kZHMtYXBpLmNvbS92NC9zcG9ydHMvdXBjb21pbmcvb2Rkcw=="
+        ).decode()
         self.cached_odds = None
         self.last_fetch_ts = 0
-        self.stop_words = {"club", "city", "united", "real", "athletic", "sporting", "inter", "fc", "sc", "cf"}
+        self.stop_words = {
+            "club",
+            "city",
+            "united",
+            "real",
+            "athletic",
+            "sporting",
+            "inter",
+            "fc",
+            "sc",
+            "cf",
+        }
         self._init_price_db()
 
     def _init_price_db(self):
@@ -33,10 +46,12 @@ class LiveBookieComparator:
                 ("open_ts", "INTEGER DEFAULT 0"),
                 ("last_odds", "REAL DEFAULT 0"),
                 ("last_ts", "INTEGER DEFAULT 0"),
-                ("line_point", "REAL DEFAULT 0.0")
+                ("line_point", "REAL DEFAULT 0.0"),
             ]:
                 try:
-                    conn.execute(f"ALTER TABLE morning_opening_lines ADD COLUMN {col} {col_def}")
+                    conn.execute(
+                        f"ALTER TABLE morning_opening_lines ADD COLUMN {col} {col_def}"
+                    )
                 except Exception:
                     pass
             conn.commit()
@@ -56,7 +71,7 @@ class LiveBookieComparator:
             "apiKey": self.api_key,
             "regions": "eu,uk",
             "markets": "h2h,totals",
-            "oddsFormat": "decimal"
+            "oddsFormat": "decimal",
         }
         try:
             res = requests.get(self.base_url, params=params, timeout=10)
@@ -85,20 +100,24 @@ class LiveBookieComparator:
             return -999
 
     def _clean_team_tokens(self, name):
-        tokens = [w for w in str(name).lower().split() if len(w) > 3 and w not in self.stop_words]
+        tokens = [
+            w
+            for w in str(name).lower().split()
+            if len(w) > 3 and w not in self.stop_words
+        ]
         return tokens if tokens else [str(name).lower()[:5]]
 
     def _record_odds_movement(self, conn, today_str, l_key, cur_price, pt_val, now_ts):
         row = conn.execute(
             "SELECT open_odds, open_ts, last_odds, last_ts FROM morning_opening_lines WHERE day_str = ? AND line_key = ?",
-            (today_str, l_key)
+            (today_str, l_key),
         ).fetchone()
         if not row:
             conn.execute(
                 """INSERT OR IGNORE INTO morning_opening_lines
                    (day_str, line_key, open_odds, open_ts, last_odds, last_ts, line_point)
                    VALUES (?, ?, ?, ?, ?, ?, ?)""",
-                (today_str, l_key, cur_price, now_ts, cur_price, now_ts, pt_val)
+                (today_str, l_key, cur_price, now_ts, cur_price, now_ts, pt_val),
             )
             return cur_price, now_ts, cur_price, now_ts
         open_odds, open_ts, prev_odds, prev_ts = row
@@ -108,9 +127,15 @@ class LiveBookieComparator:
             """UPDATE morning_opening_lines
                SET last_odds = ?, last_ts = ?, open_ts = ?, line_point = ?
                WHERE day_str = ? AND line_key = ?""",
-            (cur_price, now_ts, open_ts, pt_val, today_str, l_key)
+            (cur_price, now_ts, open_ts, pt_val, today_str, l_key),
         )
-        return float(open_odds), int(open_ts), float(prev_odds or open_odds), int(prev_ts or open_ts)
+        return (
+            float(open_odds),
+            int(open_ts),
+            float(prev_odds or open_odds),
+            int(prev_ts or open_ts),
+        )
+
     def get_live_bookie_odds(self, home_team, away_team, target_line=2.5):
         try:
             games = self._fetch_live_market()
@@ -129,7 +154,9 @@ class LiveBookieComparator:
                 g_home = g.get("home_team", "").lower()
                 g_away = g.get("away_team", "").lower()
 
-                if any(w in g_home for w in home_words) and any(w in g_away for w in away_words):
+                if any(w in g_home for w in home_words) and any(
+                    w in g_away for w in away_words
+                ):
                     money_flows = []
                     for m_key in ["totals", "h2h"]:
                         sharp_prices = {}
@@ -146,12 +173,24 @@ class LiveBookieComparator:
                                         price = float(out.get("price", 0))
                                         if price <= 1.05 or price >= 15.0:
                                             continue
-                                        all_market_prices.setdefault(label, []).append(price)
-                                        if b_key in ("pinnacle", "betfair_ex_eu", "matchbook"):
+                                        all_market_prices.setdefault(label, []).append(
+                                            price
+                                        )
+                                        if b_key in (
+                                            "pinnacle",
+                                            "betfair_ex_eu",
+                                            "matchbook",
+                                        ):
                                             sharp_prices[label] = price
                                         else:
-                                            if label not in soft_best or price > soft_best[label]["price"]:
-                                                soft_best[label] = {"price": price, "bookie": b_title}
+                                            if (
+                                                label not in soft_best
+                                                or price > soft_best[label]["price"]
+                                            ):
+                                                soft_best[label] = {
+                                                    "price": price,
+                                                    "bookie": b_title,
+                                                }
 
                         for label, prices_list in all_market_prices.items():
                             if label not in soft_best or len(prices_list) < 4:
@@ -165,21 +204,39 @@ class LiveBookieComparator:
                                 continue
 
                             if b_price > ref_price and b_price >= 1.50:
-                                flow_edge = round(((b_price / ref_price) - 1.0) * 100, 1)
-                                data_quality = "HIGH_SHARP" if label in sharp_prices else "MED_CONSENSUS"
-                                is_outlier = (b_price >= 3.00 and flow_edge >= 18.0 and label in sharp_prices)
-                                if is_outlier or (flow_edge >= 4.5 and len(prices_list) >= 4):
-                                    tag = "💎 خطأ تسعير شاذ (OUTLIER)" if is_outlier else "تدفق أموال ذكية"
-                                    money_flows.append({
-                                        "market": label,
-                                        "sharp": round(ref_price, 2),
-                                        "best": b_price,
-                                        "bookie": b_name,
-                                        "edge": flow_edge,
-                                        "is_outlier": is_outlier,
-                                        "data_quality": data_quality,
-                                        "tag": tag
-                                    })
+                                flow_edge = round(
+                                    ((b_price / ref_price) - 1.0) * 100, 1
+                                )
+                                data_quality = (
+                                    "HIGH_SHARP"
+                                    if label in sharp_prices
+                                    else "MED_CONSENSUS"
+                                )
+                                is_outlier = (
+                                    b_price >= 3.00
+                                    and flow_edge >= 18.0
+                                    and label in sharp_prices
+                                )
+                                if is_outlier or (
+                                    flow_edge >= 4.5 and len(prices_list) >= 4
+                                ):
+                                    tag = (
+                                        "💎 خطأ تسعير شاذ (OUTLIER)"
+                                        if is_outlier
+                                        else "تدفق أموال ذكية"
+                                    )
+                                    money_flows.append(
+                                        {
+                                            "market": label,
+                                            "sharp": round(ref_price, 2),
+                                            "best": b_price,
+                                            "bookie": b_name,
+                                            "edge": flow_edge,
+                                            "is_outlier": is_outlier,
+                                            "data_quality": data_quality,
+                                            "tag": tag,
+                                        }
+                                    )
 
                     if money_flows:
                         top_flow = max(money_flows, key=lambda x: x["edge"])
@@ -192,6 +249,7 @@ class LiveBookieComparator:
             print(f"Odds comparator warning: {e}")
 
         return None, ""
+
     def scan_price_lag_alerts(self, min_ev_pct=6.5, max_ev_pct=25.0):
         games = self._fetch_live_market()
         now_ts = int(datetime.now(timezone.utc).timestamp())
@@ -257,21 +315,35 @@ class LiveBookieComparator:
                     m_type, side, pt = key
                     if m_type == "totals":
                         mkt_en = f"Total {side} {pt}"
-                        mkt_cs = f"{'Plus de' if side == 'Over' else 'Moins de'} {pt} Buts"
+                        mkt_cs = (
+                            f"{'Plus de' if side == 'Over' else 'Moins de'} {pt} Buts"
+                        )
                     else:
-                        win_lbl = "1 (Home)" if side == home else ("2 (Away)" if side == away else "X (Draw)")
+                        win_lbl = (
+                            "1 (Home)"
+                            if side == home
+                            else ("2 (Away)" if side == away else "X (Draw)")
+                        )
                         mkt_en = f"1X2: {side} ({win_lbl})"
                         mkt_cs = f"1X2: {win_lbl}"
 
-                    alerts.append({
-                        "alert_id": f"LAG_{home}_{away}_{m_type}_{side}_{pt}",
-                        "home": home, "away": away, "league": league, "kickoff": commence,
-                        "mkt_en": mkt_en, "mkt_cs": mkt_cs,
-                        "sharp_odds": avg_sharp, "soft_odds": soft_price,
-                        "bookie": soft_bookie, "ev_pct": ev_pct,
-                        "data_quality": f"VERIFIED_{len(all_prices_map[key])}BK",
-                        "detected_ts": now_ts
-                    })
+                    alerts.append(
+                        {
+                            "alert_id": f"LAG_{home}_{away}_{m_type}_{side}_{pt}",
+                            "home": home,
+                            "away": away,
+                            "league": league,
+                            "kickoff": commence,
+                            "mkt_en": mkt_en,
+                            "mkt_cs": mkt_cs,
+                            "sharp_odds": avg_sharp,
+                            "soft_odds": soft_price,
+                            "bookie": soft_bookie,
+                            "ev_pct": ev_pct,
+                            "data_quality": f"VERIFIED_{len(all_prices_map[key])}BK",
+                            "detected_ts": now_ts,
+                        }
+                    )
 
         alerts.sort(key=lambda x: x["ev_pct"], reverse=True)
         return alerts[:5]
@@ -313,10 +385,16 @@ class LiveBookieComparator:
                         if pt is None or cur_price < 1.50 or cur_price > 3.20:
                             continue
                         pt_val = float(pt)
-                        line_bookie_prices.setdefault((side, pt_val), {})[b_key] = cur_price
+                        line_bookie_prices.setdefault((side, pt_val), {})[b_key] = (
+                            cur_price
+                        )
 
             for (side, pt_val), bk_map in line_bookie_prices.items():
-                sharp_vals = [bk_map[k] for k in ("pinnacle", "betfair_ex_eu", "matchbook") if k in bk_map]
+                sharp_vals = [
+                    bk_map[k]
+                    for k in ("pinnacle", "betfair_ex_eu", "matchbook")
+                    if k in bk_map
+                ]
                 if not sharp_vals:
                     continue
 
@@ -332,25 +410,46 @@ class LiveBookieComparator:
                 elapsed_mins = max(0, int((now_ts - open_ts) / 60))
                 if 15 <= mins_left <= 150 and elapsed_mins >= 25 and open_price > 1.0:
                     drop_pct = round(((open_price - sharp_cur) / open_price) * 100, 1)
-                    is_sharp_leading = (sharp_cur <= market_median * 0.975)
-                    multi_sharp_confirmed = (len(sharp_vals) >= 2)
+                    is_sharp_leading = sharp_cur <= market_median * 0.975
+                    multi_sharp_confirmed = len(sharp_vals) >= 2
 
-                    if drop_pct >= min_drop_pct and is_sharp_leading and len(all_vals) >= 4:
-                        conf_score = round(min(92.0, 62.0 + (drop_pct * 1.4) + (6.0 if multi_sharp_confirmed else 0.0)), 1)
+                    if (
+                        drop_pct >= min_drop_pct
+                        and is_sharp_leading
+                        and len(all_vals) >= 4
+                    ):
+                        conf_score = round(
+                            min(
+                                92.0,
+                                62.0
+                                + (drop_pct * 1.4)
+                                + (6.0 if multi_sharp_confirmed else 0.0),
+                            ),
+                            1,
+                        )
                         mkt_en = f"Total {side} {pt_val}"
                         mkt_cs = f"{'Plus de' if side == 'Over' else 'Moins de'} {pt_val} Buts"
-                        rlm_alerts.append({
-                            "alert_id": f"EXOTIC_RLM_{l_key}",
-                            "home": home, "away": away, "league": league, "kickoff": commence,
-                            "mkt_en": mkt_en, "mkt_cs": mkt_cs,
-                            "open_odds": round(open_price, 2), "cur_odds": sharp_cur,
-                            "drop_pct": drop_pct,
-                            "confidence_score": conf_score,
-                            "elapsed_mins": elapsed_mins,
-                            "confirmed_sharps": len(sharp_vals)
-                        })
+                        rlm_alerts.append(
+                            {
+                                "alert_id": f"EXOTIC_RLM_{l_key}",
+                                "home": home,
+                                "away": away,
+                                "league": league,
+                                "kickoff": commence,
+                                "mkt_en": mkt_en,
+                                "mkt_cs": mkt_cs,
+                                "open_odds": round(open_price, 2),
+                                "cur_odds": sharp_cur,
+                                "drop_pct": drop_pct,
+                                "confidence_score": conf_score,
+                                "elapsed_mins": elapsed_mins,
+                                "confirmed_sharps": len(sharp_vals),
+                            }
+                        )
 
         conn.commit()
         conn.close()
-        rlm_alerts.sort(key=lambda x: (x["confidence_score"], x["drop_pct"]), reverse=True)
+        rlm_alerts.sort(
+            key=lambda x: (x["confidence_score"], x["drop_pct"]), reverse=True
+        )
         return rlm_alerts[:3]

@@ -2,6 +2,7 @@ import math
 import sqlite3
 from datetime import datetime, timezone
 
+
 class QuantumEdgeEngine:
     def __init__(self, kelly_fraction=0.25):
         self.kelly_fraction = kelly_fraction
@@ -31,7 +32,7 @@ class QuantumEdgeEngine:
             conn = sqlite3.connect("sent_matches.db")
             rows = conn.execute(
                 "SELECT market_type FROM match_exposure_guard WHERE day_str = ? AND pair_key = ?",
-                (today_str, pair_key)
+                (today_str, pair_key),
             ).fetchall()
             conn.close()
             existing = [r[0] for r in rows]
@@ -50,7 +51,7 @@ class QuantumEdgeEngine:
             conn = sqlite3.connect("sent_matches.db")
             conn.execute(
                 "INSERT OR IGNORE INTO match_exposure_guard VALUES (?, ?, ?)",
-                (today_str, pair_key, str(market_type))
+                (today_str, pair_key, str(market_type)),
             )
             conn.commit()
             conn.close()
@@ -88,20 +89,24 @@ class QuantumEdgeEngine:
         # محاكاة طيف الطاقة عبر 6 فترات (كل فترة 15 دقيقة)
         tot = home_xg + away_xg
         energy_bins = [
-            tot * 0.12,                    # 0-15'
-            tot * 0.18,                    # 15-30'
-            tot * 0.16,                    # 30-45'
-            tot * 0.15,                    # 45-60'
-            tot * 0.19,                    # 60-75'
-            tot * (0.26 if is_fatigued else 0.20)  # 75-90'
+            tot * 0.12,  # 0-15'
+            tot * 0.18,  # 15-30'
+            tot * 0.16,  # 30-45'
+            tot * 0.15,  # 45-60'
+            tot * 0.19,  # 60-75'
+            tot * (0.26 if is_fatigued else 0.20),  # 75-90'
         ]
         # حساب المركبة الترددية الأساسية (DFT)
         n = len(energy_bins)
         magnitudes = []
         for k in range(1, 4):
-            re_part = sum(energy_bins[t] * math.cos(2 * math.pi * k * t / n) for t in range(n))
-            im_part = sum(energy_bins[t] * math.sin(2 * math.pi * k * t / n) for t in range(n))
-            magnitudes.append(math.sqrt(re_part ** 2 + im_part ** 2))
+            re_part = sum(
+                energy_bins[t] * math.cos(2 * math.pi * k * t / n) for t in range(n)
+            )
+            im_part = sum(
+                energy_bins[t] * math.sin(2 * math.pi * k * t / n) for t in range(n)
+            )
+            magnitudes.append(math.sqrt(re_part**2 + im_part**2))
 
         peak_idx = energy_bins.index(max(energy_bins))
         if peak_idx in (1, 2):
@@ -132,8 +137,10 @@ class QuantumEdgeEngine:
             return round(p_model * 100, 1)
 
         p_market = max(0.05, min(0.95, (1.0 / bookie_odds) * 0.96))
-        posterior = (p_model ** 0.75) * (p_market ** 0.25)
-        norm = posterior / (posterior + ((1 - p_model) ** 0.75) * ((1 - p_market) ** 0.25))
+        posterior = (p_model**0.75) * (p_market**0.25)
+        norm = posterior / (
+            posterior + ((1 - p_model) ** 0.75) * ((1 - p_market) ** 0.25)
+        )
         return round(norm * 100, 1)
 
     def compute_alpha_score(self, posterior_prob_pct, odds, cvar_95, variance):

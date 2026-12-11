@@ -11,7 +11,7 @@ from daily_auditor import DailyQuantAuditor
 
 def clean_secret(key_name):
     val = os.environ.get(key_name) or ""
-    return re.sub(r'[\s\u200b-\u200f\u202a-\u202e]', '', val)
+    return re.sub(r"[\s\u200b-\u200f\u202a-\u202e]", "", val)
 
 
 TG_TOKEN = clean_secret("TG_TOKEN")
@@ -20,21 +20,46 @@ TG_CHAT_ID = clean_secret("TG_CHAT_ID")
 
 class PlayerShotsQuantEngine:
     def __init__(self):
-        self.espn_base = base64.b64decode("aHR0cHM6Ly9zaXRlLmFwaS5lc3BuLmNvbS9hcGlzL3NpdGUvdjIvc3BvcnRzL3NvY2Nlcg==").decode()
-        self.logo_cdn = base64.b64decode("aHR0cHM6Ly9hLmVzcG5jZG4uY29tL2kvdGVhbWxvZ29zL3NvY2Nlci81MDA=").decode()
+        self.espn_base = base64.b64decode(
+            "aHR0cHM6Ly9zaXRlLmFwaS5lc3BuLmNvbS9hcGlzL3NpdGUvdjIvc3BvcnRzL3NvY2Nlcg=="
+        ).decode()
+        self.logo_cdn = base64.b64decode(
+            "aHR0cHM6Ly9hLmVzcG5jZG4uY29tL2kvdGVhbWxvZ29zL3NvY2Nlci81MDA="
+        ).decode()
         self.headers = {"User-Agent": "Mozilla/5.0"}
         self.card_gen = QuantVisualCardGenerator(TG_TOKEN, TG_CHAT_ID)
-        self.banned_keywords = ("ncaa", "college", "u17", "u18", "u19", "u20", "u21", "youth", "friendly", "womens", "women", "cup", "copa", "pokal", "trophy")
+        self.banned_keywords = (
+            "ncaa",
+            "college",
+            "u17",
+            "u18",
+            "u19",
+            "u20",
+            "u21",
+            "youth",
+            "friendly",
+            "womens",
+            "women",
+            "cup",
+            "copa",
+            "pokal",
+            "trophy",
+        )
         self.leagues = [
-            "eng.1", "esp.1", "ita.1", "ger.1", "fra.1",
-            "uefa.champions", "uefa.europa"
+            "eng.1",
+            "esp.1",
+            "ita.1",
+            "ger.1",
+            "fra.1",
+            "uefa.champions",
+            "uefa.europa",
         ]
 
     def _poisson_over(self, lam, line):
         k_max = int(math.floor(line))
         cdf = 0.0
         for k in range(k_max + 1):
-            cdf += (math.exp(-lam) * (lam ** k)) / math.factorial(k)
+            cdf += (math.exp(-lam) * (lam**k)) / math.factorial(k)
         return max(0.01, min(0.94, 1.0 - cdf))
 
     def _build_valid_logo(self, team_obj):
@@ -50,7 +75,9 @@ class PlayerShotsQuantEngine:
 
     def _init_db(self):
         conn = sqlite3.connect("sent_matches.db")
-        conn.execute("CREATE TABLE IF NOT EXISTS sent (match_id TEXT PRIMARY KEY, sent_at TEXT)")
+        conn.execute(
+            "CREATE TABLE IF NOT EXISTS sent (match_id TEXT PRIMARY KEY, sent_at TEXT)"
+        )
         conn.execute("""
             CREATE TABLE IF NOT EXISTS daily_sent_registry (
                 day_str TEXT, match_key TEXT, source_type TEXT, PRIMARY KEY (day_str, match_key)
@@ -62,10 +89,12 @@ class PlayerShotsQuantEngine:
     def _is_sent_or_match_used(self, pick_id, ev_id, source_prefix):
         today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         conn = sqlite3.connect("sent_matches.db")
-        r1 = conn.execute("SELECT 1 FROM sent WHERE match_id = ?", (pick_id,)).fetchone()
+        r1 = conn.execute(
+            "SELECT 1 FROM sent WHERE match_id = ?", (pick_id,)
+        ).fetchone()
         r2 = conn.execute(
             "SELECT 1 FROM daily_sent_registry WHERE day_str = ? AND match_key = ? AND source_type = ?",
-            (today_str, f"EV_{ev_id}", source_prefix)
+            (today_str, f"EV_{ev_id}", source_prefix),
         ).fetchone()
         conn.close()
         return (r1 is not None) or (r2 is not None)
@@ -73,10 +102,13 @@ class PlayerShotsQuantEngine:
     def _mark_sent(self, pick_id, ev_id, source_prefix):
         today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         conn = sqlite3.connect("sent_matches.db")
-        conn.execute("INSERT OR IGNORE INTO sent VALUES (?, ?)", (pick_id, datetime.now().isoformat()))
+        conn.execute(
+            "INSERT OR IGNORE INTO sent VALUES (?, ?)",
+            (pick_id, datetime.now().isoformat()),
+        )
         conn.execute(
             "INSERT OR IGNORE INTO daily_sent_registry VALUES (?, ?, ?)",
-            (today_str, f"EV_{ev_id}", source_prefix)
+            (today_str, f"EV_{ev_id}", source_prefix),
         )
         conn.commit()
         conn.close()
@@ -119,8 +151,11 @@ class PlayerShotsQuantEngine:
         lam_sot = round(base_sot_90 * home_factor * team_rank_boost, 2)
         lam_goals = round(base_goals_90 * home_factor * team_rank_boost, 2)
         return lam_sot, lam_goals
+
     def scan_confirmed_lineups(self):
-        print("Scanning Elite Lineups for Verified Goalscorers & Single 3-Player SoT Combo...")
+        print(
+            "Scanning Elite Lineups for Verified Goalscorers & Single 3-Player SoT Combo..."
+        )
         self._init_db()
         now_utc = datetime.now(timezone.utc)
         today_str = now_utc.strftime("%Y-%m-%d")
@@ -128,11 +163,11 @@ class PlayerShotsQuantEngine:
         conn_cap = sqlite3.connect("sent_matches.db")
         sent_scorers = conn_cap.execute(
             "SELECT COUNT(*) FROM daily_sent_registry WHERE day_str = ? AND source_type = 'PLAYER_GOAL'",
-            (today_str,)
+            (today_str,),
         ).fetchone()[0]
         sent_combos = conn_cap.execute(
             "SELECT COUNT(*) FROM daily_sent_registry WHERE day_str = ? AND source_type = 'PLAYER_COMBO'",
-            (today_str,)
+            (today_str,),
         ).fetchone()[0]
         conn_cap.close()
 
@@ -150,7 +185,9 @@ class PlayerShotsQuantEngine:
                 if r.status_code != 200:
                     continue
                 data = r.json()
-                league_name = next(iter(data.get("leagues") or []), {}).get("name", lg.upper())
+                league_name = next(iter(data.get("leagues") or []), {}).get(
+                    "name", lg.upper()
+                )
 
                 for ev in data.get("events") or []:
                     if ev.get("status", {}).get("type", {}).get("state") != "pre":
@@ -159,7 +196,9 @@ class PlayerShotsQuantEngine:
                     date_str = ev.get("date", "")
                     if len(date_str) < 16:
                         continue
-                    kickoff_utc = datetime.strptime(date_str[:16], "%Y-%m-%dT%H:%M").replace(tzinfo=timezone.utc)
+                    kickoff_utc = datetime.strptime(
+                        date_str[:16], "%Y-%m-%dT%H:%M"
+                    ).replace(tzinfo=timezone.utc)
                     mins_left = (kickoff_utc - now_utc).total_seconds() / 60.0
 
                     if not (1 <= mins_left <= 75):
@@ -168,11 +207,18 @@ class PlayerShotsQuantEngine:
                     ev_id = str(ev.get("id", ""))
                     comp = next(iter(ev.get("competitions") or []), {})
                     competitors = comp.get("competitors") or []
-                    h_obj = next((c for c in competitors if c.get("homeAway") == "home"), {})
-                    a_obj = next((c for c in competitors if c.get("homeAway") == "away"), {})
+                    h_obj = next(
+                        (c for c in competitors if c.get("homeAway") == "home"), {}
+                    )
+                    a_obj = next(
+                        (c for c in competitors if c.get("homeAway") == "away"), {}
+                    )
                     home_team = h_obj.get("team", {}).get("displayName", "")
                     away_team = a_obj.get("team", {}).get("displayName", "")
-                    if any(bk in f"{league_name} {home_team} {away_team}".lower() for bk in self.banned_keywords):
+                    if any(
+                        bk in f"{league_name} {home_team} {away_team}".lower()
+                        for bk in self.banned_keywords
+                    ):
                         continue
 
                     sum_url = f"{self.espn_base}/{lg}/summary?event={ev_id}"
@@ -190,7 +236,7 @@ class PlayerShotsQuantEngine:
                     best_match_sot = None
 
                     for team_r in rosters:
-                        is_home = (team_r.get("homeAway") == "home")
+                        is_home = team_r.get("homeAway") == "home"
                         t_name = team_r.get("team", {}).get("displayName", "")
                         t_logo = h_logo if is_home else a_logo
                         opp_logo = a_logo if is_home else h_logo
@@ -205,26 +251,44 @@ class PlayerShotsQuantEngine:
                             if not p_name:
                                 continue
 
-                            lam_sot, lam_goals = self._estimate_player_rates(p_entry, is_home, team_rank_boost=1.05)
+                            lam_sot, lam_goals = self._estimate_player_rates(
+                                p_entry, is_home, team_rank_boost=1.05
+                            )
                             if lam_sot <= 0 and lam_goals <= 0:
                                 continue
 
                             p_goal_1 = self._poisson_over(lam_goals, 0.5)
                             fair_goal_1 = round((1.0 / max(0.10, p_goal_1)) * 1.08, 2)
                             if lam_goals >= 0.55 and p_goal_1 >= 0.43:
-                                g_pick_id = f"PLAYER_GOAL_{ev_id}_{p_name.replace(' ', '_')}"
-                                if not self._is_sent_or_match_used(g_pick_id, ev_id, "PLAYER_GOAL"):
+                                g_pick_id = (
+                                    f"PLAYER_GOAL_{ev_id}_{p_name.replace(' ', '_')}"
+                                )
+                                if not self._is_sent_or_match_used(
+                                    g_pick_id, ev_id, "PLAYER_GOAL"
+                                ):
                                     prob_pct = round(p_goal_1 * 100, 1)
                                     req_odds = max(1.85, fair_goal_1)
                                     g_obj = {
-                                        "pick_id": g_pick_id, "ev_id": ev_id, "league": league_name,
-                                        "mins_left": int(mins_left), "kickoff": kickoff_utc.strftime("%H:%M") + " UTC",
-                                        "home_team": home_team, "away_team": away_team,
-                                        "player": p_name, "team": t_name, "opp": opp_name,
-                                        "t_logo": t_logo, "opp_logo": opp_logo,
-                                        "prob": prob_pct, "min_odds": req_odds
+                                        "pick_id": g_pick_id,
+                                        "ev_id": ev_id,
+                                        "league": league_name,
+                                        "mins_left": int(mins_left),
+                                        "kickoff": kickoff_utc.strftime("%H:%M")
+                                        + " UTC",
+                                        "home_team": home_team,
+                                        "away_team": away_team,
+                                        "player": p_name,
+                                        "team": t_name,
+                                        "opp": opp_name,
+                                        "t_logo": t_logo,
+                                        "opp_logo": opp_logo,
+                                        "prob": prob_pct,
+                                        "min_odds": req_odds,
                                     }
-                                    if not best_match_scorer or g_obj["prob"] > best_match_scorer["prob"]:
+                                    if (
+                                        not best_match_scorer
+                                        or g_obj["prob"] > best_match_scorer["prob"]
+                                    ):
                                         best_match_scorer = g_obj
 
                             p_sot_0_5 = self._poisson_over(lam_sot, 0.5)
@@ -235,18 +299,33 @@ class PlayerShotsQuantEngine:
                                     "line_label": "1+ تسديدة على المرمى (Over 0.5 SoT)",
                                     "en_label": f"{p_name} - Over 0.5 Shots on Target",
                                     "cs_label": f"{p_name}: +0.5 Tirs Cadrés",
-                                    "prob": prob_pct, "min_odds": req_odds
+                                    "prob": prob_pct,
+                                    "min_odds": req_odds,
                                 }
-                                s_pick_id = f"PLAYER_SOT_{ev_id}_{p_name.replace(' ', '_')}"
-                                if not self._is_sent_or_match_used(s_pick_id, ev_id, "PLAYER_COMBO"):
+                                s_pick_id = (
+                                    f"PLAYER_SOT_{ev_id}_{p_name.replace(' ', '_')}"
+                                )
+                                if not self._is_sent_or_match_used(
+                                    s_pick_id, ev_id, "PLAYER_COMBO"
+                                ):
                                     s_obj = {
-                                        "pick_id": s_pick_id, "ev_id": ev_id, "league": league_name,
-                                        "home_team": home_team, "away_team": away_team,
-                                        "player": p_name, "team": t_name, "opp": opp_name,
-                                        "t_logo": t_logo, "opp_logo": opp_logo,
-                                        "sel": sot_sel
+                                        "pick_id": s_pick_id,
+                                        "ev_id": ev_id,
+                                        "league": league_name,
+                                        "home_team": home_team,
+                                        "away_team": away_team,
+                                        "player": p_name,
+                                        "team": t_name,
+                                        "opp": opp_name,
+                                        "t_logo": t_logo,
+                                        "opp_logo": opp_logo,
+                                        "sel": sot_sel,
                                     }
-                                    if not best_match_sot or s_obj["sel"]["prob"] > best_match_sot["sel"]["prob"]:
+                                    if (
+                                        not best_match_sot
+                                        or s_obj["sel"]["prob"]
+                                        > best_match_sot["sel"]["prob"]
+                                    ):
                                         best_match_sot = s_obj
 
                     if best_match_scorer:
@@ -270,37 +349,61 @@ class PlayerShotsQuantEngine:
                     f"🎰 Linebet: {item['player']} - Anytime Goalscorer\n"
                     f"🇲🇦 Côté Sport: {item['player']}: Buteur à tout moment"
                 )
-                self.card_gen.create_and_send_card({
-                    "league": f"GOALSCORER | {item['league']}",
-                    "kickoff": item["kickoff"],
-                    "home": item["player"],
-                    "away": f"vs {item['opp']}",
-                    "home_logo": item["t_logo"],
-                    "away_logo": item["opp_logo"],
-                    "top_market": {
-                        "linebet_name": "Anytime Goalscorer (1+ Goal)",
-                        "posterior_prob": item["prob"],
-                        "alpha_score": round((item["prob"] * item["min_odds"]) / 40.0, 2),
-                        "min_odds": item["min_odds"],
-                        "cotesport_name": f"{item['player']}: Buteur"
-                    }
-                }, caption)
+                self.card_gen.create_and_send_card(
+                    {
+                        "league": f"GOALSCORER | {item['league']}",
+                        "kickoff": item["kickoff"],
+                        "home": item["player"],
+                        "away": f"vs {item['opp']}",
+                        "home_logo": item["t_logo"],
+                        "away_logo": item["opp_logo"],
+                        "top_market": {
+                            "linebet_name": "Anytime Goalscorer (1+ Goal)",
+                            "posterior_prob": item["prob"],
+                            "alpha_score": round(
+                                (item["prob"] * item["min_odds"]) / 40.0, 2
+                            ),
+                            "min_odds": item["min_odds"],
+                            "cotesport_name": f"{item['player']}: Buteur",
+                        },
+                    },
+                    caption,
+                )
                 self._mark_sent(item["pick_id"], item["ev_id"], "PLAYER_GOAL")
                 DailyQuantAuditor().log_pick(
-                    item["pick_id"], item["player"], f"{item['home_team']} vs {item['away_team']}",
-                    item["league"], f"⚽ هداف في أي وقت: {item['player']}",
-                    f"Player Goal: {item['player']} ({item['ev_id']})", item["t_logo"], item["opp_logo"],
-                    prob=item["prob"], odds=item["min_odds"]
+                    item["pick_id"],
+                    item["player"],
+                    f"{item['home_team']} vs {item['away_team']}",
+                    item["league"],
+                    f"⚽ هداف في أي وقت: {item['player']}",
+                    f"Player Goal: {item['player']} ({item['ev_id']})",
+                    item["t_logo"],
+                    item["opp_logo"],
+                    prob=item["prob"],
+                    odds=item["min_odds"],
                 )
 
         if len(sot_combo_pool) >= 3 and combo_slots > 0:
             sot_combo_pool.sort(key=lambda x: x["sel"]["prob"], reverse=True)
             trio = sot_combo_pool[:3]
-            combo_odds = round(trio[0]["sel"]["min_odds"] * trio[1]["sel"]["min_odds"] * trio[2]["sel"]["min_odds"], 2)
-            avg_prob = round((trio[0]["sel"]["prob"] + trio[1]["sel"]["prob"] + trio[2]["sel"]["prob"]) / 3.0, 1)
+            combo_odds = round(
+                trio[0]["sel"]["min_odds"]
+                * trio[1]["sel"]["min_odds"]
+                * trio[2]["sel"]["min_odds"],
+                2,
+            )
+            avg_prob = round(
+                (
+                    trio[0]["sel"]["prob"]
+                    + trio[1]["sel"]["prob"]
+                    + trio[2]["sel"]["prob"]
+                )
+                / 3.0,
+                1,
+            )
             lines = [
                 f"🎯 تذكرة الكومبو الثلاثية للتسديدات المؤطرة (أقوى 3 لاعبين فقط)",
-                f"💰 المعامل الإجمالي المستهدف: ~{combo_odds} | متوسط الثقة: {avg_prob}%\n"
+                f"💰 المعامل الإجمالي المستهدف: ~{combo_odds} | متوسط الثقة: {avg_prob}%\n",
             ]
             batch_cards = []
             for idx, p_item in enumerate(trio, 1):
@@ -310,30 +413,35 @@ class PlayerShotsQuantEngine:
                     f"   🔥 {s['line_label']} | ثقة {s['prob']}% | أودز >= {s['min_odds']}\n"
                     f"   🎰 {s['en_label']}"
                 )
-                batch_cards.append({
-                    "league": f"SOT COMBO | {p_item['league']}",
-                    "kickoff": "SoT COMBO",
-                    "home": p_item["player"],
-                    "away": p_item["opp"],
-                    "home_logo": p_item["t_logo"],
-                    "away_logo": p_item["opp_logo"],
-                    "top_market": {
-                        "linebet_name": s["en_label"],
-                        "posterior_prob": s["prob"],
-                        "alpha_score": 1.65,
-                        "min_odds": s["min_odds"],
-                        "cotesport_name": s["cs_label"]
+                batch_cards.append(
+                    {
+                        "league": f"SOT COMBO | {p_item['league']}",
+                        "kickoff": "SoT COMBO",
+                        "home": p_item["player"],
+                        "away": p_item["opp"],
+                        "home_logo": p_item["t_logo"],
+                        "away_logo": p_item["opp_logo"],
+                        "top_market": {
+                            "linebet_name": s["en_label"],
+                            "posterior_prob": s["prob"],
+                            "alpha_score": 1.65,
+                            "min_odds": s["min_odds"],
+                            "cotesport_name": s["cs_label"],
+                        },
                     }
-                })
+                )
                 self._mark_sent(p_item["pick_id"], p_item["ev_id"], "PLAYER_COMBO")
                 DailyQuantAuditor().log_pick(
-                    p_item["pick_id"], p_item["player"], f"{p_item['home_team']} vs {p_item['away_team']}",
-                    p_item["league"], f"🎯 كومبو تسديدات: {s['line_label']}",
-                    f"Player SoT 0.5: {p_item['player']} ({p_item['ev_id']})", p_item["t_logo"], p_item["opp_logo"],
-                    prob=s["prob"], odds=s["min_odds"]
+                    p_item["pick_id"],
+                    p_item["player"],
+                    f"{p_item['home_team']} vs {p_item['away_team']}",
+                    p_item["league"],
+                    f"🎯 كومبو تسديدات: {s['line_label']}",
+                    f"Player SoT 0.5: {p_item['player']} ({p_item['ev_id']})",
+                    p_item["t_logo"],
+                    p_item["opp_logo"],
+                    prob=s["prob"],
+                    odds=s["min_odds"],
                 )
 
             self.card_gen.create_and_send_batch_board(batch_cards, "\n".join(lines))
-
-
-
