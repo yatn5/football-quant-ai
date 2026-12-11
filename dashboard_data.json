@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-11 21:36 UTC",
+  "updated_at": "2026-12-11 21:56 UTC",
   "kpis": {
-    "total": 499,
-    "won": 270,
+    "total": 500,
+    "won": 271,
     "lost": 229,
-    "pending": 2,
-    "win_rate": 54.1
+    "pending": 1,
+    "win_rate": 54.2
   },
   "diagnostics": {
     "scanned_fixtures": 51,
@@ -19,7 +19,7 @@
       "cup_or_unclassified_league": 1
     },
     "odds_feed_freshness_sec": -1,
-    "scan_latency_sec": 87.28
+    "scan_latency_sec": 229.55
   },
   "daily_only_picks": [
     {
@@ -30,7 +30,7 @@
       "league": "Spanish LALIGA",
       "market_ar": "🟨 بطاقات حية (د59'): أكثر من 3.5 بطاقة",
       "market_en": "Yellow Cards - Total Over 3.5",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3751.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/243.png",
       "prob": 70.0,
@@ -145,6 +145,20 @@
       "status": "PUSH",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132334.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132335.png",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
+      "id": "EXOTIC_LIVE_401921357",
+      "date": "2026-12-11",
+      "home": "Mushuc Runa",
+      "away": "Deportivo Cuenca",
+      "league": "Final Stage",
+      "market_ar": "🎯 إنذار ركلة جزاء حية (د61'): احتساب ضربة جزاء",
+      "market_en": "Penalty Awarded in Match - Yes",
+      "status": "WON",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17176.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4812.png",
       "prob": 70.0,
       "odds": 1.6
     },
@@ -1952,7 +1966,7 @@
       "league": "Spanish LALIGA",
       "market_ar": "🟨 بطاقات حية (د59'): أكثر من 3.5 بطاقة",
       "market_en": "Yellow Cards - Total Over 3.5",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3751.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/243.png",
       "prob": 70.0,
@@ -3923,6 +3937,20 @@
   ],
   "exotic_picks": [
     {
+      "id": "EXOTIC_LIVE_401921357",
+      "date": "2026-12-11",
+      "home": "Mushuc Runa",
+      "away": "Deportivo Cuenca",
+      "league": "Final Stage",
+      "market_ar": "🎯 إنذار ركلة جزاء حية (د61'): احتساب ضربة جزاء",
+      "market_en": "Penalty Awarded in Match - Yes",
+      "status": "WON",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17176.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4812.png",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
       "id": "EXOTIC_SWARM_DC_401885375",
       "date": "2026-12-11",
       "home": "Académico de Viseu",
@@ -5781,6 +5809,36 @@
       "away_logo": ""
     },
     {
+      "id": "EXOTIC_LIVE_401921357",
+      "date": "2026-12-11",
+      "home": "Mushuc Runa",
+      "away": "Deportivo Cuenca",
+      "league": "Final Stage",
+      "market_ar": "🎯 إنذار ركلة جزاء حية (د61'): احتساب ضربة جزاء",
+      "market_en": "Penalty Awarded in Match - Yes",
+      "status": "WON",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17176.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4812.png",
+      "prob": 70.0,
+      "odds": 1.6,
+      "cat": "EXOTIC"
+    },
+    {
+      "id": "LIVE_401882773",
+      "date": "2026-12-11",
+      "home": "Elche",
+      "away": "Sevilla",
+      "league": "Spanish LALIGA",
+      "market_ar": "🟨 بطاقات حية (د59'): أكثر من 3.5 بطاقة",
+      "market_en": "Yellow Cards - Total Over 3.5",
+      "status": "LOST",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3751.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/243.png",
+      "prob": 70.0,
+      "odds": 1.6,
+      "cat": "CARDS"
+    },
+    {
       "id": "LIVE_401876668",
       "date": "2026-12-11",
       "home": "Nantes",
@@ -7369,36 +7427,6 @@
       "prob": 70.0,
       "odds": 1.6,
       "cat": "CARDS"
-    },
-    {
-      "id": "LIVE_401876681",
-      "date": "2026-12-04",
-      "home": "Boulogne",
-      "away": "Pau",
-      "league": "French Ligue 2",
-      "market_ar": "🛡️ خط آسيوي حي (د43'): أكثر من 5.0 هدف",
-      "market_en": "Asian Total Over 5.0",
-      "status": "WON",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7869.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10678.png",
-      "prob": 70.0,
-      "odds": 1.6,
-      "cat": "GOALS_FT"
-    },
-    {
-      "id": "LIVE_401875826",
-      "date": "2026-12-04",
-      "home": "Helmond Sport",
-      "away": "Jong FC Utrecht",
-      "league": "2026 27 Keuken Kampioen Divi",
-      "market_ar": "🚩 ركنيات حية (د43'): أكثر من 11.5 ركنية",
-      "market_en": "Corners - Total Over 11.5",
-      "status": "WON",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3775.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18278.png",
-      "prob": 70.0,
-      "odds": 1.6,
-      "cat": "CORNERS"
     }
   ],
   "clv": {
@@ -7423,27 +7451,27 @@
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
+    "EXOTIC": {
+      "won": 11,
+      "lost": 23,
+      "total": 34,
+      "win_rate": 32.4,
+      "multiplier": 0.9,
+      "status_note": "تشديد الفلتر تلقائياً"
+    },
     "CARDS": {
       "won": 37,
-      "lost": 22,
-      "total": 59,
-      "win_rate": 62.7,
+      "lost": 23,
+      "total": 60,
+      "win_rate": 61.7,
       "multiplier": 1.0,
       "status_note": "توازن مستقر"
     },
     "CORNERS": {
       "won": 56,
-      "lost": 83,
-      "total": 139,
-      "win_rate": 40.3,
-      "multiplier": 0.9,
-      "status_note": "تشديد الفلتر تلقائياً"
-    },
-    "EXOTIC": {
-      "won": 10,
-      "lost": 23,
-      "total": 33,
-      "win_rate": 30.3,
+      "lost": 82,
+      "total": 138,
+      "win_rate": 40.6,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
