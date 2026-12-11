@@ -479,8 +479,14 @@ def is_in_active_wave(morocco_hr):
     if 15 <= morocco_hr <= 23 or morocco_hr == 0:
         return True
     return False
-
 if __name__ == "__main__":
+    git_cmd = (
+        'git config user.name "QuantBot" && '
+        'git config user.email "bot@github.com" && '
+        "git add sent_matches.db dashboard_data.json ai_learned_weights.json && "
+        '(git diff --staged --quiet || git commit -m "Auto update") && '
+        "for i in 1 2 3; do git pull --rebase && git push && break || sleep 5; done"
+    )
     for cycle in range(1, 5):
         now_morocco = datetime.now(ZoneInfo("Africa/Casablanca"))
         morocco_hr = now_morocco.hour
@@ -489,21 +495,7 @@ if __name__ == "__main__":
         try:
             allow_pre = (8 <= morocco_hr <= 18) or (morocco_hr >= 20)
             run_cycle(run_pre_match=allow_pre)
-            subprocess.run(
-                'git config user.name "QuantBot" && git config user.email "bot@github.com" && git add sent_matches.db dashboard_data.json ai_learned_weights.json && (git diff --staged --quiet || git commit -m "Auto update") && for i in 1 2 3; do git pull --rebase && git push && break || sleep 5; done',
-if __name__ == "__main__":
-    for cycle in range(1, 5):
-        now_morocco = datetime.now(ZoneInfo("Africa/Casablanca"))
-        morocco_hr = now_morocco.hour
-        print(f"Starting Smart Wave Cycle {cycle}/4 (Morocco Time: {now_morocco.strftime('%H:%M')})...")
-
-        try:
-            allow_pre = (8 <= morocco_hr <= 18) or (morocco_hr >= 20)
-            run_cycle(run_pre_match=allow_pre)
-            subprocess.run(
-                'git config user.name "QuantBot" && git config user.email "bot@github.com" && git add sent_matches.db dashboard_data.json ai_learned_weights.json && (git diff --staged --quiet || git commit -m "Auto update") && for i in 1 2 3; do git pull --rebase && git push && break || sleep 5; done',
-                shell=True
-            )
+            subprocess.run(git_cmd, shell=True)
         except Exception as e:
             print(f"Cycle error: {e}")
 
@@ -518,3 +510,5 @@ if __name__ == "__main__":
         if cycle < 4:
             print("Sleeping 15 minutes until next scan...")
             time.sleep(900)
+
+ 
