@@ -45,6 +45,7 @@ jobs:
         run: |
           ruff format .
           ruff check --select E9,F63,F7,F82 .
+          python test_quant_suite.py
 
       - name: Run AI Football System
         env:
