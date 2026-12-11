@@ -356,7 +356,7 @@
                     '</div>' +
                     '<div class="pick-bar">' +
                       '<span class="pick-label">' + formatMarket(p) + '</span>' +
-                      (showCopy ? '<button class="cp-mini" onclick="cp(\'' + p.market_en.replace(/'/g, "") + '\',this)">' + t.cp_btn + '</button>' : '') +
+                      (showCopy ? '<button type="button" class="cp-mini" data-copy="' + encodeURIComponent(String(p.market_en || '')) + '" onclick="cp(this)">' + t.cp_btn + '</button>' : '') +
                     '</div>' +
                   '</div>';
         }
@@ -393,7 +393,9 @@
       return ok;
     }
 
-    function cp(txt, b) {
+    function cp(b) {
+      var txt = decodeURIComponent(b.getAttribute('data-copy') || '');
+      if (!txt) return;
       var showSuccess = function() {
         b.innerText = '✓';
         setTimeout(function() { b.innerText = dict[lang].cp_btn; }, 1200);
