@@ -474,9 +474,10 @@ class UltimateWallStreetFootballAI:
                     opp["starting_at_timestamp"],
                 )
 
+                price_note = "سعر مؤكد" if m["min_odds"] > 1.50 else "بانتظار السعر"
                 lines.append(
                     f"{idx}. {opp['home']} 🆚 {opp['away']} ({opp['kickoff'].replace('(المغرب)', '').strip()})\n"
-                    f"   🎯 {m['market_ar']} | ثقة {m['posterior_prob']}% | أودز >={m['min_odds']} | 🛡️ {stake_mad} MAD"
+                    f"   🎯 {m['market_ar']} | تحليل: {m['posterior_prob']}% | السعر: >={m['min_odds']} ({price_note}) | 🛡️ {stake_mad} MAD"
                 )
                 if len(combo_items) < 3:
                     combo_items.append(
@@ -558,10 +559,10 @@ def run_cycle(run_pre_match=True):
             ).fetchone():
                 est_prob = rlm.get("confidence_score", 72.0)
                 cap = (
-                    f"🐋 إنذار تدفق الأموال الذكية (RLM - هبوط {rlm['drop_pct']}% | ثقة {est_prob}%)\n"
+                    f"🐋 إنذار تدفق الأموال الذكية [{rlm.get('rlm_status', 'POTENTIAL')}] (هبوط {rlm['drop_pct']}% | ثقة {est_prob}%)\n"
                     f"🏆 {rlm['league']} | ⏰ {rlm['kickoff']} UTC\n"
                     f"⚽ {rlm['home']} 🆚 {rlm['away']}\n"
-                    f"📉 تحرك السعر في البورصة: من {rlm['open_odds']} ⬅️ إلى {rlm['cur_odds']}\n"
+                    f"📉 تحرك السعر في البورصة: من {rlm['open_odds']} ⬅️ إلى {rlm['cur_odds']} ({rlm.get('data_source', '')})\n"
                     f"🎰 Linebet: {rlm['mkt_en']} | 🇲🇦 Côté Sport: {rlm['mkt_cs']}\n"
                     f"⚡ ادخل فوراً قبل انغلاق الفجوة!"
                 )
