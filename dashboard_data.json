@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-11 04:58 UTC",
+  "updated_at": "2026-12-11 06:16 UTC",
   "kpis": {
-    "total": 514,
-    "won": 284,
-    "lost": 230,
+    "total": 494,
+    "won": 270,
+    "lost": 224,
     "pending": 3,
-    "win_rate": 55.3
+    "win_rate": 54.7
   },
   "diagnostics": {},
   "daily_only_picks": [
@@ -7157,18 +7157,18 @@
   },
   "learned": {
     "GOALS_FT": {
-      "won": 139,
+      "won": 138,
       "lost": 70,
-      "total": 209,
-      "win_rate": 66.5,
+      "total": 208,
+      "win_rate": 66.3,
       "multiplier": 1.0,
       "status_note": "توازن مستقر"
     },
     "GOALS_2H": {
-      "won": 14,
-      "lost": 11,
-      "total": 25,
-      "win_rate": 56.0,
+      "won": 11,
+      "lost": 10,
+      "total": 21,
+      "win_rate": 52.4,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
@@ -7189,18 +7189,18 @@
       "status_note": "تشديد الفلتر تلقائياً"
     },
     "CORNERS": {
-      "won": 63,
-      "lost": 84,
-      "total": 147,
-      "win_rate": 42.9,
+      "won": 56,
+      "lost": 82,
+      "total": 138,
+      "win_rate": 40.6,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
     "CARDS": {
-      "won": 42,
-      "lost": 25,
-      "total": 67,
-      "win_rate": 62.7,
+      "won": 39,
+      "lost": 22,
+      "total": 61,
+      "win_rate": 63.9,
       "multiplier": 1.0,
       "status_note": "توازن مستقر"
     },
