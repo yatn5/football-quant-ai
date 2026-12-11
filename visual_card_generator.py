@@ -5,6 +5,7 @@ import requests
 from datetime import datetime, timezone
 from PIL import Image, ImageDraw, ImageFont
 
+
 class QuantVisualCardGenerator:
     def __init__(self, tg_token, tg_chat_id):
         self.tg_token = tg_token
@@ -26,9 +27,18 @@ class QuantVisualCardGenerator:
             if not mkt_en or "under" in mkt_en.lower():
                 return
 
+            kickoff_up = str(match_data.get("kickoff") or "").upper()
             league = str(match_data.get("league") or "ALL").strip()
-            if any(k in league.upper() for k in ("LIVE", "EXOTIC", "SWARM", "SHOCK", "GOALSCORER", "SOT COMBO")):
+            lg_up = league.upper()
+            mkt_up = mkt_en.upper()
+
+            if any(k in lg_up for k in ("LIVE", "EXOTIC", "SWARM", "SHOCK", "GOALSCORER", "SOT COMBO", "PLAYER")):
                 return
+            if any(k in kickoff_up for k in ("SOT COMBO", "LIVE")):
+                return
+            if any(k in mkt_up for k in ("GOALSCORER", "SHOTS ON TARGET", "PLAYER")):
+                return
+
             h_logo = str(match_data.get("home_logo") or "")
             a_logo = str(match_data.get("away_logo") or "")
 
@@ -40,25 +50,16 @@ class QuantVisualCardGenerator:
                         break
 
             day_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-            lg_up = league.upper()
-            if "LIVE" in lg_up or "حية" in mkt_ar or "مباشر" in mkt_ar:
-                prefix = "LIVE_AUTO_"
-            elif any(k in lg_up for k in ("EXOTIC", "SWARM", "WALLSTREET", "SHOCK", "GAP")):
-                prefix = "EXOTIC_AUTO_"
-            elif "PLAYER" in lg_up:
-                prefix = "PLAYER_AUTO_"
-            else:
-                prefix = "PRE_AUTO_"
-
             uid_raw = f"{day_str}_{home[:8].lower()}_{away[:8].lower()}_{mkt_en.lower()}"
-            rec_id = f"{prefix}{hashlib.md5(uid_raw.encode('utf-8')).hexdigest()[:12]}"
+            rec_id = f"PRE_AUTO_{hashlib.md5(uid_raw.encode('utf-8')).hexdigest()[:12]}"
 
             conn = sqlite3.connect("sent_matches.db")
             conn.execute("""
                 CREATE TABLE IF NOT EXISTS audit_log (
                     rec_id TEXT PRIMARY KEY, day_str TEXT, home TEXT, away TEXT,
                     league TEXT, market_ar TEXT, market_en TEXT, status TEXT DEFAULT 'PENDING',
-                    home_logo TEXT DEFAULT '', away_logo TEXT DEFAULT ''
+                    home_logo TEXT DEFAULT '', away_logo TEXT DEFAULT '',
+                    prob REAL DEFAULT 70.0, odds REAL DEFAULT 1.60
                 )
             """)
             exists = conn.execute(
@@ -67,16 +68,19 @@ class QuantVisualCardGenerator:
             ).fetchone()
             if not exists:
                 clean_lg = "Brazil Série A" if "brazil" in league.lower() else league
+                prob_v = float(mkt.get("posterior_prob") or 70.0)
+                odds_v = float(mkt.get("min_odds") or 1.60)
                 conn.execute(
                     """INSERT OR IGNORE INTO audit_log
-                       (rec_id, day_str, home, away, league, market_ar, market_en, status, home_logo, away_logo)
-                       VALUES (?, ?, ?, ?, ?, ?, ?, 'PENDING', ?, ?)""",
-                    (rec_id, day_str, home, away, clean_lg, mkt_ar, mkt_en, h_logo, a_logo)
+                       (rec_id, day_str, home, away, league, market_ar, market_en, status, home_logo, away_logo, prob, odds)
+                       VALUES (?, ?, ?, ?, ?, ?, ?, 'PENDING', ?, ?, ?, ?)""",
+                    (rec_id, day_str, home, away, clean_lg, mkt_ar, mkt_en, h_logo, a_logo, prob_v, odds_v)
                 )
                 conn.commit()
             conn.close()
         except Exception:
             pass
+
     def _get_font(self, size):
         try:
             return ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", size)
@@ -106,7 +110,6 @@ class QuantVisualCardGenerator:
         fw = int(w * min(100.0, max(0.0, pct)) / 100.0)
         if fw > h:
             draw.rounded_rectangle([x, y, x + fw, y + h], radius=h // 2, fill=fill_color)
-
     def create_and_send_batch_board(self, opps_list, summary_text):
         count = len(opps_list)
         if count == 0:
@@ -218,6 +221,7 @@ class QuantVisualCardGenerator:
         data = {"chat_id": self.tg_chat_id, "caption": summary_text[:1020]}
         r = requests.post(url, files=files, data=data, timeout=25)
         print("Master Board Card Status:", r.status_code)
+
     def create_and_send_card(self, match_data, summary_text):
         self._sync_pick_to_web_db(match_data, summary_text)
         W, H = 2000, 1180
