@@ -60,7 +60,8 @@ class AdvancedQuantMarketEngine:
             y = 2 - x
             px = (math.exp(-lam_h) * (lam_h**x)) / math.factorial(x)
             py = (math.exp(-lam_a) * (lam_a**y)) / math.factorial(y)
-            p_exact_2 += px * py
+            tau = self._dixon_coles_tau(x, y, lam_h, lam_a)
+            p_exact_2 += px * py * tau
         eff_win_rate = p_over_2_5 / max(0.10, (1.0 - p_exact_2))
         return round(eff_win_rate, 3), round(p_over_2_5, 3)
 
