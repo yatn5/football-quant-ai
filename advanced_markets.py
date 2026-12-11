@@ -2,6 +2,7 @@ import json
 import math
 import os
 
+
 class AdvancedQuantMarketEngine:
     def __init__(self):
         self.learned = self._load_learned_weights()
@@ -121,7 +122,6 @@ class AdvancedQuantMarketEngine:
 
     def analyze_fixture_markets(self, home_xg, away_xg, exp_corners, exp_cards, is_derby=False, league="", home="", away=""):
         all_picks = []
-        # معادلة عدم التماثل والانفتاح المزدوج (Tactical Openness Index)
         openness_index = math.sqrt(max(0.1, home_xg * away_xg))
         if openness_index >= 1.38:
             home_xg = round(home_xg * 1.05, 2)
@@ -132,10 +132,44 @@ class AdvancedQuantMarketEngine:
         copula_boost = self._frank_copula_corner_boost(home_xg, away_xg, is_derby)
         adj_corners = round(exp_corners * copula_boost, 2)
 
-        # 1. الشوط الأول (هدف مبكر قبل د30، أو 2+ أهداف، أو شح أهداف)
+        # 1. الأولوية القصوى للنظام: خط آسيوي آمن Over 2.0
+        eff_asian_2, raw_over_2_5 = self._asian_over_2_0_prob(home_xg, away_xg)
+        if eff_asian_2 >= 0.69 and 0.51 <= raw_over_2_5 <= 0.66:
+            asian_odds = round((1.0 / raw_over_2_5) * 0.89, 2)
+            if asian_odds > 1.50:
+                all_picks.append({
+                    "category": "GOALS_FT",
+                    "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
+                    "linebet_name": "Asian Total Over 2",
+                    "cotesport_name": "Plus de 2.0 Buts (Asiatique)",
+                    "posterior_prob": round(eff_asian_2 * 100, 1),
+                    "min_odds": asian_odds,
+                    "alpha_score": round((eff_asian_2 * asian_odds - 1.0) * 21.0 + 0.45, 2),
+                    "is_sniper": False
+                })
+
+        # 2. أهداف المباراة الكاملة
+        all_picks.extend(self._evaluate_over_lines(
+            exp_goals, [1.5, 2.5], "GOALS_FT",
+            "⚽ المباراة: أكثر من {ln} هدف",
+            "Total Over {ln}", "Plus de {ln} Buts", min_prob=0.68, dc_split=dc_map
+        ))
+        all_picks.extend(self._evaluate_under_lines(
+            exp_goals, [2.5, 3.5], "GOALS_FT",
+            "🔒 المباراة: أقل من {ln} هدف",
+            "Total Under {ln}", "Moins de {ln} Buts", min_prob=0.69, dc_split=dc_map
+        ))
+        if exp_goals >= 3.45:
+            all_picks.extend(self._evaluate_over_lines(
+                exp_goals, [3.5], "GOALS_FT",
+                "💥 انفجار أهداف: أكثر من {ln} هدف (4+ أهداف)",
+                "Total Over {ln}", "Plus de {ln} Buts", min_prob=0.58, dc_split=dc_map
+            ))
+
+        # 3. الشوط الأول
         exp_1h_goals = round(exp_goals * 0.45, 2)
         p_1h_early_30 = round(1.0 - math.exp(-(exp_goals * 0.31)), 3)
-        if p_1h_early_30 >= 0.72:
+        if p_1h_early_30 >= 0.73:
             early_odds = round((1.0 / p_1h_early_30) * 1.06, 2)
             if early_odds > 1.50:
                 all_picks.append({
@@ -145,69 +179,36 @@ class AdvancedQuantMarketEngine:
                     "cotesport_name": "1er But avant 30 min",
                     "posterior_prob": round(p_1h_early_30 * 100, 1),
                     "min_odds": early_odds,
-                    "alpha_score": round((p_1h_early_30 * early_odds - 1.0) * 22.0, 2),
+                    "alpha_score": round((p_1h_early_30 * early_odds - 1.0) * 21.0, 2),
                     "is_sniper": False
                 })
 
         all_picks.extend(self._evaluate_over_lines(
             exp_1h_goals, [1.5], "GOALS_1H",
             "⚡ الشوط الأول: أكثر من {ln} هدف (2+ أهداف)",
-            "1st Half - Total Over {ln}", "1ère Mi-temps +{ln} Buts", min_prob=0.72
+            "1st Half - Total Over {ln}", "1ère Mi-temps +{ln} Buts", min_prob=0.73
         ))
         all_picks.extend(self._evaluate_under_lines(
             exp_1h_goals, [0.5, 1.5], "GOALS_1H",
             "🛡️ الشوط الأول: أقل من {ln} هدف",
-            "1st Half - Total Under {ln}", "1ère Mi-temps -{ln} Buts", min_prob=0.72
+            "1st Half - Total Under {ln}", "1ère Mi-temps -{ln} Buts", min_prob=0.73
         ))
 
-        # 2. الشوط الثاني
+        # 4. الشوط الثاني
         exp_2h_goals = round(exp_goals * 0.56, 2)
         all_picks.extend(self._evaluate_over_lines(
             exp_2h_goals, [1.5], "GOALS_2H",
             "🔥 الشوط الثاني: أكثر من {ln} هدف",
-            "2nd Half - Total Over {ln}", "2ème Mi-temps +{ln} Buts", min_prob=0.68
+            "2nd Half - Total Over {ln}", "2ème Mi-temps +{ln} Buts", min_prob=0.69
         ))
         all_picks.extend(self._evaluate_under_lines(
             exp_2h_goals, [1.5], "GOALS_2H",
             "🔒 الشوط الثاني: أقل من {ln} هدف",
-            "2nd Half - Total Under {ln}", "2ème Mi-temps -{ln} Buts", min_prob=0.69
+            "2nd Half - Total Under {ln}", "2ème Mi-temps -{ln} Buts", min_prob=0.70
         ))
 
-        # 3. أهداف المباراة الكاملة + خط آسيوي Over 2.0 (محفوظ بقوته الكاملة)
-        eff_asian_2, raw_over_2_5 = self._asian_over_2_0_prob(home_xg, away_xg)
-        if eff_asian_2 >= 0.69 and 0.52 <= raw_over_2_5 <= 0.64:
-            asian_odds = round((1.0 / raw_over_2_5) * 0.88, 2)
-            if asian_odds > 1.50:
-                all_picks.append({
-                    "category": "GOALS_FT",
-                    "market_ar": "🛡️ خط آسيوي آمن: أكثر من 2.0 هدف (Asian Over 2.0)",
-                    "linebet_name": "Asian Total Over 2",
-                    "cotesport_name": "Plus de 2.0 Buts (Asiatique)",
-                    "posterior_prob": round(eff_asian_2 * 100, 1),
-                    "min_odds": asian_odds,
-                    "alpha_score": round((eff_asian_2 * asian_odds - 1.0) * 19.5, 2),
-                    "is_sniper": False
-                })
-
-        all_picks.extend(self._evaluate_over_lines(
-            exp_goals, [1.5, 2.5], "GOALS_FT",
-            "⚽ المباراة: أكثر من {ln} هدف",
-            "Total Over {ln}", "Plus de {ln} Buts", min_prob=0.675, dc_split=dc_map
-        ))
-        all_picks.extend(self._evaluate_under_lines(
-            exp_goals, [2.5, 3.5], "GOALS_FT",
-            "🔒 المباراة: أقل من {ln} هدف",
-            "Total Under {ln}", "Moins de {ln} Buts", min_prob=0.685, dc_split=dc_map
-        ))
-        if exp_goals >= 3.45:
-            all_picks.extend(self._evaluate_over_lines(
-                exp_goals, [3.5], "GOALS_FT",
-                "💥 انفجار أهداف: أكثر من {ln} هدف (4+ أهداف)",
-                "Total Over {ln}", "Plus de {ln} Buts", min_prob=0.56, dc_split=dc_map
-            ))
-
-        # 4. البطاقات (تفعيل الفرص القوية لتنافس الأهداف)
-        card_min_prob = 0.66 if is_derby else 0.675
+        # 5. البطاقات
+        card_min_prob = 0.67 if is_derby else 0.685
         all_picks.extend(self._evaluate_over_lines(
             exp_cards, [3.5, 4.5, 5.5], "CARDS",
             "🟨 البطاقات: أكثر من {ln} بطاقة",
@@ -216,11 +217,11 @@ class AdvancedQuantMarketEngine:
         all_picks.extend(self._evaluate_under_lines(
             exp_cards, [3.5, 4.5], "CARDS",
             "🕊️ البطاقات: أقل من {ln} بطاقة",
-            "Yellow Cards - Total Under {ln}", "Total Cartons -{ln}", min_prob=0.685
+            "Yellow Cards - Total Under {ln}", "Total Cartons -{ln}", min_prob=0.69
         ))
 
-        # 5. الركنيات (مدعومة بمعادلة الترابط الثنائي Frank Copula)
-        corner_min = 0.665 if copula_boost >= 1.03 else 0.675
+        # 6. الركنيات
+        corner_min = 0.68 if copula_boost >= 1.03 else 0.69
         all_picks.extend(self._evaluate_over_lines(
             adj_corners, [8.5, 9.5, 10.5], "CORNERS",
             "🚩 الركنيات: أكثر من {ln} ركنية",
@@ -229,10 +230,9 @@ class AdvancedQuantMarketEngine:
         all_picks.extend(self._evaluate_under_lines(
             exp_corners, [8.5, 9.5, 10.5], "CORNERS",
             "🛡️ الركنيات: أقل من {ln} ركنية",
-            "Corners - Total Under {ln}", "Total Corners -{ln}", min_prob=0.685
+            "Corners - Total Under {ln}", "Total Corners -{ln}", min_prob=0.69
         ))
 
-        # استغلال خزينة الثغرات الذهبية والدوريات المتفوقة تلقائياً
         try:
             with open("ai_learned_weights.json", "r", encoding="utf-8") as f_w:
                 w_data = json.load(f_w)
@@ -241,10 +241,10 @@ class AdvancedQuantMarketEngine:
 
             for pk in all_picks:
                 cat = pk["category"]
-                if cat == "CORNERS":
-                    pk["alpha_score"] = round(pk["alpha_score"] * 1.15, 2)
+                if pk["linebet_name"] == "Asian Total Over 2":
+                    pk["alpha_score"] = round(pk["alpha_score"] * 1.18, 2)
                 elif cat == "CARDS":
-                    pk["alpha_score"] = round(pk["alpha_score"] * 1.10, 2)
+                    pk["alpha_score"] = round(pk["alpha_score"] * 1.06, 2)
 
                 lm_key = f"{lg_clean}|{cat}"
                 if lm_key in goldmines:
@@ -252,7 +252,8 @@ class AdvancedQuantMarketEngine:
         except Exception:
             pass
 
-        all_picks.sort(key=lambda x: -x["alpha_score"])
+        all_picks.sort(key=lambda x: (1 if x["linebet_name"] == "Asian Total Over 2" else 0, x["alpha_score"]), reverse=True)
         return all_picks[:2]
+
 
 
