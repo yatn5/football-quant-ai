@@ -134,15 +134,13 @@ class TailHunterSwarmEngine:
         conn.commit()
         conn.close()
 
-    def _pass_veto(self, home, away, true_prob, linebet_odds):
+    def _pass_veto(self, home, away, true_prob, min_stat_prob=0.14):
         traps = set(self.weights.get("trap_teams", []))
         if home.lower() in traps or away.lower() in traps:
             return False, 0.0
-        implied_prob = 1.0 / max(1.1, linebet_odds)
-        ev_pct = ((true_prob * linebet_odds) - 1.0) * 100.0
-        if true_prob <= (implied_prob * 1.18) or ev_pct < 18.0:
-            return False, ev_pct
-        return True, round(ev_pct, 1)
+        if true_prob < min_stat_prob:
+            return False, 0.0
+        return True, round(true_prob * 100.0, 1)
 
     def scan_prematch_swarm(self, fixtures_data, card_gen):
         sent_now = 0
@@ -173,7 +171,7 @@ class TailHunterSwarmEngine:
             p_draw = self._prob_exact_draw(h_xg, a_xg)
             p_cards_35 = self._prob_over_line(exp_cards, 3.5)
             joint_draw_cards = p_draw * p_cards_35 * (1.12 if is_derby else 1.0)
-            ok1, ev1 = self._pass_veto(home, away, joint_draw_cards, 10.0)
+            ok1, ev1 = self._pass_veto(home, away, joint_draw_cards, 0.13)
             if ok1 and abs(h_xg - a_xg) <= 0.25 and exp_cards >= 4.4:
                 candidates.append(
                     {
@@ -183,14 +181,14 @@ class TailHunterSwarmEngine:
                         "mkt_en": "Draw And Total Yellow Cards: X And Over 3.5 - Yes",
                         "mkt_cs": "Match Nul + Plus de 3.5 Cartons",
                         "prob": round(joint_draw_cards * 100, 1),
-                        "est_odds": 10.0,
+                        "est_odds": 0.0,
                         "reason": f"تكافؤ هجومي ({h_xg} vs {a_xg}) + حكم صارم ({exp_cards} بطاقة) | فجوة قيمة +{ev1}%",
                         "fx": fx,
                     }
                 )
 
             p_both2 = self._prob_both_score_2_plus(h_xg, a_xg)
-            ok2, ev2 = self._pass_veto(home, away, p_both2, 5.80)
+            ok2, ev2 = self._pass_veto(home, away, p_both2, 0.21)
             if ok2 and h_xg >= 1.80 and a_xg >= 1.70:
                 candidates.append(
                     {
@@ -200,7 +198,7 @@ class TailHunterSwarmEngine:
                         "mkt_en": "Each Team To Score 2 Or More - Yes",
                         "mkt_cs": "Chaque Équipe Marque 2+ Buts - Oui",
                         "prob": round(p_both2 * 100, 1),
-                        "est_odds": 5.80,
+                        "est_odds": 0.0,
                         "reason": f"مهرجان أهداف متبادل ({h_xg} vs {a_xg} xG) | فجوة قيمة +{ev2}%",
                         "fx": fx,
                     }
@@ -209,7 +207,7 @@ class TailHunterSwarmEngine:
             p_1h_00 = math.exp(-(exp_goals * 0.43))
             p_2h_goal = 1.0 - math.exp(-(exp_goals * 0.57))
             p_first_46plus = p_1h_00 * p_2h_goal
-            ok4, ev4 = self._pass_veto(home, away, p_first_46plus, 5.50)
+            ok4, ev4 = self._pass_veto(home, away, p_first_46plus, 0.22)
             if ok4 and 1.75 <= exp_goals <= 2.35:
                 candidates.append(
                     {
@@ -219,7 +217,7 @@ class TailHunterSwarmEngine:
                         "mkt_en": "First Goal Time: 46th Min Or After",
                         "mkt_cs": "1er But: 46e Minute ou Après",
                         "prob": round(p_first_46plus * 100, 1),
-                        "est_odds": 5.50,
+                        "est_odds": 0.0,
                         "reason": f"تحفظ تكتيكي في الشوط الأول وانفجار في الثاني | فجوة قيمة +{ev4}%",
                         "fx": fx,
                     }
