@@ -391,9 +391,7 @@ class LiveBookieComparator:
 
             for (side, pt_val), bk_map in line_bookie_prices.items():
                 sharp_sources = [
-                    k
-                    for k in ("pinnacle", "betfair_ex_eu", "matchbook")
-                    if k in bk_map
+                    k for k in ("pinnacle", "betfair_ex_eu", "matchbook") if k in bk_map
                 ]
                 sharp_vals = [bk_map[k] for k in sharp_sources]
                 if not sharp_vals:
@@ -424,7 +422,11 @@ class LiveBookieComparator:
                     multi_sharp_confirmed = len(sharp_vals) >= 2
 
                     # تصنيف صارم: CONFIRMED يتطلب شركتين حادتين + هبوط >= 6.5% + قيادة السوق
-                    if drop_pct >= min_drop_pct and is_sharp_leading and multi_sharp_confirmed:
+                    if (
+                        drop_pct >= min_drop_pct
+                        and is_sharp_leading
+                        and multi_sharp_confirmed
+                    ):
                         rlm_status = "CONFIRMED"
                     elif drop_pct >= (min_drop_pct - 1.5) and is_sharp_leading:
                         rlm_status = "POTENTIAL"
@@ -445,7 +447,9 @@ class LiveBookieComparator:
                         1,
                     )
                     mkt_en = f"Total {side} {pt_val}"
-                    mkt_cs = f"{'Plus de' if side == 'Over' else 'Moins de'} {pt_val} Buts"
+                    mkt_cs = (
+                        f"{'Plus de' if side == 'Over' else 'Moins de'} {pt_val} Buts"
+                    )
                     sources_lbl = ", ".join(sharp_sources)
                     rlm_alerts.append(
                         {
@@ -479,4 +483,3 @@ class LiveBookieComparator:
             reverse=True,
         )
         return rlm_alerts[:3]
-

@@ -531,7 +531,6 @@ class AdaptiveLiveQuantEngine:
             "alpha_live": stat_edge,
         }
 
-
     def get_ai_tactical_verdict(self, match_info, quant):
         if not self.client:
             return f"تحليل هندسي مباشر: ثقة {quant['best_prob']}% عند الدقيقة {match_info['minute']}'."
@@ -764,7 +763,6 @@ class AdaptiveLiveQuantEngine:
                 f"🎰 Linebet: {t_q['best_mkt_en']} | 🇲🇦 Côté Sport: {t_q['best_mkt_cs']}\n"
                 f"🧠 {item['ai']}\n"
                 f"⚠️ حالة السعر: {t_q.get('odds_status', 'تحقق من السعر المباشر >= 1.50')}"
-
             )
             try:
                 self.card_gen.create_and_send_card(

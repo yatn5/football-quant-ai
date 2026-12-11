@@ -266,4 +266,3 @@ class LinebetDirectScanner:
             reverse=True,
         )
         return gaps[:4]
-

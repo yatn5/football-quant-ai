@@ -72,6 +72,7 @@ class PlayerShotsQuantEngine:
         if t_id.isdigit():
             return f"{self.logo_cdn}/{t_id}.png"
         return ""
+
     def _init_db(self):
         conn = sqlite3.connect("sent_matches.db")
         conn.execute(
@@ -157,6 +158,7 @@ class PlayerShotsQuantEngine:
         lam_goals = round(base_goals_90 * home_factor * team_rank_boost, 2)
         lam_shots = round(base_shots_90 * home_factor * team_rank_boost, 2)
         return lam_sot, lam_goals, lam_shots
+
     def scan_confirmed_lineups(self):
         print(
             "Scanning Elite Lineups for Verified Goalscorers & Multi-Tier SoT Combos..."
@@ -414,9 +416,7 @@ class PlayerShotsQuantEngine:
 
             for ticket_idx, group in enumerate(chunks, 1):
                 g_len = len(group)
-                avg_prob = round(
-                    sum(item["sel"]["prob"] for item in group) / g_len, 1
-                )
+                avg_prob = round(sum(item["sel"]["prob"] for item in group) / g_len, 1)
 
                 lines = [
                     f"🎯 تذكرة التسديدات المؤطرة #{ticket_idx} ({g_len} {'لاعبين' if g_len >= 2 else 'لاعب فقط'})",

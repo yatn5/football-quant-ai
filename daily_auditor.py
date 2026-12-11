@@ -656,7 +656,13 @@ class DailyQuantAuditor:
         )
         line = float(num.group(1)) if num else 2.5
         is_under = "under" in m
-        is_asian_whole = (line == int(line)) and ("corner" not in m) and ("card" not in m) and ("2nd half" not in m) and ("1st half" not in m)
+        is_asian_whole = (
+            (line == int(line))
+            and ("corner" not in m)
+            and ("card" not in m)
+            and ("2nd half" not in m)
+            and ("1st half" not in m)
+        )
 
         if not is_finished:
             if is_under:
