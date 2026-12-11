@@ -1,4 +1,5 @@
 import json
+import re
 import sqlite3
 from datetime import datetime, timedelta, timezone
 from clv_tracker import ClosingLineValueTracker
@@ -26,18 +27,30 @@ ARCHIVE_PICKS = [
     {"id": "a20", "date": "2026-11-24", "home": "Chapecoense", "away": "Palmeiras", "league": "Brazil Série A", "cat": "CORNERS", "market_ar": "🚩 الركنيات: أكثر من 8.5 ركنية", "market_en": "Corners - Total Over 8.5", "status": "WON", "prob": 69.5, "odds": 1.51}
 ]
 
+def _base_event_key(raw_id, home, away, mkt_en):
+    m = re.search(r'(\d{5,})', str(raw_id))
+    if m:
+        return f"id_{m.group(1)}_{str(mkt_en).lower().strip()}"
+    return f"nm_{str(home)[:6].lower()}_{str(away)[:6].lower()}_{str(mkt_en).lower().strip()}"
+
 def export_dashboard_json():
     conn = sqlite3.connect("sent_matches.db")
     conn.execute("""
         CREATE TABLE IF NOT EXISTS audit_log (
             rec_id TEXT PRIMARY KEY, day_str TEXT, home TEXT, away TEXT,
             league TEXT, market_ar TEXT, market_en TEXT, status TEXT DEFAULT 'PENDING',
-            home_logo TEXT DEFAULT '', away_logo TEXT DEFAULT ''
+            home_logo TEXT DEFAULT '', away_logo TEXT DEFAULT '',
+            prob REAL DEFAULT 70.0, odds REAL DEFAULT 1.60
         )
     """)
-    for col in ("home_logo", "away_logo"):
+    for col, col_def in [
+        ("home_logo", "TEXT DEFAULT ''"),
+        ("away_logo", "TEXT DEFAULT ''"),
+        ("prob", "REAL DEFAULT 70.0"),
+        ("odds", "REAL DEFAULT 1.60")
+    ]:
         try:
-            conn.execute(f"ALTER TABLE audit_log ADD COLUMN {col} TEXT DEFAULT ''")
+            conn.execute(f"ALTER TABLE audit_log ADD COLUMN {col} {col_def}")
         except Exception:
             pass
 
@@ -46,6 +59,7 @@ def export_dashboard_json():
 
     conn.execute("UPDATE audit_log SET status = 'VOID' WHERE status = 'PENDING' AND day_str < ?", (cutoff_day,))
     conn.execute("DELETE FROM audit_log WHERE rec_id LIKE 'LIVE_AUTO_%' OR rec_id LIKE 'EXOTIC_AUTO_%' OR rec_id LIKE 'PLAYER_AUTO_%'")
+    conn.execute("DELETE FROM audit_log WHERE rec_id LIKE 'PRE_AUTO_%' AND (market_en LIKE '%Shots on Target%' OR market_en LIKE '%Goalscorer%')")
     conn.execute("UPDATE audit_log SET day_str = date('now') WHERE status = 'PENDING' AND day_str < date('now') AND rec_id NOT LIKE 'LIVE_%'")
     conn.execute(
         "UPDATE audit_log SET status = 'VOID' WHERE status = 'PENDING' AND day_str < ? AND (rec_id LIKE 'LIVE_%' OR rec_id LIKE 'EXOTIC_LIVE_%' OR market_ar LIKE '%حية%')",
@@ -56,10 +70,8 @@ def export_dashboard_json():
     except Exception:
         pass
     conn.commit()
-
-    # جلب أحدث 500 سجل مرتبة بالتاريخ ثم الأحدث إدخالاً لضمان ظهور كل صفقات اليوم
     all_rows = conn.execute(
-        """SELECT rec_id, day_str, home, away, league, market_ar, market_en, status, home_logo, away_logo
+        """SELECT rec_id, day_str, home, away, league, market_ar, market_en, status, home_logo, away_logo, COALESCE(prob, 70.0), COALESCE(odds, 1.60)
            FROM audit_log WHERE status != 'VOID' ORDER BY day_str DESC, rowid DESC LIMIT 500"""
     ).fetchall()
 
@@ -71,12 +83,20 @@ def export_dashboard_json():
         ).fetchall()
     except Exception:
         pass
+
+    diag_data = {}
+    try:
+        d_row = conn.execute("SELECT payload_json FROM engine_diagnostics WHERE day_str = ?", (today_utc,)).fetchone()
+        if d_row and d_row[0]:
+            diag_data = json.loads(d_row[0])
+    except Exception:
+        pass
     conn.close()
 
     today_picks, live_picks, player_picks, exotic_picks, finished_audit = [], [], [], [], []
     seen_keys, logo_lookup = set(), {}
 
-    for rec_id, day_str, home, away, league, mkt_ar, mkt_en, status, h_logo, a_logo in all_rows:
+    for rec_id, day_str, home, away, league, mkt_ar, mkt_en, status, h_logo, a_logo, p_val, o_val in all_rows:
         rid = str(rec_id)
         if h_logo:
             logo_lookup[str(home).lower()] = h_logo
@@ -91,7 +111,8 @@ def export_dashboard_json():
         item = {
             "id": rid, "date": str(day_str), "home": str(home), "away": str(away),
             "league": str(league), "market_ar": str(mkt_ar), "market_en": str(mkt_en),
-            "status": str(status), "home_logo": str(h_logo or ""), "away_logo": str(a_logo or "")
+            "status": str(status), "home_logo": str(h_logo or ""), "away_logo": str(a_logo or ""),
+            "prob": round(float(p_val or 70.0), 1), "odds": round(float(o_val or 1.60), 2)
         }
 
         rid_up = rid.upper()
@@ -122,12 +143,11 @@ def export_dashboard_json():
                 real_cat = "GOALS_2H"
             else:
                 real_cat = "GOALS_FT"
-            finished_audit.append({**item, "cat": real_cat, "prob": 70.0, "odds": 1.60})
-
+            finished_audit.append({**item, "cat": real_cat})
     db_hist, seen_hist = [], set()
     for h_id, m_date, home, away, league, cat, mkt_ar, mkt_en, out, prob, odds in hist_rows:
         clean_lg = "Brazil Série A" if "brazil" in str(league).lower() else str(league)
-        h_key = f"{str(m_date)[:10]}_{str(home)[:6].lower()}_{str(away)[:6].lower()}_{str(mkt_en)}"
+        h_key = _base_event_key(h_id, home, away, mkt_en)
         if h_key in seen_hist:
             continue
         seen_hist.add(h_key)
@@ -140,7 +160,7 @@ def export_dashboard_json():
         })
 
     for fa in finished_audit:
-        f_key = f"{fa['date'][:10]}_{fa['home'][:6].lower()}_{fa['away'][:6].lower()}_{fa['market_en']}"
+        f_key = _base_event_key(fa["id"], fa["home"], fa["away"], fa["market_en"])
         if f_key not in seen_hist:
             seen_hist.add(f_key)
             db_hist.append(fa)
@@ -170,7 +190,6 @@ def export_dashboard_json():
         mult, note = (0.90, "تشديد الفلتر تلقائياً") if (tot >= 5 and wr < 58.0) else ((1.05, "سوق عالي الكفاءة") if (tot >= 5 and wr >= 70.0) else (1.00, "توازن مستقر"))
         learned[c] = {"won": s["won"], "lost": s["lost"], "total": tot, "win_rate": wr, "multiplier": mult, "status_note": note}
 
-    clv_stats = ClosingLineValueTracker().get_clv_summary()
     today_date_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     daily_only_picks = []
     seen_daily = set()
@@ -183,6 +202,7 @@ def export_dashboard_json():
     payload = {
         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "kpis": {"total": len(history_picks), "won": won, "lost": lost, "pending": pending, "win_rate": win_rate},
+        "diagnostics": diag_data,
         "daily_only_picks": daily_only_picks,
         "today_picks": today_picks[:120], "live_picks": live_picks[:120],
         "player_picks": player_picks[:120], "exotic_picks": exotic_picks[:120],
