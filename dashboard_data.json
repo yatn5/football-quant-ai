@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11 11:52 UTC",
+  "updated_at": "2026-12-11 12:10 UTC",
   "kpis": {
     "total": 494,
     "won": 269,
@@ -20,7 +20,7 @@
       "high_shannon_entropy": 1
     },
     "odds_feed_freshness_sec": -1,
-    "scan_latency_sec": 126.23
+    "scan_latency_sec": 126.94
   },
   "daily_only_picks": [
     {
