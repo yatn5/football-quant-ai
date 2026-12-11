@@ -1,27 +1,83 @@
 {
-  "updated_at": "2026-12-11 19:49 UTC",
+  "updated_at": "2026-12-11 20:06 UTC",
   "kpis": {
-    "total": 497,
-    "won": 271,
+    "total": 493,
+    "won": 267,
     "lost": 226,
-    "pending": 5,
-    "win_rate": 54.5
+    "pending": 9,
+    "win_rate": 54.2
   },
   "diagnostics": {
-    "scanned_fixtures": 75,
+    "scanned_fixtures": 53,
     "detected_opportunities": 0,
     "accepted_opportunities": 0,
-    "rejected_opportunities": 75,
+    "rejected_opportunities": 53,
     "rejection_reasons": {
-      "already_sent_today": 18,
-      "no_market_above_prob_threshold": 37,
-      "failed_odds_or_alpha_filter": 18,
-      "cup_or_unclassified_league": 2
+      "already_sent_today": 8,
+      "cup_or_unclassified_league": 2,
+      "failed_odds_or_alpha_filter": 14,
+      "no_market_above_prob_threshold": 29
     },
     "odds_feed_freshness_sec": -1,
-    "scan_latency_sec": 133.16
+    "scan_latency_sec": 108.93
   },
   "daily_only_picks": [
+    {
+      "id": "LIVE_401876071",
+      "date": "2026-12-11",
+      "home": "TOP Oss",
+      "away": "FC Eindhoven",
+      "league": "2026 27 Keuken Kampioen Divi",
+      "market_ar": "🚩 ركنيات حية (د46'): أكثر من 9.5 ركنية",
+      "market_en": "Corners - Total Over 9.5",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3728.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3732.png",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
+      "id": "LIVE_401875482",
+      "date": "2026-12-11",
+      "home": "Jong AZ",
+      "away": "NAC Breda",
+      "league": "2026 27 Keuken Kampioen Divi",
+      "market_ar": "🚩 ركنيات حية (د47'): أكثر من 9.5 ركنية",
+      "market_en": "Corners - Total Over 9.5",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18748.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/141.png",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
+      "id": "LIVE_401876072",
+      "date": "2026-12-11",
+      "home": "Vitesse",
+      "away": "Helmond Sport",
+      "league": "2026 27 Keuken Kampioen Divi",
+      "market_ar": "🛡️ خط آسيوي حي (د48'): أكثر من 4.0 هدف",
+      "market_en": "Asian Total Over 4.0",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/154.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3775.png",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
+      "id": "LIVE_401876069",
+      "date": "2026-12-11",
+      "home": "Jong FC Utrecht",
+      "away": "RKC Waalwijk",
+      "league": "2026 27 Keuken Kampioen Divi",
+      "market_ar": "🛡️ خط آسيوي حي (د46'): أكثر من 2.0 هدف",
+      "market_en": "Asian Total Over 2.0",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18278.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/155.png",
+      "prob": 70.0,
+      "odds": 1.6
+    },
     {
       "id": "LIVE_401900860",
       "date": "2026-12-11",
@@ -1875,6 +1931,62 @@
   ],
   "live_picks": [
     {
+      "id": "LIVE_401876071",
+      "date": "2026-12-11",
+      "home": "TOP Oss",
+      "away": "FC Eindhoven",
+      "league": "2026 27 Keuken Kampioen Divi",
+      "market_ar": "🚩 ركنيات حية (د46'): أكثر من 9.5 ركنية",
+      "market_en": "Corners - Total Over 9.5",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3728.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3732.png",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
+      "id": "LIVE_401875482",
+      "date": "2026-12-11",
+      "home": "Jong AZ",
+      "away": "NAC Breda",
+      "league": "2026 27 Keuken Kampioen Divi",
+      "market_ar": "🚩 ركنيات حية (د47'): أكثر من 9.5 ركنية",
+      "market_en": "Corners - Total Over 9.5",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18748.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/141.png",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
+      "id": "LIVE_401876072",
+      "date": "2026-12-11",
+      "home": "Vitesse",
+      "away": "Helmond Sport",
+      "league": "2026 27 Keuken Kampioen Divi",
+      "market_ar": "🛡️ خط آسيوي حي (د48'): أكثر من 4.0 هدف",
+      "market_en": "Asian Total Over 4.0",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/154.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3775.png",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
+      "id": "LIVE_401876069",
+      "date": "2026-12-11",
+      "home": "Jong FC Utrecht",
+      "away": "RKC Waalwijk",
+      "league": "2026 27 Keuken Kampioen Divi",
+      "market_ar": "🛡️ خط آسيوي حي (د46'): أكثر من 2.0 هدف",
+      "market_en": "Asian Total Over 2.0",
+      "status": "PENDING",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18278.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/155.png",
+      "prob": 70.0,
+      "odds": 1.6
+    },
+    {
       "id": "LIVE_401900860",
       "date": "2026-12-11",
       "home": "Al Ittihad",
@@ -3492,62 +3604,6 @@
       "league": "ALL",
       "market_ar": "🛡️ ركنيات حية (د91'): أقل من 6.5 ركنية (Under 6.5)",
       "market_en": "Corners - Total Under 6.5",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": "",
-      "prob": 70.0,
-      "odds": 1.6
-    },
-    {
-      "id": "LIVE_Ceuta_Cádiz_Total Under 1.5",
-      "date": "2026-12-02",
-      "home": "Ceuta",
-      "away": "Cádiz",
-      "league": "ALL",
-      "market_ar": "🔒 إغلاق تكتيكي (د58'): أقل من 1.5 هدف (Under 1.5)",
-      "market_en": "Total Under 1.5",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": "",
-      "prob": 70.0,
-      "odds": 1.6
-    },
-    {
-      "id": "LIVE_Kaiserslautern_SC Freiburg_Total Over 3.5",
-      "date": "2026-12-02",
-      "home": "Kaiserslautern",
-      "away": "SC Freiburg",
-      "league": "ALL",
-      "market_ar": "🔥 هدف حي ذو قيمة (د72' | أودز ~2.48): أكثر من 3.5 هدف (Over 3.5)",
-      "market_en": "Total Over 3.5",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": "",
-      "prob": 70.0,
-      "odds": 1.6
-    },
-    {
-      "id": "LIVE_Real Sociedad_Real Madrid_Corners - Total Over 17.5",
-      "date": "2026-12-02",
-      "home": "Real Sociedad",
-      "away": "Real Madrid",
-      "league": "ALL",
-      "market_ar": "🚩 ركنيات حية (د30'): أكثر من 17.5 ركنية (Over 17.5)",
-      "market_en": "Corners - Total Over 17.5",
-      "status": "LOST",
-      "home_logo": "",
-      "away_logo": "",
-      "prob": 70.0,
-      "odds": 1.6
-    },
-    {
-      "id": "LIVE_El Salvador_Costa Rica_Yellow Cards - Total Over 5.5",
-      "date": "2026-12-02",
-      "home": "El Salvador",
-      "away": "Costa Rica",
-      "league": "ALL",
-      "market_ar": "🟨 بطاقات حية (د30'): أكثر من 5.5 بطاقة (Over 5.5)",
-      "market_en": "Yellow Cards - Total Over 5.5",
       "status": "LOST",
       "home_logo": "",
       "away_logo": "",
@@ -5181,7 +5237,7 @@
       "status": "LOST",
       "prob": 71.6,
       "odds": 1.6,
-      "home_logo": "",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3732.png",
       "away_logo": ""
     },
     {
@@ -7352,10 +7408,10 @@
   },
   "learned": {
     "GOALS_FT": {
-      "won": 139,
+      "won": 138,
       "lost": 70,
-      "total": 209,
-      "win_rate": 66.5,
+      "total": 208,
+      "win_rate": 66.3,
       "multiplier": 1.0,
       "status_note": "توازن مستقر"
     },
@@ -7368,10 +7424,10 @@
       "status_note": "تشديد الفلتر تلقائياً"
     },
     "CARDS": {
-      "won": 38,
+      "won": 36,
       "lost": 22,
-      "total": 60,
-      "win_rate": 63.3,
+      "total": 58,
+      "win_rate": 62.1,
       "multiplier": 1.0,
       "status_note": "توازن مستقر"
     },
@@ -7392,10 +7448,10 @@
       "status_note": "تشديد الفلتر تلقائياً"
     },
     "CORNERS": {
-      "won": 56,
+      "won": 55,
       "lost": 82,
-      "total": 138,
-      "win_rate": 40.6,
+      "total": 137,
+      "win_rate": 40.1,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
