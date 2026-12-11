@@ -1,25 +1,25 @@
 {
-  "updated_at": "2026-12-11 21:56 UTC",
+  "updated_at": "2026-12-11 22:13 UTC",
   "kpis": {
-    "total": 500,
+    "total": 501,
     "won": 271,
-    "lost": 229,
-    "pending": 1,
-    "win_rate": 54.2
+    "lost": 230,
+    "pending": 0,
+    "win_rate": 54.1
   },
   "diagnostics": {
-    "scanned_fixtures": 51,
+    "scanned_fixtures": 52,
     "detected_opportunities": 0,
     "accepted_opportunities": 0,
-    "rejected_opportunities": 51,
+    "rejected_opportunities": 52,
     "rejection_reasons": {
       "failed_odds_or_alpha_filter": 14,
-      "no_market_above_prob_threshold": 29,
+      "no_market_above_prob_threshold": 30,
       "already_sent_today": 7,
       "cup_or_unclassified_league": 1
     },
     "odds_feed_freshness_sec": -1,
-    "scan_latency_sec": 229.55
+    "scan_latency_sec": 100.68
   },
   "daily_only_picks": [
     {
@@ -160,20 +160,6 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17176.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4812.png",
       "prob": 70.0,
-      "odds": 1.6
-    },
-    {
-      "id": "EXOTIC_SWARM_DC_401885375",
-      "date": "2026-12-11",
-      "home": "Académico de Viseu",
-      "away": "Arouca",
-      "league": "Portuguese Primeira Liga",
-      "market_ar": "🦈 سرب الأودز المرتفع: تعادل المباراة + أكثر من 3.5 بطاقة",
-      "market_en": "Draw And Total Yellow Cards: X And Over 3.5 - Yes",
-      "status": "PENDING",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21607.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/15784.png",
-      "prob": 20.1,
       "odds": 1.6
     },
     {
@@ -3951,20 +3937,6 @@
       "odds": 1.6
     },
     {
-      "id": "EXOTIC_SWARM_DC_401885375",
-      "date": "2026-12-11",
-      "home": "Académico de Viseu",
-      "away": "Arouca",
-      "league": "Portuguese Primeira Liga",
-      "market_ar": "🦈 سرب الأودز المرتفع: تعادل المباراة + أكثر من 3.5 بطاقة",
-      "market_en": "Draw And Total Yellow Cards: X And Over 3.5 - Yes",
-      "status": "PENDING",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21607.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/15784.png",
-      "prob": 20.1,
-      "odds": 1.6
-    },
-    {
       "id": "EXOTIC_SWARM_DC_401876671",
       "date": "2026-12-11",
       "home": "Stade Laval",
@@ -7469,9 +7441,9 @@
     },
     "CORNERS": {
       "won": 56,
-      "lost": 82,
-      "total": 138,
-      "win_rate": 40.6,
+      "lost": 83,
+      "total": 139,
+      "win_rate": 40.3,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
