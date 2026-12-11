@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-11 21:19 UTC",
+  "updated_at": "2026-12-11 21:36 UTC",
   "kpis": {
-    "total": 498,
+    "total": 499,
     "won": 270,
-    "lost": 228,
-    "pending": 3,
-    "win_rate": 54.2
+    "lost": 229,
+    "pending": 2,
+    "win_rate": 54.1
   },
   "diagnostics": {
     "scanned_fixtures": 51,
@@ -19,7 +19,7 @@
       "cup_or_unclassified_league": 1
     },
     "odds_feed_freshness_sec": -1,
-    "scan_latency_sec": 136.03
+    "scan_latency_sec": 87.28
   },
   "daily_only_picks": [
     {
@@ -198,7 +198,7 @@
       "league": "German Bundesliga",
       "market_ar": "🦈 سرب الأودز المرتفع: تعادل المباراة + أكثر من 3.5 بطاقة",
       "market_en": "Draw And Total Yellow Cards: X And Over 3.5 - Yes",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/127.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133.png",
       "prob": 23.8,
@@ -3972,7 +3972,7 @@
       "league": "German Bundesliga",
       "market_ar": "🦈 سرب الأودز المرتفع: تعادل المباراة + أكثر من 3.5 بطاقة",
       "market_en": "Draw And Total Yellow Cards: X And Over 3.5 - Yes",
-      "status": "PENDING",
+      "status": "LOST",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/127.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133.png",
       "prob": 23.8,
@@ -5901,6 +5901,21 @@
       "cat": "EXOTIC"
     },
     {
+      "id": "EXOTIC_SWARM_DC_401884704",
+      "date": "2026-12-11",
+      "home": "Hamburg SV",
+      "away": "Schalke 04",
+      "league": "German Bundesliga",
+      "market_ar": "🦈 سرب الأودز المرتفع: تعادل المباراة + أكثر من 3.5 بطاقة",
+      "market_en": "Draw And Total Yellow Cards: X And Over 3.5 - Yes",
+      "status": "LOST",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/127.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133.png",
+      "prob": 23.8,
+      "odds": 1.6,
+      "cat": "EXOTIC"
+    },
+    {
       "id": "EXOTIC_SWARM_DC_401938871",
       "date": "2026-12-11",
       "home": "Cruz Azul",
@@ -7384,21 +7399,6 @@
       "prob": 70.0,
       "odds": 1.6,
       "cat": "CORNERS"
-    },
-    {
-      "id": "LIVE_401876676",
-      "date": "2026-12-04",
-      "home": "Montpellier",
-      "away": "Nantes",
-      "league": "French Ligue 2",
-      "market_ar": "🚩 ركنيات حية (د43'): أكثر من 11.5 ركنية",
-      "market_en": "Corners - Total Over 11.5",
-      "status": "LOST",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/274.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/165.png",
-      "prob": 70.0,
-      "odds": 1.6,
-      "cat": "CORNERS"
     }
   ],
   "clv": {
@@ -7441,9 +7441,9 @@
     },
     "EXOTIC": {
       "won": 10,
-      "lost": 22,
-      "total": 32,
-      "win_rate": 31.2,
+      "lost": 23,
+      "total": 33,
+      "win_rate": 30.3,
       "multiplier": 0.9,
       "status_note": "تشديد الفلتر تلقائياً"
     },
