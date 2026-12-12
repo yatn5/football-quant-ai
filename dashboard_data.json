@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-12 00:01 UTC",
+  "updated_at": "2026-12-12 00:17 UTC",
   "kpis": {
-    "total": 500,
-    "won": 271,
+    "total": 501,
+    "won": 272,
     "lost": 229,
-    "pending": 1,
-    "win_rate": 54.2
+    "pending": 0,
+    "win_rate": 54.3
   },
   "diagnostics": {},
   "daily_only_picks": [
@@ -17,7 +17,7 @@
       "league": "2026 Bolivian Liga Profesion",
       "market_ar": "🌊 انهيار دفاعي (فوكر-بلانك د68'): أكثر من 2.5 هدف",
       "market_en": "Total Over 2.5",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2687.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9497.png",
       "prob": 70.0,
@@ -1715,7 +1715,7 @@
       "league": "2026 Bolivian Liga Profesion",
       "market_ar": "🌊 انهيار دفاعي (فوكر-بلانك د68'): أكثر من 2.5 هدف",
       "market_en": "Total Over 2.5",
-      "status": "PENDING",
+      "status": "WON",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2687.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9497.png",
       "prob": 70.0,
@@ -5544,6 +5544,21 @@
       "away_logo": ""
     },
     {
+      "id": "LIVE_401938065",
+      "date": "2026-12-12",
+      "home": "The Strongest",
+      "away": "Guabirá",
+      "league": "2026 Bolivian Liga Profesion",
+      "market_ar": "🌊 انهيار دفاعي (فوكر-بلانك د68'): أكثر من 2.5 هدف",
+      "market_en": "Total Over 2.5",
+      "status": "WON",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2687.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9497.png",
+      "prob": 70.0,
+      "odds": 1.6,
+      "cat": "GOALS_FT"
+    },
+    {
       "id": "EXOTIC_LIVE_401921357",
       "date": "2026-12-11",
       "home": "Mushuc Runa",
@@ -7147,21 +7162,6 @@
       "prob": 70.0,
       "odds": 1.6,
       "cat": "CARDS"
-    },
-    {
-      "id": "LIVE_401876065",
-      "date": "2026-12-04",
-      "home": "TOP Oss",
-      "away": "Almere City",
-      "league": "2026 27 Keuken Kampioen Divi",
-      "market_ar": "🟨 بطاقات حية (د54'): أكثر من 4.5 بطاقة",
-      "market_en": "Yellow Cards - Total Over 4.5",
-      "status": "LOST",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3728.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5291.png",
-      "prob": 70.0,
-      "odds": 1.6,
-      "cat": "CARDS"
     }
   ],
   "clv": {
@@ -7171,10 +7171,10 @@
   },
   "learned": {
     "GOALS_FT": {
-      "won": 139,
+      "won": 140,
       "lost": 69,
-      "total": 208,
-      "win_rate": 66.8,
+      "total": 209,
+      "win_rate": 67.0,
       "multiplier": 1.0,
       "status_note": "توازن مستقر"
     },
