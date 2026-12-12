@@ -442,7 +442,7 @@
       var btn = document.getElementById('btn-sync');
       if (manual && btn) btn.innerText = '⏳';
       try {
-        var mySecretUrl = 'الصق_الرابط_هنا';
+        var mySecretUrl = 'https://gist.githubusercontent.com/yatn5/7d5b2521f90f0a68fa686e6b5b20af1c/raw/dashboard_data.json';
         var r = await fetch(mySecretUrl + '?t=' + Date.now(), { cache: 'no-store' });
         dataObj = await r.json();
         document.getElementById('k-rate').innerText = dataObj.kpis.win_rate + '%';
