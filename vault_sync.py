@@ -35,6 +35,7 @@ def pull_vault():
 
 def push_vault():
     if not GIST_ID or not GIST_TOKEN:
+        print("ERROR: GIST_ID or GIST_TOKEN is empty!")
         return
     headers = {
         "Authorization": f"token {GIST_TOKEN}",
@@ -53,14 +54,16 @@ def push_vault():
                 content = f.read().strip()
                 if content:
                     payload_files[fname] = {"content": content}
+    print(f"Files ready to push: {list(payload_files.keys())} | Target Gist: {GIST_ID[:6]}...")
     if payload_files:
-        requests.patch(
+        res = requests.patch(
             f"{API_BASE}{GIST_ID}",
             headers=headers,
             json={"files": payload_files},
             timeout=20,
         )
-        print("Vault pushed securely.")
+        print(f"GitHub Gist API Response: {res.status_code} | {res.text[:120]}")
+
 
 
 if __name__ == "__main__":
