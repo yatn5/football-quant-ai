@@ -1,19 +1,32 @@
-name: Football AI Scanner
+name: Football AI Scanner (Forever Free Engine)
 
 on:
   schedule:
-    # 1. محطة الصباح (10:00 المغرب = 09:00 UTC): النخبة المسبقة + جرد الأمس
-    - cron: '0 9 * * *'
-    # 2. محطة الظهيرة (12:15 المغرب = 11:15 UTC): التشكيلات المبكرة واللاعبون
-    - cron: '15 11 * * *'
-    # 3. محطات ذروة المساء (16:00 و 18:30 و 19:10 المغرب): التشكيلات الرسمية + البث المباشر
-    - cron: '0 15 * * *'
+    - cron: '15 9 * * *'
+    - cron: '0 10 * * *'
+    - cron: '45 10 * * *'
+    - cron: '30 11 * * *'
+    - cron: '15 12 * * *'
+    - cron: '0 13 * * *'
+    - cron: '45 13 * * *'
+    - cron: '30 14 * * *'
+    - cron: '15 15 * * *'
+    - cron: '0 16 * * *'
+    - cron: '45 16 * * *'
     - cron: '30 17 * * *'
-    - cron: '10 18 * * *'
-    # 4. محطة سهرة المساء المتأخرة (21:15 المغرب = 20:15 UTC): جرد مباريات المساء + رادار الليل
-    - cron: '15 20 * * *'
-    # 5. محطة سهرة الأمريكتين والجرد النهائي (23:45 المغرب = 22:45 UTC)
+    - cron: '15 18 * * *'
+    - cron: '0 19 * * *'
+    - cron: '45 19 * * *'
+    - cron: '30 20 * * *'
+    - cron: '15 21 * * *'
+    - cron: '0 22 * * *'
     - cron: '45 22 * * *'
+    - cron: '30 23 * * *'
+    - cron: '15 0 * * *'
+    - cron: '0 1 * * *'
+    - cron: '45 1 * * *'
+    - cron: '30 2 * * *'
+    - cron: '15 3 * * *'
   workflow_dispatch:
 
 permissions:
@@ -21,11 +34,12 @@ permissions:
 
 concurrency:
   group: football-scanner-lock
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   run-scanner:
     runs-on: ubuntu-latest
+    timeout-minutes: 42
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -41,9 +55,8 @@ jobs:
           pip install -r requirements.txt
           pip install ruff
 
-      - name: Auto-format and verify Python syntax
+      - name: Verify Python syntax
         run: |
-          ruff format .
           ruff check --select E9,F63,F7,F82 .
           python test_quant_suite.py
 
@@ -57,9 +70,10 @@ jobs:
         run: python main.py
 
       - name: Save sent_matches database
+        if: always()
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Actions"
-          git add -A
-          git diff --staged --quiet || git commit -m "Update sent matches log"
-          for i in 1 2 3; do git pull --rebase && git push && break || sleep 5; done
+          git add sent_matches.db dashboard_data.json ai_learned_weights.json
+          git diff --staged --quiet || git commit -m "Sync quant database"
+          for i in 1 2 3; do git pull --rebase --autostash && git push && break || sleep 5; done
