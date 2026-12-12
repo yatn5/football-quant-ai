@@ -679,6 +679,6 @@ if __name__ == "__main__":
 
         if cycle < 3:
             print("Sleeping 14 minutes until next radar scan...")
-            time.sleep(840)
+            time.sleep(600)
 
 
