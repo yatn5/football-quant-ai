@@ -550,11 +550,12 @@ class AdaptiveLiveQuantEngine:
     def run_live_scan(self):
         now_utc = datetime.now(timezone.utc)
         morocco_hr = datetime.now(ZoneInfo("Africa/Casablanca")).hour
-        if not (14 <= morocco_hr <= 23 or morocco_hr == 0):
+        if not (10 <= morocco_hr <= 23 or 0 <= morocco_hr <= 4):
             print(
-                f"Live Radar Standby: Active only during Evening Peak (16:00-22:00 Morocco). Current: {morocco_hr}:00"
+                f"Live Radar Standby: Active during Peak & Late Night (10:00-04:00 Morocco). Current: {morocco_hr}:00"
             )
             return
+
 
         print(
             "Starting Evening Peak Live Radar Scan (Cap: 10 Diverse Games >= 70% Prob)..."
