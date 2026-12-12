@@ -1,4 +1,4 @@
-name: Football AI Scanner (Forever Free Engine)
+name: Football AI Scanner (Forever Free & Vault Protected)
 
 on:
   schedule:
@@ -30,7 +30,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: football-scanner-lock
@@ -60,20 +60,16 @@ jobs:
           ruff check --select E9,F63,F7,F82 .
           python test_quant_suite.py
 
-      - name: Run AI Football System
+      - name: Pull Secret Vault & Run AI Football System
         env:
           SPORTMONKS_KEY: ${{ secrets.SPORTMONKS_KEY }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
-        run: python main.py
-
-      - name: Save sent_matches database
-        if: always()
+          GIST_ID: ${{ secrets.GIST_ID }}
+          GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
         run: |
-          git config --local user.email "action@github.com"
-          git config --local user.name "GitHub Actions"
-          git add sent_matches.db dashboard_data.json ai_learned_weights.json
-          git diff --staged --quiet || git commit -m "Sync quant database"
-          for i in 1 2 3; do git pull --rebase --autostash && git push && break || sleep 5; done
+          python vault_sync.py pull
+          python main.py
+          python vault_sync.py push
