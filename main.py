@@ -653,15 +653,8 @@ def run_cycle(run_pre_match=True):
     ClosingLineValueTracker().update_closing_lines()
     export_dashboard_json()
 
-
 def is_in_active_wave(morocco_hr):
-    if morocco_hr in (9, 10):
-        return True
-    if 11 <= morocco_hr <= 13:
-        return True
-    if 15 <= morocco_hr <= 23 or morocco_hr == 0:
-        return True
-    return False
+    return (10 <= morocco_hr <= 23) or (0 <= morocco_hr <= 4)
 
 
 if __name__ == "__main__":
@@ -672,30 +665,26 @@ if __name__ == "__main__":
         '(git diff --staged --quiet || git commit -m "Auto update") && '
         "for i in 1 2 3; do git pull --rebase --autostash && git push && break || sleep 5; done"
     )
-    for cycle in range(1, 5):
+    for cycle in range(1, 4):
         now_morocco = datetime.now(ZoneInfo("Africa/Casablanca"))
         morocco_hr = now_morocco.hour
         print(
-            f"Starting Smart Wave Cycle {cycle}/4 (Morocco Time: {now_morocco.strftime('%H:%M')})..."
+            f"Starting Smart Wave Cycle {cycle}/3 (Morocco Time: {now_morocco.strftime('%H:%M')})..."
         )
 
+        if not is_in_active_wave(morocco_hr):
+            print("Quiet hours (04:00 - 10:00 Morocco). Sleeping.")
+            break
+
         try:
-            allow_pre = (8 <= morocco_hr <= 18) or (morocco_hr >= 20)
+            allow_pre = (10 <= morocco_hr <= 23) or (0 <= morocco_hr <= 2)
             run_cycle(run_pre_match=allow_pre)
             subprocess.run(git_cmd, shell=True)
         except Exception as e:
             print(f"Cycle error: {e}")
 
-        if 8 <= morocco_hr <= 10:
-            print(
-                "Morning Scan complete. Closing session immediately to save free minutes."
-            )
-            break
+        if cycle < 3:
+            print("Sleeping 14 minutes until next radar scan...")
+            time.sleep(840)
 
-        if not is_in_active_wave(morocco_hr):
-            print("Wave window finished. Entering smart sleep.")
-            break
 
-        if cycle < 4:
-            print("Sleeping 15 minutes until next scan...")
-            time.sleep(900)
