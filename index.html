@@ -438,25 +438,19 @@
       document.getElementById('learn-box').innerHTML = h4;
     }
 
-            async function sync(manual) {
+                async function sync(manual) {
       var btn = document.getElementById('btn-sync');
       if (manual && btn) btn.innerText = '⏳';
       try {
-        var gistId = 'https://gist.github.com/yatn5/7d5b2521f90f0a68fa686e6b5b20af1c';
-        var apiBase = 'https://' + 'api.' + 'https://github.com';
-        var r = await fetch(apiBase + gistId + '?t=' + Date.now(), { cache: 'no-store' });
-        var gistJson = await r.json();
-        var rawContent = gistJson.files['dashboard_data.json'].content;
-        dataObj = JSON.parse(rawContent);
-        
+        var mySecretUrl = 'الصق_الرابط_هنا';
+        var r = await fetch(mySecretUrl + '?t=' + Date.now(), { cache: 'no-store' });
+        dataObj = await r.json();
         document.getElementById('k-rate').innerText = dataObj.kpis.win_rate + '%';
         document.getElementById('k-won').innerText = dataObj.kpis.won;
         document.getElementById('k-lost').innerText = dataObj.kpis.lost;
         document.getElementById('k-pend').innerText = dataObj.kpis.pending;
         applyLang();
-      } catch (e) {
-        console.log('Sync note:', e);
-      }
+      } catch (e) {}
       if (manual && btn) btn.innerText = '🔄';
     }
 
