@@ -408,8 +408,9 @@ class SportmonksDataFetcher:
     def get_upcoming_fixtures(self, min_minutes=5, max_minutes=1440):
         ready_fixtures = []
         now_utc = datetime.now(timezone.utc)
+        morocco_hr = datetime.now(ZoneInfo("Africa/Casablanca")).hour
 
-        if self.odds_key:
+        if self.odds_key and morocco_hr in (10, 11):
             for s_key in self.priority_leagues:
                 try:
                     o_url = f"{self.api_host}/{s_key}/odds"
