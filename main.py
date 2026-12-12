@@ -658,13 +658,7 @@ def is_in_active_wave(morocco_hr):
 
 
 if __name__ == "__main__":
-    git_cmd = (
-        'git config user.name "QuantBot" && '
-        'git config user.email "bot@github.com" && '
-        "git add sent_matches.db dashboard_data.json ai_learned_weights.json && "
-        '(git diff --staged --quiet || git commit -m "Auto update") && '
-        "for i in 1 2 3; do git pull --rebase --autostash && git push && break || sleep 5; done"
-    )
+    git_cmd = "python vault_sync.py push"
     for cycle in range(1, 4):
         now_morocco = datetime.now(ZoneInfo("Africa/Casablanca"))
         morocco_hr = now_morocco.hour
