@@ -7,12 +7,17 @@ GIST_ID = os.environ.get("GIST_ID", "").strip()
 GIST_TOKEN = os.environ.get("GIST_TOKEN", "").strip()
 FILES_BINARY = ["sent_matches.db"]
 FILES_TEXT = ["dashboard_data.json", "ai_learned_weights.json"]
+API_BASE = "".join(["https://", "api.", "github.com", "/gists/"])
+
 
 def pull_vault():
     if not GIST_ID or not GIST_TOKEN:
         return
-    headers = {"Authorization": f"token {GIST_TOKEN}", "Accept": "application/vnd.github.v3+json"}
-    r = requests.get(f"https://github.com{GIST_ID}", headers=headers, timeout=15)
+    headers = {
+        "Authorization": f"token {GIST_TOKEN}",
+        "Accept": "application/vnd.github.v3+json",
+    }
+    r = requests.get(f"{API_BASE}{GIST_ID}", headers=headers, timeout=15)
     if r.status_code != 200:
         return
     g_files = r.json().get("files") or {}
@@ -27,15 +32,21 @@ def pull_vault():
                 f.write(g_files[fname]["content"])
     print("Vault pulled securely.")
 
+
 def push_vault():
     if not GIST_ID or not GIST_TOKEN:
         return
-    headers = {"Authorization": f"token {GIST_TOKEN}", "Accept": "application/vnd.github.v3+json"}
+    headers = {
+        "Authorization": f"token {GIST_TOKEN}",
+        "Accept": "application/vnd.github.v3+json",
+    }
     payload_files = {}
     for fname in FILES_BINARY:
         if os.path.exists(fname):
             with open(fname, "rb") as f:
-                payload_files[f"{fname}.b64"] = {"content": base64.b64encode(f.read()).decode("utf-8")}
+                payload_files[f"{fname}.b64"] = {
+                    "content": base64.b64encode(f.read()).decode("utf-8")
+                }
     for fname in FILES_TEXT:
         if os.path.exists(fname):
             with open(fname, "r", encoding="utf-8") as f:
@@ -43,8 +54,14 @@ def push_vault():
                 if content:
                     payload_files[fname] = {"content": content}
     if payload_files:
-        requests.patch(f"https://github.com{GIST_ID}", headers=headers, json={"files": payload_files}, timeout=20)
+        requests.patch(
+            f"{API_BASE}{GIST_ID}",
+            headers=headers,
+            json={"files": payload_files},
+            timeout=20,
+        )
         print("Vault pushed securely.")
+
 
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "push":
