@@ -30,16 +30,34 @@ CONSTITUTION_PROMPT = """
 - 🎯 الاختيار الأفضل: (خيار واحد نهائي مع السبب)
 - 🛑 تحذير إن وجد: (سقف الأودز أو الحظر)
 """
-
+def fetch_live_espn_context(signal_text):
+    try:
+        espn_url = "".join(["https://", "site.api.", "espn.com", "/apis/site/v2/sports/soccer/all/scoreboard"])
+        req = urllib.request.Request(espn_url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=8) as r:
+            data = json.loads(r.read().decode("utf-8"))
+        words = [w.lower() for w in signal_text.split() if len(w) > 3]
+        matches_info = []
+        for ev in data.get("events", []):
+            name = ev.get("name", "")
+            if any(w in name.lower() for w in words):
+                comp = ev.get("competitions", [{}])[0]
+                status = comp.get("status", {}).get("type", {}).get("detail", "")
+                scores = [f"{c.get('team',{}).get('displayName')}: {c.get('score')}" for c in comp.get("competitors", [])]
+                matches_info.append(f"{name} | الحالة: {status} | النتيجة: {' - '.join(scores)}")
+        return "\n".join(matches_info) if matches_info else "لم تُرصد مباراة حية مطابقة حالياً (صفقة ما قبل البث أو منتهية)."
+    except Exception:
+        return "تعذر سحب السكور اللحظي."
 
 def ask_gemini_advisor(signal_text):
-    models = ["gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3-flash-preview"]
+    live_state = fetch_live_espn_context(signal_text)
+    full_prompt = f"{CONSTITUTION_PROMPT}\n\n[بيانات السكور الحي من ESPN الآن]:\n{live_state}\n\n[رسالة الصفقة المطلوب تحليلها]:\n{signal_text}"
+    models = ["gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash"]
     last_err = ""
     for model in models:
         url = f"{GEM_HOST}{model}:generateContent?key={GEMINI_KEY}"
         payload = {
-            "systemInstruction": {"parts": [{"text": CONSTITUTION_PROMPT}]},
-            "contents": [{"parts": [{"text": f"حلل هذه الصفقة وأعطني القرار الدستوري:\n\n{signal_text}"}]}]
+            "contents": [{"parts": [{"text": full_prompt}]}]
         }
         req = urllib.request.Request(
             url,
@@ -55,6 +73,7 @@ def ask_gemini_advisor(signal_text):
         except Exception as ex:
             last_err = str(ex)
     raise Exception(last_err)
+
 
 def send_tg_reply(chat_id, text):
     url = f"{TG_BASE}{ADVISOR_TG_TOKEN}/sendMessage"
