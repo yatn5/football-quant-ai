@@ -33,7 +33,7 @@ CONSTITUTION_PROMPT = """
 
 
 def ask_gemini_advisor(signal_text):
-    models = ["gemini-2.5-flash", "gemini-2.5-flash-lite"]
+    models = ["gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3-flash-preview"]
     last_err = ""
     for model in models:
         url = f"{GEM_HOST}{model}:generateContent?key={GEMINI_KEY}"
