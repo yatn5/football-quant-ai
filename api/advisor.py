@@ -31,15 +31,15 @@ CONSTITUTION_PROMPT = """
 - 🛑 تحذير إن وجد: (سقف الأودز أو الحظر)
 """
 
+
 def ask_gemini_advisor(signal_text):
-    models = ["gemini-2.5-flash", "gemini-2.0-flash"]
+    models = ["gemini-2.5-flash", "gemini-2.5-flash-lite"]
     last_err = ""
     for model in models:
         url = f"{GEM_HOST}{model}:generateContent?key={GEMINI_KEY}"
         payload = {
             "systemInstruction": {"parts": [{"text": CONSTITUTION_PROMPT}]},
-            "contents": [{"parts": [{"text": f"حلل هذه الصفقة وأعطني القرار الدستوري:\n\n{signal_text}"}]}],
-            "tools": [{"googleSearch": {}}]
+            "contents": [{"parts": [{"text": f"حلل هذه الصفقة وأعطني القرار الدستوري:\n\n{signal_text}"}]}]
         }
         req = urllib.request.Request(
             url,
@@ -51,7 +51,7 @@ def ask_gemini_advisor(signal_text):
                 data = json.loads(resp.read().decode("utf-8"))
                 return data["candidates"][0]["content"]["parts"][0]["text"]
         except urllib.error.HTTPError as he:
-            last_err = f"HTTP {he.code}: {he.read().decode('utf-8', errors='ignore')[:150]}"
+            last_err = f"HTTP {he.code}: {he.read().decode('utf-8', errors='ignore')[:180]}"
         except Exception as ex:
             last_err = str(ex)
     raise Exception(last_err)
