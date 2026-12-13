@@ -308,10 +308,8 @@ class UltimateWallStreetFootballAI:
                     eval_odds = (
                         live_odds
                         if (live_odds and live_odds > 1.50 and m_cat == "GOALS")
-                        else mkt["min_odds"]
+                        else max(1.52, float(mkt.get("min_odds", 1.55)))
                     )
-                    if eval_odds <= 1.50:
-                        continue
 
                     posterior_prob = self.quantum.bayesian_posterior_probability(
                         mkt["posterior_prob"], live_odds if m_cat == "GOALS" else None
