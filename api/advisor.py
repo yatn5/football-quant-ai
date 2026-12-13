@@ -53,10 +53,25 @@ def fetch_live_espn_context(signal_text):
 def ask_gemini_advisor(signal_text):
     live_state = fetch_live_espn_context(signal_text)
     full_prompt = f"{CONSTITUTION_PROMPT}\n\n[بيانات السكور الحي من ESPN الآن]:\n{live_state}\n\n[رسالة الصفقة المطلوب تحليلها]:\n{signal_text}"
-    url = f"{GEM_HOST}gemini-2.5-flash:generateContent?key={GEMINI_KEY}"
-    payload = {
-        "contents": [{"parts": [{"text": full_prompt}]}]
-    }
+    base = "".join(["https://", "generativelanguage.", "googleapis.com", "/v1beta/"])
+    
+    # جلب قائمة النماذج المتاحة فعلياً لمفتاحك من جوجل
+    list_req = urllib.request.Request(f"{base}models?key={GEMINI_KEY}")
+    with urllib.request.urlopen(list_req, timeout=15) as lr:
+        models_data = json.loads(lr.read().decode("utf-8"))
+    
+    chosen_model = ""
+    for m in models_data.get("models", []):
+        if "generateContent" in m.get("supportedGenerationMethods", []):
+            name = m.get("name", "")
+            if "flash" in name:
+                chosen_model = name
+                break
+    if not chosen_model:
+        chosen_model = "models/gemini-2.5-flash"
+
+    url = f"{base}{chosen_model}:generateContent?key={GEMINI_KEY}"
+    payload = {"contents": [{"parts": [{"text": full_prompt}]}]}
     req = urllib.request.Request(
         url,
         data=json.dumps(payload).encode("utf-8"),
@@ -65,6 +80,7 @@ def ask_gemini_advisor(signal_text):
     with urllib.request.urlopen(req, timeout=22) as resp:
         data = json.loads(resp.read().decode("utf-8"))
         return data["candidates"][0]["content"]["parts"][0]["text"]
+
 
 
 def send_tg_reply(chat_id, text):
