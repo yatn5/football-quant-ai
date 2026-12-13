@@ -55,15 +55,22 @@ def ask_gemini_advisor(signal_text):
     models = ["gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash"]
     last_err = ""
     for model in models:
-        url = f"{GEM_HOST}{model}:generateContent?key={GEMINI_KEY}"
+        headers = {"Content-Type": "application/json"}
+        if GEMINI_KEY.startswith("AQ."):
+            url = f"{GEM_HOST}{model}:generateContent"
+            headers["Authorization"] = f"Bearer {GEMINI_KEY}"
+        else:
+            url = f"{GEM_HOST}{model}:generateContent?key={GEMINI_KEY}"
+
         payload = {
             "contents": [{"parts": [{"text": full_prompt}]}]
         }
         req = urllib.request.Request(
             url,
             data=json.dumps(payload).encode("utf-8"),
-            headers={"Content-Type": "application/json"}
+            headers=headers
         )
+        
         try:
             with urllib.request.urlopen(req, timeout=22) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
