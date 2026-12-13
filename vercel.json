@@ -3,6 +3,7 @@
   "builds": [
     { "src": "index.html", "use": "@vercel/static" },
     { "src": "dashboard_data.json", "use": "@vercel/static" },
-    { "src": "manifest.json", "use": "@vercel/static" }
+    { "src": "manifest.json", "use": "@vercel/static" },
+    { "src": "api/advisor.py", "use": "@vercel/python" }
   ]
 }
