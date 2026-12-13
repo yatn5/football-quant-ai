@@ -5,5 +5,9 @@
     { "src": "dashboard_data.json", "use": "@vercel/static" },
     { "src": "manifest.json", "use": "@vercel/static" },
     { "src": "api/advisor.py", "use": "@vercel/python" }
+  ],
+  "routes": [
+    { "src": "/api/advisor", "dest": "/api/advisor.py" },
+    { "src": "/(.*)", "dest": "/$1" }
   ]
 }
