@@ -49,37 +49,22 @@ def fetch_live_espn_context(signal_text):
     except Exception:
         return "تعذر سحب السكور اللحظي."
 
+
 def ask_gemini_advisor(signal_text):
     live_state = fetch_live_espn_context(signal_text)
     full_prompt = f"{CONSTITUTION_PROMPT}\n\n[بيانات السكور الحي من ESPN الآن]:\n{live_state}\n\n[رسالة الصفقة المطلوب تحليلها]:\n{signal_text}"
-    models = ["gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash"]
-    last_err = ""
-    for model in models:
-        headers = {"Content-Type": "application/json"}
-        if GEMINI_KEY.startswith("AQ."):
-            url = f"{GEM_HOST}{model}:generateContent"
-            headers["Authorization"] = f"Bearer {GEMINI_KEY}"
-        else:
-            url = f"{GEM_HOST}{model}:generateContent?key={GEMINI_KEY}"
-
-        payload = {
-            "contents": [{"parts": [{"text": full_prompt}]}]
-        }
-        req = urllib.request.Request(
-            url,
-            data=json.dumps(payload).encode("utf-8"),
-            headers=headers
-        )
-        
-        try:
-            with urllib.request.urlopen(req, timeout=22) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-                return data["candidates"][0]["content"]["parts"][0]["text"]
-        except urllib.error.HTTPError as he:
-            last_err = f"HTTP {he.code}: {he.read().decode('utf-8', errors='ignore')[:180]}"
-        except Exception as ex:
-            last_err = str(ex)
-    raise Exception(last_err)
+    url = f"{GEM_HOST}gemini-2.5-flash:generateContent?key={GEMINI_KEY}"
+    payload = {
+        "contents": [{"parts": [{"text": full_prompt}]}]
+    }
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"}
+    )
+    with urllib.request.urlopen(req, timeout=22) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+        return data["candidates"][0]["content"]["parts"][0]["text"]
 
 
 def send_tg_reply(chat_id, text):
