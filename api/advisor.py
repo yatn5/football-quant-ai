@@ -8,6 +8,7 @@ import urllib.parse
 
 ADVISOR_TG_TOKEN = os.environ.get("ADVISOR_TG_TOKEN", "").strip()
 ODDS_API_KEY = os.environ.get("ODDS_API_KEY", "").strip()
+GEMINI_KEY = os.environ.get("GEMINI_KEY", "").strip()
 TG_BASE = "".join(["https://", "api.", "telegram.org", "/bot"])
 
 BANNED_KEYWORDS = (
@@ -251,6 +252,64 @@ def _format_odds_line(real_odds):
         if k.startswith(("Over_", "Under_")) and len(parts) < 5:
             parts.append(f"{k.replace('_', ' ')}: {v}")
     return "💰 الأسعار الحقيقية المرصودة: " + " | ".join(parts)
+def _consult_ai_verdict(signal_text, ctx, base_pick, base_mine, rule_reason):
+    """يتشاور مع الذكاء الاصطناعي لحسم سوق واحد قاطع على Linebet بناءً على الدستور والسعر الحقيقي"""
+    if not GEMINI_KEY:
+        return base_pick, base_mine, rule_reason
+
+    try:
+        api_host = base64.b64decode(
+            "aHR0cHM6Ly9nZW5lcmF0aXZlbGFuZ3VhZ2UuZ29vZ2xlYXBpcy5jb20vdjFiZXRhL21vZGVscy9nZW1pbmktMi41LWZsYXNoOmdlbmVyYXRlQ29udGVudA=="
+        ).decode()
+        gemini_url = f"{api_host}?key={GEMINI_KEY}"
+        prompt = f"""
+أنت كبير محللي التداول الكمي الرياضي وتعمل حصرياً وفق دستور Linebet الهندسي.
+مهمتك: التشاور مع المعطيات وحسم قرار واحد قاطع ومحدد بدون استخدام كلمة (أو) نهائياً، واختيار أفضل سوق واحد للتنفيذ الفوري على Linebet.
+
+بيانات المباراة والواقع:
+- الحالة والنتيجة: {ctx['status_text']} | الدوري: {ctx['league']}
+- الدقيقة: {ctx['minute']} | السكور: {ctx['h_score']}-{ctx['a_score']}
+- الأسعار الحقيقية المرصودة: {json.dumps(ctx['real_odds'])}
+- إشارة البوت الخام: {signal_text[:350]}
+- التوجيه الدستوري الأولي: {rule_reason}
+- المرشح الأساسي: {base_pick} | مرشح المنجم الفرعي: {base_mine}
+
+القواعد الصارمة:
+1. ممنوع منعاً باتاً كتابة خيارين أو استخدام كلمة (أو) في السوق المختار. اختر سوقاً واحداً فقط بصيغة Linebet الإنجليزية الدقيقة.
+2. في البطاقات بعد د58': احسم Yellow Cards - Total Under 5.5 (أو Over 2.5 إذا السكور متعادل والبطاقات <= 2 والأودز < 1.75).
+3. في الركنيات: إذا الدقيقة < 65' وخط البوت >= 9.5 احسم Corners - Total Over (خط البوت - 1.5)، وإذا الدقيقة >= 65' احسم Asian Corners Under (خط البوت + 1.5).
+4. في اللاعبين: احسم Player Shots on Target: Over 0.5 (تسديدة واحدة فقط).
+5. في السرب المركب: فك الدمج واحسم سوقاً واحداً مباشراً (Both Teams To Score - Yes أو Away Team Corners Over 4.5 أو Total Over 2.5).
+
+أجب بصيغة JSON فقط بهذا الشكل الدقيق:
+{{
+  "final_pick": "اسم السوق الواحد الحاسم على Linebet بالإنجليزية",
+  "mine_pick": "سوق واحد فقط للمنجم الفرعي عالي الأودز بالإنجليزية",
+  "verdict_reason": "تبرير هندسي حاسم في سطرين بالعربية لماذا تم اختيار هذا السوق تحديداً"
+}}
+"""
+        payload = {
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 0.15}
+        }
+        req = urllib.request.Request(
+            gemini_url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"}
+        )
+        with urllib.request.urlopen(req, timeout=7) as r:
+            res_data = json.loads(r.read().decode("utf-8"))
+        raw_txt = res_data["candidates"][0]["content"]["parts"][0]["text"].strip()
+        raw_txt = re.sub(r"^```json\s*|\s*```$", "", raw_txt, flags=re.MULTILINE).strip()
+        parsed = json.loads(raw_txt)
+        f_pick = str(parsed.get("final_pick") or base_pick).replace(" أو ", " ").strip()
+        m_pick = str(parsed.get("mine_pick") or base_mine).replace(" أو ", " ").strip()
+        v_rsn = str(parsed.get("verdict_reason") or rule_reason).strip()
+        return f_pick, m_pick, v_rsn
+    except Exception:
+        return base_pick, base_mine, rule_reason
+
+
 def apply_constitution(text):
     low = text.lower()
     ctx = fetch_verified_match_context(text)
@@ -262,238 +321,163 @@ def apply_constitution(text):
     odds_banner = _format_odds_line(odds_map)
     lg_label = f" | 🏆 {ctx['league']}" if ctx["league"] else ""
 
-    # تنبيهات الفيتو الأحمر وتصنيف الدوريات
     notes = []
     if ctx["is_cup"]:
         notes.append("🛑 فيتو كأس/خروج مغلوب: ممنوع ركلات الجزاء وخط Over 2.0.")
     if ctx["is_trap_league"]:
-        notes.append("🛑 دوري فخ (مغلق دفاعياً): ممنوع الأهداف قبل البث؛ التزم بالسقف العكسي.")
-    if ctx["is_latin_arab"] and not ctx["is_live"]:
-        notes.append("⚠️ دوري لاتيني/عربي: يُفضل اللعب فيه مباشراً فقط (فوكر-بلانك / ركنيات).")
-    if ctx["is_open_league"]:
-        notes.append("🔥 منجم أهداف مفتوح: مثالي لـ Total Over 1.5 (د15') و Multi-Goals 3-4.")
+        notes.append("🛑 دوري فخ: ممنوع الأهداف قبل البث؛ التزم بالسقف العكسي.")
     extra_notes = ("\n" + "\n".join(notes)) if notes else ""
 
-    # 1. السرب المركب (فك الدمج الإجباري + المنجم الفرعي)
     if "سرب" in text or "swarm" in low or "2-2+" in text or ("تعادل" in text and "بطاق" in text):
         if "الضيف" in text and "ركني" in text:
-            return (
-                f"🏟️ {ctx['status_text']}{lg_label}\n"
-                f"{odds_banner}\n"
-                f"⚖️ الحكم الدستوري: سرب مركب (ضيف + ركنيات) — فك الدمج إجباري (دقة 86%).\n"
-                f"🎯 الخيار الآمن (85% رصيد): Away Team Corners Over 3.5 / 4.5 (احذف فوز الضيف تماماً)\n"
-                f"💎 المنجم الفرعي (15% نصف وحدة): Away Team Over 5.5 / 6.5 Corners أو Away To Score in 2nd Half{extra_notes}"
-            )
-        if "2-2+" in text or "هدفين أو أكثر" in text:
-            return (
-                f"🏟️ {ctx['status_text']}{lg_label}\n"
-                f"{odds_banner}\n"
-                f"⚖️ الحكم الدستوري: سرب مهرجان الأهداف — فك الدمج إجباري (دقة 85%).\n"
-                f"🎯 الخيار الآمن (85% رصيد): Both Teams To Score - Yes (GG) أو Total Over 2.5\n"
-                f"💎 المنجم الفرعي (15% نصف وحدة): Total Over 3.5 Goals (بدون اشتراط 2-2){extra_notes}"
-            )
-        if "46" in text or "first goal time" in low:
-            return (
-                f"🏟️ {ctx['status_text']}{lg_label}\n"
-                f"{odds_banner}\n"
-                f"⚖️ الحكم الدستوري: سرب التوقيت المتأخر (تحفظ شوط أول وانفجار في الثاني).\n"
-                f"🎯 الخيار الآمن (85% رصيد): 2nd Half - Total Over 0.5 Goals (أو Total Over 1.5 عند د15')\n"
-                f"💎 المنجم الفرعي (15% نصف وحدة): Highest Scoring Half: 2nd Half أو Half-Time Draw (X){extra_notes}"
-            )
+            base_pick = "Away Team Corners Over 4.5"
+            base_mine = "Away Team Corners Over 6.5"
+            reason = "فك دمج سرب الضيف والركنيات: الضيف يضغط هجومياً لكن نتيجة الفوز غير مضمونة."
+        elif "2-2+" in text or "هدفين أو أكثر" in text:
+            base_pick = "Both Teams To Score - Yes (GG)"
+            base_mine = "Total Over 3.5 Goals"
+            reason = "فك دمج مهرجان الأهداف: المباراة مفتوحة هجومياً للطرفين دون اشتراط 2-2."
+        elif "46" in text or "first goal time" in low:
+            base_pick = "2nd Half - Total Over 0.5 Goals"
+            base_mine = "Half-Time Draw (X)"
+            reason = "تحفظ تكتيكي في الشوط الأول وانفجار الأهداف في الشوط الثاني."
+        elif "ريمونتادا" in text or "comeback" in low:
+            base_pick = "Home Team Total Over 1.5 Goals"
+            base_mine = "Home To Win 2nd Half - Yes"
+            reason = "المضيف يسيطر ميدانياً ويضغط للتعويض دون المخاطرة بالفوز الكامل."
+        else:
+            base_pick = "Yellow Cards - Total Over 2.5"
+            base_mine = "Half-Time Draw (X)"
+            reason = "فك دمج سرب التعادل والبطاقات: مواجهة بدنية متكافئة ومشحونة."
 
-
-        if "ريمونتادا" in text or "comeback" in low:
-            return (
-                f"🏟️ {ctx['status_text']}{lg_label}\n"
-                f"{odds_banner}\n"
-                f"⚖️ الحكم الدستوري: سرب الريمونتادا الحية (د{minute}').\n"
-                f"🎯 الخيار الآمن (85% رصيد): Home Team Over 1.5 Goals أو Double Chance 1X\n"
-                f"💎 المنجم الفرعي (15% نصف وحدة): Home To Win 2nd Half - Yes (أو Home Win From Behind){extra_notes}"
-            )
-        return (
-            f"🏟️ {ctx['status_text']}{lg_label}\n"
-            f"{odds_banner}\n"
-            f"⚖️ الحكم الدستوري: سرب التعادل والبطاقات — فك الدمج إجباري (دقة 84%).\n"
-            f"🎯 الخيار الآمن (85% رصيد): Yellow Cards Over 2.5 أو Both Teams To Score (GG)\n"
-            f"💎 المنجم الفرعي (15% نصف وحدة): Half-Time Draw (X) أو HT/FT: X/1 or X/2{extra_notes}"
-        )
-
-    # 2. تقنية الفيديو VAR
-    if re.search(r"\bvar\b", low) or "فيديو" in text:
+    elif re.search(r"\bvar\b", low) or "فيديو" in text:
         second_tier = any(k in low or k in ctx["league"].lower() for k in ["championship", "2. bundesliga", "serie b", "ligue 2", "laliga 2"])
         if second_tier or not ctx["is_major_var"]:
-            return (
-                f"🏟️ {ctx['status_text']}{lg_label}\n"
-                f"{odds_banner}\n"
-                f"⚖️ الحكم الدستوري: إشارة VAR في بطولة غير كبرى/درجة ثانية (حظر سوق VAR).\n"
-                f"🎯 الخيار الآمن (85% رصيد): Both Teams To Score - Yes (GG) (دقة 100%)\n"
-                f"💎 المنجم الفرعي: Total Over 2.5 Goals{extra_notes}"
-            )
-        return (
-            f"🏟️ {ctx['status_text']}{lg_label}\n"
-            f"{odds_banner}\n"
-            f"⚖️ الحكم الدستوري: إشارة VAR في بطولة كبرى معتمدة.\n"
-            f"🎯 الخيار الآمن (85% رصيد): VAR Review - Yes (بشرط أودز > 1.75)\n"
-            f"💎 المنجم الفرعي (15% نصف وحدة): Penalty Awarded OR Red Card - Yes (أو Goal Disallowed - Yes){extra_notes}"
-        )
+            base_pick = "Both Teams To Score - Yes (GG)"
+            base_mine = "Total Over 2.5 Goals"
+            reason = "حظر سوق VAR في الدرجة الثانية وتحويله إلى سوق الأهداف المتبادلة (دقة 100%)."
+        else:
+            base_pick = "VAR Review in Match - Yes"
+            base_mine = "Penalty Awarded OR Red Card - Yes"
+            reason = "مواجهة عالية الإيقاع في بطولة كبرى معتمدة لتقنية الفيديو."
 
-    # 3. البطاقات الحية (اختيار ذكي بين Over و Under حسب الدقيقة والأودز 1.75)
-    if "بطاق" in text or "cards" in low or "cartons" in low:
+    elif "بطاق" in text or "cards" in low or "cartons" in low:
+        y_over_25 = odds_map.get("Over_2.5")
         if minute >= 58 or minute == 0:
-            return (
-                f"🏟️ {ctx['status_text']}{lg_label}\n"
-                f"{odds_banner}\n"
-                f"⚖️ الحكم الدستوري: بطاقات حية (د{minute if minute else '58+'}) — ارتداد وتهدئة الحكم (دقة 94%).\n"
-                f"🎯 الخيار الآمن (Under): Yellow Cards - Total Under 5.5 (أودز >= 1.35)\n"
-                f"⚡ البديل الهجومي (Over): إذا لم تصدر البطاقة الثالثة بعد وأودز Over 2.5 < 1.75 ادخل Over 2.5.\n"
-                f"💎 المنجم الفرعي (15% نصف وحدة): Red Card in Match - Yes (إذا النتيجة تعادل أو ديربي){extra_notes}"
-            )
-        return (
-            f"🏟️ {ctx['status_text']}{lg_label}\n"
-            f"{odds_banner}\n"
-            f"⚖️ الحكم الدستوري: بطاقات حية مبكرة (د{minute}) — قاعدة عتبة الأودز 1.75.\n"
-            f"🎯 الخيار الآمن: إذا أودز Over 2.5 < 1.75 العب Over 2.5؛ وإلا اقلب عكسياً إلى Yellow Cards Under 6.5.\n"
-            f"💎 المنجم الفرعي: Penalty OR Red Card - Yes{extra_notes}"
-        )
+            base_pick = "Yellow Cards - Total Under 5.5"
+            base_mine = "Red Card in Match - Yes"
+            reason = f"الدقيقة {minute if minute else '58+'}': الحكم يهدئ اللعب ويتجنب إشهار البطاقات الصفراء المتأخرة (دقة 94%)."
+        elif y_over_25 and y_over_25 < 1.75:
+            base_pick = "Yellow Cards - Total Over 2.5"
+            base_mine = "Penalty Awarded OR Red Card - Yes"
+            reason = f"بطاقات مبكرة في د{minute}' وأودز Over 2.5 ممتاز ({y_over_25} < 1.75)."
+        else:
+            base_pick = "Yellow Cards - Total Under 6.5"
+            base_mine = "Yellow Cards - Total Over 2.5"
+            reason = f"تأمين سقف البطاقات المبكر في د{minute}' وفق عتبة الأودز 1.75."
 
-    # 4. الركنيات الحية (موازنة ذكية بين الاختراق السريع -1.5 والسقف العكسي +1.5)
-    if "ركني" in text or "corners" in low:
+    elif "ركني" in text or "corners" in low:
         line_m = re.search(r"(\d+\.5)", text)
         line_val = float(line_m.group(1)) if line_m else 9.5
-        step_down_over = round(line_val - 1.5, 1)
-        reverse_under = round(line_val + 1.5, 1)
-        if minute >= 66:
-            return (
-                f"🏟️ {ctx['status_text']}{lg_label}\n"
-                f"{odds_banner}\n"
-                f"⚖️ الحكم الدستوري: ركنيات متأخرة (د{minute}') — تجميد العداد والتبديلات (دقة 91%).\n"
-                f"🎯 الخيار الآمن (Under): Asian Corners Under {reverse_under} (أودز >= 1.40)\n"
-                f"💎 المنجم الفرعي: Goal Scored by Header - Yes{extra_notes}"
-            )
-        return (
-            f"🏟️ {ctx['status_text']}{lg_label}\n"
-            f"{odds_banner}\n"
-            f"⚖️ الحكم الدستوري: ركنيات حية (د{minute if minute else '45'}' | خط البوت {line_val}) — قرار مزدوج (دقة 91%).\n"
-            f"🎯 الخيار الآمن (Over السريع): Corners Over {step_down_over} (نزول 1.5 خط للربح السريع قبل د75')\n"
-            f"🛡️ الخيار العكسي (Under إذا أودز Over ضعيف): Asian Corners Under {reverse_under}\n"
-            f"💎 المنجم الفرعي (أودز 2.75+): Goal Scored by Header - Yes (أو Race to 9 Corners للمهاجم){extra_notes}"
-        )
-    # 5. فوكر-بلانك والقناص المتأخر (قرار Over / Under حسب السكور والأودز 1.75)
-    if "فوكر" in text or "fokker" in low or "قناص" in text or "القاتلة" in text:
+        if minute >= 65:
+            base_pick = f"Asian Corners Under {round(line_val + 1.5, 1)}"
+            base_mine = "Goal Scored by Header - Yes"
+            reason = f"الدقيقة {minute}': تباطؤ وتيرة الركنيات وتبديلات المدربين تجمد العداد (دقة 91%)."
+        else:
+            base_pick = f"Corners - Total Over {round(line_val - 1.5, 1)}"
+            base_mine = "Goal Scored by Header - Yes"
+            reason = f"نزول 1.5 خط عن تقدير البوت ({line_val}) لاقتناص الاختراق السريع قبل د75' (دقة 91%)."
+
+    elif "فوكر" in text or "fokker" in low or "قناص" in text or "القاتلة" in text:
         next_over = round(tot_goals + 0.5, 1)
         safe_under = round(tot_goals + 1.5, 1)
         over_price = odds_map.get(f"Over_{next_over}")
-        price_verdict = (
-            f"سعر Over {next_over} الحقيقي هو {over_price} "
-            + ("(✅ مقبول <= 1.75 — ادخل Over فوراً)" if over_price <= 1.75 else "(🛑 مرتفع > 1.75 — ممنوع الطردي، اقلب Under)")
-            if over_price else "تحقق من Linebet: إذا أودز Over +0.5 <= 1.75 ادخل Over؛ وإذا > 1.75 العب Under +1.5"
-        )
-        return (
-            f"🏟️ {ctx['status_text']}{lg_label}\n"
-            f"{odds_banner}\n"
-            f"⚖️ الحكم الدستوري: ضغط متأخر / فوكر-بلانك (د{minute if minute else '70'}' | السكور {h_sc}-{a_sc}).\n"
-            f"📊 قرار السعر الذكي: {price_verdict}\n"
-            f"🎯 الخيار الآمن (85% رصيد): Total Over {next_over} (أودز <= 1.75) أو Total Under {safe_under} (أودز > 1.75)\n"
-            f"💎 المنجم الفرعي (15% نصف وحدة): Goal in Injury Time (90'+) - Yes (أو Substitute To Score - Yes)\n"
-            f"🛑 قاعدة عدم المطاردة: إذا سُجل هدف في نفس دقيقة الإشارة تجاوز المباراة فوراً.{extra_notes}"
-        )
+        if over_price and over_price > 1.75:
+            base_pick = f"Total Under {safe_under}"
+            base_mine = "Goal in Injury Time (90'+) - Yes"
+            reason = f"سعر Over {next_over} مرتفع ({over_price} > 1.75)؛ الدخول العكسي يمنع هدفين متأخرين."
+        else:
+            base_pick = f"Total Over {next_over}"
+            base_mine = "Goal in Injury Time (90'+) - Yes"
+            reason = f"انهيار دفاعي في د{minute}' عند السكور {h_sc}-{a_sc} يرشح هدفاً واحداً إضافياً."
 
-            # 6. اللاعبون والتسديدات والهدافين
-    if "player_" in low or "كومبو تسديدات" in text or "تسديدات المؤطرة" in text or "هداف" in text or "goalscorer" in low or "👤" in text:
+    elif "player_" in low or "كومبو تسديدات" in text or "تسديدات المؤطرة" in text or "هداف" in text or "goalscorer" in low or "👤" in text:
         if "هداف" in text or "scorer" in low:
-            return (
-                f"🏟️ {ctx['status_text']}{lg_label}\n"
-                f"⚖️ الحكم الدستوري: سوق الهدافين (يُعتمد حصرياً في اليويفا والـ 5 الكبرى).\n"
-                f"🎯 الخيار الآمن (نصف وحدة): Anytime Goalscorer - Yes\n"
-                f"💎 المنجم الفرعي (أودز 3.20+): Player To Score in 1st Half - Yes (المهاجمون يضربون مبكراً قبل الاستبدال في د61'-66'){extra_notes}"
-            )
-        return (
-            f"🏟️ {ctx['status_text']}{lg_label}\n"
-            f"⚖️ الحكم الدستوري: تسديدات اللاعبين — حماية من فخ التبديل في د65' (دقة 91%).\n"
-            f"🎯 الخيار الآمن (85% رصيد): Player Shots on Target: Over 0.5 (تسديدة واحدة فقط — احذف Over 1.5 نهائياً)\n"
-            f"💎 المنجم الفرعي (15% نصف وحدة): Player To Score Or Assist - Yes{extra_notes}"
-        )
+            base_pick = "Anytime Goalscorer - Yes"
+            base_mine = "Player To Score in 1st Half - Yes"
+            reason = "المهاجمون الأساسيون يسجلون مبكراً قبل الاستبدال المعتاد في د61'-66'."
+        else:
+            base_pick = "Player Shots on Target: Over 0.5"
+            base_mine = "Player To Score Or Assist - Yes"
+            reason = "تسديدة واحدة مؤطرة فقط لتفادي فخ استبدال اللاعب في الدقيقة 65' (دقة 91%)."
 
-    # 7. الطاقم الطبي وركلات الجزاء
-    if "طبي" in text or "medical" in low:
-        return (
-            f"🏟️ {ctx['status_text']}{lg_label}\n"
-            f"⚖️ الحكم الدستوري: إشارة الطاقم الطبي — لا تراهن على الطاقم الطبي!\n"
-            f"🎯 التحويل الذكي: 1st Half - Total Under 1.5 Goals (أو Total Corners Under بسبب التوقفات وموت الإيقاع){extra_notes}"
-        )
+    elif "طبي" in text or "medical" in low:
+        base_pick = "1st Half - Total Under 1.5 Goals"
+        base_mine = "Total Corners Under 9.5"
+        reason = "التوقفات الطبية تقتل إيقاع اللعب وتستنزف وقت الشوط."
 
-    if "جزاء" in text or "penalty" in low:
-        return (
-            f"🏟️ {ctx['status_text']}{lg_label}\n"
-            f"{odds_banner}\n"
-            f"⚖️ الحكم الدستوري: إنذار ركلة جزاء — توسيع نطاق الاحتمال.\n"
-            f"🎯 الخيار الآمن (85% رصيد): 2nd Half - Total Over 1.5 Goals\n"
-            f"💎 المنجم الفرعي (15% نصف وحدة): Penalty Awarded OR Red Card - Yes{extra_notes}"
-        )
-    # 7.5 إشارة هدف الشوط الأول (1st Half - القوانين الثلاثة الموثقة)
-    if "الشوط الأول" in text or "1st half" in low or "1ère mi-temps" in low:
+    elif "جزاء" in text or "penalty" in low:
+        base_pick = "2nd Half - Total Over 1.5 Goals"
+        base_mine = "Penalty Awarded OR Red Card - Yes"
+        reason = "توسيع نطاق الاحتمال في مباريات الاحتكاك العالي داخل المنطقة."
+    elif "الشوط الأول" in text or "1st half" in low or "1ère mi-temps" in low:
         if "under" in low or "أقل من" in text:
-            return (
-                f"🏟️ {ctx['status_text']}{lg_label}\n"
-                f"{odds_banner}\n"
-                f"⚖️ الحكم الدستوري: حظر إغلاق الشوط الأول (Under 1.5 يفشل دائماً في رادارك).\n"
-                f"🎯 التحويل الذكي (85% رصيد): Total Over 1.5 Goals للمباراة كاملة (أو 1st Half Over 0.5 إذا ما زالت 0-0){extra_notes}"
-            )
-        if tot_goals == 0 and minute >= 24:
-            return (
-                f"🏟️ {ctx['status_text']}{lg_label}\n"
-                f"{odds_banner}\n"
-                f"⚖️ الحكم الدستوري: فيتو الشوط الأول الميت (د{minute}' والنتيجة 0-0).\n"
-                f"🛑 القرار: ألغِ الشوط الأول فوراً ولا تراهن عليه!\n"
-                f"🎯 البديل الذكي: انتظر الاستراحة والعب 2nd Half - Total Over 0.5 Goals.{extra_notes}"
-            )
-        if "0.5" in text and tot_goals == 0:
-            return (
-                f"🏟️ {ctx['status_text']}{lg_label}\n"
-                f"{odds_banner}\n"
-                f"⚖️ الحكم الدستوري: هدف الشوط الأول المبكر (دقة 100% في السجلات).\n"
-                f"🎯 الخيار الآمن (85% رصيد): 1st Half - Total Over 0.5 Goals (بشرط أودز >= 1.50){extra_notes}"
-            )
-        next_ft_over = round(tot_goals + 0.5, 1)
-        return (
-            f"🏟️ {ctx['status_text']}{lg_label}\n"
-            f"{odds_banner}\n"
-            f"⚖️ الحكم الدستوري: إشارة الشوط الأول الحية (د{minute}' | السكور {h_sc}-{a_sc}) — حماية من ضيق وقت الشوط الأول.\n"
-            f"🎯 الخيار الآمن (95% نجاح): Total Over {next_ft_over} (للمباراة كاملة) أو 2nd Half - Total Over 0.5 Goals\n"
-            f"💎 المنجم الفرعي (في الهولندي والألماني فقط): 1st Half - Total Over {next_ft_over}{extra_notes}"
-        )
-    # 8. الخط الآسيوي والأهداف (قبل البث والمباشر — قرار ذكي بين Over و Under)
-    if ctx["is_live"] and tot_goals >= 3 and minute <= 52 and abs(h_sc - a_sc) >= 3 and not ctx["is_open_league"] and "هوكس" not in text:
-        return (
-            f"🏟️ {ctx['status_text']}{lg_label}\n"
-            f"{odds_banner}\n"
-            f"⚖️ الحكم الدستوري: قانون تشبع الشوط الأول (تقدم عريض {h_sc}-{a_sc} مبكراً).\n"
-            f"🎯 الخيار الآمن (Under): 2nd Half - Total Under 1.5 Goals (دقة 88% لأن الفائز يهدئ اللعب)\n"
-            f"🛑 تحذير: تجنب الخط الآسيوي المرتفع Over 4.0 / 5.0 هنا.{extra_notes}"
-        )
+            base_pick = "Total Over 1.5 Goals"
+            base_mine = "1st Half - Total Over 0.5 Goals"
+            reason = "حظر إغلاق الشوط الأول وتحويل الإشارة إلى أهداف المباراة الكاملة."
+        elif tot_goals == 0 and minute >= 24:
+            base_pick = "2nd Half - Total Over 0.5 Goals"
+            base_mine = "Half-Time Draw (X)"
+            reason = f"فيتو الشوط الأول الميت (0-0 في د{minute}')؛ الانتظار للشوط الثاني."
+        elif "0.5" in text and tot_goals == 0:
+            base_pick = "1st Half - Total Over 0.5 Goals"
+            base_mine = "Total Over 1.5 Goals"
+            reason = "إيقاع هجومي مبكر يرجح هدفاً قبل الاستراحة (دقة 100%)."
+        else:
+            base_pick = f"Total Over {round(tot_goals + 0.5, 1)}"
+            base_mine = "2nd Half - Total Over 0.5 Goals"
+            reason = f"حماية من ضيق وقت الشوط الأول بعد {tot_goals} أهداف مبكرة (دقة 95%)."
 
-    if ctx["is_live"] and tot_goals >= 4:
-        return (
-            f"🏟️ {ctx['status_text']}{lg_label}\n"
-            f"{odds_banner}\n"
-            f"⚖️ الحكم الدستوري: قاعدة السقف الإضافي بعد 4 أهداف حية.\n"
-            f"🎯 الخيار الآمن (Under): Total Under 5.5 Goals (أو Under {tot_goals + 1.5}){extra_notes}"
-        )
+    else:
+        if ctx["is_live"] and tot_goals >= 3 and minute <= 52 and abs(h_sc - a_sc) >= 3 and not ctx["is_open_league"] and "هوكس" not in text:
+            base_pick = "2nd Half - Total Under 1.5 Goals"
+            base_mine = f"Total Under {round(tot_goals + 1.5, 1)}"
+            reason = f"تشبع الشوط الأول ({h_sc}-{a_sc})؛ الفريق المتقدم يهدئ اللعب في الثاني."
+        elif ctx["is_live"] and tot_goals >= 4:
+            base_pick = "Total Under 5.5 Goals"
+            base_mine = f"Total Under {round(tot_goals + 1.5, 1)}"
+            reason = "قاعدة السقف الإضافي بعد تسجيل 4 أهداف حية."
+        elif "خط آسيوي حي" in text or ctx["is_live"]:
+            line_m = re.search(r"(\d+\.0)", text)
+            asian_ln = line_m.group(1) if line_m else f"{tot_goals + 1}.0"
+            base_pick = f"Asian Total Over {asian_ln}"
+            base_mine = "2nd Half - Total Over 0.5 Goals"
+            reason = f"ضغط هجومي مباشر في د{minute}' يرجح استمرار التسجيل."
+        else:
+            w1_odds = odds_map.get("W1")
+            if w1_odds and w1_odds < 1.85 and not ctx["is_cup"]:
+                base_pick = "Home Team Over 1.5 Goals"
+                base_mine = "Total Goals: 3 or 4"
+                reason = f"المضيف مرشح قوي بأودز {w1_odds} (< 1.85) في دوري منتظم."
+            else:
+                base_pick = "Asian Total Over 2.0"
+                base_mine = "Total Goals: 3 or 4"
+                reason = "الخط الآسيوي الآمن 2.0 (ادخل Total Over 1.5 عند د15' إذا كانت 0-0 بأودز 1.75+)."
 
-    w1_odds = odds_map.get("W1")
-    home_fav_note = (
-        f"\n🔥 المضيف مرشح قوي بأودز {w1_odds} (< 1.85): خيار Home Team Over 1.5 Goals ممتاز بأودز ~1.85!"
-        if (w1_odds and w1_odds < 1.85 and not ctx["is_cup"]) else ""
+    final_pick, mine_pick, verdict_reason = _consult_ai_verdict(
+        text, ctx, base_pick, base_mine, reason
     )
+
     return (
         f"🏟️ {ctx['status_text']}{lg_label}\n"
         f"{odds_banner}\n"
-        f"⚖️ الحكم الدستوري: خط الأهداف الآسيوي (دقة 90.5%).\n"
-        f"🎯 الخيار الآمن (85% رصيد): انتظر الدقيقة 15'-20' (0-0 مع 3 تسديدات) والعب Total Over 1.5 Goals (أودز 1.75+) أو Asian Total Over 2.0{home_fav_note}\n"
-        f"💎 المنجم الفرعي (15% نصف وحدة): Total Goals: 3 or 4 (Multi-Goals 3-4) أو 1st Half Over 1.5 (في الهولندي والألماني)\n"
-        f"🛑 فيتو د25': إذا وصلت د25' والنتيجة 0-0 والتسديدات على المرمى <= 1 ألغِ المباراة فوراً.{extra_notes}"
+        f"🎯 القرار التنفيذي الحاسم (Linebet):\n"
+        f"👉 {final_pick}\n\n"
+        f"💎 المنجم الفرعي (أودز مرتفع - نصف وحدة):\n"
+        f"👉 {mine_pick}\n\n"
+        f"🧠 الخلاصة الهندسية:\n"
+        f"{verdict_reason}{extra_notes}"
     )
-
 
 def send_tg_reply(chat_id, text):
     url = f"{TG_BASE}{ADVISOR_TG_TOKEN}/sendMessage"
@@ -504,7 +488,6 @@ def send_tg_reply(chat_id, text):
         headers={"Content-Type": "application/json"}
     )
     urllib.request.urlopen(req, timeout=15)
-
 
 class handler(BaseHTTPRequestHandler):
     def do_GET(self):
@@ -527,3 +510,4 @@ class handler(BaseHTTPRequestHandler):
         self.send_response(200)
         self.end_headers()
         self.wfile.write(b"OK")
+
