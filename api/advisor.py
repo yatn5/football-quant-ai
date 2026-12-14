@@ -292,6 +292,16 @@ def apply_constitution(text):
                 f"🎯 الخيار الآمن (85% رصيد): Both Teams To Score - Yes (GG) أو Total Over 2.5\n"
                 f"💎 المنجم الفرعي (15% نصف وحدة): Total Over 3.5 Goals (بدون اشتراط 2-2){extra_notes}"
             )
+         if "46" in text or "first goal time" in low:
+            return (
+                f"🏟️ {ctx['status_text']}{lg_label}\n"
+                f"{odds_banner}\n"
+                f"⚖️ الحكم الدستوري: سرب التوقيت المتأخر (تحفظ شوط أول وانفجار في الثاني).\n"
+                f"🎯 الخيار الآمن (85% رصيد): 2nd Half - Total Over 0.5 Goals (أو Total Over 1.5 عند د15')\n"
+                f"💎 المنجم الفرعي (15% نصف وحدة): Highest Scoring Half: 2nd Half أو Half-Time Draw (X){extra_notes}"
+            )
+
+
         if "ريمونتادا" in text or "comeback" in low:
             return (
                 f"🏟️ {ctx['status_text']}{lg_label}\n"
