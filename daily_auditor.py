@@ -437,7 +437,7 @@ class DailyQuantAuditor:
                                                 )
                                                 if not p_nm:
                                                     continue
-                                                p_goals, p_sot = 0.0, 0.0
+                                                p_goals, p_sot, p_cards = 0.0, 0.0, 0.0
                                                 for pst in pl.get("stats") or []:
                                                     sn = str(
                                                         pst.get("name") or ""
@@ -450,9 +450,14 @@ class DailyQuantAuditor:
                                                         p_sot = float(
                                                             pst.get("value") or 0
                                                         )
+                                                    elif sn in ("yellowcards", "redcards", "yellow_cards", "red_cards"):
+                                                        p_cards += float(
+                                                            pst.get("value") or 0
+                                                        )
                                                 stat_entry = {
                                                     "goals": p_goals,
                                                     "sot": p_sot,
+                                                    "cards": p_cards,
                                                     "last": p_last,
                                                 }
                                                 player_stats[p_nm] = stat_entry
@@ -608,7 +613,32 @@ class DailyQuantAuditor:
                 return "WON" if res.get("a_ft", 0) > res.get("h_ft", 0) else "LOST"
             if "x (draw)" in m:
                 return "WON" if res.get("h_ft", 0) == res.get("a_ft", 0) else "LOST"
+                
+        if m.startswith("player card duo:"):
+            players_map = res.get("players") or {}
+            if not players_map:
+                return "PENDING" if (not is_finished) else "VOID"
 
+            duo_names = re.split(r"\s*&\s*|\s+and\s+|\s+و\s+", home_name)
+            matched_any = False
+            for raw_p in duo_names:
+                p_full = normalize_text(raw_p)
+                p_last = p_full.split()[-1] if p_full else ""
+                p_data = players_map.get(p_full) or (players_map.get(p_last) if len(p_last) >= 4 else None)
+                if not p_data:
+                    for k, v in players_map.items():
+                        if (p_full and p_full in k) or (p_last and len(p_last) >= 4 and p_last in k):
+                            p_data = v
+                            break
+                if p_data:
+                    matched_any = True
+                    if float(p_data.get("cards", 0)) >= 1.0:
+                        return "WON"
+
+            if not matched_any:
+                return "PENDING" if (not is_finished) else "VOID"
+            return "LOST" if is_finished else "PENDING"
+            
         if (
             m.startswith("player goal:")
             or m.startswith("player 2+")
