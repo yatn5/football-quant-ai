@@ -304,106 +304,115 @@ class SportmonksDataFetcher:
         now_utc = datetime.now(timezone.utc)
         headers = {"User-Agent": "Mozilla/5.0"}
         seen_ids = set()
+        dates_range = [
+            now_utc.strftime("%Y%m%d"),
+            (now_utc + timedelta(days=1)).strftime("%Y%m%d"),
+        ]
 
         for lg in self.espn_leagues:
-            try:
-                url = f"{self.espn_base}/{lg}/scoreboard"
-                r = requests.get(url, headers=headers, timeout=8)
-                if r.status_code != 200:
-                    continue
-                data = r.json()
-                base_league_name = next(iter(data.get("leagues") or []), {}).get(
-                    "name", lg.upper()
-                )
-                events = data.get("events") or []
-                if not events:
-                    continue
-
-                self._load_league_standings_metrics(lg, headers)
-
-                for ev in events:
-                    st = ev.get("status", {}).get("type", {}).get("state", "")
-                    if st != "pre":
+            standings_loaded = False
+            for dt_str in dates_range:
+                try:
+                    url = f"{self.espn_base}/{lg}/scoreboard?dates={dt_str}"
+                    r = requests.get(url, headers=headers, timeout=8)
+                    if r.status_code != 200:
                         continue
-                    match_id = str(ev.get("id", ""))
-                    if not match_id or match_id in seen_ids:
-                        continue
-                    seen_ids.add(match_id)
-
-                    date_str = ev.get("date", "")
-                    if len(date_str) < 16:
-                        continue
-                    kickoff_utc = datetime.strptime(
-                        date_str[:16], "%Y-%m-%dT%H:%M"
-                    ).replace(tzinfo=timezone.utc)
-                    mins_left = (kickoff_utc - now_utc).total_seconds() / 60.0
-
-                    if not (min_minutes <= mins_left <= max_minutes):
-                        continue
-
-                    comp = next(iter(ev.get("competitions") or []), {})
-                    competitors = comp.get("competitors") or []
-                    home = next(
-                        (c for c in competitors if c.get("homeAway") == "home"), {}
+                    data = r.json()
+                    base_league_name = next(iter(data.get("leagues") or []), {}).get(
+                        "name", lg.upper()
                     )
-                    away = next(
-                        (c for c in competitors if c.get("homeAway") == "away"), {}
-                    )
-                    if not home or not away:
+                    events = data.get("events") or []
+                    if not events:
                         continue
 
-                    h_team = home.get("team", {})
-                    a_team = away.get("team", {})
-                    h_name = h_team.get("displayName", "")
-                    a_name = a_team.get("displayName", "")
-                    if not h_name or not a_name:
-                        continue
+                    if not standings_loaded:
+                        self._load_league_standings_metrics(lg, headers)
+                        standings_loaded = True
 
-                    h_logo = self._build_valid_logo(h_team)
-                    a_logo = self._build_valid_logo(a_team)
-                    real_league = self._resolve_real_league_name(
-                        ev, lg, base_league_name
-                    )
+                    for ev in events:
+                        st = ev.get("status", {}).get("type", {}).get("state", "")
+                        if st != "pre":
+                            continue
+                        match_id = str(ev.get("id", ""))
+                        if not match_id or match_id in seen_ids:
+                            continue
+                        seen_ids.add(match_id)
 
-                    if self._is_banned(real_league, h_name, a_name, h_logo, a_logo):
-                        continue
+                        date_str = ev.get("date", "")
+                        if len(date_str) < 16:
+                            continue
+                        kickoff_utc = datetime.strptime(
+                            date_str[:16], "%Y-%m-%dT%H:%M"
+                        ).replace(tzinfo=timezone.utc)
+                        mins_left = (kickoff_utc - now_utc).total_seconds() / 60.0
 
-                    h_prob, a_prob = 0.44, 0.34
-                    first_odd = next(iter(comp.get("odds") or []), {})
-                    if first_odd:
-                        details = str(first_odd.get("details") or "")
-                        if h_team.get("abbreviation", "") in details:
-                            h_prob, a_prob = 0.54, 0.26
-                        elif a_team.get("abbreviation", "") in details:
-                            h_prob, a_prob = 0.26, 0.54
+                        if not (min_minutes <= mins_left <= max_minutes):
+                            continue
 
-                    local_time = (
-                        kickoff_utc.astimezone(ZoneInfo("Africa/Casablanca")).strftime(
-                            "%d/%m %H:%M"
+                        comp = next(iter(ev.get("competitions") or []), {})
+                        competitors = comp.get("competitors") or []
+                        home = next(
+                            (c for c in competitors if c.get("homeAway") == "home"), {}
                         )
-                        + " (المغرب)"
-                    )
-                    espn_fixtures.append(
-                        {
-                            "id": f"espn_{match_id}",
-                            "raw_id": match_id,
-                            "lg_code": lg,
-                            "kickoff": local_time,
-                            "starting_at_timestamp": int(kickoff_utc.timestamp()),
-                            "league": real_league,
-                            "home_id": h_name,
-                            "home_name": h_name,
-                            "home_logo": h_logo,
-                            "away_id": a_name,
-                            "away_name": a_name,
-                            "away_logo": a_logo,
-                            "home_prob": h_prob,
-                            "away_prob": a_prob,
-                        }
-                    )
-            except Exception:
-                continue
+                        away = next(
+                            (c for c in competitors if c.get("homeAway") == "away"), {}
+                        )
+                        if not home or not away:
+                            continue
+
+                        h_team = home.get("team", {})
+                        a_team = away.get("team", {})
+                        h_name = h_team.get("displayName", "")
+                        a_name = a_team.get("displayName", "")
+                        if not h_name or not a_name:
+                            continue
+
+                        h_logo = self._build_valid_logo(h_team)
+                        a_logo = self._build_valid_logo(a_team)
+                        real_league = self._resolve_real_league_name(
+                            ev, lg, base_league_name
+                        )
+
+                        if self._is_banned(real_league, h_name, a_name, h_logo, a_logo):
+                            continue
+
+                        h_prob, a_prob = 0.44, 0.34
+                        first_odd = next(iter(comp.get("odds") or []), {})
+                        if first_odd:
+                            details = str(first_odd.get("details") or "")
+                            if h_team.get("abbreviation", "") in details:
+                                h_prob, a_prob = 0.54, 0.26
+                            elif a_team.get("abbreviation", "") in details:
+                                h_prob, a_prob = 0.26, 0.54
+
+                        local_time = (
+                            kickoff_utc.astimezone(ZoneInfo("Africa/Casablanca")).strftime(
+                                "%d/%m %H:%M"
+                            )
+                            + " (المغرب)"
+                        )
+                        espn_fixtures.append(
+                            {
+                                "id": f"espn_{match_id}",
+                                "raw_id": match_id,
+                                "lg_code": lg,
+                                "kickoff": local_time,
+                                "starting_at_timestamp": int(kickoff_utc.timestamp()),
+                                "league": real_league,
+                                "home_id": h_name,
+                                "home_name": h_name,
+                                "home_logo": h_logo,
+                                "away_id": a_name,
+                                "away_name": a_name,
+                                "away_logo": a_logo,
+                                "home_prob": h_prob,
+                                "away_prob": a_prob,
+                            }
+                        )
+                except Exception:
+                    continue
         return espn_fixtures
+
 
     def get_upcoming_fixtures(self, min_minutes=5, max_minutes=1440):
         ready_fixtures = []
