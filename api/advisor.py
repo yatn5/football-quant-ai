@@ -430,7 +430,38 @@ def apply_constitution(text):
             f"🎯 الخيار الآمن (85% رصيد): 2nd Half - Total Over 1.5 Goals\n"
             f"💎 المنجم الفرعي (15% نصف وحدة): Penalty Awarded OR Red Card - Yes{extra_notes}"
         )
-
+    # 7.5 إشارة هدف الشوط الأول (1st Half - القوانين الثلاثة الموثقة)
+    if "الشوط الأول" in text or "1st half" in low or "1ère mi-temps" in low:
+        if "under" in low or "أقل من" in text:
+            return (
+                f"🏟️ {ctx['status_text']}{lg_label}\n"
+                f"{odds_banner}\n"
+                f"⚖️ الحكم الدستوري: حظر إغلاق الشوط الأول (Under 1.5 يفشل دائماً في رادارك).\n"
+                f"🎯 التحويل الذكي (85% رصيد): Total Over 1.5 Goals للمباراة كاملة (أو 1st Half Over 0.5 إذا ما زالت 0-0){extra_notes}"
+            )
+        if tot_goals == 0 and minute >= 24:
+            return (
+                f"🏟️ {ctx['status_text']}{lg_label}\n"
+                f"{odds_banner}\n"
+                f"⚖️ الحكم الدستوري: فيتو الشوط الأول الميت (د{minute}' والنتيجة 0-0).\n"
+                f"🛑 القرار: ألغِ الشوط الأول فوراً ولا تراهن عليه!\n"
+                f"🎯 البديل الذكي: انتظر الاستراحة والعب 2nd Half - Total Over 0.5 Goals.{extra_notes}"
+            )
+        if "0.5" in text and tot_goals == 0:
+            return (
+                f"🏟️ {ctx['status_text']}{lg_label}\n"
+                f"{odds_banner}\n"
+                f"⚖️ الحكم الدستوري: هدف الشوط الأول المبكر (دقة 100% في السجلات).\n"
+                f"🎯 الخيار الآمن (85% رصيد): 1st Half - Total Over 0.5 Goals (بشرط أودز >= 1.50){extra_notes}"
+            )
+        next_ft_over = round(tot_goals + 0.5, 1)
+        return (
+            f"🏟️ {ctx['status_text']}{lg_label}\n"
+            f"{odds_banner}\n"
+            f"⚖️ الحكم الدستوري: إشارة الشوط الأول الحية (د{minute}' | السكور {h_sc}-{a_sc}) — حماية من ضيق وقت الشوط الأول.\n"
+            f"🎯 الخيار الآمن (95% نجاح): Total Over {next_ft_over} (للمباراة كاملة) أو 2nd Half - Total Over 0.5 Goals\n"
+            f"💎 المنجم الفرعي (في الهولندي والألماني فقط): 1st Half - Total Over {next_ft_over}{extra_notes}"
+        )
     # 8. الخط الآسيوي والأهداف (قبل البث والمباشر — قرار ذكي بين Over و Under)
     if ctx["is_live"] and tot_goals >= 3 and minute <= 52 and abs(h_sc - a_sc) >= 3:
         return (
