@@ -352,7 +352,7 @@ class UltimateWallStreetFootballAI:
                         alpha_score * (1.0 + min(0.25, kl_val * 2.0)) * fft_mult, 2
                     )
 
-                    if alpha_score < 1.12:
+                    if alpha_score < 0.99:
                         continue
 
 
@@ -399,10 +399,13 @@ class UltimateWallStreetFootballAI:
                     weather_note=f"مونت كارلو +2.5: {mc_sim.get('prob_over_2_5', 55)}%",
                 )
 
-                if not council_res.get("approved", True):
-                    _reject("multi_agent_council_veto")
-                    self.mark_sent(f["id"], f["home_name"], f["away_name"], "VETO")
-                    continue
+                if not council_res.get("approved", False):
+                    if council_res.get("status") == "VETOED":
+                        _reject("multi_agent_council_veto")
+                        self.mark_sent(f["id"], f["home_name"], f["away_name"], "VETO")
+                        continue
+                    else:
+                        council_res["council_verdict"] = f"اعتماد إحصائي مباشر (ثقة {top_mkt['posterior_prob']}% | ألفا {top_mkt['alpha_score']})"
 
                 qualified_opps.append(
                     {
