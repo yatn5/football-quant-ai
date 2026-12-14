@@ -319,7 +319,7 @@ def apply_constitution(text):
         )
 
     # 2. تقنية الفيديو VAR
-    if "var" in low or "فيديو" in text:
+    if re.search(r"\bvar\b", low) or "فيديو" in text:
         second_tier = any(k in low or k in ctx["league"].lower() for k in ["championship", "2. bundesliga", "serie b", "ligue 2", "laliga 2"])
         if second_tier or not ctx["is_major_var"]:
             return (
