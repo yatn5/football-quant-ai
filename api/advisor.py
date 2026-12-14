@@ -110,6 +110,11 @@ def fetch_verified_match_context(signal_text):
     min_m = re.search(r"د(\d+)", signal_text) or re.search(r"(\d+)'", signal_text)
     if min_m:
         ctx["minute"] = int(min_m.group(1))
+        
+    score_m = re.search(r"\((\d+)\)\s*🆚\s*\((\d+)\)", signal_text)
+    if score_m:
+        ctx["h_score"] = int(score_m.group(1))
+        ctx["a_score"] = int(score_m.group(2))
 
     # 1. جلب بيانات المباراة الحقيقية من ESPN Scoreboard
     try:
