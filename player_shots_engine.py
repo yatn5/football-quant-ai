@@ -389,6 +389,7 @@ class PlayerShotsQuantEngine:
 
         scorer_slots = max(0, 6 - int(sent_scorers))
         combo_slots = max(0, 9 - int(sent_combos))
+        combo_player_slots = max(0, 9 - int(sent_combos))
         card_duo_slots = max(0, 3 - int(sent_card_duos))
         if scorer_slots == 0 and combo_slots == 0 and card_duo_slots == 0:
             return
