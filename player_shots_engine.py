@@ -7,6 +7,15 @@ import requests
 from datetime import datetime, timezone
 from visual_card_generator import QuantVisualCardGenerator
 from daily_auditor import DailyQuantAuditor
+import unicodedata
+from referee_engine import RefereeStrictnessEngine
+from linebet_scanner import LinebetDirectScanner
+
+
+def _norm_player(name):
+    nfkd = unicodedata.normalize("NFKD", str(name or ""))
+    return "".join([c for c in nfkd if not unicodedata.combining(c)]).lower().strip()
+
 
 
 def clean_secret(key_name):
@@ -28,6 +37,8 @@ class PlayerShotsQuantEngine:
         ).decode()
         self.headers = {"User-Agent": "Mozilla/5.0"}
         self.card_gen = QuantVisualCardGenerator(TG_TOKEN, TG_CHAT_ID)
+        self.ref_engine = RefereeStrictnessEngine()
+        self.lb_scanner = LinebetDirectScanner()
         self.banned_keywords = (
             "ncaa", "college", "u17", "u18", "u19", "u20", "u21",
             "youth", "friendly", "womens", "women", "cup", "copa", "pokal", "trophy"
@@ -200,6 +211,157 @@ class PlayerShotsQuantEngine:
                 tickets.append(ticket)
 
         return tickets
+        
+    def _compute_player_card_hazard(self, p_entry, is_home, ref_mult, opp_fouls_drawn_90, hazard_oracle_map):
+        pos = str((p_entry.get("position") or {}).get("abbreviation", "")).upper()
+        athlete = p_entry.get("athlete") or {}
+        p_name = athlete.get("displayName", "")
+        p_norm = _norm_player(p_name)
+
+        is_core_defender = False
+        if pos in ("CB", "D", "DF", "SW"):
+            w_pos, is_core_defender = 1.15, True
+        elif pos in ("CDM", "DM", "CM", "M", "MF"):
+            w_pos, is_core_defender = 1.05, True
+        elif pos in ("LB", "RB", "LWB", "RWB"):
+            w_pos = 0.88
+        else:
+            w_pos = 0.85
+
+        stats = p_entry.get("stats") or []
+        apps, yellows, fouls = 0.0, 0.0, 0.0
+        for st in stats:
+            nm = str(st.get("name") or "").lower()
+            if nm in ("appearances", "gamesplayed"):
+                apps = float(st.get("value", 0))
+            elif nm in ("yellowcards", "yellow_cards"):
+                yellows = float(st.get("value", 0))
+            elif nm in ("foulscommitted", "fouls"):
+                fouls = float(st.get("value", 0))
+
+        base_yc_rate = (yellows / apps) if apps >= 4 else 0.24
+        fouls_90 = (fouls / apps) if apps >= 4 else 1.25
+
+        phi_friction = fouls_90 * max(1.0, opp_fouls_drawn_90) * ref_mult
+        friction_boost = 1.12 if phi_friction >= 1.85 else 1.0
+
+        oracle_lambda = 0.0
+        for k_name, lam_val in hazard_oracle_map.items():
+            if p_norm in k_name or k_name in p_norm or (len(p_norm.split()[-1]) >= 4 and p_norm.split()[-1] in k_name):
+                oracle_lambda = lam_val
+                break
+
+        oracle_boost = 1.18 if oracle_lambda >= 0.095 else (1.08 if oracle_lambda > 0 else 1.0)
+        home_adj = 0.96 if is_home else 1.06
+
+        p_raw = min(0.46, max(0.16, base_yc_rate * ref_mult * home_adj))
+        p_adj = min(0.52, p_raw * w_pos * friction_boost * oracle_boost)
+        return p_adj, is_core_defender
+
+    def _evaluate_card_duos_for_match(self, ev_id, lg_code, league_name, kickoff_utc, mins_left, home_team, away_team, h_logo, a_logo, rosters, card_duo_slots):
+        if card_duo_slots <= 0:
+            return None
+
+        ref_info = self.ref_engine.get_match_referee_profile(ev_id, lg_code)
+        ref_mult = float(ref_info.get("multiplier", 1.0))
+        if ref_mult < 1.15:
+            return None
+
+        lb_pcards = self.lb_scanner.get_player_cards_markets(home_team, away_team)
+        duo_markets = lb_pcards.get("duo_cards") or []
+        hazard_map = lb_pcards.get("first_card_hazards") or {}
+
+        starters_map = {}
+        for team_r in rosters:
+            is_home = team_r.get("homeAway") == "home"
+            side_key = "home" if is_home else "away"
+            for p_entry in team_r.get("roster") or []:
+                if not p_entry.get("starter", False):
+                    continue
+                athlete = p_entry.get("athlete") or {}
+                p_name = athlete.get("displayName", "")
+                if not p_name:
+                    continue
+                p_adj, is_core = self._compute_player_card_hazard(p_entry, is_home, ref_mult, 1.35, hazard_map)
+                info_obj = {
+                    "name": p_name,
+                    "norm": _norm_player(p_name),
+                    "last": _norm_player(p_name).split()[-1],
+                    "side": side_key,
+                    "p_adj": p_adj,
+                    "is_core": is_core,
+                }
+                starters_map[info_obj["norm"]] = info_obj
+
+        if len(starters_map) < 10:
+            return None
+
+        def _match_starter(lb_player_name):
+            n_lb = _norm_player(lb_player_name)
+            if n_lb in starters_map:
+                return starters_map[n_lb]
+            parts = [w for w in n_lb.split() if len(w) >= 4]
+            for st_obj in starters_map.values():
+                if any(w in st_obj["norm"] for w in parts):
+                    return st_obj
+            return None
+
+        if duo_markets:
+            best_duo = None
+            for duo in duo_markets:
+                s1 = _match_starter(duo["p1"])
+                s2 = _match_starter(duo["p2"])
+                if not s1 or not s2 or s1["norm"] == s2["norm"]:
+                    continue
+
+                pa, pb = s1["p_adj"], s2["p_adj"]
+                rho = 0.18 if s1["side"] == s2["side"] else 0.06
+                p_union = min(0.84, max(0.05, 1.0 - ((1.0 - pa) * (1.0 - pb)) + (rho * math.sqrt(pa * (1.0 - pa) * pb * (1.0 - pb)))))
+                lb_odds = float(duo["odds"])
+                ev_val = (p_union * lb_odds) - 1.0
+
+                if p_union >= 0.58 and ev_val >= 0.15:
+                    pick_id = f"PLAYER_CARD_DUO_{ev_id}_{s1['last']}_{s2['last']}"
+                    if self._is_sent_or_match_used(pick_id, ev_id, "PLAYER_CARD_DUO"):
+                        continue
+                    cand = {
+                        "pick_id": pick_id, "ev_id": ev_id, "league": league_name,
+                        "mins_left": int(mins_left), "kickoff": kickoff_utc.strftime("%H:%M") + " UTC",
+                        "home_team": home_team, "away_team": away_team, "h_logo": h_logo, "a_logo": a_logo,
+                        "p1": s1["name"], "p2": s2["name"], "prob": round(p_union * 100, 1),
+                        "odds_verified": True, "display_odds": lb_odds, "db_odds": lb_odds,
+                        "ev_pct": round(ev_val * 100, 1), "ref_label": ref_info.get("label", f"حكم صارم ×{ref_mult}"),
+                        "raw_label": duo["raw_label"],
+                    }
+                    if not best_duo or cand["ev_pct"] > best_duo["ev_pct"]:
+                        best_duo = cand
+            if best_duo:
+                return best_duo
+
+        if ref_mult < 1.18:
+            return None
+
+        core_starters = [s for s in starters_map.values() if s["is_core"]]
+        core_starters.sort(key=lambda x: x["p_adj"], reverse=True)
+        if len(core_starters) >= 2:
+            s1, s2 = core_starters[0], core_starters[1]
+            pa, pb = s1["p_adj"], s2["p_adj"]
+            rho = 0.18 if s1["side"] == s2["side"] else 0.06
+            p_union = min(0.84, max(0.05, 1.0 - ((1.0 - pa) * (1.0 - pb)) + (rho * math.sqrt(pa * (1.0 - pa) * pb * (1.0 - pb)))))
+            if p_union >= 0.58:
+                pick_id = f"PLAYER_CARD_DUO_{ev_id}_{s1['last']}_{s2['last']}"
+                if not self._is_sent_or_match_used(pick_id, ev_id, "PLAYER_CARD_DUO"):
+                    req_min_odds = round(1.15 / p_union, 2)
+                    return {
+                        "pick_id": pick_id, "ev_id": ev_id, "league": league_name,
+                        "mins_left": int(mins_left), "kickoff": kickoff_utc.strftime("%H:%M") + " UTC",
+                        "home_team": home_team, "away_team": away_team, "h_logo": h_logo, "a_logo": a_logo,
+                        "p1": s1["name"], "p2": s2["name"], "prob": round(p_union * 100, 1),
+                        "odds_verified": False, "display_odds": req_min_odds, "db_odds": 0.0,
+                        "ev_pct": 15.0, "ref_label": ref_info.get("label", f"حكم صارم ×{ref_mult}"),
+                        "raw_label": f"{s1['name']} & {s2['name']} - At least one yellow card",
+                    }
+        return None
 
     def scan_confirmed_lineups(self):
         print("Scanning Elite Lineups for Flexible Goalscorer & Diverse Multi-Tier SoT Combos...")
@@ -218,13 +380,23 @@ class PlayerShotsQuantEngine:
         ).fetchone()[0]
         conn_cap.close()
 
+        conn_c2 = sqlite3.connect("sent_matches.db")
+        sent_card_duos = conn_c2.execute(
+            "SELECT COUNT(*) FROM daily_sent_registry WHERE day_str = ? AND source_type = 'PLAYER_CARD_DUO'",
+            (today_str,),
+        ).fetchone()[0]
+        conn_c2.close()
+
         scorer_slots = max(0, 6 - int(sent_scorers))
-        combo_player_slots = max(0, 9 - int(sent_combos))
-        if scorer_slots == 0 and combo_player_slots == 0:
+        combo_slots = max(0, 9 - int(sent_combos))
+        card_duo_slots = max(0, 3 - int(sent_card_duos))
+        if scorer_slots == 0 and combo_slots == 0 and card_duo_slots == 0:
             return
 
         goal_candidates = []
         sot_combo_pool = []
+        card_duo_candidates = []
+
 
         for lg in self.leagues:
             try:
@@ -270,6 +442,12 @@ class PlayerShotsQuantEngine:
 
                     h_logo = self._build_valid_logo(h_obj.get("team", {}))
                     a_logo = self._build_valid_logo(a_obj.get("team", {}))
+                    duo_pick = self._evaluate_card_duos_for_match(
+                        ev_id, lg, league_name, kickoff_utc, mins_left,
+                        home_team, away_team, h_logo, a_logo, rosters, card_duo_slots
+                    )
+                    if duo_pick:
+                        card_duo_candidates.append(duo_pick)
 
                     best_match_scorer = None
                     best_match_sot = None
@@ -382,7 +560,52 @@ class PlayerShotsQuantEngine:
             except Exception as e:
                 print(f"Player scan note in {lg}: {e}")
                 continue
-
+        if card_duo_candidates and card_duo_slots > 0:
+            card_duo_candidates.sort(key=lambda x: (1 if x["odds_verified"] else 0, x["ev_pct"], x["prob"]), reverse=True)
+            for item in card_duo_candidates[:card_duo_slots]:
+                duo_title = f"{item['p1']} & {item['p2']}"
+                odds_txt = (
+                    f"💰 أودز Linebet المؤكد: {item['display_odds']} (+{item['ev_pct']}% EV)"
+                    if item["odds_verified"]
+                    else f"⚠️ الأودز الحي غير متاح | ادخل فقط إذا وجدته >= {item['display_odds']}"
+                )
+                caption = (
+                    f"🟨 قناص بطاقات اللاعبين الثنائية (تشكيلة أساسية مؤكدة)\n"
+                    f"🏆 {item['league']} | ينطلق خلال {item['mins_left']} دقيقة\n"
+                    f"⚔️ {item['home_team']} 🆚 {item['away_team']}\n"
+                    f"👥 الثنائي: {item['p1']} أو {item['p2']}\n"
+                    f"🎯 السوق: واحد على الأقل سيحصل على بطاقة صفراء\n"
+                    f"📊 الاحتمال الاتحادي: {item['prob']}%\n"
+                    f"{odds_txt}\n"
+                    f"⚖️ {item['ref_label']}\n"
+                    f"🎰 Linebet: {item['raw_label']}"
+                )
+                self.card_gen.create_and_send_card(
+                    {
+                        "league": f"CARD DUO SNIPER | {item['league']}",
+                        "kickoff": item["kickoff"],
+                        "home": item["p1"],
+                        "away": item["p2"],
+                        "home_logo": item["h_logo"],
+                        "away_logo": item["a_logo"],
+                        "top_market": {
+                            "linebet_name": f"{duo_title} - At Least One Yellow Card",
+                            "posterior_prob": item["prob"],
+                            "alpha_score": round(item["ev_pct"] / 10.0, 2),
+                            "min_odds": item["display_odds"],
+                            "cotesport_name": f"Carton: {item['p1']} ou {item['p2']}",
+                        },
+                    },
+                    caption,
+                )
+                self._mark_sent(item["pick_id"], item["ev_id"], "PLAYER_CARD_DUO")
+                DailyQuantAuditor().log_pick(
+                    item["pick_id"], duo_title, f"{item['home_team']} vs {item['away_team']}",
+                    item["league"], f"🟨 بطاقة ثنائية: {duo_title}",
+                    f"Player Card Duo: {duo_title} ({item['ev_id']})",
+                    item["h_logo"], item["a_logo"], prob=item["prob"], odds=item["db_odds"]
+                )
+                
         # إرسال الهدافين (كومبو 3 أو 2 أو هداف واحد حسب المتوفر)
         if goal_candidates and scorer_slots > 0:
             goal_candidates.sort(key=lambda x: x["prob"], reverse=True)
