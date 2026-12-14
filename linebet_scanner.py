@@ -1,4 +1,5 @@
 import base64
+import re
 import sqlite3
 import requests
 from datetime import datetime, timezone
@@ -75,7 +76,72 @@ class LinebetDirectScanner:
         self.cache["events"] = events
         self.cache_ts["events"] = now_ts
         return events
+    def _find_match_id(self, home_name, away_name):
+        events = self.fetch_all_daily_events()
+        if not events:
+            return None
+        h_tok = home_name.lower()[:5]
+        a_tok = away_name.lower()[:5]
+        for ev in events:
+            if h_tok in ev["home"].lower() and a_tok in ev["away"].lower():
+                return ev["lb_id"]
+        return None
 
+    def get_player_cards_markets(self, home_name, away_name):
+        target_id = self._find_match_id(home_name, away_name)
+        if not target_id:
+            return {"first_card_hazards": {}, "duo_cards": []}
+
+        cache_k = f"pcards_{target_id}"
+        if cache_k in self.cache and self._is_fresh(cache_k, 180):
+            return self.cache[cache_k]
+
+        result = {"first_card_hazards": {}, "duo_cards": []}
+        try:
+            params = {
+                "id": target_id,
+                "lng": "en",
+                "cfview": "0",
+                "isSubGames": "true",
+                "GroupEvents": "true",
+            }
+            r = requests.get(
+                self.lb_game, params=params, headers=self.headers, timeout=10
+            )
+            if r.status_code == 200:
+                val = r.json().get("Value") or {}
+                for sg in val.get("SG") or []:
+                    tg = str(sg.get("TG") or "").lower()
+                    if "player" not in tg and "card" not in tg and "booking" not in tg:
+                        continue
+                    for grp in sg.get("GE") or []:
+                        gn = str(grp.get("GN") or tg).lower()
+                        for sub in grp.get("E") or []:
+                            for out in sub:
+                                coef = float(out.get("C") or 0)
+                                pl_raw = str(out.get("PL") or out.get("N") or "").strip()
+                                if coef <= 1.05 or not pl_raw:
+                                    continue
+                                pl_low = pl_raw.lower()
+                                if "first" in gn or "1st" in gn:
+                                    if 5.0 <= coef <= 25.0:
+                                        clean_p = re.sub(r"\(.*?\)", "", pl_low).strip()
+                                        result["first_card_hazards"][clean_p] = round(1.0 / coef, 4)
+                                elif ("at least one" in pl_low or " and " in pl_low or " & " in pl_low) and ("card" in gn or "booking" in gn or "yellow" in gn):
+                                    if 1.95 <= coef <= 3.60:
+                                        pair_txt = re.split(r"\s*-\s*at least|\s*\(at least", pl_raw, flags=re.IGNORECASE)[0].strip()
+                                        players = re.split(r"\s+and\s+|\s*&\s*|\s*,\s*", pair_txt, flags=re.IGNORECASE)
+                                        if len(players) == 2:
+                                            p1, p2 = players[0].strip(), players[1].strip()
+                                            if len(p1) >= 3 and len(p2) >= 3:
+                                                result["duo_cards"].append({"p1": p1, "p2": p2, "odds": coef, "raw_label": pl_raw})
+        except Exception as e:
+            print(f"Player cards parse note: {e}")
+
+        self.cache[cache_k] = result
+        self.cache_ts[cache_k] = int(datetime.now(timezone.utc).timestamp())
+        return result
+        
     def get_real_market_odds_for_match(self, home_name, away_name):
         """يسحب الأسعار الحقيقية من صفحة المباراة في Linebet للأهداف والركنيات والبطاقات"""
         events = self.fetch_all_daily_events()
