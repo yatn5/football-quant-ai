@@ -398,7 +398,7 @@ def apply_constitution(text):
             f"🛑 قاعدة عدم المطاردة: إذا سُجل هدف في نفس دقيقة الإشارة تجاوز المباراة فوراً.{extra_notes}"
         )
 
-        # 6. اللاعبون والتسديدات والهدافين
+            # 6. اللاعبون والتسديدات والهدافين
     if "player_" in low or "كومبو تسديدات" in text or "تسديدات المؤطرة" in text or "هداف" in text or "goalscorer" in low or "👤" in text:
         if "هداف" in text or "scorer" in low:
             return (
@@ -463,7 +463,7 @@ def apply_constitution(text):
             f"💎 المنجم الفرعي (في الهولندي والألماني فقط): 1st Half - Total Over {next_ft_over}{extra_notes}"
         )
     # 8. الخط الآسيوي والأهداف (قبل البث والمباشر — قرار ذكي بين Over و Under)
-    if ctx["is_live"] and tot_goals >= 3 and minute <= 52 and abs(h_sc - a_sc) >= 3:
+    if ctx["is_live"] and tot_goals >= 3 and minute <= 52 and abs(h_sc - a_sc) >= 3 and not ctx["is_open_league"] and "هوكس" not in text:
         return (
             f"🏟️ {ctx['status_text']}{lg_label}\n"
             f"{odds_banner}\n"
