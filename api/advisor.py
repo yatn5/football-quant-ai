@@ -398,8 +398,8 @@ def apply_constitution(text):
             f"🛑 قاعدة عدم المطاردة: إذا سُجل هدف في نفس دقيقة الإشارة تجاوز المباراة فوراً.{extra_notes}"
         )
 
-    # 6. اللاعبون والتسديدات والهدافين
-    if "تسديد" in text or "sot" in low or "هداف" in text or "scorer" in low or "لاعب" in text:
+        # 6. اللاعبون والتسديدات والهدافين
+    if "player_" in low or "كومبو تسديدات" in text or "تسديدات المؤطرة" in text or "هداف" in text or "goalscorer" in low or "👤" in text:
         if "هداف" in text or "scorer" in low:
             return (
                 f"🏟️ {ctx['status_text']}{lg_label}\n"
