@@ -53,6 +53,7 @@ class UltimateWallStreetFootballAI:
         self.council = MultiAgentQuantCouncil()
         self.ref_engine = RefereeStrictnessEngine()
         self.exotic_engine = ExoticNicheMarketSniper()
+        self.lb_direct = LinebetDirectScanner()
         self.init_db()
 
     def init_db(self):
@@ -286,6 +287,15 @@ class UltimateWallStreetFootballAI:
                 live_odds, bookie_info = self.odds_comp.get_live_bookie_odds(
                     f["home_name"], f["away_name"], 2.5
                 )
+                lb_real = {}
+                if not live_odds:
+                    try:
+                        lb_real = self.lb_direct.get_real_market_odds_for_match(
+                            f["home_name"], f["away_name"]
+                        )
+                    except Exception:
+                        lb_real = {}
+
                 qualified_list = []
 
                 for mkt in strong_markets:
@@ -305,16 +315,30 @@ class UltimateWallStreetFootballAI:
                     ):
                         continue
 
+                    # جلب السعر الحقيقي من Linebet إذا لم يتوفر من البورصة
+                    real_mkt_odds = live_odds if m_cat == "GOALS" else None
+                    if not real_mkt_odds and lb_real:
+                        cat_key = "totals" if m_cat == "GOALS" else ("corners" if m_cat == "CORNERS" else "cards")
+                        for item in lb_real.get(cat_key, []):
+                            if item.get("side") == "Over" and item.get("odds", 0) > 1.50:
+                                real_mkt_odds = float(item["odds"])
+                                if not bookie_info:
+                                    bookie_info = f"سعر Linebet الحقيقي المباشر: {real_mkt_odds}"
+                                break
+
                     eval_odds = (
-                        live_odds
-                        if (live_odds and live_odds > 1.50 and m_cat == "GOALS")
-                        else max(1.52, float(mkt.get("min_odds", 1.55)))
+                        real_mkt_odds
+                        if (real_mkt_odds and real_mkt_odds > 1.50)
+                        else max(1.55, float(mkt.get("min_odds", 1.58)))
                     )
 
-                    posterior_prob = self.quantum.bayesian_posterior_probability(
-                        mkt["posterior_prob"], live_odds if m_cat == "GOALS" else None
-                    )
-                    min_req_prob = 70.0 if m_cat == "GOALS" else 68.0
+                    raw_prob = float(mkt["posterior_prob"])
+                    if real_mkt_odds and real_mkt_odds >= 1.62:
+                        posterior_prob = self.quantum.bayesian_posterior_probability(raw_prob, real_mkt_odds)
+                    else:
+                        posterior_prob = round(raw_prob, 1)
+
+                    min_req_prob = 69.5 if m_cat == "GOALS" else 67.5
                     if posterior_prob < min_req_prob:
                         continue
 
@@ -328,8 +352,9 @@ class UltimateWallStreetFootballAI:
                         alpha_score * (1.0 + min(0.25, kl_val * 2.0)) * fft_mult, 2
                     )
 
-                    if alpha_score < 1.15:
+                    if alpha_score < 1.12:
                         continue
+
 
                     qualified_list.append(
                         {
