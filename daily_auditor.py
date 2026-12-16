@@ -338,7 +338,8 @@ class DailyQuantAuditor:
                                             ).lower()
                                             ev_txt = f"{ev_type} {ev_desc}"
 
-                                            if (
+                                            is_shootout = "shootout" in ev_txt or int(ev_item.get("period", {}).get("number") or 1) >= 5
+                                            if not is_shootout and (
                                                 ev_item.get("penaltyKick") is True
                                                 or ev_type
                                                 in (
@@ -366,13 +367,16 @@ class DailyQuantAuditor:
                                             if any(
                                                 vk in ev_txt
                                                 for vk in [
-                                                    "var",
+                                                    "var overturned",
+                                                    "goal disallowed",
+                                                    "disallowed by var",
+                                                    "after var review",
                                                     "video review",
                                                     "overturned",
-                                                    "disallowed",
                                                 ]
-                                            ):
+                                            ) and "no review" not in ev_txt and "no penalty" not in ev_txt:
                                                 has_var = True
+ 
 
                                             clk_val = str(
                                                 ev_item.get("clock", {}).get(
