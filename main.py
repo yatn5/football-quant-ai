@@ -773,7 +773,7 @@ def run_cycle(run_pre_match=True):
                         f"⚡ ادخل فوراً قبل تعديل السعر في Linebet!"
                     )
                     bot.send_telegram_text(msg)
-                       conn_lb.execute(
+                    conn_lb.execute(
                         "INSERT OR IGNORE INTO sent VALUES (?, datetime('now'))",
                         (ex_lb_id,),
                     )
