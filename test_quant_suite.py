@@ -3,6 +3,7 @@ from daily_auditor import DailyQuantAuditor
 from live_quant_engine import AdaptiveLiveQuantEngine
 from tail_hunter_swarm import TailHunterSwarmEngine
 from ai_agents import MultiAgentQuantCouncil
+from player_shots_engine import PlayerShotsQuantEngine
 
 
 class TestFootballQuantSystem(unittest.TestCase):
@@ -10,9 +11,9 @@ class TestFootballQuantSystem(unittest.TestCase):
         self.auditor = DailyQuantAuditor()
         self.live_engine = AdaptiveLiveQuantEngine()
         self.swarm_engine = TailHunterSwarmEngine()
+        self.player_engine = PlayerShotsQuantEngine()
 
     def test_asian_over_2_0_settlement(self):
-        # 2 goals = PUSH, 3 goals = WON, 1 goal = LOST
         res_2 = {"state": "post", "goals": 2}
         res_3 = {"state": "post", "goals": 3}
         res_1 = {"state": "post", "goals": 1}
@@ -22,7 +23,6 @@ class TestFootballQuantSystem(unittest.TestCase):
         self.assertEqual(self.auditor._evaluate("Asian Total Over 2.0", res_1), "LOST")
 
     def test_asian_under_2_0_settlement(self):
-        # 2 goals = PUSH, 1 goal = WON, 3 goals = LOST
         res_2 = {"state": "post", "goals": 2}
         res_1 = {"state": "post", "goals": 1}
         res_3 = {"state": "post", "goals": 3}
@@ -32,13 +32,12 @@ class TestFootballQuantSystem(unittest.TestCase):
         self.assertEqual(self.auditor._evaluate("Asian Total Under 2.0", res_3), "LOST")
 
     def test_player_markets_settlement(self):
-        # Player stats isolated from match total goals
         res_match = {
             "state": "post",
             "goals": 4,
             "players": {
-                "mbappe": {"goals": 1, "sot": 3, "last": "mbappe"},
-                "haaland": {"goals": 2, "sot": 2, "last": "haaland"},
+                "mbappe": {"goals": 1, "sot": 3, "cards": 0, "last": "mbappe"},
+                "haaland": {"goals": 2, "sot": 2, "cards": 1, "last": "haaland"},
             },
         }
         self.assertEqual(
@@ -56,6 +55,51 @@ class TestFootballQuantSystem(unittest.TestCase):
             self.auditor._evaluate("Player 2+ Shots: Mbappe", res_match, "Mbappe"),
             "WON",
         )
+
+    def test_player_card_duo_settlement(self):
+        res_won = {
+            "state": "post",
+            "goals": 1,
+            "players": {
+                "vasquez": {"goals": 0, "sot": 0, "cards": 1, "last": "vasquez"},
+                "frendrup": {"goals": 0, "sot": 0, "cards": 0, "last": "frendrup"},
+            },
+        }
+        res_lost = {
+            "state": "post",
+            "goals": 1,
+            "players": {
+                "vasquez": {"goals": 0, "sot": 0, "cards": 0, "last": "vasquez"},
+                "frendrup": {"goals": 0, "sot": 0, "cards": 0, "last": "frendrup"},
+            },
+        }
+        self.assertEqual(
+            self.auditor._evaluate(
+                "Player Card Duo: Vasquez & Frendrup", res_won, "Vasquez & Frendrup"
+            ),
+            "WON",
+        )
+        self.assertEqual(
+            self.auditor._evaluate(
+                "Player Card Duo: Vasquez & Frendrup", res_lost, "Vasquez & Frendrup"
+            ),
+            "LOST",
+        )
+
+    def test_diverse_tickets_builder(self):
+        pool = [
+            {"pick_id": "1", "team": "Arsenal", "prob": 85.0},
+            {"pick_id": "2", "team": "Arsenal", "prob": 84.0},
+            {"pick_id": "3", "team": "Chelsea", "prob": 82.0},
+            {"pick_id": "4", "team": "Liverpool", "prob": 80.0},
+        ]
+        tickets = self.player_engine._build_diverse_tickets(
+            pool, max_per_ticket=3, max_tickets=1
+        )
+        self.assertEqual(len(tickets), 1)
+        self.assertEqual(len(tickets[0]), 3)
+        teams = [x["team"] for x in tickets[0]]
+        self.assertEqual(len(set(teams)), 3)
 
     def test_live_radar_no_fake_odds(self):
         stats = {
