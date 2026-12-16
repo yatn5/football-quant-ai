@@ -41,16 +41,39 @@ TG_TOKEN = clean_secret("TG_TOKEN")
 TG_CHAT_ID = clean_secret("TG_CHAT_ID")
 
 ELITE_PRE_CARDS_CORNERS = (
+    # الدوريات الخمس الكبرى والبطولات الأوروبية
     "premier league",
     "epl",
     "championship",
-    "bundesliga",
-    "eredivisie",
     "la liga",
     "laliga",
-    "superliga",
-    "brazil",
     "serie a",
+    "bundesliga",
+    "ligue 1",
+    "champions",
+    "europa",
+    "conference",
+    # الدوريات الأوروبية القوية (البرتغال، بلجيكا، هولندا، تركيا، الدنمارك، النرويج، النمسا)
+    "eredivisie",
+    "primeira",
+    "portuguese",
+    "pro league",
+    "belgian",
+    "super lig",
+    "turkish",
+    "superliga",
+    "eliteserien",
+    # أمريكا اللاتينية (البرازيل، الأرجنتين، المكسيك، أمريكا)
+    "brazil",
+    "série a",
+    "primera división",
+    "argentine",
+    "liga mx",
+    "bbva mx",
+    "mls",
+    # الدوريات العربية الكبرى
+    "saudi",
+    "roshn",
 )
 
 TRAP_UNDER_LEAGUES = (
@@ -59,6 +82,45 @@ TRAP_UNDER_LEAGUES = (
     "serie b",
     "south african",
     "sampdoria",
+)
+
+CUP_KEYWORDS = (
+    "cup",
+    "copa",
+    "pokal",
+    "trophy",
+    "final stage",
+    "playoff",
+    "knockout",
+    "beker",
+    "coupe",
+    "coppa",
+    "final",
+    "semi",
+    "quarter",
+    "round of",
+)
+
+ELITE_CUP_WHITELIST = (
+    "copa del rey",
+    "fa cup",
+    "efl cup",
+    "carabao",
+    "coppa italia",
+    "dfb",
+    "coupe de france",
+    "knvb",
+    "taca de portugal",
+    "taça de portugal",
+    "intercontinental",
+    "club world",
+    "super cup",
+    "final",
+    "semi-final",
+    "semifinal",
+    "quarter-final",
+    "quarterfinal",
+    "round of 16",
 )
 
 
@@ -127,6 +189,7 @@ class UltimateWallStreetFootballAI:
             )
         conn.commit()
         conn.close()
+
     def send_telegram_text(self, text):
         if not TG_TOKEN or not TG_CHAT_ID:
             return
@@ -151,9 +214,16 @@ class UltimateWallStreetFootballAI:
         except Exception:
             pass
 
+    def _check_cup_status(self, league_name, home_name, away_name):
+        blob = f"{league_name} {home_name} {away_name}".lower()
+        is_cup = any(k in blob for k in CUP_KEYWORDS)
+        if not is_cup:
+            return False, True
+        is_advanced_cup = any(w in blob for w in ELITE_CUP_WHITELIST)
+        return True, is_advanced_cup
     def run(self):
         print(
-            "Starting Elite Pre-Match Quant Scan (Same-Day Sharp Liquidity Lock | Max 15 Quality Picks)..."
+            "Starting Elite Pre-Match Quant Scan (Same-Day Liquidity + Raw Signals & Warnings)..."
         )
         t_start = time.time()
         now_morocco = datetime.now(ZoneInfo("Africa/Casablanca"))
@@ -171,8 +241,8 @@ class UltimateWallStreetFootballAI:
             print("Daily Pre-Match Cap (15/15) already reached.")
             return
 
-        # نافذة 20 دقيقة إلى 6 ساعات فقط لضمان استقرار السيولة وعدم سحب مباريات الغد
-        fixtures = self.scraper.get_upcoming_fixtures(min_minutes=20, max_minutes=360)
+        # توسيع النافذة إلى 12 ساعة (720 دقيقة) لالتقاط مباريات اليوم منذ الظهيرة
+        fixtures = self.scraper.get_upcoming_fixtures(min_minutes=15, max_minutes=720)
         diag = {
             "scanned_fixtures": len(fixtures),
             "detected_opportunities": 0,
@@ -212,19 +282,15 @@ class UltimateWallStreetFootballAI:
                         continue
 
                 lg_low = str(f.get("league", "")).lower().strip()
-                if lg_low in ("", "all", "regular season") or any(
-                    k in lg_low
-                    for k in (
-                        "cup",
-                        "copa",
-                        "pokal",
-                        "trophy",
-                        "final stage",
-                        "playoff",
-                        "knockout",
-                    )
-                ):
-                    _reject("cup_or_unclassified_league")
+                if lg_low in ("", "all", "regular season"):
+                    _reject("unclassified_league")
+                    continue
+
+                is_cup_match, is_advanced_cup = self._check_cup_status(
+                    f.get("league", ""), f["home_name"], f["away_name"]
+                )
+                if is_cup_match and not is_advanced_cup:
+                    _reject("weak_early_cup_round")
                     continue
 
                 home_stats = self.scraper.get_team_metrics(
@@ -282,22 +348,23 @@ class UltimateWallStreetFootballAI:
                 ref_info = self.ref_engine.get_match_referee_profile(f["id"])
                 adj_exp_cards = round(exp_cards * ref_info["multiplier"], 2)
 
-                swarm_pool.append(
-                    {
-                        "ev_id": f["raw_id"],
-                        "league": f["league"],
-                        "kickoff": f["kickoff"],
-                        "home_name": f["home_name"],
-                        "away_name": f["away_name"],
-                        "home_logo": f.get("home_logo", ""),
-                        "away_logo": f.get("away_logo", ""),
-                        "home_xg": adj_h_xg,
-                        "away_xg": adj_a_xg,
-                        "exp_corners": exp_corners,
-                        "exp_cards": adj_exp_cards,
-                        "is_derby": (ref_info["multiplier"] >= 1.18),
-                    }
-                )
+                if not is_cup_match:
+                    swarm_pool.append(
+                        {
+                            "ev_id": f["raw_id"],
+                            "league": f["league"],
+                            "kickoff": f["kickoff"],
+                            "home_name": f["home_name"],
+                            "away_name": f["away_name"],
+                            "home_logo": f.get("home_logo", ""),
+                            "away_logo": f.get("away_logo", ""),
+                            "home_xg": adj_h_xg,
+                            "away_xg": adj_a_xg,
+                            "exp_corners": exp_corners,
+                            "exp_cards": adj_exp_cards,
+                            "is_derby": (ref_info["multiplier"] >= 1.18),
+                        }
+                    )
 
                 self.exotic_engine.evaluate_exotic_opportunity(
                     f,
@@ -314,21 +381,27 @@ class UltimateWallStreetFootballAI:
                 if not strong_markets:
                     _reject("no_market_above_prob_threshold")
                     continue
-
+                # التحقق من البورصة: إذا وجد سعر مؤكد يعتمده، وإذا لم يوجد يواصل كإشارة إحصائية ولا يحجبها
                 live_odds, bookie_info = self.odds_comp.get_live_bookie_odds(
                     f["home_name"], f["away_name"], 2.5
                 )
+                has_sharp_odds = bool(live_odds and float(live_odds) >= 1.52)
 
-                # بوابة استقرار البورصة: لا إرسال قبل البث بدون سعر حقيقي مستقر >= 1.52
-                if not live_odds or float(live_odds) < 1.52:
-                    _reject("unverified_or_low_sharp_odds")
-                    continue
-
-                is_elite_lg = any(k in lg_low for k in ELITE_PRE_CARDS_CORNERS)
+                is_elite_lg = (
+                    any(k in lg_low for k in ELITE_PRE_CARDS_CORNERS) or is_advanced_cup
+                )
                 is_trap_lg = any(
                     k in f"{lg_low} {f['home_name'].lower()} {f['away_name'].lower()}"
                     for k in TRAP_UNDER_LEAGUES
                 )
+
+                # وضع شارة التحذير الصريحة فقط مع إبقاء السوق الخام (Asian Over 2.0) كما هو
+                warning_prefix = ""
+                if is_cup_match:
+                    warning_prefix = "⚠️ [مباراة كأس متقدمة] "
+                elif is_trap_lg:
+                    warning_prefix = "⚠️ [احذر: دوري/مباراة مغلقة] "
+
                 qualified_list = []
 
                 for mkt in strong_markets:
@@ -336,48 +409,56 @@ class UltimateWallStreetFootballAI:
                         continue
 
                     low_lb = mkt["linebet_name"].lower()
-                    mkt_ar_final = mkt["market_ar"]
-                    mkt_en_final = mkt["linebet_name"]
-                    mkt_cs_final = mkt["cotesport_name"]
+                    mkt_ar_raw = mkt["market_ar"]
+                    mkt_en_raw = mkt["linebet_name"]
+                    mkt_cs_raw = mkt["cotesport_name"]
 
                     if "corner" in low_lb:
                         if not is_elite_lg:
                             continue
                         m_cat = "CORNERS"
                     elif "card" in low_lb:
-                        if not is_elite_lg or ref_info["multiplier"] < 1.16:
+                        if not is_elite_lg or ref_info["multiplier"] < 1.15:
                             continue
                         m_cat = "CARDS"
                     else:
                         m_cat = "GOALS"
-                        # الهندسة العكسية للدوريات الفخاخ: قلب Over 2.0 إلى Under 2.5
-                        if is_trap_lg and "over" in low_lb:
-                            mkt_ar_final = "🛡️ انعكاس هندسي (دوري مغلق): أقل من 2.5 هدف (Total Under 2.5)"
-                            mkt_en_final = "Total Under 2.5"
-                            mkt_cs_final = "Moins de 2.5 Buts"
 
                     if not self.quantum.check_exposure_guard(
                         f["home_name"], f["away_name"], m_cat
                     ):
                         continue
 
-                    eval_odds = float(live_odds)
-                    posterior_prob = self.quantum.bayesian_posterior_probability(
-                        mkt["posterior_prob"], eval_odds if m_cat == "GOALS" else None
-                    )
-                    min_req_prob = 70.0 if m_cat == "GOALS" else 68.0
+                    if has_sharp_odds:
+                        eval_odds = float(live_odds)
+                        posterior_prob = self.quantum.bayesian_posterior_probability(
+                            mkt["posterior_prob"],
+                            eval_odds if m_cat == "GOALS" else None,
+                        )
+                    else:
+                        posterior_prob = round(float(mkt["posterior_prob"]) * 0.98, 1)
+                        eval_odds = round(
+                            max(1.52, (100.0 / max(55.0, posterior_prob)) * 1.08), 2
+                        )
+
+                    min_req_prob = 69.5 if has_sharp_odds else 70.5
                     if posterior_prob < min_req_prob:
                         continue
 
                     alpha_score = self.quantum.compute_alpha_score(
                         posterior_prob, eval_odds, 0.45, 0.08
                     )
-                    kl_val = self.quantum.compute_kl_divergence(
-                        posterior_prob, eval_odds
-                    )
-                    alpha_score = round(
-                        alpha_score * (1.0 + min(0.25, kl_val * 2.0)) * fft_mult, 2
-                    )
+                    if has_sharp_odds:
+                        kl_val = self.quantum.compute_kl_divergence(
+                            posterior_prob, eval_odds
+                        )
+                        alpha_score = round(
+                            alpha_score * (1.0 + min(0.25, kl_val * 2.0)) * fft_mult, 2
+                        )
+                    else:
+                        alpha_score = round(
+                            max(1.20, (posterior_prob / 100.0) * 1.85), 2
+                        )
 
                     if alpha_score < 1.15:
                         continue
@@ -385,12 +466,13 @@ class UltimateWallStreetFootballAI:
                     qualified_list.append(
                         {
                             "cat": m_cat,
-                            "market_ar": mkt_ar_final,
-                            "linebet_name": mkt_en_final,
-                            "cotesport_name": mkt_cs_final,
+                            "market_ar": f"{warning_prefix}{mkt_ar_raw}",
+                            "linebet_name": mkt_en_raw,
+                            "cotesport_name": mkt_cs_raw,
                             "posterior_prob": posterior_prob,
                             "alpha_score": alpha_score,
                             "min_odds": round(eval_odds, 2),
+                            "has_sharp_odds": has_sharp_odds,
                             "is_sniper": False,
                         }
                     )
@@ -400,14 +482,27 @@ class UltimateWallStreetFootballAI:
                     continue
 
                 diag["detected_opportunities"] += 1
-                qualified_list.sort(
-                    key=lambda x: (
-                        1 if x["linebet_name"] == "Asian Total Over 2" else 0,
+
+                def _rank_market(x):
+                    is_over2 = 1 if x["linebet_name"] == "Asian Total Over 2" else 0
+                    is_better_cc = (
+                        1
+                        if (
+                            x["cat"] in ("CARDS", "CORNERS")
+                            and x["posterior_prob"] >= 71.5
+                            and x["alpha_score"] >= 1.35
+                        )
+                        else 0
+                    )
+                    return (
+                        1 if x["has_sharp_odds"] else 0,
+                        is_better_cc,
+                        is_over2,
                         x["posterior_prob"],
                         x["alpha_score"],
-                    ),
-                    reverse=True,
-                )
+                    )
+
+                qualified_list.sort(key=_rank_market, reverse=True)
                 top_mkt = qualified_list[0]
 
                 extra_context = (
@@ -420,7 +515,7 @@ class UltimateWallStreetFootballAI:
                         "league": f["league"],
                     },
                     qualified_list,
-                    bookie_note=bookie_info,
+                    bookie_note=bookie_info or "رصد إحصائي مستقل (بورصة غير متاحة)",
                     physics_note=f"{phys.get('physics_note', '')} ({extra_context})",
                     weather_note=f"مونت كارلو +2.5: {mc_sim.get('prob_over_2_5', 55)}%",
                 )
@@ -458,6 +553,7 @@ class UltimateWallStreetFootballAI:
         if qualified_opps:
             qualified_opps.sort(
                 key=lambda x: (
+                    1 if x["top_market"]["has_sharp_odds"] else 0,
                     1 if x["top_market"]["linebet_name"] == "Asian Total Over 2" else 0,
                     x["top_market"]["posterior_prob"],
                     x["top_market"]["alpha_score"],
@@ -514,17 +610,23 @@ class UltimateWallStreetFootballAI:
                     m["posterior_prob"],
                     m["min_odds"],
                 )
-                ClosingLineValueTracker().register_opening_odds(
-                    opp["id"],
-                    f"{opp['home']} vs {opp['away']}",
-                    m["linebet_name"],
-                    m["min_odds"],
-                    opp["starting_at_timestamp"],
-                )
+                if m["has_sharp_odds"]:
+                    ClosingLineValueTracker().register_opening_odds(
+                        opp["id"],
+                        f"{opp['home']} vs {opp['away']}",
+                        m["linebet_name"],
+                        m["min_odds"],
+                        opp["starting_at_timestamp"],
+                    )
 
+                odds_lbl = (
+                    f"سعر بورصة مؤكد: {m['min_odds']}"
+                    if m["has_sharp_odds"]
+                    else f"إشارة إحصائية (ادخل إذا >= {m['min_odds']})"
+                )
                 lines.append(
                     f"{idx}. {opp['home']} 🆚 {opp['away']} ({opp['kickoff'].replace('(المغرب)', '').strip()})\n"
-                    f"   🎯 {m['market_ar']} | تحليل: {m['posterior_prob']}% | سعر مؤكد: {m['min_odds']} | 🛡️ {stake_mad} MAD"
+                    f"   🎯 {m['market_ar']} | تحليل: {m['posterior_prob']}% | {odds_lbl} | 🛡️ {stake_mad} MAD"
                 )
                 if len(combo_items) < 3:
                     combo_items.append(
@@ -671,7 +773,7 @@ def run_cycle(run_pre_match=True):
                         f"⚡ ادخل فوراً قبل تعديل السعر في Linebet!"
                     )
                     bot.send_telegram_text(msg)
-                    conn_lb.execute(
+                       conn_lb.execute(
                         "INSERT OR IGNORE INTO sent VALUES (?, datetime('now'))",
                         (ex_lb_id,),
                     )
@@ -707,11 +809,11 @@ def is_in_active_wave(morocco_hr):
 
 if __name__ == "__main__":
     git_cmd = "python vault_sync.py push"
-    for cycle in range(1, 4):
+    for cycle in range(1, 3):
         now_morocco = datetime.now(ZoneInfo("Africa/Casablanca"))
         morocco_hr = now_morocco.hour
         print(
-            f"Starting Smart Wave Cycle {cycle}/3 (Morocco Time: {now_morocco.strftime('%H:%M')})..."
+            f"Starting Smart Wave Cycle {cycle}/2 (Morocco Time: {now_morocco.strftime('%H:%M')})..."
         )
 
         if not is_in_active_wave(morocco_hr):
@@ -719,12 +821,13 @@ if __name__ == "__main__":
             break
 
         try:
-            allow_pre = (11 <= morocco_hr <= 22)
+            allow_pre = 10 <= morocco_hr <= 23
             run_cycle(run_pre_match=allow_pre)
             subprocess.run(git_cmd, shell=True)
         except Exception as e:
             print(f"Cycle error: {e}")
 
-        if cycle < 3:
-            print("Sleeping 14 minutes until next radar scan...")
-            time.sleep(600)
+        if cycle < 2:
+            print("Sleeping 8 minutes until next radar scan...")
+            time.sleep(480)
+                 
