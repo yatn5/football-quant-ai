@@ -3,12 +3,12 @@ import json
 import os
 import re
 import base64
+import unicodedata
 import urllib.request
 import urllib.parse
 
 ADVISOR_TG_TOKEN = os.environ.get("ADVISOR_TG_TOKEN", "").strip()
 ODDS_API_KEY = os.environ.get("ODDS_API_KEY", "").strip()
-GEMINI_KEY = os.environ.get("GEMINI_KEY", "").strip()
 TG_BASE = "".join(["https://", "api.", "telegram.org", "/bot"])
 
 BANNED_KEYWORDS = (
@@ -18,29 +18,19 @@ BANNED_KEYWORDS = (
 
 CUP_KEYWORDS = (
     "cup", "copa", "pokal", "trophy", "final stage",
-    "playoff", "knockout", "semifinals", "round of 16",
-    "كأس", "خروج المغلوب", "تصفيات"
+    "playoff", "knockout", "beker", "coupe", "coppa",
+    "كأس", "خروج المغلوب", "نهائي", "تصفيات"
 )
 
 TRAP_LEAGUES = (
-    "scottish", "premiership", "serie b", "sampdoria",
-    "اسكتلندي", "سامبدوريا"
+    "scottish", "premiership", "serie b", "south african",
+    "sampdoria", "اسكتلندي", "سامبدوريا", "جنوب أفريقي"
 )
 
-OPEN_GOAL_LEAGUES = (
-    "eredivisie", "keuken", "bundesliga", "eliteserien",
-    "superliga", "ligue 2", "هولند", "ألمان", "نرويج", "دنمارك"
-)
-
-MAJOR_VAR_LEAGUES = (
-    "champions", "europa", "conference", "premier league", "epl",
-    "laliga", "la liga", "serie a", "bundesliga", "ligue 1"
-)
-
-LATIN_ARAB_LEAGUES = (
-    "brazil", "brasileir", "argentin", "liga mx", "mexican",
-    "colombian", "bolivian", "saudi", "roshn",
-    "برازيل", "أرجنتين", "مكسيك", "كولومبي", "بوليفي", "سعودي"
+VAR_APPROVED_LEAGUES = (
+    "premier league", "epl", "laliga", "la liga", "serie a",
+    "bundesliga", "ligue 1", "champions", "europa", "conference",
+    "saudi", "roshn", "السعودي", "روشن", "الأبطال", "الأوروبي"
 )
 
 STOP_WORDS = {
@@ -48,19 +38,20 @@ STOP_WORDS = {
     "real", "club", "inter", "sporting", "athletic", "atletico",
     "united", "city", "town", "rovers", "albion", "olympique",
     "live", "total", "over", "under", "asian", "goals", "cards",
-    "yellow", "corners", "player", "sot", "linebet", "cote", "sport",
-    "goalscorer", "anytime", "review", "match", "yes", "penalty"
+    "yellow", "corners", "player", "sot", "linebet", "cote", "sport"
 }
+def _norm_ascii(text):
+    nfkd = unicodedata.normalize("NFKD", str(text or ""))
+    return "".join([c for c in nfkd if not unicodedata.combining(c)]).lower()
+
 def _clean_tokens(text):
-    words = re.findall(r"[A-Za-zÀ-ÿ]{3,}", text.lower())
+    words = re.findall(r"[a-z0-9]{3,}", _norm_ascii(text))
     return [w for w in words if w not in STOP_WORDS]
 
-
 def _extract_teams_from_signal(text):
-    """استخراج طرفي المباراة بدقة لمنع الخلط بين المباريات"""
     for line in text.splitlines():
         if "🆚" in line or " vs " in line.lower():
-            clean_line = re.sub(r"[⚽⚔️🏆⏰📊🎰🇲🇦⚡🔥🛡️🟨🚩🌊🦈💎🎯📺🚑]", "", line)
+            clean_line = re.sub(r"[⚽🛡️🚩🟨🔥⚡🌊🦈💎📺🚑🎯🏛️🏆⏰📊💰🎰🇲🇦]", "", line)
             clean_line = re.sub(r"\(\d+\)", "", clean_line)
             parts = re.split(r"🆚|\s+vs\s+", clean_line, flags=re.IGNORECASE)
             if len(parts) >= 2:
@@ -73,11 +64,9 @@ def _extract_teams_from_signal(text):
         return [all_toks[0]], [all_toks[1]]
     return all_toks, []
 
-
 def _teams_match_strict(h_toks, a_toks, ev_home, ev_away):
-    """مطابقة صارمة تشترط تطابق الفريقين معاً لمنع أي خطأ"""
-    eh = ev_home.lower()
-    ea = ev_away.lower()
+    eh = _norm_ascii(ev_home)
+    ea = _norm_ascii(ev_away)
     if not h_toks:
         return False
     if a_toks:
@@ -86,38 +75,41 @@ def _teams_match_strict(h_toks, a_toks, ev_home, ev_away):
         return h_ok or rev_ok
     return any(t in eh or t in ea for t in h_toks)
 
-
+def _extract_stat_val(stats_list, stat_name):
+    for s in stats_list or []:
+        if str(s.get("name") or "").lower() == stat_name.lower():
+            try:
+                return int(float(s.get("displayValue") or s.get("value") or 0))
+            except Exception:
+                return 0
+    return 0
 def fetch_verified_match_context(signal_text):
-    """يجلب الحالة اللحظية الدقيقة من ESPN + الأودز الحقيقي من Linebet والبورصة"""
     h_toks, a_toks = _extract_teams_from_signal(signal_text)
     ctx = {
         "found": False,
         "status_text": "ما قبل البث (أو غير مدرجة حالياً)",
         "is_live": False,
+        "is_finished": False,
         "minute": 0,
         "h_score": 0,
         "a_score": 0,
+        "sot": 0,
+        "corners": 0,
+        "yellows": 0,
         "league": "",
         "home": "",
         "away": "",
         "is_cup": False,
         "is_trap_league": False,
-        "is_open_league": False,
-        "is_major_var": False,
-        "is_latin_arab": False,
-        "real_odds": {}
+        "is_var_approved": False,
+        "real_odds": {},
     }
 
     min_m = re.search(r"د(\d+)", signal_text) or re.search(r"(\d+)'", signal_text)
     if min_m:
         ctx["minute"] = int(min_m.group(1))
-        
-    score_m = re.search(r"\((\d+)\)\s*🆚\s*\((\d+)\)", signal_text)
-    if score_m:
-        ctx["h_score"] = int(score_m.group(1))
-        ctx["a_score"] = int(score_m.group(2))
 
-    # 1. جلب بيانات المباراة الحقيقية من ESPN Scoreboard
+    # 1. سحب البيانات الحية من ESPN Scoreboard
     try:
         espn_url = base64.b64decode(
             "aHR0cHM6Ly9zaXRlLmFwaS5lc3BuLmNvbS9hcGlzL3NpdGUvdjIvc3BvcnRzL3NvY2Nlci9hbGwvc2NvcmVib2FyZA=="
@@ -125,7 +117,6 @@ def fetch_verified_match_context(signal_text):
         req = urllib.request.Request(espn_url, headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(req, timeout=6) as r:
             data = json.loads(r.read().decode("utf-8"))
-
         for ev in data.get("events", []):
             comp = (ev.get("competitions") or [{}])[0]
             competitors = comp.get("competitors") or []
@@ -146,20 +137,28 @@ def fetch_verified_match_context(signal_text):
                 clock = str(ev.get("status", {}).get("displayClock", ""))
                 m_dig = re.sub(r"\D", "", clock.split("+")[0])
                 live_min = int(m_dig) if m_dig else ctx["minute"]
-
                 h_sc = int(h_obj.get("score") or 0)
                 a_sc = int(a_obj.get("score") or 0)
+
+                h_st = h_obj.get("statistics") or []
+                a_st = a_obj.get("statistics") or []
+                ctx["sot"] = _extract_stat_val(h_st, "shotsOnTarget") + _extract_stat_val(a_st, "shotsOnTarget")
+                ctx["corners"] = _extract_stat_val(h_st, "wonCorners") + _extract_stat_val(a_st, "wonCorners")
+                ctx["yellows"] = _extract_stat_val(h_st, "yellowCards") + _extract_stat_val(a_st, "yellowCards")
+
                 ctx["found"] = True
                 ctx["home"] = ev_home
                 ctx["away"] = ev_away
                 ctx["league"] = lg_slug
                 ctx["h_score"] = h_sc
                 ctx["a_score"] = a_sc
+
                 if state == "in":
                     ctx["is_live"] = True
                     ctx["minute"] = live_min if live_min > 0 else ctx["minute"]
                     ctx["status_text"] = f"مباشر الآن: {ev_home} ({h_sc}-{a_sc}) {ev_away} | {detail}"
                 elif state == "post":
+                    ctx["is_finished"] = True
                     ctx["status_text"] = f"منتهية: {ev_home} ({h_sc}-{a_sc}) {ev_away}"
                 else:
                     ctx["status_text"] = f"ما قبل البث: {ev_home} vs {ev_away} ({detail})"
@@ -167,14 +166,14 @@ def fetch_verified_match_context(signal_text):
     except Exception:
         pass
 
-    # 2. جلب الأودز الحقيقي من Linebet Feed (مباشر + قبل البث)
+    # 2. جلب الأودز الحقيقي من Linebet (مباشر + قبل البث)
     try:
+        lb_host = base64.b64decode(
+            "aHR0cHM6Ly9saW5lYmV0LmNvbS9MaW5lRmVlZC9HZXQxXzJfeHBvcnQ="
+        ).decode()
         for mode in ("1", "4"):
-            lb_host = base64.b64decode(
-                "aHR0cHM6Ly9saW5lYmV0LmNvbS9MaW5lRmVlZC9HZXQxXzJfeHBvcnQ="
-            ).decode()
             q = urllib.parse.urlencode({
-                "sports": "1", "count": "250", "lng": "en", "tf": "2200000", "tz": "0", "mode": mode
+                "sports": "1", "count": "300", "lng": "en", "tf": "2200000", "tz": "0", "mode": mode
             })
             req = urllib.request.Request(f"{lb_host}?{q}", headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(req, timeout=5) as r:
@@ -199,14 +198,13 @@ def fetch_verified_match_context(signal_text):
                             ctx["real_odds"][f"Over_{pt}"] = coef
                         elif t_code == 10 and pt is not None and coef > 1.01:
                             ctx["real_odds"][f"Under_{pt}"] = coef
-                    if ctx["real_odds"]:
-                        break
+                    break
             if ctx["real_odds"]:
                 break
     except Exception:
         pass
 
-    # 3. جلب سعر البورصة المرجعي من The Odds API كدعم إضافي
+    # 3. دعم إضافي من The Odds API
     if not ctx["real_odds"] and ODDS_API_KEY:
         try:
             odds_host = base64.b64decode(
@@ -235,12 +233,8 @@ def fetch_verified_match_context(signal_text):
     full_blob = f"{signal_text} {ctx['league']} {ctx['home']} {ctx['away']}".lower()
     ctx["is_cup"] = any(k in full_blob for k in CUP_KEYWORDS)
     ctx["is_trap_league"] = any(k in full_blob for k in TRAP_LEAGUES)
-    ctx["is_open_league"] = any(k in full_blob for k in OPEN_GOAL_LEAGUES)
-    ctx["is_major_var"] = any(k in full_blob for k in MAJOR_VAR_LEAGUES)
-    ctx["is_latin_arab"] = any(k in full_blob for k in LATIN_ARAB_LEAGUES)
+    ctx["is_var_approved"] = any(k in full_blob for k in VAR_APPROVED_LEAGUES)
     return ctx
-
-
 def _format_odds_line(real_odds):
     if not real_odds:
         return "💰 السعر الحي: قيد التحديث (تحقق من عتبة 1.75 في Linebet)"
@@ -251,64 +245,20 @@ def _format_odds_line(real_odds):
     for k, v in real_odds.items():
         if k.startswith(("Over_", "Under_")) and len(parts) < 5:
             parts.append(f"{k.replace('_', ' ')}: {v}")
-    return "💰 الأسعار الحقيقية المرصودة: " + " | ".join(parts)
-def _consult_ai_verdict(signal_text, ctx, base_pick, base_mine, rule_reason):
-    """يتشاور مع الذكاء الاصطناعي لحسم سوق واحد قاطع على Linebet بناءً على الدستور والسعر الحقيقي"""
-    if not GEMINI_KEY:
-        return base_pick, base_mine, rule_reason
+    return "💰 الأسعار الحقيقية: " + " | ".join(parts)
 
-    try:
-        api_host = base64.b64decode(
-            "aHR0cHM6Ly9nZW5lcmF0aXZlbGFuZ3VhZ2UuZ29vZ2xlYXBpcy5jb20vdjFiZXRhL21vZGVscy9nZW1pbmktMi41LWZsYXNoOmdlbmVyYXRlQ29udGVudA=="
-        ).decode()
-        gemini_url = f"{api_host}?key={GEMINI_KEY}"
-        prompt = f"""
-أنت كبير محللي التداول الكمي الرياضي وتعمل حصرياً وفق دستور Linebet الهندسي.
-مهمتك: التشاور مع المعطيات وحسم قرار واحد قاطع ومحدد بدون استخدام كلمة (أو) نهائياً، واختيار أفضل سوق واحد للتنفيذ الفوري على Linebet.
-
-بيانات المباراة والواقع:
-- الحالة والنتيجة: {ctx['status_text']} | الدوري: {ctx['league']}
-- الدقيقة: {ctx['minute']} | السكور: {ctx['h_score']}-{ctx['a_score']}
-- الأسعار الحقيقية المرصودة: {json.dumps(ctx['real_odds'])}
-- إشارة البوت الخام: {signal_text[:350]}
-- التوجيه الدستوري الأولي: {rule_reason}
-- المرشح الأساسي: {base_pick} | مرشح المنجم الفرعي: {base_mine}
-
-القواعد الصارمة:
-1. ممنوع منعاً باتاً كتابة خيارين أو استخدام كلمة (أو) في السوق المختار. اختر سوقاً واحداً فقط بصيغة Linebet الإنجليزية الدقيقة.
-2. في البطاقات بعد د58': احسم Yellow Cards - Total Under 5.5 (أو Over 2.5 إذا السكور متعادل والبطاقات <= 2 والأودز < 1.75).
-3. في الركنيات: إذا الدقيقة < 65' وخط البوت >= 9.5 احسم Corners - Total Over (خط البوت - 1.5)، وإذا الدقيقة >= 65' احسم Asian Corners Under (خط البوت + 1.5).
-4. في اللاعبين: احسم Player Shots on Target: Over 0.5 (تسديدة واحدة فقط).
-5. في السرب المركب: فك الدمج واحسم سوقاً واحداً مباشراً (Both Teams To Score - Yes أو Away Team Corners Over 4.5 أو Total Over 2.5).
-
-أجب بصيغة JSON فقط بهذا الشكل الدقيق:
-{{
-  "final_pick": "اسم السوق الواحد الحاسم على Linebet بالإنجليزية",
-  "mine_pick": "سوق واحد فقط للمنجم الفرعي عالي الأودز بالإنجليزية",
-  "verdict_reason": "تبرير هندسي حاسم في سطرين بالعربية لماذا تم اختيار هذا السوق تحديداً"
-}}
-"""
-        payload = {
-            "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": 0.15}
-        }
-        req = urllib.request.Request(
-            gemini_url,
-            data=json.dumps(payload).encode("utf-8"),
-            headers={"Content-Type": "application/json"}
-        )
-        with urllib.request.urlopen(req, timeout=7) as r:
-            res_data = json.loads(r.read().decode("utf-8"))
-        raw_txt = res_data["candidates"][0]["content"]["parts"][0]["text"].strip()
-        raw_txt = re.sub(r"^```json\s*|\s*```$", "", raw_txt, flags=re.MULTILINE).strip()
-        parsed = json.loads(raw_txt)
-        f_pick = str(parsed.get("final_pick") or base_pick).replace(" أو ", " ").strip()
-        m_pick = str(parsed.get("mine_pick") or base_mine).replace(" أو ", " ").strip()
-        v_rsn = str(parsed.get("verdict_reason") or rule_reason).strip()
-        return f_pick, m_pick, v_rsn
-    except Exception:
-        return base_pick, base_mine, rule_reason
-
+def _build_verdict(ctx, odds_banner, lg_label, rule_title, single_pick, goldmine_pick, warning_txt):
+    stats_line = ""
+    if ctx["is_live"] and (ctx["sot"] > 0 or ctx["corners"] > 0 or ctx["yellows"] > 0):
+        stats_line = f"\n📊 إحصائيات الملعب: تسديدات مؤطرة {ctx['sot']} | ركنيات {ctx['corners']} | بطاقات {ctx['yellows']}"
+    return (
+        f"🏟️ {ctx['status_text']}{lg_label}{stats_line}\n"
+        f"{odds_banner}\n\n"
+        f"⚖️ الحكم الدستوري: {rule_title}\n"
+        f"🎯 ادخل مباشرة على: {single_pick}\n"
+        f"💎 المنجم الفرعي (أودز مرتفع): {goldmine_pick}\n"
+        f"🛑 التنبيه: {warning_txt}"
+    )
 
 def apply_constitution(text):
     low = text.lower()
@@ -317,175 +267,257 @@ def apply_constitution(text):
     h_sc = ctx["h_score"]
     a_sc = ctx["a_score"]
     tot_goals = h_sc + a_sc
+    goal_diff = abs(h_sc - a_sc)
     odds_map = ctx["real_odds"]
     odds_banner = _format_odds_line(odds_map)
     lg_label = f" | 🏆 {ctx['league']}" if ctx["league"] else ""
 
-    notes = []
-    if ctx["is_cup"]:
-        notes.append("🛑 فيتو كأس/خروج مغلوب: ممنوع ركلات الجزاء وخط Over 2.0.")
-    if ctx["is_trap_league"]:
-        notes.append("🛑 دوري فخ: ممنوع الأهداف قبل البث؛ التزم بالسقف العكسي.")
-    extra_notes = ("\n" + "\n".join(notes)) if notes else ""
+    if ctx["is_finished"]:
+        return f"🏁 {ctx['status_text']}{lg_label}\n🛑 المباراة انتهت بالفعل؛ ممنوع الدخول."
 
-    if "سرب" in text or "swarm" in low or "2-2+" in text or ("تعادل" in text and "بطاق" in text):
-        if "الضيف" in text and "ركني" in text:
-            base_pick = "Away Team Corners Over 4.5"
-            base_mine = "Away Team Corners Over 6.5"
-            reason = "فك دمج سرب الضيف والركنيات: الضيف يضغط هجومياً لكن نتيجة الفوز غير مضمونة."
-        elif "2-2+" in text or "هدفين أو أكثر" in text:
-            base_pick = "Both Teams To Score - Yes (GG)"
-            base_mine = "Total Over 3.5 Goals"
-            reason = "فك دمج مهرجان الأهداف: المباراة مفتوحة هجومياً للطرفين دون اشتراط 2-2."
-        elif "46" in text or "first goal time" in low:
-            base_pick = "2nd Half - Total Over 0.5 Goals"
-            base_mine = "Half-Time Draw (X)"
-            reason = "تحفظ تكتيكي في الشوط الأول وانفجار الأهداف في الشوط الثاني."
-        elif "ريمونتادا" in text or "comeback" in low:
-            base_pick = "Home Team Total Over 1.5 Goals"
-            base_mine = "Home To Win 2nd Half - Yes"
-            reason = "المضيف يسيطر ميدانياً ويضغط للتعويض دون المخاطرة بالفوز الكامل."
-        else:
-            base_pick = "Yellow Cards - Total Over 2.5"
-            base_mine = "Half-Time Draw (X)"
-            reason = "فك دمج سرب التعادل والبطاقات: مواجهة بدنية متكافئة ومشحونة."
+    # 1. فيتو الكؤوس قبل البث (ممنوع قبل البث - مسموح حياً للبطاقات وفوكر بلانك فقط)
+    if ctx["is_cup"] and not ctx["is_live"]:
+        return _build_verdict(
+            ctx, odds_banner, lg_label,
+            "فيتو الكؤوس قبل البث (مباراة خروج مغلوب)",
+            "تجاهل الصفقة الآن (لا تدخل قبل البث)",
+            "انتظرها في البث المباشر (د50'-75') للبطاقات الحية أو فوكر-بلانك عند التعادل",
+            "الفرق الكبرى تكتفي بأقل مجهود في الكؤوس قبل البث."
+        )
 
-    elif re.search(r"\bvar\b", low) or "فيديو" in text:
-        second_tier = any(k in low or k in ctx["league"].lower() for k in ["championship", "2. bundesliga", "serie b", "ligue 2", "laliga 2"])
-        if second_tier or not ctx["is_major_var"]:
-            base_pick = "Both Teams To Score - Yes (GG)"
-            base_mine = "Total Over 2.5 Goals"
-            reason = "حظر سوق VAR في الدرجة الثانية وتحويله إلى سوق الأهداف المتبادلة (دقة 100%)."
-        else:
-            base_pick = "VAR Review in Match - Yes"
-            base_mine = "Penalty Awarded OR Red Card - Yes"
-            reason = "مواجهة عالية الإيقاع في بطولة كبرى معتمدة لتقنية الفيديو."
+    # 2. السرب المركب (فك الدمج الإجباري إلى سوق واحد قاطع)
+    if "سرب" in text or "swarm" in low or "2-2+" in text or ("تعادل" in text and "بطاق" in text) or ("ضيف" in text and "ركني" in text):
+        if "ضيف" in text and "ركني" in text:
+            return _build_verdict(
+                ctx, odds_banner, lg_label,
+                "سرب مركب (ضيف + ركنيات) — فك الدمج الإجباري (دقة 90%)",
+                "Away Team Corners Over 3.5",
+                "Away Team Corners Over 5.5 (أودز 2.60 - 3.80)",
+                "تم حذف شرط فوز الضيف نهائياً لأن الضيف يضغط بالركنيات وقد يتعادل."
+            )
+        if "2-2+" in text or "هدفين" in text:
+            return _build_verdict(
+                ctx, odds_banner, lg_label,
+                "سرب مهرجان الأهداف — فك الدمج الإجباري (دقة 88%)",
+                "Both Teams To Score - Yes (GG)",
+                "Total Over 3.5 Goals (أودز 2.50 - 3.20)",
+                "تم حذف شرط (2-2+)؛ يكفي تسجيل كل فريق هدفاً واحداً."
+            )
+        if "ريمونتادا" in text or "comeback" in low:
+            return _build_verdict(
+                ctx, odds_banner, lg_label,
+                f"سرب الريمونتادا الحية (د{minute}') — فك الدمج",
+                "Home Team Total Over 1.5 Goals",
+                "Home To Win 2nd Half - Yes",
+                "لا تراهن على الفوز الكامل؛ هدفان للمضيف يربحان حتى لو انتهت 2-2."
+            )
+        return _build_verdict(
+            ctx, odds_banner, lg_label,
+            "سرب التعادل والبطاقات — فك الدمج الإجباري (دقة 85%)",
+            "Both Teams To Score - Yes (GG)",
+            "Half-Time Draw (X) (أودز 2.15 - 2.40)",
+            "تم حذف دمج التعادل مع البطاقات."
+        )
 
-    elif "بطاق" in text or "cards" in low or "cartons" in low:
-        y_over_25 = odds_map.get("Over_2.5")
-        if minute >= 58 or minute == 0:
-            base_pick = "Yellow Cards - Total Under 5.5"
-            base_mine = "Red Card in Match - Yes"
-            reason = f"الدقيقة {minute if minute else '58+'}': الحكم يهدئ اللعب ويتجنب إشهار البطاقات الصفراء المتأخرة (دقة 94%)."
-        elif y_over_25 and y_over_25 < 1.75:
-            base_pick = "Yellow Cards - Total Over 2.5"
-            base_mine = "Penalty Awarded OR Red Card - Yes"
-            reason = f"بطاقات مبكرة في د{minute}' وأودز Over 2.5 ممتاز ({y_over_25} < 1.75)."
-        else:
-            base_pick = "Yellow Cards - Total Under 6.5"
-            base_mine = "Yellow Cards - Total Over 2.5"
-            reason = f"تأمين سقف البطاقات المبكر في د{minute}' وفق عتبة الأودز 1.75."
+    # 3. تقنية الفيديو VAR (أوروبا الكبرى + دوري روشن السعودي)
+    if "var" in low or "فيديو" in text:
+        if ctx["is_var_approved"] and not ctx["is_cup"]:
+            return _build_verdict(
+                ctx, odds_banner, lg_label,
+                "سوق خاص معتمد (بطولة كبرى / دوري روشن السعودي)",
+                "VAR Review in Match - Yes",
+                "Penalty Awarded OR Red Card - Yes (أودز 2.10 - 2.40)",
+                "يُعتمد بشرط أودز أكبر من 1.75."
+            )
+        return _build_verdict(
+            ctx, odds_banner, lg_label,
+            "حظر سوق VAR في هذه البطولة",
+            "Both Teams To Score - Yes (GG)",
+            "Total Over 2.5 Goals",
+            "ممنوع لعب VAR خارج الدوريات الخمس الكبرى والأوروبية ودوري روشن السعودي."
+        )
+    # 4. الطاقم الطبي (الهندسة العكسية الفورية)
+    if "طبي" in text or "medical" in low:
+        return _build_verdict(
+            ctx, odds_banner, lg_label,
+            "إشارة الطاقم الطبي — انقلاب عكسي للإيقاع",
+            "1st Half - Total Under 1.5 Goals",
+            "Substitute To Score - Yes (أودز 2.60 - 3.80)",
+            "التوقفات الطبية تقتل إيقاع الشوط الأول وتمنح البدلاء وقتاً طويلاً للتسجيل."
+        )
 
-    elif "ركني" in text or "corners" in low:
+    # 5. ركلات الجزاء (الهندسة العكسية)
+    if "جزاء" in text or "penalty" in low:
+        if ctx["is_live"]:
+            return _build_verdict(
+                ctx, odds_banner, lg_label,
+                f"إنذار ركلة جزاء حية (د{minute}') — انهيار منطقة الجزاء",
+                f"Total Over {tot_goals + 0.5} Goals",
+                "Penalty Awarded in Match - Yes",
+                "الضغط داخل منطقة الجزاء ينتج عنه هدف متأخر بنسبة 88%."
+            )
+        return _build_verdict(
+            ctx, odds_banner, lg_label,
+            "إنذار ركلة جزاء قبل البث — توسيع النطاق",
+            "Both Teams To Score - Yes (GG)",
+            "Penalty Awarded OR Red Card - Yes",
+            "ممنوع في الكؤوس ومباريات خروج المغلوب."
+        )
+
+    # 6. أسواق اللاعبين (بطاقات ثنائية، تسديدات، هدافون)
+    if "بطاقة ثنائية" in text or "card duo" in low:
+        return _build_verdict(
+            ctx, odds_banner, lg_label,
+            "قناص بطاقات اللاعبين الثنائية (تشكيلة أساسية مؤكدة)",
+            "At Least One Player To Be Booked - Yes",
+            "Total Yellow Cards Over 3.5",
+            "الاعتماد على قلوب الدفاع والارتكاز مع حكم صارم يرفع الدقة لأكثر من 82%."
+        )
+
+    if "تسديد" in text or "sot" in low or "هداف" in text or "scorer" in low or "لاعب" in text:
+        if "هداف" in text or "scorer" in low:
+            return _build_verdict(
+                ctx, odds_banner, lg_label,
+                "سوق الهدافين — حماية من التبديل المبكر",
+                "Anytime Goalscorer - Yes (في الدوريات الخمس الكبرى والأوروبية فقط)",
+                "Player To Score Or Assist - Yes (أودز 2.30 - 3.40)",
+                "إذا كان اللاعب خارج الدوريات الخمس الكبرى، استبدله بـ Over 0.5 SoT."
+            )
+        return _build_verdict(
+            ctx, odds_banner, lg_label,
+            "تسديدات اللاعبين — قاعدة البقاء قبل د65'",
+            "Player Shots on Target: Over 0.5",
+            "Player To Score Or Assist - Yes",
+            "احذف شرط Over 1.5 و Over 2.5 نهائياً لتجنب تبديل المهاجمين في د65'."
+        )
+    # 7. البطاقات الحية (حاجز الـ 3 بطاقات + السقف العكسي 94% دقة)
+    if "بطاق" in text or "cards" in low or "cartons" in low:
+        if not ctx["is_live"] and minute == 0:
+            if ctx["is_trap_league"]:
+                return _build_verdict(
+                    ctx, odds_banner, lg_label,
+                    "فيتو بطاقات ما قبل البث في دوري مغلق",
+                    "تجاهل الصفقة تماماً (لا تراهن)",
+                    "انتظر الدقيقة 58' في البث المباشر",
+                    "ممنوع لعب البطاقات قبل البث في الدوريات الضعيفة والأفريقية."
+                )
+            return _build_verdict(
+                ctx, odds_banner, lg_label,
+                "بطاقات ما قبل البث (دوري نخبة فقط)",
+                "Yellow Cards - Total Over 3.5",
+                "Red Card in Match - Yes (في الديربيات فقط)",
+                "يُعتمد فقط في الدوريات الخمس الكبرى مع حكم صارم."
+            )
+
+        cur_y = ctx["yellows"]
+        if cur_y == 2 and 48 <= minute <= 68:
+            return _build_verdict(
+                ctx, odds_banner, lg_label,
+                f"بطاقات حية (د{minute}' | بطاقتان في الملعب) — كسر حاجز الـ 3",
+                "Yellow Cards - Total Over 2.5",
+                "Red Card in Match - Yes (أودز 3.80 - 5.50)",
+                "تتحقق ببطاقة صفراء واحدة فقط!"
+            )
+        u_cards = 4.5 if minute >= 65 else 5.5
+        return _build_verdict(
+            ctx, odds_banner, lg_label,
+            f"بطاقات حية (د{minute}') — السقف العكسي للحكام (دقة 94%)",
+            f"Yellow Cards - Total Under {u_cards}",
+            "Red Card in Match - Yes (في الديربيات المشتعلة فقط)",
+            "بعد الدقيقة 58' يهدئ الحكم اللعب لتفادي الطرد؛ ممنوع لعب Over 3.5 / 4.5."
+        )
+
+    # 8. الركنيات الحية (السقف العكسي أو النزول درجة - دقة 91%)
+    if "ركني" in text or "corners" in low:
         line_m = re.search(r"(\d+\.5)", text)
         line_val = float(line_m.group(1)) if line_m else 9.5
-        if minute >= 65:
-            base_pick = f"Asian Corners Under {round(line_val + 1.5, 1)}"
-            base_mine = "Goal Scored by Header - Yes"
-            reason = f"الدقيقة {minute}': تباطؤ وتيرة الركنيات وتبديلات المدربين تجمد العداد (دقة 91%)."
+        under_target = line_val + 1.5
+        down_step = line_val - 1.5
+        u_odds = odds_map.get(f"Under_{under_target}", 0)
+
+        if minute >= 65 or (u_odds and u_odds >= 1.45):
+            single = f"Asian Corners Under {under_target}"
         else:
-            base_pick = f"Corners - Total Over {round(line_val - 1.5, 1)}"
-            base_mine = "Goal Scored by Header - Yes"
-            reason = f"نزول 1.5 خط عن تقدير البوت ({line_val}) لاقتناص الاختراق السريع قبل د75' (دقة 91%)."
+            single = f"Asian Corners Over {down_step} (إذا كنت قبل د60') أو Under {under_target}"
 
-    elif "فوكر" in text or "fokker" in low or "قناص" in text or "القاتلة" in text:
-        next_over = round(tot_goals + 0.5, 1)
-        safe_under = round(tot_goals + 1.5, 1)
-        over_price = odds_map.get(f"Over_{next_over}")
-        if over_price and over_price > 1.75:
-            base_pick = f"Total Under {safe_under}"
-            base_mine = "Goal in Injury Time (90'+) - Yes"
-            reason = f"سعر Over {next_over} مرتفع ({over_price} > 1.75)؛ الدخول العكسي يمنع هدفين متأخرين."
-        else:
-            base_pick = f"Total Over {next_over}"
-            base_mine = "Goal in Injury Time (90'+) - Yes"
-            reason = f"انهيار دفاعي في د{minute}' عند السكور {h_sc}-{a_sc} يرشح هدفاً واحداً إضافياً."
+        return _build_verdict(
+            ctx, odds_banner, lg_label,
+            f"ركنيات حية (د{minute}' | خط البوت {line_val}) — السقف العكسي (دقة 91%)",
+            single,
+            "Goal Scored by Header - Yes (أودز 2.75 - 3.50)",
+            "العداد يتجمد غالباً عند 9-11 ركنية؛ لا تطارد السقف الأعلى للبوت."
+        )
 
-    elif "player_" in low or "كومبو تسديدات" in text or "تسديدات المؤطرة" in text or "هداف" in text or "goalscorer" in low or "👤" in text:
-        if "هداف" in text or "scorer" in low:
-            base_pick = "Anytime Goalscorer - Yes"
-            base_mine = "Player To Score in 1st Half - Yes"
-            reason = "المهاجمون الأساسيون يسجلون مبكراً قبل الاستبدال المعتاد في د61'-66'."
-        else:
-            base_pick = "Player Shots on Target: Over 0.5"
-            base_mine = "Player To Score Or Assist - Yes"
-            reason = "تسديدة واحدة مؤطرة فقط لتفادي فخ استبدال اللاعب في الدقيقة 65' (دقة 91%)."
+    # 9. الشوط الثاني (التفريق بين التعادل وبين حسم 3-0 / 4-0)
+    if "الشوط الثاني" in text or "2nd half" in low:
+        if max(h_sc, a_sc) >= 3 and goal_diff >= 3:
+            return _build_verdict(
+                ctx, odds_banner, lg_label,
+                f"قانون تشبع الشوط الأول الكبير ({h_sc}-{a_sc}) — انقلاب عكسي (دقة 88%)",
+                "2nd Half - Total Under 1.5 Goals",
+                "2nd Half - Total Under 0.5 Goals",
+                "الفائز يهدئ اللعب والخاسر يستسلم دفاعياً؛ ممنوع لعب Over."
+            )
+        return _build_verdict(
+            ctx, odds_banner, lg_label,
+            f"الشوط الثاني في مباراة متقاربة (د{minute}')",
+            "Asian 2nd Half - Total Over 1.0",
+            "Both Teams To Score in 2nd Half - Yes (أودز 3.10 - 3.80)",
+            "خط 1.0 الآسيوي يحميك باسترداد المال إذا انتهى الشوط الثاني بهدف وحيد."
+        )
 
-    elif "طبي" in text or "medical" in low:
-        base_pick = "1st Half - Total Under 1.5 Goals"
-        base_mine = "Total Corners Under 9.5"
-        reason = "التوقفات الطبية تقتل إيقاع اللعب وتستنزف وقت الشوط."
+    # 10. الأهداف الآسيوية ما قبل البث (قلب الدوريات الفخاخ إلى Under 2.5)
+    if ("آسيوي" in text or "asian" in low or "2.0" in text) and not ctx["is_live"]:
+        if ctx["is_trap_league"]:
+            return _build_verdict(
+                ctx, odds_banner, lg_label,
+                "الهندسة العكسية للدوريات المغلقة دفاعياً (دقة 90%)",
+                "Total Under 2.5 Goals",
+                "Half-Time Draw (X)",
+                "تم عكس الإشارة لأن الدوري الاسكتلندي / الإيطالي B / الجنوب أفريقي شحيح الأهداف."
+            )
+        return _build_verdict(
+            ctx, odds_banner, lg_label,
+            "الخط الآسيوي الذهبي في دوري هجومي (دقة 91%)",
+            "Asian Total Over 2.0",
+            "Total Goals: 3 or 4 (Multi-Goals 3-4) (أودز 2.45 - 2.75)",
+            "تسترد مالك عند هدفين وتربح عند 3 أهداف فأكثر."
+        )
 
-    elif "جزاء" in text or "penalty" in low:
-        base_pick = "2nd Half - Total Over 1.5 Goals"
-        base_mine = "Penalty Awarded OR Red Card - Yes"
-        reason = "توسيع نطاق الاحتمال في مباريات الاحتكاك العالي داخل المنطقة."
-    elif "الشوط الأول" in text or "1st half" in low or "1ère mi-temps" in low:
-        if "under" in low or "أقل من" in text:
-            base_pick = "Total Over 1.5 Goals"
-            base_mine = "1st Half - Total Over 0.5 Goals"
-            reason = "حظر إغلاق الشوط الأول وتحويل الإشارة إلى أهداف المباراة الكاملة."
-        elif tot_goals == 0 and minute >= 24:
-            base_pick = "2nd Half - Total Over 0.5 Goals"
-            base_mine = "Half-Time Draw (X)"
-            reason = f"فيتو الشوط الأول الميت (0-0 في د{minute}')؛ الانتظار للشوط الثاني."
-        elif "0.5" in text and tot_goals == 0:
-            base_pick = "1st Half - Total Over 0.5 Goals"
-            base_mine = "Total Over 1.5 Goals"
-            reason = "إيقاع هجومي مبكر يرجح هدفاً قبل الاستراحة (دقة 100%)."
-        else:
-            base_pick = f"Total Over {round(tot_goals + 0.5, 1)}"
-            base_mine = "2nd Half - Total Over 0.5 Goals"
-            reason = f"حماية من ضيق وقت الشوط الأول بعد {tot_goals} أهداف مبكرة (دقة 95%)."
+    # 11. فوكر-بلانك والقناص المتأخر والأهداف الحية (فلتر الدقيقة 25 الميتة + أودز 1.75)
+    if ctx["is_live"] and 23 <= minute <= 35 and tot_goals == 0 and ctx["sot"] <= 1:
+        return _build_verdict(
+            ctx, odds_banner, lg_label,
+            f"قاعدة الشوط الأول الميت (د{minute}' | 0-0 و {ctx['sot']} تسديدة مؤطرة)",
+            "تجاهل الشوط الأول تماماً (لا تراهن الآن)",
+            "انتظر الاستراحة والعب 2nd Half - Total Over 0.5",
+            "المباراة مغلقة تماماً في الشوط الأول."
+        )
 
+    next_line = tot_goals + 0.5
+    over_odds = odds_map.get(f"Over_{next_line}", 0)
+    if over_odds and over_odds > 1.75:
+        single_late = f"Total Under {tot_goals + 1.5} Goals (انعكاس عكسي لأن الأودز {over_odds} > 1.75)"
     else:
-        if ctx["is_live"] and tot_goals >= 3 and minute <= 52 and abs(h_sc - a_sc) >= 3 and not ctx["is_open_league"] and "هوكس" not in text:
-            base_pick = "2nd Half - Total Under 1.5 Goals"
-            base_mine = f"Total Under {round(tot_goals + 1.5, 1)}"
-            reason = f"تشبع الشوط الأول ({h_sc}-{a_sc})؛ الفريق المتقدم يهدئ اللعب في الثاني."
-        elif ctx["is_live"] and tot_goals >= 4:
-            base_pick = "Total Under 5.5 Goals"
-            base_mine = f"Total Under {round(tot_goals + 1.5, 1)}"
-            reason = "قاعدة السقف الإضافي بعد تسجيل 4 أهداف حية."
-        elif "خط آسيوي حي" in text or ctx["is_live"]:
-            line_m = re.search(r"(\d+\.0)", text)
-            asian_ln = line_m.group(1) if line_m else f"{tot_goals + 1}.0"
-            base_pick = f"Asian Total Over {asian_ln}"
-            base_mine = "2nd Half - Total Over 0.5 Goals"
-            reason = f"ضغط هجومي مباشر في د{minute}' يرجح استمرار التسجيل."
-        else:
-            w1_odds = odds_map.get("W1")
-            if w1_odds and w1_odds < 1.85 and not ctx["is_cup"]:
-                base_pick = "Home Team Over 1.5 Goals"
-                base_mine = "Total Goals: 3 or 4"
-                reason = f"المضيف مرشح قوي بأودز {w1_odds} (< 1.85) في دوري منتظم."
-            else:
-                base_pick = "Asian Total Over 2.0"
-                base_mine = "Total Goals: 3 or 4"
-                reason = "الخط الآسيوي الآمن 2.0 (ادخل Total Over 1.5 عند د15' إذا كانت 0-0 بأودز 1.75+)."
+        single_late = f"Total Over {next_line} Goals (فقط بشرط أودز <= 1.75 في Linebet)"
 
-    final_pick, mine_pick, verdict_reason = _consult_ai_verdict(
-        text, ctx, base_pick, base_mine, reason
-    )
-
-    return (
-        f"🏟️ {ctx['status_text']}{lg_label}\n"
-        f"{odds_banner}\n"
-        f"🎯 القرار التنفيذي الحاسم (Linebet):\n"
-        f"👉 {final_pick}\n\n"
-        f"💎 المنجم الفرعي (أودز مرتفع - نصف وحدة):\n"
-        f"👉 {mine_pick}\n\n"
-        f"🧠 الخلاصة الهندسية:\n"
-        f"{verdict_reason}{extra_notes}"
+    return _build_verdict(
+        ctx, odds_banner, lg_label,
+        f"قناص متأخر / فوكر-بلانك (د{minute}' | النتيجة {h_sc}-{a_sc})",
+        single_late,
+        "Goal Scored in Injury Time (90'+) - Yes (أودز 3.20 - 4.50)",
+        "قاعدة عدم المطاردة: هدف واحد إضافي فقط، وتوقف إذا سُجل الهدف في نفس دقيقة الإشارة."
     )
 
 def send_tg_reply(chat_id, text):
+    if not ADVISOR_TG_TOKEN:
+        return
     url = f"{TG_BASE}{ADVISOR_TG_TOKEN}/sendMessage"
     payload = {"chat_id": chat_id, "text": text}
     req = urllib.request.Request(
         url,
         data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"}
+        headers={"Content-Type": "application/json"},
     )
     urllib.request.urlopen(req, timeout=15)
 
@@ -493,7 +525,7 @@ class handler(BaseHTTPRequestHandler):
     def do_GET(self):
         self.send_response(200)
         self.end_headers()
-        self.wfile.write(b"Constitutional Smart Advisor 100% LIVE!")
+        self.wfile.write(b"Constitutional Engine 2027 100% LIVE!")
 
     def do_POST(self):
         try:
@@ -506,8 +538,7 @@ class handler(BaseHTTPRequestHandler):
                 reply = apply_constitution(text)
                 send_tg_reply(chat_id, reply)
         except Exception as e:
-            print("Err:", e)
+            print("Advisor Err:", e)
         self.send_response(200)
         self.end_headers()
         self.wfile.write(b"OK")
-
