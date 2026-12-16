@@ -364,7 +364,7 @@ def apply_constitution(text):
             "ممنوع في الكؤوس ومباريات خروج المغلوب."
         )
 
-    # 6. أسواق اللاعبين (بطاقات ثنائية، تسديدات، هدافون)
+    # 6. أسواق اللاعبين (بطاقات ثنائية، تسديدات، هدافون) — محمية من التداخل مع كلمات المباريات
     if "بطاقة ثنائية" in text or "card duo" in low:
         return _build_verdict(
             ctx, odds_banner, lg_label,
@@ -374,8 +374,22 @@ def apply_constitution(text):
             "الاعتماد على قلوب الدفاع والارتكاز مع حكم صارم يرفع الدقة لأكثر من 82%."
         )
 
-    if "تسديد" in text or "sot" in low or "هداف" in text or "scorer" in low or "لاعب" in text:
-        if "هداف" in text or "scorer" in low:
+    is_player_market = any(
+        k in low
+        for k in (
+            "player_sot",
+            "player_goal",
+            "shots on target",
+            "goalscorer",
+            "كومبو هدافين",
+            "تذكرة كومبو التسديدات",
+            "تذكرة كومبو الهدافين",
+            "تسديدات (",
+            "هداف في أي وقت",
+        )
+    )
+    if is_player_market:
+        if "هداف" in text or "scorer" in low or "goal" in low:
             return _build_verdict(
                 ctx, odds_banner, lg_label,
                 "سوق الهدافين — حماية من التبديل المبكر",
