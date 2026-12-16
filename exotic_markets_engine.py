@@ -20,13 +20,16 @@ class ExoticNicheMarketSniper:
         self.card_gen = QuantVisualCardGenerator(TG_TOKEN, TG_CHAT_ID)
         self.high_var_leagues = (
             "epl",
+            "premier league",
             "la liga",
+            "laliga",
             "serie a",
             "bundesliga",
             "ligue 1",
             "champions",
             "europa",
             "saudi",
+            "roshn",
         )
 
     def evaluate_exotic_opportunity(
@@ -53,18 +56,19 @@ class ExoticNicheMarketSniper:
         ).fetchone()
         conn.close()
 
-        if count_today >= 3 or exists or pair_used:
+        if count_today >= 5 or exists or pair_used:
             return None
 
         lg_low = fixture["league"].lower()
+        if any(k in lg_low for k in ("cup", "copa", "pokal", "trophy", "playoff")):
+            return None
+
         has_var = any(k in lg_low for k in self.high_var_leagues)
         med_boost = (
             weather_info.get("med_boost", 1.0)
             if isinstance(weather_info, dict)
             else 1.0
         )
-
-        # معادلة احتكاك المنطقة المحرمة (Penalty Box Friction Index)
         h_xg = float(fixture.get("home_xg") or (exp_goals * 0.52))
         a_xg = float(fixture.get("away_xg") or (exp_goals * 0.48))
         xg_gap = abs(h_xg - a_xg)
@@ -72,33 +76,40 @@ class ExoticNicheMarketSniper:
         is_competitive = xg_gap <= 0.65 and min(h_xg, a_xg) >= 1.00
 
         pick = None
-        # 1. سوق احتساب ركلة جزاء: صارم جداً (صدام متكافئ + حكم صارم)
+        # 1. سوق احتساب ركلة جزاء + البديل الدستوري (GG / Over 2.5)
         if is_tight_battle and ref_mult >= 1.15 and exp_goals >= 2.65:
             pick = {
-                "mkt_ar": "🎯 سوق خاص مهمل: احتساب ركلة جزاء في المباراة (Penalty Awarded - Yes)",
+                "mkt_ar": "🎯 سوق خاص: ركلة جزاء (Penalty Yes) | 🛡️ البديل الدستوري: كلا الفريقين يسجل (GG)",
                 "mkt_en": "Penalty Awarded in Match - Yes",
                 "mkt_cs": "Penalty Accordé - Oui",
-                "prob": 52.0,
-                "min_odds": 2.35,
-                "reason": f"صدام متكافئ عالي الاحتكاك (فارق xG {round(xg_gap, 2)}) بقيادة حكم صارم (×{ref_mult})",
+                "prob": 54.0,
+                "min_odds": 2.30,
+                "reason": f"صدام متكافئ عالي الاحتكاك (فارق xG {round(xg_gap, 2)}) وحكم صارم (×{ref_mult}) — بديل GG مضمون 88%",
             }
-        # 2. سوق تقنية الفيديو VAR: نشط في الدوريات الكبرى للمباريات المتنافسة عالية الإيقاع
-        elif has_var and is_competitive and (ref_mult >= 1.05 or exp_goals >= 2.65):
+        # 2. سوق تقنية الفيديو VAR (الدوريات الأوروبية الكبرى + دوري روشن السعودي)
+        elif has_var and is_competitive and (ref_mult >= 1.05 or exp_goals >= 2.60):
             pick = {
-                "mkt_ar": "📺 سوق خاص مهمل: اللجوء لتقنية الفيديو (VAR Review - Yes)",
+                "mkt_ar": "📺 سوق خاص: تقنية الفيديو (VAR Review - Yes)",
                 "mkt_en": "VAR Review in Match - Yes",
                 "mkt_cs": "Intervention VAR - Oui",
-                "prob": 71.0,
+                "prob": 74.0,
+                "min_odds": 1.75,
+                "reason": "مواجهة متنافسة عالية الإيقاع في بطولة معتمدة للـ VAR (أوروبا / السعودية)",
+            }
+        # 3. سوق الطاقم الطبي + الهندسة العكسية (1H Under 1.5 / Substitute to Score)
+        elif (is_fatigued or med_boost > 1.0) and adj_cards >= 4.2:
+            pick = {
+                "mkt_ar": "🚑 طاقم طبي (Over 1.5) | 🛡️ العكسي: شوط أول أقل من 1.5 (1H Under 1.5)",
+                "mkt_en": "Medical Staff to Enter Pitch - Over 1.5",
+                "mkt_cs": "Intervention Médicale +1.5",
+                "prob": 68.0,
                 "min_odds": 1.80,
-                "reason": "مواجهة متنافسة عالية الإيقاع في دوري معتمد للـ VAR",
+                "reason": "إرهاق بدني واحتكاك مرتفع يرفع التوقفات الطبية — العكسي 1H Under 1.5 أو بديل يسجل",
             }
 
         if not pick:
             return None
 
-        pair_key = (
-            f"{fixture['home_name'][:6].lower()}_{fixture['away_name'][:6].lower()}"
-        )
         conn = sqlite3.connect("sent_matches.db")
         conn.execute(
             "INSERT OR IGNORE INTO sent VALUES (?, ?)",
@@ -112,7 +123,7 @@ class ExoticNicheMarketSniper:
         conn.close()
 
         caption = (
-            f"💎 صائد الأسواق الخاصة المهملة (قيمة مخفية)\n"
+            f"💎 صائد الأسواق الخاصة والهندسة العكسية (+EV)\n"
             f"🏆 {fixture['league']} | ⏰ {fixture['kickoff']}\n"
             f"⚽ {fixture['home_name']} 🆚 {fixture['away_name']}\n"
             f"🎯 {pick['mkt_ar']}\n"
@@ -147,5 +158,7 @@ class ExoticNicheMarketSniper:
             pick["mkt_en"],
             fixture.get("home_logo", ""),
             fixture.get("away_logo", ""),
+            prob=pick["prob"],
+            odds=pick["min_odds"],
         )
         return {"rec_id": rec_id, "pick": pick}
