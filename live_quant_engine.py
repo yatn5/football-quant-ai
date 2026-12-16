@@ -515,7 +515,13 @@ class AdaptiveLiveQuantEngine:
 
         candidates.sort(key=lambda x: (x["prob"], x["est_odds"]), reverse=True)
         top = candidates[0]
-        min_req = 48.0 if top["cat"] == "EXOTIC_PEN" else 70.0
+        min_req = 48.0 if top["cat"] == "EXOTIC_PEN" else 68.5
+        if top["cat"] == "CORNERS":
+            line_num = re.search(r"(\d+\.5)", top["linebet"])
+            u_line = (float(line_num.group(1)) + 1.5) if line_num else 11.0
+            top["mkt_ar"] += f" | 🛡️ العكسي: Asian Corners Under {u_line}"
+        elif top["cat"] == "CARDS":
+            top["mkt_ar"] += " | 🛡️ العكسي: Under 5.5 (أو Over 2.5 إذا البطاقات 2)"
         if top["prob"] < min_req:
             return {"best_mkt_ar": "", "best_prob": 0.0, "alpha_live": 0.0}
 
@@ -576,8 +582,8 @@ class AdaptiveLiveQuantEngine:
             (today_str,),
         ).fetchall()
         total_live_today = len(live_rows)
-        if total_live_today >= 10:
-            print("Daily Live Radar Cap (10/10) reached.")
+        if total_live_today >= 25:
+            print("Daily Live Radar Cap (25/25) reached.")
             conn.close()
             return
 
@@ -586,7 +592,7 @@ class AdaptiveLiveQuantEngine:
             c_name = st.replace("LIVE_", "")
             if c_name in cat_counts:
                 cat_counts[c_name] += 1
-        cat_limits = {"GOALS": 4, "CORNERS": 3, "CARDS": 3, "EXOTIC_PEN": 5}
+        cat_limits = {"GOALS": 10, "CORNERS": 8, "CARDS": 7, "EXOTIC_PEN": 6}
 
         seen_events = set()
         analyzed_matches = []
@@ -734,9 +740,8 @@ class AdaptiveLiveQuantEngine:
             key=lambda x: (x["quant"]["best_prob"], x["quant"]["alpha_live"]),
             reverse=True,
         )
-
         for item in analyzed_matches:
-            if total_live_today >= 10:
+            if total_live_today >= 25:
                 break
             t_inf, t_q = item["info"], item["quant"]
             cat = t_q["cat"]
