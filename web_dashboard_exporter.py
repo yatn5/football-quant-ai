@@ -310,9 +310,6 @@ def export_dashboard_json():
         "DELETE FROM audit_log WHERE rec_id LIKE 'PRE_AUTO_%' AND (market_en LIKE '%Shots on Target%' OR market_en LIKE '%Goalscorer%')"
     )
     conn.execute(
-        "UPDATE audit_log SET day_str = date('now') WHERE status = 'PENDING' AND day_str < date('now') AND rec_id NOT LIKE 'LIVE_%'"
-    )
-    conn.execute(
         "UPDATE audit_log SET status = 'VOID' WHERE status = 'PENDING' AND day_str < ? AND (rec_id LIKE 'LIVE_%' OR rec_id LIKE 'EXOTIC_LIVE_%' OR market_ar LIKE '%حية%')",
         (today_utc,),
     )
