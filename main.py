@@ -167,8 +167,9 @@ class UltimateWallStreetFootballAI:
         res1 = conn.execute(
             "SELECT 1 FROM sent WHERE match_id = ?", (str(match_id),)
         ).fetchone()
+        # الفحص هنا يخص صفقات ما قبل البث (PRE) فقط حتى لا تحجبها صفقات EXOTIC أو SWARM
         res2 = conn.execute(
-            "SELECT 1 FROM daily_sent_registry WHERE day_str = ? AND match_key = ?",
+            "SELECT 1 FROM daily_sent_registry WHERE day_str = ? AND match_key = ? AND source_type IN ('PRE', 'VETO')",
             (today_str, pair_key),
         ).fetchone()
         conn.close()
