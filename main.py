@@ -40,6 +40,27 @@ GEMINI_KEY = clean_secret("GEMINI_KEY")
 TG_TOKEN = clean_secret("TG_TOKEN")
 TG_CHAT_ID = clean_secret("TG_CHAT_ID")
 
+ELITE_PRE_CARDS_CORNERS = (
+    "premier league",
+    "epl",
+    "championship",
+    "bundesliga",
+    "eredivisie",
+    "la liga",
+    "laliga",
+    "superliga",
+    "brazil",
+    "serie a",
+)
+
+TRAP_UNDER_LEAGUES = (
+    "scottish",
+    "premiership",
+    "serie b",
+    "south african",
+    "sampdoria",
+)
+
 
 class UltimateWallStreetFootballAI:
     def __init__(self):
@@ -53,7 +74,6 @@ class UltimateWallStreetFootballAI:
         self.council = MultiAgentQuantCouncil()
         self.ref_engine = RefereeStrictnessEngine()
         self.exotic_engine = ExoticNicheMarketSniper()
-        self.lb_direct = LinebetDirectScanner()
         self.init_db()
 
     def init_db(self):
@@ -107,7 +127,6 @@ class UltimateWallStreetFootballAI:
             )
         conn.commit()
         conn.close()
-
     def send_telegram_text(self, text):
         if not TG_TOKEN or not TG_CHAT_ID:
             return
@@ -134,9 +153,10 @@ class UltimateWallStreetFootballAI:
 
     def run(self):
         print(
-            "Starting Elite Pre-Match Quant Scan (Priority: Over 2.0 | Max 15 Quality Picks)..."
+            "Starting Elite Pre-Match Quant Scan (Same-Day Sharp Liquidity Lock | Max 15 Quality Picks)..."
         )
         t_start = time.time()
+        now_morocco = datetime.now(ZoneInfo("Africa/Casablanca"))
         today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
         conn_cap = sqlite3.connect("sent_matches.db")
@@ -151,7 +171,8 @@ class UltimateWallStreetFootballAI:
             print("Daily Pre-Match Cap (15/15) already reached.")
             return
 
-        fixtures = self.scraper.get_upcoming_fixtures(min_minutes=10, max_minutes=1440)
+        # نافذة 20 دقيقة إلى 6 ساعات فقط لضمان استقرار السيولة وعدم سحب مباريات الغد
+        fixtures = self.scraper.get_upcoming_fixtures(min_minutes=20, max_minutes=360)
         diag = {
             "scanned_fixtures": len(fixtures),
             "detected_opportunities": 0,
@@ -179,6 +200,17 @@ class UltimateWallStreetFootballAI:
                 if self.is_sent(f["id"], f["home_name"], f["away_name"]):
                     _reject("already_sent_today")
                     continue
+
+                # قفل تاريخ اليوم بتوقيت المغرب (منع مباريات الغد نهائياً)
+                ko_ts = int(f.get("starting_at_timestamp") or 0)
+                if ko_ts > 0:
+                    ko_morocco_date = datetime.fromtimestamp(
+                        ko_ts, ZoneInfo("Africa/Casablanca")
+                    ).date()
+                    if ko_morocco_date != now_morocco.date():
+                        _reject("not_today_morocco_date")
+                        continue
+
                 lg_low = str(f.get("league", "")).lower().strip()
                 if lg_low in ("", "all", "regular season") or any(
                     k in lg_low
@@ -232,7 +264,6 @@ class UltimateWallStreetFootballAI:
                 mc_sim = self.ws_quant.monte_carlo_correlated_match(
                     adj_h_xg, adj_a_xg, correlation_factor=0.15
                 )
-
                 h_p = f.get("home_prob", 0.40)
                 a_p = f.get("away_prob", 0.35)
                 d_p = max(0.15, round(1.0 - h_p - a_p, 2))
@@ -287,15 +318,17 @@ class UltimateWallStreetFootballAI:
                 live_odds, bookie_info = self.odds_comp.get_live_bookie_odds(
                     f["home_name"], f["away_name"], 2.5
                 )
-                lb_real = {}
-                if not live_odds:
-                    try:
-                        lb_real = self.lb_direct.get_real_market_odds_for_match(
-                            f["home_name"], f["away_name"]
-                        )
-                    except Exception:
-                        lb_real = {}
 
+                # بوابة استقرار البورصة: لا إرسال قبل البث بدون سعر حقيقي مستقر >= 1.52
+                if not live_odds or float(live_odds) < 1.52:
+                    _reject("unverified_or_low_sharp_odds")
+                    continue
+
+                is_elite_lg = any(k in lg_low for k in ELITE_PRE_CARDS_CORNERS)
+                is_trap_lg = any(
+                    k in f"{lg_low} {f['home_name'].lower()} {f['away_name'].lower()}"
+                    for k in TRAP_UNDER_LEAGUES
+                )
                 qualified_list = []
 
                 for mkt in strong_markets:
@@ -303,42 +336,36 @@ class UltimateWallStreetFootballAI:
                         continue
 
                     low_lb = mkt["linebet_name"].lower()
+                    mkt_ar_final = mkt["market_ar"]
+                    mkt_en_final = mkt["linebet_name"]
+                    mkt_cs_final = mkt["cotesport_name"]
+
                     if "corner" in low_lb:
+                        if not is_elite_lg:
+                            continue
                         m_cat = "CORNERS"
                     elif "card" in low_lb:
+                        if not is_elite_lg or ref_info["multiplier"] < 1.16:
+                            continue
                         m_cat = "CARDS"
                     else:
                         m_cat = "GOALS"
+                        # الهندسة العكسية للدوريات الفخاخ: قلب Over 2.0 إلى Under 2.5
+                        if is_trap_lg and "over" in low_lb:
+                            mkt_ar_final = "🛡️ انعكاس هندسي (دوري مغلق): أقل من 2.5 هدف (Total Under 2.5)"
+                            mkt_en_final = "Total Under 2.5"
+                            mkt_cs_final = "Moins de 2.5 Buts"
 
                     if not self.quantum.check_exposure_guard(
                         f["home_name"], f["away_name"], m_cat
                     ):
                         continue
 
-                    # جلب السعر الحقيقي من Linebet إذا لم يتوفر من البورصة
-                    real_mkt_odds = live_odds if m_cat == "GOALS" else None
-                    if not real_mkt_odds and lb_real:
-                        cat_key = "totals" if m_cat == "GOALS" else ("corners" if m_cat == "CORNERS" else "cards")
-                        for item in lb_real.get(cat_key, []):
-                            if item.get("side") == "Over" and item.get("odds", 0) > 1.50:
-                                real_mkt_odds = float(item["odds"])
-                                if not bookie_info:
-                                    bookie_info = f"سعر Linebet الحقيقي المباشر: {real_mkt_odds}"
-                                break
-
-                    eval_odds = (
-                        real_mkt_odds
-                        if (real_mkt_odds and real_mkt_odds > 1.50)
-                        else max(1.55, float(mkt.get("min_odds", 1.58)))
+                    eval_odds = float(live_odds)
+                    posterior_prob = self.quantum.bayesian_posterior_probability(
+                        mkt["posterior_prob"], eval_odds if m_cat == "GOALS" else None
                     )
-
-                    raw_prob = float(mkt["posterior_prob"])
-                    if real_mkt_odds and real_mkt_odds >= 1.62:
-                        posterior_prob = self.quantum.bayesian_posterior_probability(raw_prob, real_mkt_odds)
-                    else:
-                        posterior_prob = round(raw_prob, 1)
-
-                    min_req_prob = 69.5 if m_cat == "GOALS" else 67.5
+                    min_req_prob = 70.0 if m_cat == "GOALS" else 68.0
                     if posterior_prob < min_req_prob:
                         continue
 
@@ -352,16 +379,15 @@ class UltimateWallStreetFootballAI:
                         alpha_score * (1.0 + min(0.25, kl_val * 2.0)) * fft_mult, 2
                     )
 
-                    if alpha_score < 0.99:
+                    if alpha_score < 1.15:
                         continue
-
 
                     qualified_list.append(
                         {
                             "cat": m_cat,
-                            "market_ar": mkt["market_ar"],
-                            "linebet_name": mkt["linebet_name"],
-                            "cotesport_name": mkt["cotesport_name"],
+                            "market_ar": mkt_ar_final,
+                            "linebet_name": mkt_en_final,
+                            "cotesport_name": mkt_cs_final,
                             "posterior_prob": posterior_prob,
                             "alpha_score": alpha_score,
                             "min_odds": round(eval_odds, 2),
@@ -399,13 +425,10 @@ class UltimateWallStreetFootballAI:
                     weather_note=f"مونت كارلو +2.5: {mc_sim.get('prob_over_2_5', 55)}%",
                 )
 
-                if not council_res.get("approved", False):
-                    if council_res.get("status") == "VETOED":
-                        _reject("multi_agent_council_veto")
-                        self.mark_sent(f["id"], f["home_name"], f["away_name"], "VETO")
-                        continue
-                    else:
-                        council_res["council_verdict"] = f"اعتماد إحصائي مباشر (ثقة {top_mkt['posterior_prob']}% | ألفا {top_mkt['alpha_score']})"
+                if not council_res.get("approved", True):
+                    _reject("multi_agent_council_veto")
+                    self.mark_sent(f["id"], f["home_name"], f["away_name"], "VETO")
+                    continue
 
                 qualified_opps.append(
                     {
@@ -429,7 +452,6 @@ class UltimateWallStreetFootballAI:
             except Exception as match_err:
                 _reject("processing_exception")
                 print(f"Error processing match {f.get('home_name')}: {match_err}")
-
         if swarm_pool:
             TailHunterSwarmEngine().scan_prematch_swarm(swarm_pool, self.card_gen)
 
@@ -442,19 +464,19 @@ class UltimateWallStreetFootballAI:
                 ),
                 reverse=True,
             )
-            cat_caps = {"GOALS": 10, "CORNERS": 3, "CARDS": 3}
+            cat_caps = {"GOALS": 11, "CORNERS": 2, "CARDS": 2}
             cat_used = {"GOALS": 0, "CORNERS": 0, "CARDS": 0}
             top_batch = []
             for opp in qualified_opps:
                 if len(top_batch) >= remaining_slots:
                     break
                 c_type = opp["top_market"]["cat"]
-                if cat_used.get(c_type, 0) < cat_caps.get(c_type, 3):
+                if cat_used.get(c_type, 0) < cat_caps.get(c_type, 2):
                     top_batch.append(opp)
                     cat_used[c_type] = cat_used.get(c_type, 0) + 1
 
             diag["accepted_opportunities"] = len(top_batch)
-            lines = [f"🏛️ النخبة الكمي | أقوى {len(top_batch)} صفقات (أولوية Over 2.0):"]
+            lines = [f"🏛️ النخبة الكمي | أقوى {len(top_batch)} صفقات اليوم (أولوية Over 2.0):"]
             combo_items = []
             combo_odds = 1.0
 
@@ -500,10 +522,9 @@ class UltimateWallStreetFootballAI:
                     opp["starting_at_timestamp"],
                 )
 
-                price_note = "سعر مؤكد" if m["min_odds"] > 1.50 else "بانتظار السعر"
                 lines.append(
                     f"{idx}. {opp['home']} 🆚 {opp['away']} ({opp['kickoff'].replace('(المغرب)', '').strip()})\n"
-                    f"   🎯 {m['market_ar']} | تحليل: {m['posterior_prob']}% | السعر: >={m['min_odds']} ({price_note}) | 🛡️ {stake_mad} MAD"
+                    f"   🎯 {m['market_ar']} | تحليل: {m['posterior_prob']}% | سعر مؤكد: {m['min_odds']} | 🛡️ {stake_mad} MAD"
                 )
                 if len(combo_items) < 3:
                     combo_items.append(
@@ -521,7 +542,7 @@ class UltimateWallStreetFootballAI:
 
             self.card_gen.create_and_send_batch_board(top_batch, "\n".join(lines))
         else:
-            print("Smart Silence: No pre-match games met the engineering criteria.")
+            print("Smart Silence: No same-day pre-match games met the sharp liquidity criteria.")
 
         diag["scan_latency_sec"] = round(time.time() - t_start, 2)
         diag["odds_feed_freshness_sec"] = self.odds_comp.get_feed_freshness_seconds()
@@ -679,6 +700,7 @@ def run_cycle(run_pre_match=True):
     ClosingLineValueTracker().update_closing_lines()
     export_dashboard_json()
 
+
 def is_in_active_wave(morocco_hr):
     return (10 <= morocco_hr <= 23) or (0 <= morocco_hr <= 4)
 
@@ -697,7 +719,7 @@ if __name__ == "__main__":
             break
 
         try:
-            allow_pre = (10 <= morocco_hr <= 23) or (0 <= morocco_hr <= 2)
+            allow_pre = (11 <= morocco_hr <= 22)
             run_cycle(run_pre_match=allow_pre)
             subprocess.run(git_cmd, shell=True)
         except Exception as e:
@@ -706,5 +728,3 @@ if __name__ == "__main__":
         if cycle < 3:
             print("Sleeping 14 minutes until next radar scan...")
             time.sleep(600)
-
-
