@@ -246,6 +246,26 @@ def _format_odds_line(real_odds):
         if k.startswith(("Over_", "Under_")) and len(parts) < 5:
             parts.append(f"{k.replace('_', ' ')}: {v}")
     return "💰 الأسعار الحقيقية: " + " | ".join(parts)
+    
+def _cotesport_tag(pick):
+    p = str(pick or "").lower()
+    if "تجاهل" in p: return "⛔ محظور دستورياً"
+    if any(w in p for w in ("asian", "corners", "cards", "booked", "shots")):
+        return "🎰 حصري لـ Linebet (غير متاح في Côté Sport)"
+    if "both teams" in p or "(gg)" in p: return "🇲🇦 متاح في Côté Sport ✅: Les deux équipes marquent (GG)"
+    if "1st half - total under 1.5" in p: return "🇲🇦 متاح في Côté Sport ✅: 1ère Mi-Temps Moins de 1.5"
+    return "🇲🇦 متاح في Côté Sport ✅: Total Buts (Plus/Moins)"
+    
+def _ask_gemini_analyst(ctx, rule_title, single_pick):
+    g_key = os.environ.get("GEMINI_KEY", "").strip()
+    if not g_key: return ""
+    url = f"https://googleapis.com{g_key}"
+    prompt = f"أنت مهندس كمي رياضي. اشرح في سطرين بالدارجة أو العربية البسيطة لماذا خيار {single_pick} هو الأصح لمباراة {ctx['home']} ضد {ctx['away']} ({ctx['status_text']}) بناءً على قاعدة: {rule_title}."
+    req = urllib.request.Request(url, data=json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode(), headers={"Content-Type": "application/json"})
+    try:
+        res = json.loads(urllib.request.urlopen(req, timeout=5).read().decode())
+        return "\n🧠 التحليل الهندسي: " + res["candidates"][0]["content"]["parts"][0]["text"].strip()
+    except Exception: return ""
 
 def _build_verdict(ctx, odds_banner, lg_label, rule_title, single_pick, goldmine_pick, warning_txt):
     stats_line = ""
@@ -404,7 +424,7 @@ def apply_constitution(text):
             "Player To Score Or Assist - Yes",
             "احذف شرط Over 1.5 و Over 2.5 نهائياً لتجنب تبديل المهاجمين في د65'."
         )
-    # 7. البطاقات الحية (حاجز الـ 3 بطاقات + السقف العكسي 94% دقة)
+    # 7. البطاقات الحية (حاجز الـ 3 بطاقات + السقف العكسي + تنبيه الكؤوس)
     if "بطاق" in text or "cards" in low or "cartons" in low:
         if not ctx["is_live"] and minute == 0:
             if ctx["is_trap_league"]:
@@ -424,13 +444,14 @@ def apply_constitution(text):
             )
 
         cur_y = ctx["yellows"]
+        cup_warn = " | ⚠️ تنبيه كأس: تجنب السقف العكسي (Under) لاحتمال تمديد المباراة لأشواط إضافية." if ctx["is_cup"] else ""
         if cur_y == 2 and 48 <= minute <= 68:
             return _build_verdict(
                 ctx, odds_banner, lg_label,
                 f"بطاقات حية (د{minute}' | بطاقتان في الملعب) — كسر حاجز الـ 3",
                 "Yellow Cards - Total Over 2.5",
                 "Red Card in Match - Yes (أودز 3.80 - 5.50)",
-                "تتحقق ببطاقة صفراء واحدة فقط!"
+                f"تتحقق ببطاقة صفراء واحدة فقط!{cup_warn}"
             )
         u_cards = 4.5 if minute >= 65 else 5.5
         return _build_verdict(
@@ -438,16 +459,17 @@ def apply_constitution(text):
             f"بطاقات حية (د{minute}') — السقف العكسي للحكام (دقة 94%)",
             f"Yellow Cards - Total Under {u_cards}",
             "Red Card in Match - Yes (في الديربيات المشتعلة فقط)",
-            "بعد الدقيقة 58' يهدئ الحكم اللعب لتفادي الطرد؛ ممنوع لعب Over 3.5 / 4.5."
+            f"بعد الدقيقة 58' يهدئ الحكم اللعب لتفادي الطرد؛ ممنوع لعب Over 3.5 / 4.5.{cup_warn}"
         )
 
-    # 8. الركنيات الحية (السقف العكسي أو النزول درجة - دقة 91%)
+    # 8. الركنيات الحية (السقف العكسي أو النزول درجة + تنبيه الكؤوس)
     if "ركني" in text or "corners" in low:
         line_m = re.search(r"(\d+\.5)", text)
         line_val = float(line_m.group(1)) if line_m else 9.5
         under_target = line_val + 1.5
         down_step = line_val - 1.5
         u_odds = odds_map.get(f"Under_{under_target}", 0)
+        cup_warn = " | ⚠️ تنبيه كأس: تجنب السقف العكسي (Under) لاحتمال تمديد المباراة لأشواط إضافية." if ctx["is_cup"] else ""
 
         if minute >= 65 or (u_odds and u_odds >= 1.45):
             single = f"Asian Corners Under {under_target}"
@@ -459,8 +481,9 @@ def apply_constitution(text):
             f"ركنيات حية (د{minute}' | خط البوت {line_val}) — السقف العكسي (دقة 91%)",
             single,
             "Goal Scored by Header - Yes (أودز 2.75 - 3.50)",
-            "العداد يتجمد غالباً عند 9-11 ركنية؛ لا تطارد السقف الأعلى للبوت."
+            f"العداد يتجمد غالباً عند 9-11 ركنية؛ لا تطارد السقف الأعلى للبوت.{cup_warn}"
         )
+
 
     # 9. الشوط الثاني (التفريق بين التعادل وبين حسم 3-0 / 4-0)
     if "الشوط الثاني" in text or "2nd half" in low:
@@ -507,7 +530,8 @@ def apply_constitution(text):
             "انتظر الاستراحة والعب 2nd Half - Total Over 0.5",
             "المباراة مغلقة تماماً في الشوط الأول."
         )
-
+    if ctx["is_live"] and 40 <= minute <= 50 and tot_goals == 2 and goal_diff == 2 and ctx["is_trap_league"]:
+        return _build_verdict(ctx, odds_banner, lg_label, "قانون تشبع الشوط الأول الآسيوي (2-0)", "Total Under 3.5 Goals", "2nd Half Under 1.5", "الفريق المتقدم 2-0 يغلق اللعب في الشوط الثاني.")
     next_line = tot_goals + 0.5
     over_odds = odds_map.get(f"Over_{next_line}", 0)
     if over_odds and over_odds > 1.75:
