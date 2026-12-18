@@ -279,7 +279,7 @@ def _build_verdict(ctx, odds_banner, lg_label, rule_title, single_pick, goldmine
         f"💎 المنجم الفرعي (أودز مرتفع): {goldmine_pick}\n"
         f"🛑 التنبيه: {warning_txt}"
     )
-
+    
 def apply_constitution(text):
     low = text.lower()
     ctx = fetch_verified_match_context(text)
@@ -305,43 +305,12 @@ def apply_constitution(text):
             "الفرق الكبرى تكتفي بأقل مجهود في الكؤوس قبل البث."
         )
 
-    # 2. السرب المركب (فك الدمج الإجباري إلى سوق واحد قاطع)
-    if "سرب" in text or "swarm" in low or "2-2+" in text or ("تعادل" in text and "بطاق" in text) or ("ضيف" in text and "ركني" in text):
-        if "ضيف" in text and "ركني" in text:
-            return _build_verdict(
-                ctx, odds_banner, lg_label,
-                "سرب مركب (ضيف + ركنيات) — فك الدمج الإجباري (دقة 90%)",
-                "Away Team Corners Over 3.5",
-                "Away Team Corners Over 5.5 (أودز 2.60 - 3.80)",
-                "تم حذف شرط فوز الضيف نهائياً لأن الضيف يضغط بالركنيات وقد يتعادل."
-            )
-        if "2-2+" in text or "هدفين" in text:
-            return _build_verdict(
-                ctx, odds_banner, lg_label,
-                "سرب مهرجان الأهداف — فك الدمج الإجباري (دقة 88%)",
-                "Both Teams To Score - Yes (GG)",
-                "Total Over 3.5 Goals (أودز 2.50 - 3.20)",
-                "تم حذف شرط (2-2+)؛ يكفي تسجيل كل فريق هدفاً واحداً."
-            )
-        if "ريمونتادا" in text or "comeback" in low:
-            return _build_verdict(
-                ctx, odds_banner, lg_label,
-                f"سرب الريمونتادا الحية (د{minute}') — فك الدمج",
-                "Home Team Total Over 1.5 Goals",
-                "Home To Win 2nd Half - Yes",
-                "لا تراهن على الفوز الكامل؛ هدفان للمضيف يربحان حتى لو انتهت 2-2."
-            )
-        return _build_verdict(
-            ctx, odds_banner, lg_label,
-            "سرب التعادل والبطاقات — فك الدمج الإجباري (دقة 85%)",
-            "Both Teams To Score - Yes (GG)",
-            "Half-Time Draw (X) (أودز 2.15 - 2.40)",
-            "تم حذف دمج التعادل مع البطاقات."
-        )
+    # 2 & 3. المحرك الديناميكي للسرب المركب وتقنية الفيديو VAR (تقييم حي حسب الأسعار والإحصائيات)
+    is_swarm = ("سرب" in text or "swarm" in low or "2-2+" in text or ("تعادل" in text and "بطاق" in text) or ("ضيف" in text and "ركني" in text))
+    is_var = ("var" in low or "فيديو" in text)
 
-    # 3. تقنية الفيديو VAR (أوروبا الكبرى + دوري روشن السعودي)
-    if "var" in low or "فيديو" in text:
-        if ctx["is_var_approved"] and not ctx["is_cup"]:
+    if is_swarm or is_var:
+        if is_var and ctx["is_var_approved"] and not ctx["is_cup"]:
             return _build_verdict(
                 ctx, odds_banner, lg_label,
                 "سوق خاص معتمد (بطولة كبرى / دوري روشن السعودي)",
@@ -349,13 +318,51 @@ def apply_constitution(text):
                 "Penalty Awarded OR Red Card - Yes (أودز 2.10 - 2.40)",
                 "يُعتمد بشرط أودز أكبر من 1.75."
             )
-        return _build_verdict(
-            ctx, odds_banner, lg_label,
-            "حظر سوق VAR في هذه البطولة",
-            "Both Teams To Score - Yes (GG)",
-            "Total Over 2.5 Goals",
-            "ممنوع لعب VAR خارج الدوريات الخمس الكبرى والأوروبية ودوري روشن السعودي."
-        )
+
+        # سحب أسعار Linebet الفعلية للمباراة
+        gg_p, w1_p, w2_p = 0.0, 0.0, 0.0
+        try:
+            from urllib.parse import urlencode
+            base = "https://linebet.com"
+            q1 = urlencode({"sports": 1, "count": 5, "text": f"{ctx['home']} {ctx['away']}", "lng": "en"})
+            u1 = base + "/LineFeed/Get1x2_VZip?" + q1
+            items = json.loads(urllib.request.urlopen(urllib.request.Request(u1, headers={"User-Agent": "Mozilla/5.0"}), timeout=4).read().decode()).get("Value", [])
+            gid = next((x["I"] for x in items if ctx["home"].lower().split()[0] in x.get("O1", "").lower()), None)
+            if gid:
+                q2 = urlencode({"id": gid, "lng": "en", "cfview": 0, "isSubGames": "true", "GroupEvents": "true"})
+                u2 = base + "/LineFeed/GetGameZip?" + q2
+                ges = json.loads(urllib.request.urlopen(urllib.request.Request(u2, headers={"User-Agent": "Mozilla/5.0"}), timeout=4).read().decode()).get("Value", {}).get("GE", [])
+                for grp in ges:
+                    for el in grp.get("E", []):
+                        for ev in el:
+                            if grp.get("G") == 1 and ev.get("T") == 1: w1_p = float(ev.get("C", 0))
+                            elif grp.get("G") == 1 and ev.get("T") == 3: w2_p = float(ev.get("C", 0))
+                            elif grp.get("G") == 19 and ev.get("T") == 180: gg_p = float(ev.get("C", 0))
+        except Exception:
+            pass
+
+
+        one_sided = (0 < w1_p <= 1.48) or (0 < w2_p <= 1.48)
+        def_lg = any(k in ctx["league"].lower() for k in ("serie b", "ligue 2", "laliga 2", "league one", "league two", "greece", "russian", "romanian", "botola", "south african", "caf", "african", "afc", "indian")) or ctx["is_cup"]
+        p_info = f" (أسعار Linebet: W1={w1_p}, W2={w2_p}, GG={gg_p})" if (w1_p > 0 or gg_p > 0) else " (تقييم تكتيكي تلقائي)"
+
+        if "ضيف" in text and "ركني" in text:
+            pick = "Away Team Corners Over 3.5" if (0 < w2_p <= 2.35 or w2_p == 0) else "Total Corners Over 8.5"
+            return _build_verdict(ctx, odds_banner, lg_label, "فك دمج السرب الديناميكي (الضيف + ركنيات)", pick, "Total Corners Over 9.5", f"اختيار مبني على قوة الضيف الهجومية{p_info}")
+
+        if "ريمونتادا" in text or "comeback" in low:
+            pick = "Home Team Total Over 1.5 Goals" if (ctx["sot"] >= 4 and minute <= 72) else "Double Chance 1X"
+            return _build_verdict(ctx, odds_banner, lg_label, f"فك دمج الريمونتادا الحية (د{minute}')", pick, "Total Over 2.5 Goals", f"اختيار مبني على التسديدات المؤطرة ({ctx['sot']}) والوقت المتبقي{p_info}")
+
+        if (gg_p > 0 and gg_p <= 1.78 and not one_sided) or (gg_p == 0 and not def_lg and not one_sided):
+            pick = "Both Teams To Score - Yes (GG)"
+            why = f"المباراة مستوفية لمؤهلات تسجيل الطرفين{p_info}"
+        else:
+            pick = "Total Over 1.5 Goals (أو Asian Over 2.0)"
+            why = f"وجود طرف مرشح كاسح أو طابع دفاعي؛ الأهداف الإجمالية أضمن من GG{p_info}"
+
+        return _build_verdict(ctx, odds_banner, lg_label, "التأهيل الديناميكي للسرب / VAR (التزام تام)", pick, "Total Over 2.5 Goals", why)
+
     # 4. الطاقم الطبي (الهندسة العكسية الفورية)
     if "طبي" in text or "medical" in low:
         return _build_verdict(
