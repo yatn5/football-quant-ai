@@ -237,9 +237,9 @@ class UltimateWallStreetFootballAI:
         ).fetchone()[0]
         conn_cap.close()
 
-        remaining_slots = max(0, 15 - int(sent_pre_count))
+        remaining_slots = max(0, 10 - int(sent_pre_count))
         if remaining_slots == 0:
-            print("Daily Pre-Match Cap (15/15) already reached.")
+            print("Daily Pre-Match Cap (10/10) already reached.")
             return
 
         # توسيع النافذة إلى 12 ساعة (720 دقيقة) لالتقاط مباريات اليوم منذ الظهيرة
