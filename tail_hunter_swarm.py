@@ -222,6 +222,24 @@ class TailHunterSwarmEngine:
                         "fx": fx,
                     }
                 )
+            p_away_strong = 1.0 - self._prob_over_line(h_xg, 1.5)
+            p_away_cor = self._prob_over_line(exp_corners * 0.52, 4.5)
+            joint_w2c = p_away_strong * p_away_cor
+            ok5, ev5 = self._pass_veto(home, away, joint_w2c, 0.16)
+            if ok5 and a_xg >= 1.55 and a_xg > (h_xg + 0.25) and exp_corners >= 9.2:
+                candidates.append(
+                    {
+                        "id": f"EXOTIC_SWARM_W2C_{ev_id}",
+                        "ev": ev5,
+                        "mkt_ar": "🦈 سرب الأودز المرتفع: فوز الضيف + الضيف يحصل على +4.5 ركنية",
+                        "mkt_en": "Team 2 To Win And To Take Corners: 4.5 Over - Yes",
+                        "mkt_cs": "Victoire 2 + Plus de 4.5 Corners Équipe 2",
+                        "prob": round(joint_w2c * 100, 1),
+                        "est_odds": 0.0,
+                        "reason": f"ضغط هجومي للضيف خارج أرضه ({a_xg} xG) وكثافة ركنيات ({exp_corners}) | قيمة +{ev5}%",
+                        "fx": fx,
+                    }
+                )
 
         for c in candidates:
             self._track_opportunity_window(c["id"])
