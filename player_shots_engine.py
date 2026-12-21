@@ -339,7 +339,7 @@ class PlayerShotsQuantEngine:
             if best_duo:
                 return best_duo
 
-        if ref_mult < 1.18:
+        if ref_mult < 1.15:
             return None
 
         core_starters = [s for s in starters_map.values() if s["is_core"]]
