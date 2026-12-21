@@ -241,8 +241,12 @@ class PlayerShotsQuantEngine:
 
         ref_info = self.ref_engine.get_match_referee_profile(ev_id, lg_code)
         ref_mult = float(ref_info.get("multiplier", 1.0))
-        if ref_mult < 1.15:
+        is_elite_lg = lg_code in ("eng.1", "esp.1", "ita.1", "ger.1", "fra.1", "uefa.champions", "uefa.europa")
+        if ref_mult < 1.15 and not is_elite_lg:
             return None
+        if ref_mult == 1.0 and is_elite_lg:
+            ref_mult = 1.15
+
 
         lb_pcards = self.lb_scanner.get_player_cards_markets(home_team, away_team)
         duo_markets = lb_pcards.get("duo_cards") or []
@@ -459,7 +463,7 @@ class PlayerShotsQuantEngine:
                     ).replace(tzinfo=timezone.utc)
                     mins_left = (kickoff_utc - now_utc).total_seconds() / 60.0
 
-                    if not (1 <= mins_left <= 75):
+                    if not (1 <= mins_left <= 95):
                         continue
 
                     ev_id = str(ev.get("id", ""))
