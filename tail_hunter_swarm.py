@@ -117,7 +117,7 @@ class TailHunterSwarmEngine:
 
     def _mark_sent(self, swarm_id, home="", away=""):
         today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-        pair_key = f"{str(home)[:6].lower()}_{str(away)[:6].lower()}"
+        pair_key = f"SWARM_{str(home)[:6].lower()}_{str(away)[:6].lower()}"
         conn = sqlite3.connect(self.db_path)
         conn.execute(
             "INSERT OR IGNORE INTO sent VALUES (?, datetime('now'))", (swarm_id,)
