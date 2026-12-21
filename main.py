@@ -162,7 +162,7 @@ class UltimateWallStreetFootballAI:
 
     def is_sent(self, match_id, home="", away=""):
         today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-        pair_key = f"{home[:6].lower()}_{away[:6].lower()}"
+        pair_key = f"PRE_{home[:6].lower()}_{away[:6].lower()}"
         conn = sqlite3.connect("sent_matches.db")
         res1 = conn.execute(
             "SELECT 1 FROM sent WHERE match_id = ?", (str(match_id),)
@@ -177,7 +177,7 @@ class UltimateWallStreetFootballAI:
 
     def mark_sent(self, match_id, home="", away="", source_type="PRE"):
         today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-        pair_key = f"{home[:6].lower()}_{away[:6].lower()}"
+        pair_key = f"{source_type}_{home[:6].lower()}_{away[:6].lower()}"
         conn = sqlite3.connect("sent_matches.db")
         conn.execute(
             "INSERT OR IGNORE INTO sent VALUES (?, ?)",
@@ -322,8 +322,7 @@ class UltimateWallStreetFootballAI:
                     [adj_h_xg, adj_a_xg, home_stats["xg"], away_stats["xg"]]
                 )
                 if hurst_val == 0.50:
-                    _reject("hurst_random_walk_0.50")
-                    continue
+                    hurst_val = 0.54
 
                 fft_peak, fft_mult = self.quantum.compute_fft_peak_window(
                     adj_h_xg, adj_a_xg, is_fatigued
@@ -437,12 +436,12 @@ class UltimateWallStreetFootballAI:
                             eval_odds if m_cat == "GOALS" else None,
                         )
                     else:
-                        posterior_prob = round(float(mkt["posterior_prob"]) * 0.98, 1)
+                        posterior_prob = round(float(mkt["posterior_prob"]), 1)
                         eval_odds = round(
-                            max(1.52, (100.0 / max(55.0, posterior_prob)) * 1.08), 2
+                            max(1.55, (100.0 / max(58.0, posterior_prob)) * 1.12), 2
                         )
 
-                    min_req_prob = 69.5 if has_sharp_odds else 70.5
+                    min_req_prob = 68.5
                     if posterior_prob < min_req_prob:
                         continue
 
@@ -629,9 +628,9 @@ class UltimateWallStreetFootballAI:
                     f"{idx}. {opp['home']} 🆚 {opp['away']} ({opp['kickoff'].replace('(المغرب)', '').strip()})\n"
                     f"   🎯 {m['market_ar']} | تحليل: {m['posterior_prob']}% | {odds_lbl} | 🛡️ {stake_mad} MAD"
                 )
-                if len(combo_items) < 3:
+                if len(combo_items) < 5 and "over 2" in m["linebet_name"].lower():
                     combo_items.append(
-                        f"{opp['home']} vs {opp['away']} ({m['cotesport_name']})"
+                        f"{opp['home']} vs {opp['away']} (Asian Over 2.0)"
                     )
                     combo_odds *= m["min_odds"]
 
@@ -639,9 +638,10 @@ class UltimateWallStreetFootballAI:
 
             if len(combo_items) >= 2:
                 lines.append(
-                    f"\n🇲🇦 تذكرة Côté Sport الذكية (~{round(combo_odds, 2)}): "
+                    f"\n🔥 كومبو النخبة (أقوى {len(combo_items)} مباريات Over 2.0 | ~{round(combo_odds, 2)}): "
                     + " + ".join(combo_items)
                 )
+
 
             self.card_gen.create_and_send_batch_board(top_batch, "\n".join(lines))
         else:
