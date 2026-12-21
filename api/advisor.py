@@ -202,6 +202,7 @@ def fetch_verified_match_context(signal_text):
                 ctx["league"] = lg_slug
                 ctx["h_score"] = h_sc
                 ctx["a_score"] = a_sc
+                
                 # سحب أودز ESPN المدمجة كاحتياطي فوري لا يُحظر على Vercel
                 espn_odds = (comp.get("odds") or [{}])[0]
                 for side_key, out_key in (("homeTeamOdds", "W1"), ("awayTeamOdds", "W2")):
@@ -209,6 +210,7 @@ def fetch_verified_match_context(signal_text):
                     if isinstance(ml, (int, float)) and ml != 0:
                         dec = (1.0 + (ml / 100.0)) if ml > 0 else (1.0 + (100.0 / abs(ml)))
                         ctx["real_odds"][out_key] = round(dec, 2)
+                        
                 if state == "in":
                     ctx["is_live"] = True
                     ctx["minute"] = live_min if live_min > 0 else ctx["minute"]
@@ -429,7 +431,7 @@ def _evaluate_pre_and_exotic_rules(signal_text, ctx):
             odds_banner,
             lg_label,
             "فك دمج السرب التكتيكي (EXOTIC_SWARM_DC)",
-            "1st Half - Total Under 1.5 Goals (أو Yellow Cards Over 2.5)",
+            "1st Half - Total Under 1.5 Goals (بديل Linebet: Yellow Over 2.5)",
             "1st Half: Draw (X) أو MT/FM: X/1 (أودز 2.15 - 4.80)",
             "تبدأ المباراة بحذر تكتيكي متكافئ وتنكسر بالبطاقات والأهداف في الشوط الثاني."
         )
@@ -462,7 +464,7 @@ def _evaluate_pre_and_exotic_rules(signal_text, ctx):
             odds_banner,
             lg_label,
             "فك دمج ركنيات الضيف (EXOTIC_SWARM_W2C)",
-            "Total Over 1.5 Goals (مثالي للدمج في Combo) أو Away Team Corners Over 3.5",
+            "Total Over 1.5 Goals (مثالي للدمج في Combo | بديل Linebet: Away 3.5+ ركنيات)",
             "Both Teams To Score - Yes (GG) إذا كان أودز الضيف > 1.85",
             "احذف شرط فوز الضيف نهائياً؛ ضغط الضيف خارج أرضه يفتح المساحات ويمنع 0-0."
         )
