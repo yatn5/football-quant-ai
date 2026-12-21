@@ -39,7 +39,7 @@ class ExoticNicheMarketSniper:
         rec_id = f"EXOTIC_{fixture['raw_id']}"
 
         pair_key = (
-            f"{fixture['home_name'][:6].lower()}_{fixture['away_name'][:6].lower()}"
+            f"EXOTIC_{fixture['home_name'][:6].lower()}_{fixture['away_name'][:6].lower()}"
         )
         conn = sqlite3.connect("sent_matches.db")
         count_row = conn.execute(
