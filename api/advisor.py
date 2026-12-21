@@ -202,7 +202,13 @@ def fetch_verified_match_context(signal_text):
                 ctx["league"] = lg_slug
                 ctx["h_score"] = h_sc
                 ctx["a_score"] = a_sc
-
+                # سحب أودز ESPN المدمجة كاحتياطي فوري لا يُحظر على Vercel
+                espn_odds = (comp.get("odds") or [{}])[0]
+                for side_key, out_key in (("homeTeamOdds", "W1"), ("awayTeamOdds", "W2")):
+                    ml = (espn_odds.get(side_key) or {}).get("moneyLine")
+                    if isinstance(ml, (int, float)) and ml != 0:
+                        dec = (1.0 + (ml / 100.0)) if ml > 0 else (1.0 + (100.0 / abs(ml)))
+                        ctx["real_odds"][out_key] = round(dec, 2)
                 if state == "in":
                     ctx["is_live"] = True
                     ctx["minute"] = live_min if live_min > 0 else ctx["minute"]
