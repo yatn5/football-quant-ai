@@ -77,7 +77,7 @@ class ExoticNicheMarketSniper:
 
         pick = None
         # 1. سوق احتساب ركلة جزاء + البديل الدستوري (GG / Over 2.5)
-        if is_tight_battle and ref_mult >= 1.15 and exp_goals >= 2.65:
+        if has_var and is_tight_battle and ref_mult >= 1.18 and exp_goals >= 2.60:
             pick = {
                 "mkt_ar": "🎯 سوق خاص: ركلة جزاء (Penalty Yes) | 🛡️ البديل الدستوري: كلا الفريقين يسجل (GG)",
                 "mkt_en": "Penalty Awarded in Match - Yes",
