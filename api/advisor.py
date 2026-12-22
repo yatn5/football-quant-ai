@@ -537,12 +537,7 @@ def _get_candidate_gemini_urls():
 
 def analyze_with_dynamic_gemini(signal_text, ctx):
     if ctx["is_finished"]:
-        if not ctx["is_live"] and (ctx["h_score"] > 0 or ctx["a_score"] > 0):
-            return (
-                f"🏁 منتهية: {ctx['home']} ({ctx['h_score']}-{ctx['a_score']}) {ctx['away']}\n"
-                "⛔ القرار الدستوري: المباراة انتهت بالفعل — تجاهل الإشارة ولا تدخل عليها."
-            )
-
+        
         return (
             f"🏁 {ctx['status_text']}\n"
             "⛔ القرار الدستوري: المباراة انتهت بالفعل — تجاهل الإشارة ولا تدخل عليها."
@@ -553,6 +548,12 @@ def analyze_with_dynamic_gemini(signal_text, ctx):
             "⚠️ تنبيه تقني: مفتاح GEMINI_KEY غير مفعّل في إعدادات Vercel؛ "
             "فعّله لتشغيل المحلل الدستوري الديناميكي."
         )
+    if not ctx["is_live"] and (ctx["h_score"] > 0 or ctx["a_score"] > 0):
+        return (
+            f"🏁 منتهية: {ctx['home']} ({ctx['h_score']}-{ctx['a_score']}) {ctx['away']}\n"
+            "⛔ القرار الدستوري: المباراة انتهت بالفعل — تجاهل الإشارة ولا تدخل عليها."
+        )
+  
     if not ctx["found"] and not ctx["real_odds"]:
         return (
             "⚠️ تنبيه الواقع الحي: المباراة غير مدرجة حالياً في جدول البث الحي أو اليومي (ESPN / Linebet).\n"
