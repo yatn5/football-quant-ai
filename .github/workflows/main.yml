@@ -75,6 +75,8 @@ jobs:
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
           GIST_ID: ${{ secrets.GIST_ID }}
           GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
+          PIPELINE_SECRET: ${{ secrets.PIPELINE_SECRET }}
+
         run: |
           python vault_sync.py pull
           python main.py
