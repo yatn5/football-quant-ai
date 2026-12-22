@@ -330,8 +330,8 @@ class SportmonksDataFetcher:
                         standings_loaded = True
 
                     for ev in events:
-                        st = ev.get("status", {}).get("type", {}).get("state", "")
-                        if st != "pre":
+                        st = str(ev.get("status", {}).get("type", {}).get("state", "")).lower()
+                        if st not in ("pre", "scheduled", ""):
                             continue
                         match_id = str(ev.get("id", ""))
                         if not match_id or match_id in seen_ids:
