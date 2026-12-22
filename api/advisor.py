@@ -295,6 +295,25 @@ def _probe_linebet_status(h_toks, a_toks, ctx):
         except Exception:
             continue
     return False
+    
+ESPN_LEAGUE_SLUGS = (
+    "all",
+    "eng.1", "eng.2", "eng.fa", "eng.league_cup",
+    "esp.1", "esp.2", "esp.copa_del_rey",
+    "ita.1", "ita.2", "ita.coppa_italia",
+    "ger.1", "ger.2", "ger.dfb_pokal",
+    "fra.1", "fra.2", "fra.coupe_de_france",
+    "ned.1", "ned.2", "por.1", "bel.1", "sco.1", "tur.1",
+    "ksa.1", "uefa.champions", "uefa.europa", "uefa.europa.conf",
+)
+
+def _parse_iso_utc(iso_str):
+    try:
+        clean = str(iso_str or "").replace("Z", "+00:00")
+        return datetime.fromisoformat(clean).astimezone(timezone.utc)
+    except Exception:
+        return None
+
 def fetch_verified_match_context(signal_text):
     h_toks, a_toks = _extract_teams_from_signal(signal_text)
     now_utc = datetime.now(timezone.utc)
@@ -324,71 +343,83 @@ def fetch_verified_match_context(signal_text):
         (now_utc - timedelta(days=1)).strftime("%Y%m%d"),
         (now_utc + timedelta(days=1)).strftime("%Y%m%d"),
     ]
-    for d_str in [""] + date_candidates:
-        try:
-            url = f"{ESPN_SCOREBOARD_URL}?dates={d_str}" if d_str else ESPN_SCOREBOARD_URL
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=5) as r:
-                data = json.loads(r.read().decode("utf-8"))
-                for ev in data.get("events") or []:
-                    comp = (ev.get("competitions") or [{}])[0]
-                    competitors = comp.get("competitors") or []
-                    if len(competitors) < 2:
-                        continue
-                    h_obj = next(
-                        (c for c in competitors if c.get("homeAway") == "home"),
-                        competitors[0],
-                    )
-                    a_obj = next(
-                        (c for c in competitors if c.get("homeAway") == "away"),
-                        competitors[1],
-                    )
-                    ev_home = h_obj.get("team", {}).get("displayName", "")
-                    ev_away = a_obj.get("team", {}).get("displayName", "")
-                    lg_slug = str(ev.get("season", {}).get("slug", "")).replace("-", " ").title()
-                    if any(b in f"{ev_home} {ev_away} {lg_slug}".lower() for b in BANNED_KEYWORDS):
-                        continue
-                    if _teams_match_strict(h_toks, a_toks, ev_home, ev_away):
-                        completed = bool(ev.get("status", {}).get("type", {}).get("completed", False))
-                        is_yesterday = (d_str == (now_utc - timedelta(days=1)).strftime("%Y%m%d"))
-                        clock = str(ev.get("status", {}).get("displayClock", ""))
-                        m_dig = re.sub(r"\D", "", clock.split("+")[0])
-                        live_min = int(m_dig) if m_dig else ctx["minute"]
-                        h_sc = int(h_obj.get("score") or 0)
-                        a_sc = int(a_obj.get("score") or 0)
-                        ctx["found"] = True
-                        ctx["event_id"] = str(ev.get("id") or "")
-                        ctx["home"] = ev_home
-                        ctx["away"] = ev_away
-                        ctx["league"] = lg_slug
-                        ctx["h_score"] = h_sc
-                        ctx["a_score"] = a_sc
+    espn_host = base64.b64decode(
+        "aHR0cHM6Ly9zaXRlLmFwaS5lc3BuLmNvbS9hcGlzL3NpdGUvdjIvc3BvcnRzL3NvY2Nlci8="
+    ).decode()
 
-                        espn_odds = (comp.get("odds") or [{}])[0]
-                        w1_dec = _ml_to_decimal((espn_odds.get("homeTeamOdds") or {}).get("moneyLine"))
-                        w2_dec = _ml_to_decimal((espn_odds.get("awayTeamOdds") or {}).get("moneyLine"))
-                        if w1_dec > 1.01:
-                            ctx["real_odds"]["W1"] = w1_dec
-                        if w2_dec > 1.01:
-                            ctx["real_odds"]["W2"] = w2_dec
+    for lg_code in ESPN_LEAGUE_SLUGS:
+        for d_str in date_candidates:
+            try:
+                url = f"{espn_host}{lg_code}/scoreboard?dates={d_str}"
+                req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(req, timeout=2.5) as r:
+                    data = json.loads(r.read().decode("utf-8"))
+                    for ev in data.get("events") or []:
+                        comp = (ev.get("competitions") or [{}])[0]
+                        competitors = comp.get("competitors") or []
+                        if len(competitors) < 2:
+                            continue
+                        h_obj = next(
+                            (c for c in competitors if c.get("homeAway") == "home"),
+                            competitors[0],
+                        )
+                        a_obj = next(
+                            (c for c in competitors if c.get("homeAway") == "away"),
+                            competitors[1],
+                        )
+                        ev_home = h_obj.get("team", {}).get("displayName", "")
+                        ev_away = a_obj.get("team", {}).get("displayName", "")
+                        lg_slug = str(ev.get("season", {}).get("slug", "")).replace("-", " ").title()
+                        if any(b in f"{ev_home} {ev_away} {lg_slug}".lower() for b in BANNED_KEYWORDS):
+                            continue
+                        if _teams_match_strict(h_toks, a_toks, ev_home, ev_away):
+                            st_type = ev.get("status", {}).get("type", {})
+                            state = str(st_type.get("state", "")).lower()
+                            detail = str(st_type.get("detail", ""))
+                            completed = bool(st_type.get("completed", False))
+                            ev_dt = _parse_iso_utc(ev.get("date"))
+                            elapsed_mins = (
+                                (now_utc - ev_dt).total_seconds() / 60.0 if ev_dt else 0.0
+                            )
 
-                        state = ev.get("status", {}).get("type", {}).get("state", "")
-                        detail = ev.get("status", {}).get("type", {}).get("detail", "")
-                        if state == "in":
-                            ctx["is_live"] = True
-                            ctx["minute"] = live_min if live_min > 0 else ctx["minute"]
-                            ctx["status_text"] = f"مباشر الآن: {ev_home} ({h_sc}-{a_sc}) {ev_away} | {detail}"
-                        elif state == "post" or completed or (is_yesterday and state != "in"):
-                            ctx["is_finished"] = True
-                            ctx["status_text"] = f"منتهية: {ev_home} ({h_sc}-{a_sc}) {ev_away}"
-                        else:
-                            ctx["status_text"] = f"ما قبل البث: {ev_home} vs {ev_away} ({detail})"
+                            clock = str(ev.get("status", {}).get("displayClock", ""))
+                            m_dig = re.sub(r"\D", "", clock.split("+")[0])
+                            live_min = int(m_dig) if m_dig else ctx["minute"]
+                            h_sc = int(h_obj.get("score") or 0)
+                            a_sc = int(a_obj.get("score") or 0)
 
+                            ctx["found"] = True
+                            ctx["event_id"] = str(ev.get("id") or "")
+                            ctx["home"] = ev_home
+                            ctx["away"] = ev_away
+                            ctx["league"] = lg_slug or lg_code
+                            ctx["h_score"] = h_sc
+                            ctx["a_score"] = a_sc
 
-                        _enrich_from_espn_summary(ctx["event_id"], ctx)
-                        break
-        except Exception:
-            continue
+                            espn_odds = (comp.get("odds") or [{}])[0]
+                            w1_dec = _ml_to_decimal((espn_odds.get("homeTeamOdds") or {}).get("moneyLine"))
+                            w2_dec = _ml_to_decimal((espn_odds.get("awayTeamOdds") or {}).get("moneyLine"))
+                            if w1_dec > 1.01:
+                                ctx["real_odds"]["W1"] = w1_dec
+                            if w2_dec > 1.01:
+                                ctx["real_odds"]["W2"] = w2_dec
+
+                            if state == "post" or completed or elapsed_mins > 135:
+                                ctx["is_finished"] = True
+                                ctx["status_text"] = f"منتهية: {ev_home} ({h_sc}-{a_sc}) {ev_away}"
+                            elif state == "in" or (0 <= elapsed_mins <= 135):
+                                ctx["is_live"] = True
+                                ctx["minute"] = live_min if live_min > 0 else int(max(1, elapsed_mins))
+                                ctx["status_text"] = f"مباشر الآن: {ev_home} ({h_sc}-{a_sc}) {ev_away} | {detail}"
+                            else:
+                                ctx["status_text"] = f"ما قبل البث: {ev_home} vs {ev_away} ({detail})"
+
+                            _enrich_from_espn_summary(ctx["event_id"], ctx)
+                            break
+            except Exception:
+                continue
+            if ctx["found"]:
+                break
         if ctx["found"]:
             break
 
@@ -404,7 +435,7 @@ def fetch_verified_match_context(signal_text):
                 "oddsFormat": "decimal",
             })
             req = urllib.request.Request(f"{ODDS_API_URL}?{q}", headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=5) as r:
+            with urllib.request.urlopen(req, timeout=4) as r:
                 games = json.loads(r.read().decode("utf-8"))
                 for g in games:
                     if _teams_match_strict(h_toks, a_toks, g.get("home_team", ""), g.get("away_team", "")):
@@ -421,6 +452,7 @@ def fetch_verified_match_context(signal_text):
             pass
 
     return ctx
+
 def _save_decision_to_gist(signal_text, reply_text):
     if not GIST_TOKEN or not GIST_ID:
         return
