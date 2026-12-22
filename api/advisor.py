@@ -596,6 +596,9 @@ def analyze_with_dynamic_gemini(signal_text, ctx):
     return f"⚠️ خوادم التحليل مشغولة لحظياً (أعد الإرسال بعد 15 ثانية): {last_err}"
 
 
+PIPELINE_SECRET = os.environ.get("PIPELINE_SECRET", "").strip()
+MY_CHAT_ID = os.environ.get("MY_CHAT_ID", "").strip()
+
 def send_telegram_reply(chat_id, text):
     if not ADVISOR_TG_TOKEN or not chat_id:
         return
@@ -612,6 +615,65 @@ def send_telegram_reply(chat_id, text):
     except Exception:
         pass
 
+def send_telegram_photo(chat_id, png_bytes, caption=""):
+    if not ADVISOR_TG_TOKEN or not chat_id or not png_bytes:
+        return
+    boundary = "----QuantEdgeBoundary2027"
+    parts = [
+        f"--{boundary}\r\nContent-Disposition: form-data; name=\"chat_id\"\r\n\r\n{chat_id}\r\n".encode("utf-8"),
+    ]
+    if caption:
+        parts.append(
+            f"--{boundary}\r\nContent-Disposition: form-data; name=\"caption\"\r\n\r\n{caption[:1000]}\r\n".encode("utf-8")
+        )
+    parts.append(
+        f"--{boundary}\r\nContent-Disposition: form-data; name=\"photo\"; filename=\"quantedge_card.png\"\r\nContent-Type: image/png\r\n\r\n".encode("utf-8")
+        + png_bytes
+        + f"\r\n--{boundary}--\r\n".encode("utf-8")
+    )
+    body = b"".join(parts)
+    api_url = f"{TG_BASE}/bot{ADVISOR_TG_TOKEN}/sendPhoto"
+    req = urllib.request.Request(
+        api_url,
+        data=body,
+        headers={"Content-Type": f"multipart/form-data; boundary={boundary}"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            resp.read()
+    except Exception:
+        pass
+
+def _extract_card_fields(signal_text, ctx, reply_text):
+    sig_low = str(signal_text or "").lower()
+    if "سرب" in signal_text or "swarm" in sig_low:
+        theme = "GOLD"
+    elif "طبي" in signal_text or "ركنيات" in signal_text or "بطاقات" in signal_text or "under" in reply_text.lower():
+        theme = "EMERALD"
+    else:
+        theme = "CYAN"
+
+    def _grab(marker):
+        m = re.search(rf"{re.escape(marker)}[^\n]*\n([^\n]+)", reply_text)
+        return m.group(1).strip() if m else ""
+
+    primary = _grab("القرار الدستوري الحاسم") or "راجع التحليل النصي أدناه"
+    secondary = _grab("البديل الثاني الآمن") or "انتظار تأكيد الأودز الحي"
+    goldmine = _grab("المنجم الفرعي") or "Multi-Goals: 2-3 Buts"
+    morocco = " | ".join(re.findall(r"(?:Côté Sport|Linebet)[^\n]+", reply_text)[:2]) or "متوفر في Côté Sport & Linebet"
+
+    return {
+        "theme": theme,
+        "event_id": ctx.get("event_id", ""),
+        "home": ctx.get("home") or "Match Signal",
+        "away": ctx.get("away") or "",
+        "league": ctx.get("league") or "QUANTEDGE 2027",
+        "status_line": ctx.get("status_text") or "",
+        "primary_pick": primary,
+        "secondary_pick": secondary,
+        "goldmine_pick": goldmine,
+        "morocco_avail": morocco,
+    }
 
 class handler(BaseHTTPRequestHandler):
     def do_GET(self):
@@ -622,9 +684,9 @@ class handler(BaseHTTPRequestHandler):
             json.dumps(
                 {
                     "status": "ok",
-                    "engine": "Dynamic Constitutional AI Advisor 2027 (Deep Investigator)",
+                    "engine": "Dynamic Constitutional AI Advisor 2027 (Deep Investigator + Visual Card)",
                     "gemini_active": bool(GEMINI_KEY),
-                    "gist_backup_active": bool(GIST_TOKEN and GIST_ID),
+                    "private_feed_active": bool(MY_CHAT_ID and PIPELINE_SECRET),
                 },
                 ensure_ascii=False,
             ).encode("utf-8")
@@ -635,6 +697,33 @@ class handler(BaseHTTPRequestHandler):
             length = int(self.headers.get("Content-Length", 0))
             raw = self.rfile.read(length).decode("utf-8")
             update = json.loads(raw) if raw else {}
+
+            # 1. مسار البوت الخام الآلي في الخلفية -> البطاقة البصرية لك وحدك
+            if "pipeline_secret" in update:
+                if not PIPELINE_SECRET or update.get("pipeline_secret") != PIPELINE_SECRET:
+                    self.send_response(403)
+                    self.end_headers()
+                    return
+                raw_sig = str(update.get("raw_signal") or "").strip()
+                if raw_sig and MY_CHAT_ID:
+                    ctx = fetch_verified_match_context(raw_sig)
+                    if not ctx["is_finished"] and (ctx["found"] or ctx["real_odds"]):
+                        reply = analyze_with_dynamic_gemini(raw_sig, ctx)
+                        _save_decision_to_gist(raw_sig, reply)
+                        try:
+                            from api.card_renderer import render_quantedge_card
+                            cdata = _extract_card_fields(raw_sig, ctx, reply)
+                            png = render_quantedge_card(cdata)
+                            send_telegram_photo(MY_CHAT_ID, png, caption=reply)
+                        except Exception:
+                            send_telegram_reply(MY_CHAT_ID, reply)
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.end_headers()
+                self.wfile.write(b'{"ok":true,"pipeline":true}')
+                return
+
+            # 2. مسار المحادثة اليدوية في تيليغرام (يرد بالتحليل + البطاقة البصرية)
             msg = update.get("message") or update.get("edited_message") or {}
             chat_id = (msg.get("chat") or {}).get("id")
             text = str(msg.get("text") or "").strip()
@@ -643,8 +732,7 @@ class handler(BaseHTTPRequestHandler):
                 if text.startswith("/start"):
                     reply = (
                         "⚖️ أهلاً بك في المستشار الهندسي الدستوري الحي (2027 — محرك التحقيق العميق).\n"
-                        "حوّل لي أي إشارة من البوت الخام (أهداف، ركنيات، بطاقات، طاقم طبي، سرب، لاعبين، أو كأس)\n"
-                        "وسأحقق في إحصائيات الملعب والأودز الحقيقي وأعطيك قراراً واحداً حاسماً + البديل الثاني."
+                        "حوّل لي أي إشارة من البوت الخام وسأحللها وأرسم لك بطاقتها البصرية الفاخرة فوراً."
                     )
                     send_telegram_reply(chat_id, reply)
                 else:
@@ -661,7 +749,16 @@ class handler(BaseHTTPRequestHandler):
                     ctx = fetch_verified_match_context(text)
                     reply = analyze_with_dynamic_gemini(text, ctx)
                     _save_decision_to_gist(text, reply)
-                    send_telegram_reply(chat_id, reply)
+                    if not ctx["is_finished"] and (ctx["found"] or ctx["real_odds"]):
+                        try:
+                            from api.card_renderer import render_quantedge_card
+                            cdata = _extract_card_fields(text, ctx, reply)
+                            png = render_quantedge_card(cdata)
+                            send_telegram_photo(chat_id, png, caption=reply)
+                        except Exception:
+                            send_telegram_reply(chat_id, reply)
+                    else:
+                        send_telegram_reply(chat_id, reply)
         except Exception as exc:
             try:
                 if "chat_id" in locals() and chat_id:
@@ -673,6 +770,7 @@ class handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.end_headers()
         self.wfile.write(b'{"ok":true}')
+
 
 
 
