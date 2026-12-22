@@ -25,8 +25,9 @@ ODDS_API_URL = base64.b64decode(
     "aHR0cHM6Ly9hcGkudGhlLW9kZHMtYXBpLmNvbS92NC9zcG9ydHMvdXBjb21pbmcvb2Rkcw=="
 ).decode()
 GEMINI_API_BASE = base64.b64decode(
-    "aHR0cHM6Ly9nZW5lcmF0aXZlbGFuZ3VhZ2UuZ29vZ2xlYXBpcy5jb20vdjFiZXRhL21vZGVscy9nZW1pbmktMi41LWZsYXNoOmdlbmVyYXRlQ29udGVudD9rZXk9"
+    "aHR0cHM6Ly9nZW5lcmF0aXZlbGFuZ3VhZ2UuZ29vZ2xlYXBpcy5jb20vdjEvbW9kZWxzL2dlbWluaS0yLjUtZmxhc2g6Z2VuZXJhdGVDb250ZW50P2tleT0="
 ).decode()
+
 GIST_API_BASE = base64.b64decode("aHR0cHM6Ly9hcGkuZ2l0aHViLmNvbS9naXN0cy8=").decode()
 
 BANNED_KEYWORDS = (
