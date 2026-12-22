@@ -324,9 +324,9 @@ def fetch_verified_match_context(signal_text):
         (now_utc - timedelta(days=1)).strftime("%Y%m%d"),
         (now_utc + timedelta(days=1)).strftime("%Y%m%d"),
     ]
-    for d_str in date_candidates:
+    for d_str in [""] + date_candidates:
         try:
-            url = f"{ESPN_SCOREBOARD_URL}?dates={d_str}"
+            url = f"{ESPN_SCOREBOARD_URL}?dates={d_str}" if d_str else ESPN_SCOREBOARD_URL
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(req, timeout=5) as r:
                 data = json.loads(r.read().decode("utf-8"))
@@ -513,6 +513,12 @@ def analyze_with_dynamic_gemini(signal_text, ctx):
         return (
             "⚠️ تنبيه تقني: مفتاح GEMINI_KEY غير مفعّل في إعدادات Vercel؛ "
             "فعّله لتشغيل المحلل الدستوري الديناميكي."
+        )
+    if not ctx["found"] and not ctx["real_odds"]:
+        return (
+            "⚠️ تنبيه الواقع الحي: المباراة غير مدرجة حالياً في جدول البث الحي أو اليومي (ESPN / Linebet).\n"
+            "⛔ القرار الدستوري: يُمنع التحليل التخميني بدون بيانات حقيقية أو أودز رسمي.\n"
+            "📌 المطلوب: أعد إرسال الإشارة الكاملة للبوت الخام متضمنة اسم البطولة وتوقيت المباراة."
         )
 
     live_context_json = json.dumps(ctx, ensure_ascii=False, indent=2)
