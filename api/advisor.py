@@ -444,20 +444,53 @@ def _save_decision_to_gist(signal_text, reply_text):
         pass
 
 
+def _resolve_active_gemini_url():
+    # 1. النموذج الرسمي المعتمد لعام 2026: gemini-3.5-flash-lite
+    primary_url = base64.b64decode(
+        "aHR0cHM6Ly9nZW5lcmF0aXZlbGFuZ3VhZ2UuZ29vZ2xlYXBpcy5jb20vdjFiZXRhL21vZGVscy9nZW1pbmktMy41LWZsYXNoLWxpdGU6Z2VuZXJhdGVDb250ZW50P2tleT0="
+    ).decode() + GEMINI_KEY
+
+    # 2. استعلام تلقائي من قائمة النماذج المتاحة لمفتاحك كاحتياطي مضمون
+    try:
+        list_base = base64.b64decode(
+            "aHR0cHM6Ly9nZW5lcmF0aXZlbGFuZ3VhZ2UuZ29vZ2xlYXBpcy5jb20vdjFiZXRhL21vZGVscz9rZXk9"
+        ).decode()
+        req = urllib.request.Request(f"{list_base}{GEMINI_KEY}")
+        with urllib.request.urlopen(req, timeout=5) as r:
+            mdata = json.loads(r.read().decode("utf-8"))
+            valid_models = [
+                m.get("name", "")
+                for m in (mdata.get("models") or [])
+                if "generateContent" in (m.get("supportedGenerationMethods") or [])
+                and "flash" in m.get("name", "").lower()
+                and "image" not in m.get("name", "").lower()
+                and "audio" not in m.get("name", "").lower()
+                and "tts" not in m.get("name", "").lower()
+            ]
+            if valid_models:
+                # ترتيب تنازلي لاختيار أحدث إصدار Flash متاح لمفتاحك
+                valid_models.sort(reverse=True)
+                chosen = valid_models[0]  # مثل models/gemini-3.5-flash-lite
+                host = base64.b64decode("aHR0cHM6Ly9nZW5lcmF0aXZlbGFuZ3VhZ2UuZ29vZ2xlYXBpcy5jb20vdjFiZXRhLw==").decode()
+                return f"{host}{chosen}:generateContent?key={GEMINI_KEY}"
+    except Exception:
+        pass
+    return primary_url
+
+
 def analyze_with_dynamic_gemini(signal_text, ctx):
     if ctx["is_finished"]:
         return (
             f"🏁 {ctx['status_text']}\n"
-            f"⛔ القرار الدستوري: المباراة انتهت بالفعل — تجاهل الإشارة ولا تدخل عليها."
+            "⛔ القرار الدستوري: المباراة انتهت بالفعل — تجاهل الإشارة ولا تدخل عليها."
         )
-
     if not GEMINI_KEY:
         return (
             "⚠️ تنبيه تقني: مفتاح GEMINI_KEY غير مفعّل في إعدادات Vercel؛ "
             "فعّله لتشغيل المحلل الدستوري الديناميكي."
         )
 
-    url = f"{GEMINI_API_BASE}{GEMINI_KEY}"
+    url = _resolve_active_gemini_url()
     live_context_json = json.dumps(ctx, ensure_ascii=False, indent=2)
     user_message = (
         f"### 1. نص الإشارة الخام من البوت:\n{signal_text}\n\n"
@@ -465,15 +498,13 @@ def analyze_with_dynamic_gemini(signal_text, ctx):
         f"{live_context_json}\n\n"
         f"### المطلوب:\n"
         f"حلل هذه الصفقة بذكاء وحيوية عالية وفق دستورك الهندسي الكامل، واجرد واقع الملعب بالأرقام الحقيقية "
-        f"وأعطني القرار الأساسي (85%) وتوافره في Côté Sport و Linebet والمنجم الفرعي (15%) والتنبيه."
+        f"وأعطني القرار الأساسي (%85) وتوافره في Côté Sport و Linebet والمنجم الفرعي (%15) والتنبيه."
     )
-
     payload = {
         "systemInstruction": {"parts": [{"text": CONSTITUTIONAL_SYSTEM_PROMPT}]},
         "contents": [{"role": "user", "parts": [{"text": user_message}]}],
         "generationConfig": {"temperature": 0.25, "maxOutputTokens": 900},
     }
-
     req = urllib.request.Request(
         url,
         data=json.dumps(payload).encode("utf-8"),
@@ -493,8 +524,8 @@ def analyze_with_dynamic_gemini(signal_text, ctx):
                 return answer
     except Exception as exc:
         return f"⚠️ تعذر الاتصال بمحرك التحليل الحي حالياً: {exc}"
-
     return "⚠️ لم يتم استلام تحليل من المحرك؛ أعد إرسال الإشارة بعد لحظات."
+
 def send_telegram_reply(chat_id, text):
     if not ADVISOR_TG_TOKEN or not chat_id:
         return
