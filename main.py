@@ -194,6 +194,9 @@ class UltimateWallStreetFootballAI:
     def send_telegram_text(self, text):
         if not TG_TOKEN or not TG_CHAT_ID:
             return
+        from pipeline_bridge import dispatch_raw_signal_to_advisor
+        dispatch_raw_signal_to_advisor(text, "MAIN_PRE_MATCH")
+            
         url = (
             base64.b64decode("aHR0cHM6Ly9hcGkudGVsZWdyYW0ub3JnL2JvdA==").decode()
             + f"{TG_TOKEN}/sendMessage"
