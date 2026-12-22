@@ -243,7 +243,7 @@ class UltimateWallStreetFootballAI:
             return
 
         # توسيع النافذة إلى 12 ساعة (720 دقيقة) لالتقاط مباريات اليوم منذ الظهيرة
-        fixtures = self.scraper.get_upcoming_fixtures(min_minutes=15, max_minutes=720)
+        fixtures = self.scraper.get_upcoming_fixtures(min_minutes=15, max_minutes=900)
         diag = {
             "scanned_fixtures": len(fixtures),
             "detected_opportunities": 0,
@@ -441,7 +441,7 @@ class UltimateWallStreetFootballAI:
                             max(1.55, (100.0 / max(58.0, posterior_prob)) * 1.12), 2
                         )
 
-                    min_req_prob = 68.5
+                    min_req_prob = 65.0
                     if posterior_prob < min_req_prob:
                         continue
 
