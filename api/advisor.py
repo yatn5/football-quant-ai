@@ -349,8 +349,8 @@ def fetch_verified_match_context(signal_text):
                     if any(b in f"{ev_home} {ev_away} {lg_slug}".lower() for b in BANNED_KEYWORDS):
                         continue
                     if _teams_match_strict(h_toks, a_toks, ev_home, ev_away):
-                        state = ev.get("status", {}).get("type", {}).get("state", "")
-                        detail = ev.get("status", {}).get("type", {}).get("detail", "")
+                        completed = bool(ev.get("status", {}).get("type", {}).get("completed", False))
+                        is_yesterday = (d_str == (now_utc - timedelta(days=1)).strftime("%Y%m%d"))
                         clock = str(ev.get("status", {}).get("displayClock", ""))
                         m_dig = re.sub(r"\D", "", clock.split("+")[0])
                         live_min = int(m_dig) if m_dig else ctx["minute"]
@@ -372,15 +372,18 @@ def fetch_verified_match_context(signal_text):
                         if w2_dec > 1.01:
                             ctx["real_odds"]["W2"] = w2_dec
 
+                        state = ev.get("status", {}).get("type", {}).get("state", "")
+                        detail = ev.get("status", {}).get("type", {}).get("detail", "")
                         if state == "in":
                             ctx["is_live"] = True
                             ctx["minute"] = live_min if live_min > 0 else ctx["minute"]
                             ctx["status_text"] = f"مباشر الآن: {ev_home} ({h_sc}-{a_sc}) {ev_away} | {detail}"
-                        elif state == "post":
+                        elif state == "post" or completed or (is_yesterday and state != "in"):
                             ctx["is_finished"] = True
                             ctx["status_text"] = f"منتهية: {ev_home} ({h_sc}-{a_sc}) {ev_away}"
                         else:
                             ctx["status_text"] = f"ما قبل البث: {ev_home} vs {ev_away} ({detail})"
+
 
                         _enrich_from_espn_summary(ctx["event_id"], ctx)
                         break
