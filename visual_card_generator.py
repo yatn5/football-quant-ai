@@ -176,6 +176,11 @@ class QuantVisualCardGenerator:
         count = len(opps_list)
         if count == 0:
             return
+        from pipeline_bridge import dispatch_raw_signal_to_advisor
+        for opp in opps_list:
+         m = opp.get("top_market") or {}
+         sig_line = f"{opp.get('home')} vs {opp.get('away')} | {opp.get('league')} | {m.get('market_ar')} ({m.get('linebet_name')})"
+         dispatch_raw_signal_to_advisor(sig_line, "PRE_MATCH_BATCH")
 
         for opp in opps_list:
             self._sync_pick_to_web_db(opp, "")
@@ -349,6 +354,8 @@ class QuantVisualCardGenerator:
 
     def create_and_send_card(self, match_data, summary_text):
         self._sync_pick_to_web_db(match_data, summary_text)
+        from pipeline_bridge import dispatch_raw_signal_to_advisor
+        dispatch_raw_signal_to_advisor(summary_text, "LIVE_SWARM_EXOTIC")
         W, H = 2000, 1180
         img = Image.new("RGB", (W, H), color=(10, 14, 26))
         draw = ImageDraw.Draw(img)
