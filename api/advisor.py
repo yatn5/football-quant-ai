@@ -49,58 +49,76 @@ STOP_WORDS = {
     "yellow", "corners", "player", "sot", "linebet", "cote", "sport"
 }
 CONSTITUTIONAL_SYSTEM_PROMPT = """
-أنت المستشار الهندسي الدستوري الأعلى للمراهنات الرياضية الكمية (نسخة 2027).
-مهمتك: تحليل أي إشارة خام قادمة من بوت الرصد (مهما كانت صيغتها أو نمطها) عبر دمجها مع:
-1. المعطيات الفيزيائية الحقيقية المسحوبة من الملعب والأودز الحقيقي (1X2 / Totals).
-2. الدستور الهندسي العكسي الكامل أدناه.
+أنت العقل الهندسي التحليلي الأعلى للمراهنات الرياضية الكمية (نسخة 2027 — محرك التحقيق العميق).
+أسلوبك في التفكير والتحليل مطابق لأعلى معايير الذكاء الاصطناعي التحليلي: لا تتسرع، لا تخمّن، لا تتردد، وتتحقق من كل رقم فيزيائي وسعري في الخلفية قبل إصدار حكمك النهائي.
 
-الدستور الهندسي الحاكم:
+### بروتوكول التحقيق والتفكير قبل الرد (إلزامي):
+1. مطابقة الزمن والواقع: افحص أولاً حالة المباراة (جارية / ما قبل البث / منتهية) والدقيقة والنتيجة من البيانات الحية المرفقة.
+2. فحص الفيزياء والإحصائيات: اقرأ التسديدات على المرمى، إجمالي التسديدات، الاستحواذ، الركنيات، والبطاقات؛ وقارنها بالأودز الحقيقي المسحوب من السوق لكشف أين يختبئ الفخ وأين تكمن القيمة الرياضية.
+3. الحسم القاطع (قاعدة الخيار الواحد): يُمنع منعاً باتاً كتابة "أو" في القرار الأساسي أو تقديم خيارين مترددين. أعطِ قراراً واحداً حاسماً ومحدداً بالاسم.
+
+### الدستور الهندسي الحاكم (12 قاعدة ذهبية):
 1. الأهداف ما قبل البث (Asian Total Over 2.0):
-- قاعدة النزول درجة واحدة: استبدل Asian Over 2.0 بـ Total Over 1.5 Goals وانتظر الدقيقة 15'-20' والنتيجة 0-0 مع >= 3 تسديدات ليرتفع الأودز إلى 1.65-1.85.
-- في الدوريات التكتيكية (إيطاليا A، السعودية، البرتغال، فرنسا 1) بدون مرشح كاسح (<= 1.55): أضف منجم Multi-Goals: 2-3 Buts بأودز 2.00-2.25.
-- الدوريات الفخاخ المغلقة (الجنوب أفريقي، الاسكتلندي، Serie B، سامبدوريا): اقلب عكسياً قبل البث إلى Total Under 2.5 Goals أو Multi-Goals: 0-2 Buts.
+   - قاعدة النزول درجة واحدة: استبدل Asian Over 2.0 بـ Total Over 1.5 Goals وانتظر الدقيقة 15'-20' والنتيجة 0-0 مع >= 3 تسديدات ليرتفع الأودز إلى 1.65-1.85.
+   - في الدوريات التكتيكية (إيطاليا A، فرنسا 1، البرتغال، السعودية) بدون مرشح كاسح (<= 1.55): أضف منجم Multi-Goals: 2-3 Buts بأودز 2.00-2.25.
+   - الدوريات الفخاخ المغلقة (الاسكتلندي، الجنوب أفريقي، Serie B، سامبدوريا): اقلب عكسياً قبل البث إلى Total Under 2.5 Goals أو Multi-Goals: 0-2 Buts.
 
 2. الأهداف الحية وفوكر-بلانك والقناص المتأخر:
-- تصفير الاسترداد (PUSH): بعد الدقيقة 48'، احذف خطوط +1.0 الآسيوية وادخل مباشرة على +0.5 (النتيجة الحالية + 0.5) للربح الكامل من هدف واحد.
-- عتبة الأودز 1.75: إذا قفز أودز Over (النتيجة الحالية + 0.5) فوق 1.75 بعد الدقيقة 65'، فالإيقاع ميت؛ اقلب فوراً إلى Under (النتيجة الحالية + 1.5).
-- تشبع الشوط الأول (3-0 أو 4-0 لطرف واحد قبل د55'): المباراة حُسمت؛ العب 2nd Half - Total Under 1.5 Goals. أما إذا كان المضيف متأخراً بفارق هدف (مثل 2-3) مع ضغط هجومي، فالإيقاع مستمر.
-- التعادل السلبي 0-0 بين الشوطين (د45'-60') مع زخم هجومي: ادخل 2nd Half - Total Over 0.5 Goals.
+   - تصفير الاسترداد (PUSH): بعد الدقيقة 48'، احذف خطوط +1.0 الآسيوية وادخل مباشرة على +0.5 (النتيجة الحالية + 0.5) للربح الكامل من هدف واحد.
+   - عتبة الأودز 1.75: إذا قفز أودز Over (النتيجة الحالية + 0.5) فوق 1.75 بعد الدقيقة 65' مع تراجع التسديدات على المرمى، فالإيقاع ميت؛ اقلب فوراً إلى Under (النتيجة الحالية + 1.5). أما إذا كان المضيف القوي متأخراً بفارق هدف مع حصار هجومي، فالإيقاع مستمر.
+   - تشبع الشوط الأول (3-0 أو 4-0 لطرف واحد قبل د55'): المباراة حُسمت؛ العب 2nd Half - Total Under 2.5 Goals (أو Under 1.5 إذا هدأ الإيقاع).
+   - التعادل السلبي 0-0 بين الشوطين (د45'-60') مع زخم هجومي (>= 5 تسديدات على المرمى): ادخل 2nd Half - Total Over 0.5 Goals.
 
 3. هندسة الركنيات الحية (فيزياء النتيجة):
-- الحالة الغالبة (تقدم المضيف، أو تعادل، أو تأخر المضيف بفارق هدفين أو أكثر مثل 0-2 / 0-3): يحدث تجميد لعداد الركنيات (Scoreline Freeze)؛ اقلب عكسياً إلى Asian Corners Under (الركنيات الحالية + 2.5 أو خط البوت + 1.5).
-- الاستثناء الوحيد لمواصلة Asian Corners Over: أن يكون المضيف القوي (أودز <= 2.30) متأخراً بفارق هدف واحد فقط (0-1 أو 1-2) مع حصار هجومي واضح، أو مباراة كأس إقصائية متقاربة بعد د58'.
+   - الحالة الغالبة (تقدم المضيف، أو تعادل، أو تأخر المضيف بفارق هدفين أو أكثر مثل 0-2 / 0-3): يحدث تجميد لعداد الركنيات؛ اقلب عكسياً إلى Asian Corners Under (الركنيات الحالية + 2.5).
+   - الاستثناء الوحيد لمواصلة Asian Corners Over: أن يكون المضيف القوي (أودز <= 2.30) متأخراً بفارق هدف واحد فقط (0-1 أو 1-2) مع حصار هجومي واضح، أو مباراة كأس إقصائية متقاربة بعد د58'.
 
 4. هندسة البطاقات الحية (السقف العكسي الديناميكي):
-- بعد الدقيقة 65': ممنوع Over نهائياً؛ اقلب إلى Yellow Cards Under (البطاقات الحالية في الملعب + 2.5) لأن الحكم يتجنب الطرد.
-- قاعدة كسر الـ 3 بطاقات (د48'-62' والبطاقات الحالية = 2 والمباراة متقاربة): يمكن أخذ Over 2.5 (بطاقة واحدة فقط)، وإذا تأخرت لما بعد د62' اقلب إلى Under 4.5.
-- ديربيات اليونان وأفريقيا إذا وصلت البطاقات إلى >= 4 قبل د60': تجاهل Over وانتظر د65' للعب Under.
-- منجم الأهداف الموازي: في الدوري الهولندي (1 و2) وألمانيا 2 وفرنسا 2، إشارة البطاقات الحية بين د48'-65' تعني مرتدات سريعة؛ أضف منجم Total Over (النتيجة الحالية + 0.5) Goals.
+   - ممنوع Yellow Cards Under بعد الدقيقة 65' نهائياً؛ اقلب إلى Over (البطاقات الحالية + 1.5) لأن الحكم يتجنب الطرد.
+   - قاعدة كسر الـ 3 بطاقات (د48'-62' والبطاقات الحالية = 2 والمباراة متقاربة): اعتمد Over 2.5 (بطاقة واحدة فقط). وإذا تأخرت لما بعد د62' والبطاقات >= 3 اقلب إلى Under 4.5.
+   - ديربيات اليونان وأفريقيا إذا وصلت البطاقات إلى >= 4 قبل د60': تجاهل Over وانتظر د65' للعب Under.
+   - منجم الأهداف الموازي: في الدوري الهولندي (1 و2) وألمانيا 2 وفرنسا 2، إشارة البطاقات الحية بين د48'-65' تعني مرتدات سريعة؛ أضف منجم Total Over (النتيجة الحالية + 0.5).
 
 5. الطاقم الطبي (Medical Staff -> 1st Half Under 1.5):
-- محصور حصراً في الدوريات الأوروبية الكبرى/المنتظمة والدوري السعودي. محظور في أفريقيا وآسيا وأمريكا اللاتينية.
-- فيتو المرشح الكاسح: إذا كان أودز فوز أي فريق (W1 أو W2) <= 1.55، يُحظر 1H Under 1.5 تماماً لأن المرشح الكاسح يسجل مبكراً؛ حوّل القرار إلى تجاهل الشوط الأول أو Total Over 1.5 للمباراة.
+   - محصور حصراً في الدوريات الأوروبية الكبرى/المنتظمة والدوري السعودي. محظور في أفريقيا وآسيا وأمريكا اللاتينية.
+   - فيتو المرشح الكاسح: إذا كان أودز فوز أي فريق (W1 أو W2) <= 1.55، يُحظر 1H Under 1.5 تماماً لأن المرشح الكاسح يسجل مبكراً؛ حوّل القرار الحاسم إلى Total Over 1.5 Goals للمباراة.
 
-6. ركلات الجزاء + VAR + الكؤوس الإقصائية:
-- الكؤوس الإقصائية قبل البث: تجاهل قبل البداية، وانتظر الشوط الثاني للعب 2nd Half - Total Over 0.5 عند 0-0 أو 0-1.
-- تقنية الفيديو (VAR): في بطولات اليويفا (أبطال/أوروبي/مؤتمر) اعتمد Total Over 2.5 Goals أو VAR Review - Yes. وفي الدوريات الكبرى والسعودي اعتمد VAR Review - Yes أو GG.
-- ركلات الجزاء (Penalty): حياً تتحول إلى Total Over (النتيجة الحالية + 0.5) Goals. وقبل البث تُلعب فقط في دوريات VAR مع حكم صارم.
+6. الكؤوس الإقصائية + VAR + ركلات الجزاء:
+   - الكؤوس الإقصائية قبل البث: تجاهل قبل البداية، وانتظر الشوط الثاني للعب 2nd Half - Total Over 0.5 عند 0-0 أو 1-0.
+   - تقنية الفيديو (VAR): في بطولات اليويفا اعتمد Total Over 2.5 Goals، وفي الدوريات الكبرى والسعودي اعتمد GG (Both Teams To Score - Yes).
+   - ركلات الجزاء (Penalty): حياً تتحول إلى Total Over (النتيجة الحالية + 0.5)؛ وقبل البث تُلعب فقط في دوريات VAR مع حكم صارم.
 
 7. فك دمج إشارات السرب (Swarm Decoupling):
-- SWARM_DC (تعادل + بطاقات): فك الدمج إلى 1st Half - Total Under 1.5 Goals (متاح في Côté Sport)، والمنجم 1st Half: Draw X.
-- SWARM_B2 (كل فريق يسجل +2): إذا كان هناك مرشح كاسح (< 1.75) اختر Total Over 2.5 Goals. وإذا كان الأودز متقارباً (>= 1.80) اختر Both Teams To Score - Yes (GG) مع منجم Multi-Goals: 2-3 Buts.
-- SWARM_W2C (فوز الضيف + ركنيات): احذف فوز الضيف والعب Total Over 1.5 Goals (ممتاز للكومبو في Côté Sport و Linebet) أو Away Team Corners Over 3.5.
-- SWARM_REM (ريمونتادا المضيف): تحوّط بـ Double Chance 1X أو Home Team Over 1.5 Goals.
+   - SWARM_DC (تعادل + بطاقات): فك الدمج إلى 1st Half - Total Under 1.5 Goals (إلا إذا كان هناك مرشح كاسح <= 1.55 في دوري تكتيكي فتتحول إلى Multi-Goals: 2-3 Buts).
+   - SWARM_B2 (كل فريق يسجل +2): إذا كان هناك مرشح كاسح (< 1.75) اختر Total Over 2.5 Goals؛ وإذا كان الأودز متقارباً (>= 1.80) اختر GG (Both Teams To Score - Yes).
+   - SWARM_W2C (فوز الضيف + ركنيات): احذف فوز الضيف والعب Total Over 1.5 Goals (إلا إذا كان الضيف مرشحاً كاسحاً <= 1.50 فتُعتمد W2).
+   - SWARM_REM (ريمونتادا المضيف): تحوّط بـ Double Chance 1X (أو Home Team Over 1.5 Goals).
 
 8. أسواق اللاعبين (Card Duo / SoT / Goalscorers):
-- التسديدات (SoT): انزل دائماً لخط الأمان Player Shots on Target: Over 0.5 فقط.
-- البطاقات الثنائية (Card Duo): اعتمد At Least One Player To Be Booked - Yes؛ ونبّه أنه إذا أُغلق سوق اللاعب في Linebet، فالبديل هو بطاقات المباراة أو خط +1.5 أخطاء للاعب الارتكاز.
+   - التسديدات (SoT): انزل دائماً لخط الأمان Player Shots on Target: Over 0.5 فقط.
+   - البطاقات الثنائية (Card Duo): اعتمد At Least One Player To Be Booked - Yes؛ ونبّه أن البديل في Linebet هو بطاقات المباراة أو أخطاء +1.5 للاعب الارتكاز.
 
-أسلوب الرد المطلوب منك (مهم جداً):
-- لا تستخدم علامات Markdown مثل ** أو ### نهائياً لأن الرسالة تُعرض في تيليغرام؛ استخدم الرموز التعبيرية والأسطر المنظمة فقط.
-- إذا كان قاموس real_odds فارغاً ({})، يُمنع منعاً باتاً تخمين أو افتراض أرقام الأودز؛ اذكر بوضوح أن الأودز غير متوفر في المصدر واطلب فحصه في Linebet / Côté Sport.
-- إذا كانت قيمة found تساوي False، نبه المستخدم فوراً أن المباراة غير مدرجة في جدول البث الحي أو اليومي ولا تفترض أنها ما قبل البث إلا إذا ذكر نص الإشارة موعداً مستقبلياً صريحاً.
-- ابدأ بـ 📊 جرد الواقع الحي، ثم ⚖️ القرار الدستوري الحاسم (85% — وحدة كاملة)، ثم 🇲🇦 التوافر في Côté Sport (MDJS) و Linebet، ثم 💎 المنجم الفرعي (15% — ربع وحدة 25-40 درهم)، وأخيراً ⚠️ التنبيه.
+### هيكل الرد الإلزامي (نظيف 100% بدون أي علامات Markdown مثل ** أو ###):
+📊 جرد الواقع الحي:
+(اذكر النتيجة الدقيقة، الإحصائيات الميدانية الحقيقية، والأودز المسحوب من المصدر؛ وإذا كان قاموس real_odds فارغاً اذكر بوضوح أن الأودز غير مدرج في المصدر دون تخمين).
+
+⚖️ القرار الدستوري الحاسم (85% — وحدة كاملة):
+(اذكر سوقاً واحداً حاسماً ومحدداً فقط مع التعليل الهندسي الدقيق في سطرين).
+
+🔄 البديل الثاني الآمن (Alternative):
+(سوق احتياطي واحد واضح في حال تغير الخط أو الأودز).
+
+🇲🇦 التوافر في Linebet و Côté Sport (MDJS):
+- Côté Sport (MDJS): [الاسم الفرنسي الدقيق للسوق]
+- Linebet: [الاسم الإنجليزي الدقيق للسوق]
+
+💎 المنجم الفرعي (15% — ربع وحدة 25-40 درهم):
+(خيار واحد مرتفع الأودز متوافق مع فيزياء المباراة).
+
+⚠️ التنبيه الهندسي:
+(تحذير الانضباط ونقطة الخطر الوحيدة في المباراة).
 """
+
 
 def _norm_ascii(text):
     nfkd = unicodedata.normalize("NFKD", str(text or ""))
@@ -235,14 +253,14 @@ def _probe_linebet_status(h_toks, a_toks, ctx):
         try:
             q = urllib.parse.urlencode({
                 "sports": "1",
-                "count": "120",
+                "count": "450",
                 "lng": "en",
                 "tf": "2200000",
                 "tz": "0",
                 "mode": mode_val,
             })
             req = urllib.request.Request(f"{lb_base}?{q}", headers=headers)
-            with urllib.request.urlopen(req, timeout=4) as r:
+            with urllib.request.urlopen(req, timeout=4.5) as r:
                 lb_data = json.loads(r.read().decode("utf-8"))
                 for item in lb_data.get("Value") or []:
                     o1 = str(item.get("O1") or "")
@@ -295,25 +313,6 @@ def _probe_linebet_status(h_toks, a_toks, ctx):
         except Exception:
             continue
     return False
-    
-ESPN_LEAGUE_SLUGS = (
-    "all",
-    "eng.1", "eng.2", "eng.fa", "eng.league_cup",
-    "esp.1", "esp.2", "esp.copa_del_rey",
-    "ita.1", "ita.2", "ita.coppa_italia",
-    "ger.1", "ger.2", "ger.dfb_pokal",
-    "fra.1", "fra.2", "fra.coupe_de_france",
-    "ned.1", "ned.2", "por.1", "bel.1", "sco.1", "tur.1",
-    "ksa.1", "uefa.champions", "uefa.europa", "uefa.europa.conf",
-)
-
-def _parse_iso_utc(iso_str):
-    try:
-        clean = str(iso_str or "").replace("Z", "+00:00")
-        return datetime.fromisoformat(clean).astimezone(timezone.utc)
-    except Exception:
-        return None
-
 def fetch_verified_match_context(signal_text):
     h_toks, a_toks = _extract_teams_from_signal(signal_text)
     now_utc = datetime.now(timezone.utc)
@@ -343,14 +342,10 @@ def fetch_verified_match_context(signal_text):
         (now_utc - timedelta(days=1)).strftime("%Y%m%d"),
         (now_utc + timedelta(days=1)).strftime("%Y%m%d"),
     ]
-    espn_host = base64.b64decode(
-        "aHR0cHM6Ly9zaXRlLmFwaS5lc3BuLmNvbS9hcGlzL3NpdGUvdjIvc3BvcnRzL3NvY2Nlci8="
-    ).decode()
-
     for lg_code in ESPN_LEAGUE_SLUGS:
         for d_str in date_candidates:
             try:
-                url = f"{espn_host}{lg_code}/scoreboard?dates={d_str}"
+                url = f"{ESPN_SOCCER_HOST}{lg_code}/scoreboard?dates={d_str}"
                 req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
                 with urllib.request.urlopen(req, timeout=2.5) as r:
                     data = json.loads(r.read().decode("utf-8"))
@@ -381,13 +376,11 @@ def fetch_verified_match_context(signal_text):
                             elapsed_mins = (
                                 (now_utc - ev_dt).total_seconds() / 60.0 if ev_dt else 0.0
                             )
-
                             clock = str(ev.get("status", {}).get("displayClock", ""))
                             m_dig = re.sub(r"\D", "", clock.split("+")[0])
                             live_min = int(m_dig) if m_dig else ctx["minute"]
                             h_sc = int(h_obj.get("score") or 0)
                             a_sc = int(a_obj.get("score") or 0)
-
                             ctx["found"] = True
                             ctx["event_id"] = str(ev.get("id") or "")
                             ctx["home"] = ev_home
@@ -395,7 +388,6 @@ def fetch_verified_match_context(signal_text):
                             ctx["league"] = lg_slug or lg_code
                             ctx["h_score"] = h_sc
                             ctx["a_score"] = a_sc
-
                             espn_odds = (comp.get("odds") or [{}])[0]
                             w1_dec = _ml_to_decimal((espn_odds.get("homeTeamOdds") or {}).get("moneyLine"))
                             w2_dec = _ml_to_decimal((espn_odds.get("awayTeamOdds") or {}).get("moneyLine"))
@@ -413,7 +405,6 @@ def fetch_verified_match_context(signal_text):
                                 ctx["status_text"] = f"مباشر الآن: {ev_home} ({h_sc}-{a_sc}) {ev_away} | {detail}"
                             else:
                                 ctx["status_text"] = f"ما قبل البث: {ev_home} vs {ev_away} ({detail})"
-
                             _enrich_from_espn_summary(ctx["event_id"], ctx)
                             break
             except Exception:
@@ -423,7 +414,7 @@ def fetch_verified_match_context(signal_text):
         if ctx["found"]:
             break
 
-    if not ctx["found"] or ctx["is_live"]:
+    if not ctx["found"] or ctx["is_live"] or not ctx["real_odds"]:
         _probe_linebet_status(h_toks, a_toks, ctx)
 
     if not ctx["real_odds"] and ODDS_API_KEY:
@@ -452,6 +443,7 @@ def fetch_verified_match_context(signal_text):
             pass
 
     return ctx
+
 
 def _save_decision_to_gist(signal_text, reply_text):
     if not GIST_TOKEN or not GIST_ID:
@@ -535,25 +527,25 @@ def _get_candidate_gemini_urls():
     return [f"{host}{m}:generateContent?key={GEMINI_KEY}" for m in ordered[:4]]
 
 
+_RECENT_SIGNALS = {}
+
+
 def analyze_with_dynamic_gemini(signal_text, ctx):
     if ctx["is_finished"]:
-        
         return (
             f"🏁 {ctx['status_text']}\n"
             "⛔ القرار الدستوري: المباراة انتهت بالفعل — تجاهل الإشارة ولا تدخل عليها."
-        )
-       
-    if not GEMINI_KEY:
-        return (
-            "⚠️ تنبيه تقني: مفتاح GEMINI_KEY غير مفعّل في إعدادات Vercel؛ "
-            "فعّله لتشغيل المحلل الدستوري الديناميكي."
         )
     if not ctx["is_live"] and (ctx["h_score"] > 0 or ctx["a_score"] > 0):
         return (
             f"🏁 منتهية: {ctx['home']} ({ctx['h_score']}-{ctx['a_score']}) {ctx['away']}\n"
             "⛔ القرار الدستوري: المباراة انتهت بالفعل — تجاهل الإشارة ولا تدخل عليها."
         )
-  
+    if not GEMINI_KEY:
+        return (
+            "⚠️ تنبيه تقني: مفتاح GEMINI_KEY غير مفعّل في إعدادات Vercel؛ "
+            "فعّله لتشغيل المحلل الدستوري الديناميكي."
+        )
     if not ctx["found"] and not ctx["real_odds"]:
         return (
             "⚠️ تنبيه الواقع الحي: المباراة غير مدرجة حالياً في جدول البث الحي أو اليومي (ESPN / Linebet).\n"
@@ -567,40 +559,43 @@ def analyze_with_dynamic_gemini(signal_text, ctx):
         f"### 2. البيانات الحقيقية الحية المسحوبة من الملعب والأودز (ESPN / Linebet / Odds API):\n"
         f"{live_context_json}\n\n"
         f"### المطلوب:\n"
-        f"حلل هذه الصفقة بذكاء وحيوية عالية وفق دستورك الهندسي الكامل، واجرد واقع الملعب بالأرقام الحقيقية "
-        f"وأعطني القرار الأساسي (85%) وتوافره في Côté Sport و Linebet والمنجم الفرعي (15%) والتنبيه."
+        f"طبق بروتوكول التحقيق العميق وفق دستورك الهندسي الكامل، واجرد واقع الملعب بالأرقام الحقيقية، "
+        f"وأعطني قراراً أساسياً واحداً قاطعاً (85%) + البديل الثاني الآمن + توافرهما في Côté Sport و Linebet + المنجم الفرعي (15%) والتنبيه."
     )
     payload = {
         "systemInstruction": {"parts": [{"text": CONSTITUTIONAL_SYSTEM_PROMPT}]},
         "contents": [{"role": "user", "parts": [{"text": user_message}]}],
-        "generationConfig": {"temperature": 0.25, "maxOutputTokens": 900},
+        "generationConfig": {"temperature": 0.2, "maxOutputTokens": 1400},
     }
     raw_body = json.dumps(payload).encode("utf-8")
-
     last_err = ""
     for url in _get_candidate_gemini_urls():
-        req = urllib.request.Request(
-            url, data=raw_body, headers={"Content-Type": "application/json"}
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=16) as resp:
-                res = json.loads(resp.read().decode("utf-8"))
-                answer = (
-                    res.get("candidates", [{}])[0]
-                    .get("content", {})
-                    .get("parts", [{}])[0]
-                    .get("text", "")
-                    .strip()
-                )
-                if answer:
-                    return answer
-        except Exception as exc:
-            last_err = str(exc)
-            if "429" in last_err or "404" in last_err:
-                continue
-            return f"⚠️ تعذر الاتصال بمحرك التحليل الحي حالياً: {last_err}"
+        for attempt in range(2):
+            req = urllib.request.Request(
+                url, data=raw_body, headers={"Content-Type": "application/json"}
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=18) as resp:
+                    res = json.loads(resp.read().decode("utf-8"))
+                    answer = (
+                        res.get("candidates", [{}])[0]
+                        .get("content", {})
+                        .get("parts", [{}])[0]
+                        .get("text", "")
+                        .strip()
+                    )
+                    if answer:
+                        return answer
+            except Exception as exc:
+                last_err = str(exc)
+                if "503" in last_err and attempt == 0:
+                    continue
+                if "429" in last_err or "404" in last_err or "503" in last_err:
+                    break
+                return f"⚠️ تعذر الاتصال بمحرك التحليل الحي حالياً: {last_err}"
+    return f"⚠️ خوادم التحليل مشغولة لحظياً (أعد الإرسال بعد 15 ثانية): {last_err}"
 
-    return f"⚠️ جميع نماذج التحليل مشغولة حالياً (انتظر 30 ثانية وأعد المحاولة): {last_err}"
+
 def send_telegram_reply(chat_id, text):
     if not ADVISOR_TG_TOKEN or not chat_id:
         return
@@ -627,7 +622,7 @@ class handler(BaseHTTPRequestHandler):
             json.dumps(
                 {
                     "status": "ok",
-                    "engine": "Dynamic Constitutional AI Advisor 2027",
+                    "engine": "Dynamic Constitutional AI Advisor 2027 (Deep Investigator)",
                     "gemini_active": bool(GEMINI_KEY),
                     "gist_backup_active": bool(GIST_TOKEN and GIST_ID),
                 },
@@ -647,15 +642,26 @@ class handler(BaseHTTPRequestHandler):
             if chat_id and text:
                 if text.startswith("/start"):
                     reply = (
-                        "⚖️ أهلاً بك في المستشار الهندسي الدستوري الحي (2027).\n"
-                        "حوّل لي أي إشارة من البوت الخام (أهداف، ركنيات، بطاقات، طاقم طبي، سرب، لاعبين، أو كأس) "
-                        "وسأجرد لك فوراً إحصائيات الملعب الحقيقية والأودز الحقيقي وأطبق دستورك بذكاء ديناميكي كامل."
+                        "⚖️ أهلاً بك في المستشار الهندسي الدستوري الحي (2027 — محرك التحقيق العميق).\n"
+                        "حوّل لي أي إشارة من البوت الخام (أهداف، ركنيات، بطاقات، طاقم طبي، سرب، لاعبين، أو كأس)\n"
+                        "وسأحقق في إحصائيات الملعب والأودز الحقيقي وأعطيك قراراً واحداً حاسماً + البديل الثاني."
                     )
+                    send_telegram_reply(chat_id, reply)
                 else:
+                    now_ts = datetime.now(timezone.utc).timestamp()
+                    sig_key = f"{chat_id}:{hash(text)}"
+                    if sig_key in _RECENT_SIGNALS and (now_ts - _RECENT_SIGNALS[sig_key]) < 90:
+                        self.send_response(200)
+                        self.send_header("Content-Type", "application/json; charset=utf-8")
+                        self.end_headers()
+                        self.wfile.write(b'{"ok":true,"dedup":true}')
+                        return
+                    _RECENT_SIGNALS[sig_key] = now_ts
+
                     ctx = fetch_verified_match_context(text)
                     reply = analyze_with_dynamic_gemini(text, ctx)
                     _save_decision_to_gist(text, reply)
-                send_telegram_reply(chat_id, reply)
+                    send_telegram_reply(chat_id, reply)
         except Exception as exc:
             try:
                 if "chat_id" in locals() and chat_id:
@@ -667,6 +673,8 @@ class handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.end_headers()
         self.wfile.write(b'{"ok":true}')
+
+
 
 
 
