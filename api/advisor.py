@@ -223,6 +223,69 @@ def _enrich_from_espn_summary(event_id, ctx):
             ctx["key_events"] = key_events[-8:]
     except Exception:
         pass
+        
+
+def _fetch_live_inplay_odds(h_toks, a_toks, ctx):
+    if not ctx.get("is_live"):
+        return
+    # 1. محاولة سحب السعر الحي المباشر من Linebet (mode=1)
+    try:
+        lb_url = base64.b64decode(
+            "aHR0cHM6Ly9saW5lYmV0LmNvbS9MaW5lRmVlZC9HZXQxXzJfeHBvcnQ="
+        ).decode()
+        q = urllib.parse.urlencode({
+            "sports": "1", "count": "80", "lng": "en", "tf": "2200000", "tz": "0", "mode": "1"
+        })
+        req = urllib.request.Request(
+            f"{lb_url}?{q}",
+            headers={
+                "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)",
+                "Accept": "application/json",
+                "Accept-Language": "en-US,en;q=0.9",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=4) as r:
+            lb_data = json.loads(r.read().decode("utf-8"))
+        for item in lb_data.get("Value") or []:
+            if _teams_match_strict(h_toks, a_toks, str(item.get("O1") or ""), str(item.get("O2") or "")):
+                for ev_item in item.get("E") or []:
+                    t_code = ev_item.get("T")
+                    coef = float(ev_item.get("C") or 0)
+                    pt = ev_item.get("P")
+                    if t_code == 9 and pt is not None and coef > 1.01:
+                        ctx["real_odds"][f"Live_Over_{pt}"] = coef
+                    elif t_code == 10 and pt is not None and coef > 1.01:
+                        ctx["real_odds"][f"Live_Under_{pt}"] = coef
+                if any(k.startswith("Live_") for k in ctx["real_odds"]):
+                    return
+    except Exception:
+        pass
+
+    # 2. احتياطي فوري لا يُحظر: سحب السعر الحي من The Odds API
+    if ODDS_API_KEY:
+        try:
+            q = urllib.parse.urlencode({
+                "apiKey": ODDS_API_KEY,
+                "regions": "eu",
+                "markets": "totals",
+                "oddsFormat": "decimal",
+            })
+            req = urllib.request.Request(f"{ODDS_API_URL}?{q}", headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=4) as r:
+                games = json.loads(r.read().decode("utf-8"))
+            for g in games:
+                if _teams_match_strict(h_toks, a_toks, g.get("home_team", ""), g.get("away_team", "")):
+                    for bk in g.get("bookmakers", [])[:1]:
+                        for m in bk.get("markets", []):
+                            for out in m.get("outcomes", []):
+                                nm = out.get("name", "")
+                                pt = out.get("point", "")
+                                pr = float(out.get("price") or 0)
+                                if pr > 1.01:
+                                    ctx["real_odds"][f"Live_{nm}_{pt}".strip("_")] = pr
+                    return
+        except Exception:
+            pass
 
 
 def fetch_verified_match_context(signal_text):
@@ -331,7 +394,10 @@ def fetch_verified_match_context(signal_text):
         except Exception:
             pass
 
+
+    _fetch_live_inplay_odds(h_toks, a_toks, ctx)
     return ctx
+    
 def _save_decision_to_gist(signal_text, reply_text):
     if not GIST_TOKEN or not GIST_ID:
         return
