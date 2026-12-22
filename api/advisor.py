@@ -6,7 +6,8 @@ import base64
 import unicodedata
 import urllib.request
 import urllib.parse
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
+
 
 ADVISOR_TG_TOKEN = os.environ.get("ADVISOR_TG_TOKEN", "").strip()
 ODDS_API_KEY = os.environ.get("ODDS_API_KEY", "").strip()
