@@ -958,12 +958,15 @@ class DailyQuantAuditor:
         conn.commit()
         self._send_weekly_roi_report(conn)
 
+        three_days_limit = (datetime.now(timezone.utc) - timedelta(days=3)).strftime("%Y-%m-%d")
         days = conn.execute("SELECT DISTINCT day_str FROM audit_log").fetchall()
         for (day_str,) in days:
-            if day_str >= today_str:
+            if day_str >= today_str or day_str < three_days_limit:
                 continue
             if conn.execute(
                 "SELECT 1 FROM daily_reports WHERE day_str = ?", (day_str,)
+            ).fetchone() or conn.execute(
+                "SELECT 1 FROM sent WHERE match_id = ?", (f"DAILY_REP_{day_str}",)
             ).fetchone():
                 continue
             rem = conn.execute(
@@ -981,6 +984,8 @@ class DailyQuantAuditor:
                 rate = round((won / total) * 100, 1)
                 msg = f"📋 خلاصة الجرد اليومي | {day_str}\n🫡 يا مديري، انتهت مباريات اليوم:\n✅ ناجحة: {won} | ❌ خاسرة: {lost} | 🏆 الدقة: {rate}%"
                 self._send_instant_alert(msg)
-                conn.execute("INSERT INTO daily_reports VALUES (?)", (day_str,))
+                conn.execute("INSERT OR IGNORE INTO daily_reports VALUES (?)", (day_str,))
+                conn.execute("INSERT OR IGNORE INTO sent VALUES (?, datetime('now'))", (f"DAILY_REP_{day_str}",))
                 conn.commit()
         conn.close()
+
