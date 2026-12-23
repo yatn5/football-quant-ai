@@ -40,6 +40,17 @@ ESPN_LEAGUE_SLUGS = (
     "ned.1", "ned.2", "por.1", "bel.1", "sco.1", "tur.1",
     "ksa.1", "uefa.champions", "uefa.europa", "uefa.europa.conf",
 )
+ESPN_SOCCER_HOST = base64.b64decode(
+    "aHR0cHM6Ly9zaXRlLmFwaS5lc3BuLmNvbS9hcGlzL3NpdGUvdjIvc3BvcnRzL3NvY2Nlci8="
+).decode()
+
+def _parse_iso_utc(iso_str):
+    try:
+        s = str(iso_str or "").strip().replace("Z", "+00:00")
+        return datetime.fromisoformat(s).astimezone(timezone.utc)
+    except Exception:
+        return None
+
 
 BANNED_KEYWORDS = (
     "ncaa", "college", "u17", "u18", "u19", "u20", "u21",
