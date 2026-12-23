@@ -718,8 +718,8 @@ class handler(BaseHTTPRequestHandler):
             length = int(self.headers.get("Content-Length", 0))
             raw = self.rfile.read(length).decode("utf-8")
             update = json.loads(raw) if raw else {}
-
-            # 1. مسار البوت الخام الآلي في الخلفية -> البطاقة البصرية لك وحدك
+            
+            # 1. Automated Raw Bot Pipeline -> Private Visual Card Delivery
             if "pipeline_secret" in update:
                 if not PIPELINE_SECRET or update.get("pipeline_secret") != PIPELINE_SECRET:
                     self.send_response(403)
@@ -728,9 +728,18 @@ class handler(BaseHTTPRequestHandler):
                 raw_sig = str(update.get("raw_signal") or "").strip()
                 if raw_sig and MY_CHAT_ID:
                     ctx = fetch_verified_match_context(raw_sig)
+                    if not ctx["home"] or not ctx["away"]:
+                        for ln in raw_sig.splitlines():
+                            if " vs " in ln.lower() or "\U0001F19A" in ln:
+                                cln = re.sub(r"[^A-Za-z0-9\s\-\.]", " ", ln.replace("\U0001F19A", " vs ").split("|")[0])
+                                pts = re.split(r"\s+vs\s+", cln, flags=re.IGNORECASE)
+                                if len(pts) >= 2:
+                                    ctx["home"] = ctx["home"] or pts[0].strip()[:26]
+                                    ctx["away"] = ctx["away"] or pts[1].strip()[:26]
+                                    break
                     if not ctx["found"] and not ctx["real_odds"]:
                         ctx["found"] = True
-                        ctx["status_text"] = "إشارة موثقة من رادار البوت الخام"
+                        ctx["status_text"] = f"QUANTEDGE SIGNAL: {ctx['home']} vs {ctx['away']}"
                     if not ctx["is_finished"]:
                         reply = analyze_with_dynamic_gemini(raw_sig, ctx)
                         _save_decision_to_gist(raw_sig, reply)
