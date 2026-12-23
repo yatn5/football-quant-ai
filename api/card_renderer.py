@@ -76,42 +76,52 @@ def _clean_en(text, fallback=""):
     nfkd = unicodedata.normalize("NFKD", str(text or ""))
     ascii_only = "".join(c for c in nfkd if not unicodedata.combining(c))
     s = "".join(ch if 32 <= ord(ch) <= 126 else " " for ch in ascii_only)
-    s = " ".join(s.split()).strip(" -:|()")
+    s = " ".join(s.split()).strip(" -:|")
+    if s.count("(") > s.count(")"):
+        s += ")"
     return s if len(s) >= 2 else fallback
 
 
 def _draw_anonymous_backdrop(draw, W, H, th):
-    grid_c = th["grid"]
     for x in range(0, W, 60):
-        draw.line([(x, 0), (x, H)], fill=grid_c, width=1)
+        draw.line([(x, 0), (x, H)], fill=th["grid"], width=1)
     for y in range(0, H, 60):
-        draw.line([(0, y), (W, y)], fill=grid_c, width=1)
+        draw.line([(0, y), (W, y)], fill=th["grid"], width=1)
 
-    cx, cy = W // 2, 760
-    hood_col = th["watermark"]
-    line_col = th["wm_line"]
+    cx, cy = W // 2, 740
+    hood_fill = th["watermark"]
+    glow_line = th["wm_line"]
+
     hood_pts = [
-        (cx, cy - 310),
-        (cx + 250, cy - 120),
-        (cx + 290, cy + 240),
-        (cx, cy + 320),
-        (cx - 290, cy + 240),
-        (cx - 250, cy - 120),
+        (cx, cy - 350),
+        (cx + 285, cy - 135),
+        (cx + 335, cy + 275),
+        (cx, cy + 365),
+        (cx - 335, cy + 275),
+        (cx - 285, cy - 135),
     ]
-    draw.polygon(hood_pts, fill=hood_col, outline=line_col)
+    draw.polygon(hood_pts, fill=hood_fill, outline=glow_line)
+
     mask_pts = [
-        (cx, cy - 210),
-        (cx + 155, cy - 90),
-        (cx + 125, cy + 130),
-        (cx, cy + 230),
-        (cx - 125, cy + 130),
-        (cx - 155, cy - 90),
+        (cx, cy - 235),
+        (cx + 175, cy - 95),
+        (cx + 140, cy + 150),
+        (cx, cy + 265),
+        (cx - 140, cy + 150),
+        (cx - 175, cy - 95),
     ]
-    draw.polygon(mask_pts, fill=th["bg"], outline=line_col)
-    draw.polygon([(cx - 105, cy - 45), (cx - 35, cy - 60), (cx - 45, cy - 25)], fill=line_col)
-    draw.polygon([(cx + 105, cy - 45), (cx + 35, cy - 60), (cx + 45, cy - 25)], fill=line_col)
-    draw.line([(cx - 95, cy + 65), (cx, cy + 40), (cx + 95, cy + 65)], fill=line_col, width=5)
-    draw.polygon([(cx - 18, cy + 115), (cx + 18, cy + 115), (cx, cy + 175)], fill=line_col)
+    draw.polygon(mask_pts, fill=th["mask_face"], outline=glow_line)
+
+    draw.line([(cx - 130, cy - 75), (cx - 75, cy - 95), (cx - 25, cy - 70)], fill=glow_line, width=6)
+    draw.line([(cx + 130, cy - 75), (cx + 75, cy - 95), (cx + 25, cy - 70)], fill=glow_line, width=6)
+    draw.polygon([(cx - 120, cy - 45), (cx - 35, cy - 55), (cx - 50, cy - 22)], fill=th["bg"])
+    draw.polygon([(cx + 120, cy - 45), (cx + 35, cy - 55), (cx + 50, cy - 22)], fill=th["bg"])
+
+    draw.line([(cx, cy - 40), (cx - 14, cy + 35), (cx + 14, cy + 35)], fill=glow_line, width=4)
+
+    draw.line([(cx - 115, cy + 75), (cx - 55, cy + 95), (cx, cy + 68), (cx + 55, cy + 95), (cx + 115, cy + 75)], fill=glow_line, width=8)
+    draw.line([(cx - 75, cy + 125), (cx, cy + 110), (cx + 75, cy + 125)], fill=glow_line, width=5)
+    draw.polygon([(cx - 22, cy + 140), (cx + 22, cy + 140), (cx, cy + 215)], fill=glow_line)
 
 
 def _draw_vector_icon(draw, kind, cx, cy, size, color):
@@ -150,8 +160,9 @@ THEMES = {
         "panel": (13, 24, 21),
         "sub": (19, 35, 31),
         "grid": (12, 22, 19),
-        "watermark": (11, 21, 18),
-        "wm_line": (18, 42, 35),
+        "watermark": (14, 30, 26),
+        "mask_face": (18, 38, 33),
+        "wm_line": (26, 68, 56),
         "accent": (16, 185, 129),
         "tag": "SHIELD PROTOCOL",
     },
@@ -160,8 +171,9 @@ THEMES = {
         "panel": (26, 20, 12),
         "sub": (38, 29, 17),
         "grid": (22, 18, 11),
-        "watermark": (21, 17, 10),
-        "wm_line": (45, 35, 19),
+        "watermark": (30, 24, 14),
+        "mask_face": (38, 30, 17),
+        "wm_line": (72, 56, 28),
         "accent": (245, 158, 11),
         "tag": "SWARM DECOUPLED",
     },
@@ -170,8 +182,9 @@ THEMES = {
         "panel": (13, 20, 34),
         "sub": (19, 30, 50),
         "grid": (12, 19, 31),
-        "watermark": (11, 18, 30),
-        "wm_line": (20, 36, 60),
+        "watermark": (14, 24, 42),
+        "mask_face": (18, 32, 55),
+        "wm_line": (28, 56, 94),
         "accent": (6, 182, 212),
         "tag": "QUANT ENGINE",
     },
@@ -181,10 +194,12 @@ THEMES = {
 def render_quantedge_card(card_data):
     th = THEMES.get(str(card_data.get("theme", "CYAN")).upper(), THEMES["CYAN"])
     W, H = 1080, 1350
-    img = Image.new("RGB", (W, H), th["bg"])
-    draw = ImageDraw.Draw(img)
+    base = Image.new("RGBA", (W, H), th["bg"] + (255,))
+    bg_draw = ImageDraw.Draw(base)
+    _draw_anonymous_backdrop(bg_draw, W, H, th)
 
-    _draw_anonymous_backdrop(draw, W, H, th)
+    overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay)
 
     f_brand = _load_font(48)
     f_tagline = _load_font(20)
@@ -198,16 +213,20 @@ def render_quantedge_card(card_data):
     f_val = _load_font(34)
     f_foot = _load_font(20)
 
-    draw.rectangle([0, 0, W, 130], fill=th["panel"])
-    draw.rectangle([0, 124, W, 132], fill=th["accent"])
-    draw.text((46, 22), "QUANTEDGE", fill=(255, 255, 255), font=f_brand)
-    draw.text((48, 82), "ANONYMOUS QUANT INTELLIGENCE  |  2027", fill=th["accent"], font=f_tagline)
+    panel_glass = th["panel"] + (195,)
+    sub_glass = th["sub"] + (215,)
+    acc_solid = th["accent"] + (255,)
+
+    draw.rectangle([0, 0, W, 130], fill=panel_glass)
+    draw.rectangle([0, 124, W, 132], fill=acc_solid)
+    draw.text((46, 22), "QUANTEDGE", fill=(255, 255, 255, 255), font=f_brand)
+    draw.text((48, 82), "ANONYMOUS QUANT INTELLIGENCE  |  2027", fill=acc_solid, font=f_tagline)
 
     tw = draw.textbbox((0, 0), th["tag"], font=f_tag)[2] + 46
-    draw.rounded_rectangle([W - tw - 46, 34, W - 46, 94], radius=14, fill=th["accent"])
-    draw.text((W - tw - 23, 50), th["tag"], fill=(10, 14, 18), font=f_tag)
+    draw.rounded_rectangle([W - tw - 46, 34, W - 46, 94], radius=14, fill=acc_solid)
+    draw.text((W - tw - 23, 50), th["tag"], fill=(10, 14, 18, 255), font=f_tag)
 
-    draw.rounded_rectangle([40, 154, W - 40, 444], radius=26, fill=th["panel"], outline=th["accent"], width=3)
+    draw.rounded_rectangle([40, 154, W - 40, 444], radius=26, fill=panel_glass, outline=acc_solid, width=3)
     home_name = _clean_en(card_data.get("home"), "HOME CLUB")[:16]
     away_name = _clean_en(card_data.get("away"), "AWAY CLUB")[:16]
     league_txt = _clean_en(card_data.get("league"), "OFFICIAL MATCH").upper()[:32]
@@ -215,22 +234,18 @@ def render_quantedge_card(card_data):
     is_live_mode = "LIVE" in status_txt
 
     assets = _fetch_club_assets(str(card_data.get("event_id") or ""))
-    draw.ellipse([66, 188, 246, 368], fill=th["sub"], outline=assets["home_color"], width=6)
-    draw.ellipse([W - 246, 188, W - 66, 368], fill=th["sub"], outline=assets["away_color"], width=6)
-    if assets["home_logo"]:
-        img.paste(assets["home_logo"], (74, 196), assets["home_logo"])
-    if assets["away_logo"]:
-        img.paste(assets["away_logo"], (W - 238, 196), assets["away_logo"])
+    draw.ellipse([66, 188, 246, 368], fill=sub_glass, outline=assets["home_color"] + (255,), width=6)
+    draw.ellipse([W - 246, 188, W - 66, 368], fill=sub_glass, outline=assets["away_color"] + (255,), width=6)
 
     lw = draw.textbbox((0, 0), league_txt, font=f_league)[2]
-    draw.text(((W - lw) // 2, 174), league_txt, fill=(180, 195, 192), font=f_league)
+    draw.text(((W - lw) // 2, 174), league_txt, fill=(185, 200, 198, 255), font=f_league)
 
     vs_txt = f"{home_name}  VS  {away_name}"
     vw = draw.textbbox((0, 0), vs_txt, font=f_team)[2]
-    draw.text(((W - vw) // 2, 232), vs_txt, fill=(255, 255, 255), font=f_team)
+    draw.text(((W - vw) // 2, 232), vs_txt, fill=(255, 255, 255, 255), font=f_team)
 
-    pill_bg = (220, 38, 38) if is_live_mode else th["sub"]
-    pill_fg = (255, 255, 255) if is_live_mode else th["accent"]
+    pill_bg = (220, 38, 38, 245) if is_live_mode else sub_glass
+    pill_fg = (255, 255, 255, 255) if is_live_mode else acc_solid
     sw = draw.textbbox((0, 0), status_txt, font=f_status)[2] + 60
     draw.rounded_rectangle([(W - sw) // 2, 306, (W + sw) // 2, 376], radius=18, fill=pill_bg, outline=pill_fg, width=2)
     draw.text(((W - (sw - 60)) // 2, 320), status_txt, fill=pill_fg, font=f_status)
@@ -239,7 +254,7 @@ def render_quantedge_card(card_data):
     s_pick = _clean_en(card_data.get("secondary_pick"), "2nd Half - Total Over 0.5 Goals")
     g_pick = _clean_en(card_data.get("goldmine_pick"), "Multi-Goals: 2-3 Buts")
     raw_m = _clean_en(card_data.get("morocco_avail"), "Cote Sport (MDJS) & Linebet")
-    m_pick = raw_m.replace("Linebet C t Sport MDJS", "Cote Sport (MDJS)").replace("C t Sport", "Cote Sport")
+    m_pick = raw_m.replace("Linebet Cote Sport (MDJS): | ", "").replace("Linebet C t Sport MDJS", "Cote Sport (MDJS)")
 
     modules = [
         ("SHIELD", "PRIMARY CONSTITUTIONAL PICK", "85% | 1.0 UNIT", p_pick, True),
@@ -251,28 +266,34 @@ def render_quantedge_card(card_data):
     y = 468
     for icon_kind, title, badge, val_txt, is_hero in modules:
         bh = 216 if is_hero else 180
-        border_c = th["accent"] if is_hero else (50, 66, 64)
-        draw.rounded_rectangle([40, y, W - 40, y + bh], radius=22, fill=th["panel"], outline=border_c, width=4 if is_hero else 2)
+        border_c = acc_solid if is_hero else (55, 75, 72, 220)
+        draw.rounded_rectangle([40, y, W - 40, y + bh], radius=22, fill=panel_glass, outline=border_c, width=4 if is_hero else 2)
 
-        _draw_vector_icon(draw, icon_kind, 84, y + 40, 30, th["accent"])
-        draw.text((116, y + 25), title, fill=th["accent"] if is_hero else (185, 200, 198), font=f_lbl)
+        _draw_vector_icon(draw, icon_kind, 84, y + 40, 30, acc_solid)
+        draw.text((116, y + 25), title, fill=acc_solid if is_hero else (190, 205, 202, 255), font=f_lbl)
 
         bw = draw.textbbox((0, 0), badge, font=f_pill)[2] + 30
-        draw.rounded_rectangle([W - bw - 66, y + 18, W - 66, y + 58], radius=12, fill=th["sub"], outline=th["accent"], width=1)
-        draw.text((W - bw - 51, y + 26), badge, fill=th["accent"], font=f_pill)
+        draw.rounded_rectangle([W - bw - 66, y + 18, W - 66, y + 58], radius=12, fill=sub_glass, outline=acc_solid, width=1)
+        draw.text((W - bw - 51, y + 26), badge, fill=acc_solid, font=f_pill)
 
         use_f = f_hero if is_hero else f_val
         lines = _wrap_lines(draw, val_txt, use_f, W - 136)
         ly = y + 80
         for ln in lines:
-            draw.text((72, ly), ln, fill=(255, 255, 255), font=use_f)
+            draw.text((72, ly), ln, fill=(255, 255, 255, 255), font=use_f)
             ly += 52
         y += bh + 20
 
-    foot = "QUANTEDGE ANONYMOUS TERMINAL 2027  •  PRIVATE AUTOMATED FEED"
+    foot = "QUANTEDGE ANONYMOUS TERMINAL 2027  |  PRIVATE AUTOMATED FEED"
     fw = draw.textbbox((0, 0), foot, font=f_foot)[2]
-    draw.text(((W - fw) // 2, H - 48), foot, fill=(135, 155, 152), font=f_foot)
+    draw.text(((W - fw) // 2, H - 48), foot, fill=(145, 165, 162, 255), font=f_foot)
+
+    merged = Image.alpha_composite(base, overlay)
+    if assets["home_logo"]:
+        merged.paste(assets["home_logo"], (74, 196), assets["home_logo"])
+    if assets["away_logo"]:
+        merged.paste(assets["away_logo"], (W - 238, 196), assets["away_logo"])
 
     buf = io.BytesIO()
-    img.save(buf, format="PNG", optimize=True)
+    merged.convert("RGB").save(buf, format="PNG", optimize=True)
     return buf.getvalue()
