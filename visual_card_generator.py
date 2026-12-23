@@ -177,10 +177,19 @@ class QuantVisualCardGenerator:
         if count == 0:
             return
         from pipeline_bridge import dispatch_raw_signal_to_advisor
-        for opp in opps_list:
-         m = opp.get("top_market") or {}
-         sig_line = f"{opp.get('home')} vs {opp.get('away')} | {opp.get('league')} | {m.get('market_ar')} ({m.get('linebet_name')})"
-         dispatch_raw_signal_to_advisor(sig_line, "PRE_MATCH_BATCH")
+        first_lg = str((opps_list[0] or {}).get("league") or "").upper()
+        if "COMBO" in first_lg:
+            dispatch_raw_signal_to_advisor(summary_text, "PLAYER_COMBO_BATCH")
+        else:
+            for opp in opps_list:
+                m = opp.get("top_market") or {}
+                sig_line = (
+                    f"{opp.get('home')} vs {opp.get('away')} | {opp.get('league')} | "
+                    f"التوقيت: {opp.get('kickoff', '')} | السوق الخام: {m.get('market_ar')} ({m.get('linebet_name')}) | "
+                    f"احتمال البوت الخام: {m.get('posterior_prob')}% | أودز: {m.get('min_odds')} | "
+                    f"ملاحظة المجلس: {opp.get('council_verdict', '')}"
+                )
+                dispatch_raw_signal_to_advisor(sig_line, "PRE_MATCH_BATCH")
 
         for opp in opps_list:
             self._sync_pick_to_web_db(opp, "")
