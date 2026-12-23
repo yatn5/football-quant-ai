@@ -80,17 +80,43 @@ def _wrap_lines(draw, text, font, max_w):
     return lines[:2]
 
 
-def render_quantedge_card(card_data):
-    cur_dir = os.path.dirname(os.path.abspath(__file__))
-    tpl_path = os.path.join(cur_dir, "quantedge_template.png")
+def _fetch_tg_template():
+    tg_token = os.environ.get("ADVISOR_TG_TOKEN", "").strip()
+    gist_id = os.environ.get("GIST_ID", "").strip()
+    gist_token = os.environ.get("GIST_TOKEN", "").strip()
+    if not (tg_token and gist_id and gist_token):
+        return None
+    try:
+        g_api = base64.b64decode("aHR0cHM6Ly9hcGkuZ2l0aHViLmNvbS9naXN0cy8=").decode() + gist_id
+        req = urllib.request.Request(
+            g_api,
+            headers={"Authorization": f"Bearer {gist_token}", "User-Agent": "QuantEdge2027"},
+        )
+        with urllib.request.urlopen(req, timeout=4) as r:
+            gdata = json.loads(r.read().decode("utf-8"))
+            file_id = (gdata.get("files") or {}).get("quantedge_tpl_id.txt", {}).get("content", "").strip()
+        if not file_id:
+            return None
+        tg_base = base64.b64decode("aHR0cHM6Ly9hcGkudGVsZWdyYW0ub3Jn").decode()
+        f_req = urllib.request.Request(f"{tg_base}/bot{tg_token}/getFile?file_id={file_id}")
+        with urllib.request.urlopen(f_req, timeout=4) as fr:
+            fpath = json.loads(fr.read().decode("utf-8")).get("result", {}).get("file_path", "")
+        if not fpath:
+            return None
+        dl_req = urllib.request.Request(f"{tg_base}/file/bot{tg_token}/{fpath}")
+        with urllib.request.urlopen(dl_req, timeout=5) as dr:
+            return Image.open(io.BytesIO(dr.read())).convert("RGBA").resize((1080, 1920), Image.LANCZOS)
+    except Exception:
+        return None
 
-    if os.path.exists(tpl_path):
-        img = Image.open(tpl_path).convert("RGBA").resize((1080, 1920), Image.LANCZOS)
-    else:
+def render_quantedge_card(card_data):
+    img = _fetch_tg_template()
+    if img is None:
         img = Image.new("RGBA", (1080, 1920), (8, 13, 22, 255))
 
     W, H = img.size
     draw = ImageDraw.Draw(img)
+
 
     f_sub = _load_font(22)
     f_tag = _load_font(22)
