@@ -30,6 +30,16 @@ GEMINI_API_BASE = base64.b64decode(
 ).decode()
 
 GIST_API_BASE = base64.b64decode("aHR0cHM6Ly9hcGkuZ2l0aHViLmNvbS9naXN0cy8=").decode()
+ESPN_LEAGUE_SLUGS = (
+    "all",
+    "eng.1", "eng.2", "eng.fa", "eng.league_cup",
+    "esp.1", "esp.2", "esp.copa_del_rey",
+    "ita.1", "ita.2", "ita.coppa_italia",
+    "ger.1", "ger.2", "ger.dfb_pokal",
+    "fra.1", "fra.2", "fra.coupe_de_france",
+    "ned.1", "ned.2", "por.1", "bel.1", "sco.1", "tur.1",
+    "ksa.1", "uefa.champions", "uefa.europa", "uefa.europa.conf",
+)
 
 BANNED_KEYWORDS = (
     "ncaa", "college", "u17", "u18", "u19", "u20", "u21",
