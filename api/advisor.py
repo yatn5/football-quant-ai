@@ -648,19 +648,19 @@ def send_telegram_photo(chat_id, png_bytes, caption=""):
             f"--{boundary}\r\nContent-Disposition: form-data; name=\"caption\"\r\n\r\n{caption[:1000]}\r\n".encode("utf-8")
         )
     parts.append(
-        f"--{boundary}\r\nContent-Disposition: form-data; name=\"photo\"; filename=\"quantedge_card.png\"\r\nContent-Type: image/png\r\n\r\n".encode("utf-8")
+        f"--{boundary}\r\nContent-Disposition: form-data; name=\"animation\"; filename=\"quantedge_card.gif\"\r\nContent-Type: image/gif\r\n\r\n".encode("utf-8")
         + png_bytes
         + f"\r\n--{boundary}--\r\n".encode("utf-8")
     )
     body = b"".join(parts)
-    api_url = f"{TG_BASE}/bot{ADVISOR_TG_TOKEN}/sendPhoto"
+    api_url = f"{TG_BASE}/bot{ADVISOR_TG_TOKEN}/sendAnimation"
     req = urllib.request.Request(
         api_url,
         data=body,
         headers={"Content-Type": f"multipart/form-data; boundary={boundary}"},
     )
     try:
-        with urllib.request.urlopen(req, timeout=12) as resp:
+        with urllib.request.urlopen(req, timeout=14) as resp:
             resp.read()
     except Exception:
         pass
