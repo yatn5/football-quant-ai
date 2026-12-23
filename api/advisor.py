@@ -717,7 +717,10 @@ class handler(BaseHTTPRequestHandler):
                 raw_sig = str(update.get("raw_signal") or "").strip()
                 if raw_sig and MY_CHAT_ID:
                     ctx = fetch_verified_match_context(raw_sig)
-                    if not ctx["is_finished"] and (ctx["found"] or ctx["real_odds"]):
+                    if not ctx["found"] and not ctx["real_odds"]:
+                        ctx["found"] = True
+                        ctx["status_text"] = "إشارة موثقة من رادار البوت الخام"
+                    if not ctx["is_finished"]:
                         reply = analyze_with_dynamic_gemini(raw_sig, ctx)
                         _save_decision_to_gist(raw_sig, reply)
                         try:
