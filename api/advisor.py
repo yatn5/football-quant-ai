@@ -624,7 +624,7 @@ PIPELINE_SECRET = os.environ.get("PIPELINE_SECRET", "").strip()
 MY_CHAT_ID = os.environ.get("MY_CHAT_ID", "").strip()
 
 
-def _is_match_already_advised(home_name, away_name, hours_window=18):
+def _is_match_already_advised(home_name, away_name, stage="PRE", hours_window=18):
     if not (GIST_TOKEN and GIST_ID and home_name and away_name):
         return False
     h_key = _norm_ascii(home_name)[:6]
@@ -649,12 +649,18 @@ def _is_match_already_advised(home_name, away_name, hours_window=18):
                         continue
                 except Exception:
                     pass
-                blob = _norm_ascii(f"{item.get('signal', '')} {item.get('verdict', '')}")
+                sig_txt = str(item.get("signal") or "")
+                ver_txt = str(item.get("verdict") or "")
+                blob = _norm_ascii(f"{sig_txt} {ver_txt}")
                 if h_key in blob and a_key in blob:
-                    return True
+                    is_prev_live = any(k in sig_txt.lower() for k in ("مباشر", "رادار ذروة", "سرب المباشر", "live", "دقيقة"))
+                    prev_stage = "LIVE" if is_prev_live else "PRE"
+                    if prev_stage == stage:
+                        return True
     except Exception:
         pass
     return False
+
 
 
 def send_telegram_reply(chat_id, text):
@@ -782,6 +788,7 @@ class handler(BaseHTTPRequestHandler):
                                     ctx["home"] = ctx["home"] or pts[0].strip()[:26]
                                     ctx["away"] = ctx["away"] or pts[1].strip()[:26]
                                     break
+                    cur_stage = "LIVE" if (ctx.get("is_live") or "رادار ذروة" in raw_sig or "مباشر" in raw_sig) else "PRE"  
                     if _is_match_already_advised(ctx["home"], ctx["away"], hours_window=18):
                         self.send_response(200)
                         self.send_header("Content-Type", "application/json; charset=utf-8")
