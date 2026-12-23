@@ -136,6 +136,9 @@ CONSTITUTIONAL_SYSTEM_PROMPT = """
 💎 المنجم الفرعي (15% — ربع وحدة 25-40 درهم):
 (خيار واحد مرتفع الأودز متوافق مع فيزياء المباراة).
 
+### قاعدة الطول الصارمة (إلزامي):
+اجعل كامل الرد أقل من 820 حرفاً (11 سطراً كحد أقصى) وبدون حشو إنشائي حتى يظهر كاملاً أسفل البطاقة دون أن يقصه تيليغرام.
+
 ⚠️ التنبيه الهندسي:
 (تحذير الانضباط ونقطة الخطر الوحيدة في المباراة).
 """
@@ -620,6 +623,40 @@ def analyze_with_dynamic_gemini(signal_text, ctx):
 PIPELINE_SECRET = os.environ.get("PIPELINE_SECRET", "").strip()
 MY_CHAT_ID = os.environ.get("MY_CHAT_ID", "").strip()
 
+
+def _is_match_already_advised(home_name, away_name, hours_window=18):
+    if not (GIST_TOKEN and GIST_ID and home_name and away_name):
+        return False
+    h_key = _norm_ascii(home_name)[:6]
+    a_key = _norm_ascii(away_name)[:6]
+    if len(h_key) < 3 or len(a_key) < 3:
+        return False
+    try:
+        req = urllib.request.Request(
+            f"{GIST_API_BASE}{GIST_ID}",
+            headers={"Authorization": f"Bearer {GIST_TOKEN}", "User-Agent": "QuantEdge2027"},
+        )
+        with urllib.request.urlopen(req, timeout=5) as r:
+            gdata = json.loads(r.read().decode("utf-8"))
+            raw_hist = (gdata.get("files") or {}).get("advisor_history.json", {}).get("content", "")
+            history = json.loads(raw_hist) if raw_hist else []
+            cutoff = datetime.now(timezone.utc) - timedelta(hours=hours_window)
+            for item in history[:40]:
+                ts_str = str(item.get("timestamp") or "").replace(" UTC", "")
+                try:
+                    dt = datetime.strptime(ts_str, "%Y-%m-%d %H:%M").replace(tzinfo=timezone.utc)
+                    if dt < cutoff:
+                        continue
+                except Exception:
+                    pass
+                blob = _norm_ascii(f"{item.get('signal', '')} {item.get('verdict', '')}")
+                if h_key in blob and a_key in blob:
+                    return True
+    except Exception:
+        pass
+    return False
+
+
 def send_telegram_reply(chat_id, text):
     if not ADVISOR_TG_TOKEN or not chat_id:
         return
@@ -636,6 +673,7 @@ def send_telegram_reply(chat_id, text):
     except Exception:
         pass
 
+
 def send_telegram_photo(chat_id, png_bytes, caption=""):
     if not ADVISOR_TG_TOKEN or not chat_id or not png_bytes:
         return
@@ -648,12 +686,12 @@ def send_telegram_photo(chat_id, png_bytes, caption=""):
             f"--{boundary}\r\nContent-Disposition: form-data; name=\"caption\"\r\n\r\n{caption[:1000]}\r\n".encode("utf-8")
         )
     parts.append(
-        f"--{boundary}\r\nContent-Disposition: form-data; name=\"animation\"; filename=\"quantedge_card.gif\"\r\nContent-Type: image/gif\r\n\r\n".encode("utf-8")
+        f"--{boundary}\r\nContent-Disposition: form-data; name=\"photo\"; filename=\"quantedge_card.png\"\r\nContent-Type: image/png\r\n\r\n".encode("utf-8")
         + png_bytes
         + f"\r\n--{boundary}--\r\n".encode("utf-8")
     )
     body = b"".join(parts)
-    api_url = f"{TG_BASE}/bot{ADVISOR_TG_TOKEN}/sendAnimation"
+    api_url = f"{TG_BASE}/bot{ADVISOR_TG_TOKEN}/sendPhoto"
     req = urllib.request.Request(
         api_url,
         data=body,
@@ -664,6 +702,7 @@ def send_telegram_photo(chat_id, png_bytes, caption=""):
             resp.read()
     except Exception:
         pass
+
 
 def _extract_card_fields(signal_text, ctx, reply_text):
     sig_low = str(signal_text or "").lower()
@@ -702,8 +741,6 @@ def _extract_card_fields(signal_text, ctx, reply_text):
         "goldmine_pick": goldmine,
         "morocco_avail": morocco,
     }
-
-
 class handler(BaseHTTPRequestHandler):
     def do_GET(self):
         self.send_response(200)
@@ -726,8 +763,8 @@ class handler(BaseHTTPRequestHandler):
             length = int(self.headers.get("Content-Length", 0))
             raw = self.rfile.read(length).decode("utf-8")
             update = json.loads(raw) if raw else {}
-            
-            # 1. Automated Raw Bot Pipeline -> Private Visual Card Delivery
+
+            # 1. Automated Raw Bot Pipeline -> Deduplicated Private Visual Card
             if "pipeline_secret" in update:
                 if not PIPELINE_SECRET or update.get("pipeline_secret") != PIPELINE_SECRET:
                     self.send_response(403)
@@ -745,6 +782,12 @@ class handler(BaseHTTPRequestHandler):
                                     ctx["home"] = ctx["home"] or pts[0].strip()[:26]
                                     ctx["away"] = ctx["away"] or pts[1].strip()[:26]
                                     break
+                    if _is_match_already_advised(ctx["home"], ctx["away"], hours_window=18):
+                        self.send_response(200)
+                        self.send_header("Content-Type", "application/json; charset=utf-8")
+                        self.end_headers()
+                        self.wfile.write(b'{"ok":true,"dedup_gist":true}')
+                        return
                     if not ctx["found"] and not ctx["real_odds"]:
                         ctx["found"] = True
                         ctx["status_text"] = f"QUANTEDGE SIGNAL: {ctx['home']} vs {ctx['away']}"
@@ -852,6 +895,7 @@ class handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.end_headers()
         self.wfile.write(b'{"ok":true}')
+
 
 
 
