@@ -764,36 +764,56 @@ class handler(BaseHTTPRequestHandler):
                 self.wfile.write(b'{"ok":true,"pipeline":true}')
                 return
 
-            # 2. مسار المحادثة اليدوية في تيليغرام (يرد بالتحليل + البطاقة البصرية)
+            # 2. Manual Telegram Chat -> Template Setup + Deep Investigation
             msg = update.get("message") or update.get("edited_message") or {}
             chat_id = (msg.get("chat") or {}).get("id")
             text = str(msg.get("text") or "").strip()
-            photos = msg.get("photo") or []
             cap_txt = str(msg.get("caption") or "").strip()
-            if chat_id and photos and "/template" in cap_txt.lower() and GIST_TOKEN and GIST_ID:
-                best_fid = photos[-1].get("file_id", "")
-                if best_fid:
+            photos = msg.get("photo") or []
+            doc_obj = msg.get("document") or {}
+
+            uploaded_fid = ""
+            if photos:
+                uploaded_fid = photos[-1].get("file_id", "")
+            elif str(doc_obj.get("mime_type") or "").startswith("image/"):
+                uploaded_fid = doc_obj.get("file_id", "")
+
+            if chat_id and uploaded_fid:
+                _RECENT_SIGNALS[f"LAST_IMG:{chat_id}"] = uploaded_fid
+
+            is_tpl_cmd = ("/template" in cap_txt.lower()) or ("/template" in text.lower())
+            if chat_id and is_tpl_cmd:
+                target_fid = uploaded_fid or _RECENT_SIGNALS.get(f"LAST_IMG:{chat_id}", "")
+                g_tok = re.sub(r"\s+", "", os.environ.get("GIST_TOKEN") or "")
+                g_id = re.sub(r"\s+", "", os.environ.get("GIST_ID") or "")
+                if not target_fid:
+                    send_telegram_reply(chat_id, "📌 أرسل صورة القالب الفاخرة أولاً أو أرفقها مع كلمة /template")
+                elif not (g_tok and g_id):
+                    send_telegram_reply(chat_id, "⚠️ أضف GIST_ID و GIST_TOKEN في إعدادات Vercel أولاً.")
+                else:
                     try:
-                        p_load = {"files": {"quantedge_tpl_id.txt": {"content": best_fid}}}
+                        p_load = {"files": {"quantedge_tpl_id.txt": {"content": target_fid}}}
                         p_req = urllib.request.Request(
-                            f"{GIST_API_BASE}{GIST_ID}",
+                            f"{GIST_API_BASE}{g_id}",
                             data=json.dumps(p_load).encode("utf-8"),
-                            headers={"Authorization": f"Bearer {GIST_TOKEN}", "User-Agent": "QuantEdge2027", "Content-Type": "application/json"},
+                            headers={"Authorization": f"Bearer {g_tok}", "User-Agent": "QuantEdge2027", "Content-Type": "application/json"},
                             method="PATCH",
                         )
-                        with urllib.request.urlopen(p_req, timeout=6) as pr:
+                        with urllib.request.urlopen(p_req, timeout=8) as pr:
                             pr.read()
                         send_telegram_reply(chat_id, "✅ تم تثبيت القالب البصري الفاخر بنجاح في السحابة!")
                     except Exception as te:
-                        send_telegram_reply(chat_id, f"⚠️ خطأ حفظ القالب: {te}")
+                        send_telegram_reply(chat_id, f"⚠️ تعذر حفظ القالب في Gist: {te}")
                 self.send_response(200)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
                 self.end_headers()
+                self.wfile.write(b'{"ok":true}')
                 return
 
             if chat_id and text:
                 if text.startswith("/start"):
                     reply = (
-                        "⚖️ أهلاً بك في المستشار الهندسي الدستوري الحي (2027 — محرك التحقيق العميق).\n"
+                        "\u2696\uFE0F أهلاً بك في المستشار الهندسي الدستوري الحي (2027).\n"
                         "حوّل لي أي إشارة من البوت الخام وسأحللها وأرسم لك بطاقتها البصرية الفاخرة فوراً."
                     )
                     send_telegram_reply(chat_id, reply)
@@ -824,7 +844,7 @@ class handler(BaseHTTPRequestHandler):
         except Exception as exc:
             try:
                 if "chat_id" in locals() and chat_id:
-                    send_telegram_reply(chat_id, f"⚠️ تنبيه تقني في المستشار: {exc}")
+                    send_telegram_reply(chat_id, f"\u26A0\uFE0F تنبيه تقني في المستشار: {exc}")
             except Exception:
                 pass
 
@@ -832,6 +852,7 @@ class handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.end_headers()
         self.wfile.write(b'{"ok":true}')
+
 
 
 
