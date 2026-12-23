@@ -117,7 +117,6 @@ def render_quantedge_card(card_data):
     W, H = img.size
     draw = ImageDraw.Draw(img)
 
-
     f_sub = _load_font(22)
     f_tag = _load_font(22)
     f_league = _load_font(26)
@@ -126,30 +125,33 @@ def render_quantedge_card(card_data):
     f_hero = _load_font(44)
     f_val = _load_font(33)
 
-    # 1. Clean Top Subtitle & Dynamic Protocol Badge
-    draw.rectangle([62, 128, 635, 166], fill=(10, 13, 18, 255))
+    # 1. Clean Top Subtitle & Protocol Tag
+    draw.rectangle([58, 124, 650, 174], fill=(10, 13, 18, 255))
     draw.text((66, 134), "ANONYMOUS QUANT INTELLIGENCE  |  2027", fill=(215, 180, 105, 255), font=f_sub)
 
     theme_map = {"EMERALD": "SHIELD PROTOCOL", "GOLD": "SWARM DECOUPLED", "CYAN": "QUANT ENGINE"}
     top_tag = theme_map.get(str(card_data.get("theme", "CYAN")).upper(), "QUANT ENGINE")
-    draw.rectangle([820, 74, 1020, 114], fill=(14, 24, 34, 255))
+    draw.rectangle([805, 68, 1030, 118], fill=(14, 24, 34, 255))
     tw = draw.textbbox((0, 0), top_tag, font=f_tag)[2]
-    draw.text((920 - tw // 2, 81), top_tag, fill=(245, 210, 130, 255), font=f_tag)
+    draw.text((918 - tw // 2, 81), top_tag, fill=(245, 210, 130, 255), font=f_tag)
 
-    # 2. Dynamic League Title in Top Center Tab
+    # 2. Clean & Draw League Title Tab
     league_txt = _clean_en(card_data.get("league"), "OFFICIAL COMPETITION").upper()[:26]
-    draw.rounded_rectangle([365, 282, 715, 324], radius=8, fill=(10, 18, 28, 255))
+    draw.rounded_rectangle([350, 276, 730, 332], radius=8, fill=(10, 18, 28, 255))
     lw = draw.textbbox((0, 0), league_txt, font=f_league)[2]
     draw.text(((W - lw) // 2, 289), league_txt, fill=(245, 210, 130, 255), font=f_league)
 
-    # 3. Dynamic Club Logos in Left Gold Circle & Right Blue Circle
+    # 3. Clean & Paste Dynamic Club Logos
+    draw.ellipse([66, 350, 230, 514], fill=(12, 20, 32, 255))
+    draw.ellipse([850, 350, 1014, 514], fill=(12, 20, 32, 255))
     logos = _fetch_club_logos(str(card_data.get("event_id") or ""))
     if logos["home"]:
         img.paste(logos["home"], (70, 354), logos["home"])
     if logos["away"]:
         img.paste(logos["away"], (854, 354), logos["away"])
 
-    # 4. Dynamic Teams & Live/Pre-Match Status
+    # 4. Clean & Draw Dynamic Teams + Live/Pre-Match Status
+    draw.rectangle([255, 360, 825, 435], fill=(10, 18, 30, 255))
     home_name = _clean_en(card_data.get("home"), "HOME CLUB")[:15]
     away_name = _clean_en(card_data.get("away"), "AWAY CLUB")[:15]
     vs_txt = f"{home_name}  VS  {away_name}"
@@ -160,11 +162,11 @@ def render_quantedge_card(card_data):
     is_live = "LIVE" in status_txt
     pill_fill = (210, 35, 35, 255) if is_live else (14, 28, 44, 255)
     pill_txt_col = (255, 255, 255, 255) if is_live else (56, 189, 248, 255)
-    draw.rounded_rectangle([376, 464, 704, 520], radius=12, fill=pill_fill)
+    draw.rounded_rectangle([350, 458, 730, 524], radius=12, fill=pill_fill)
     sw = draw.textbbox((0, 0), status_txt, font=f_status)[2]
     draw.text(((W - sw) // 2, 476), status_txt, fill=pill_txt_col, font=f_status)
 
-    # 5. Four Dynamic Decision Panels
+    # 5. Clean & Fill Four Dynamic Decision Panels
     p_pick = _clean_en(card_data.get("primary_pick"), "Total Over 1.5 Goals")
     s_pick = _clean_en(card_data.get("secondary_pick"), "2nd Half - Total Over 0.5 Goals")
     g_pick = _clean_en(card_data.get("goldmine_pick"), "Multi-Goals: 2-3 Buts")
@@ -172,15 +174,16 @@ def render_quantedge_card(card_data):
     m_pick = raw_m.replace("Linebet Cote Sport (MDJS): | ", "").replace("Linebet C t Sport MDJS", "Cote Sport (MDJS)")
 
     boxes = [
-        (692, p_pick, f_hero, (255, 255, 255, 255)),
-        (942, s_pick, f_val, (226, 238, 250, 255)),
-        (1176, g_pick, f_val, (250, 224, 150, 255)),
-        (1408, m_pick, f_val, (226, 238, 250, 255)),
+        (680, 795, p_pick, f_hero, (255, 255, 255, 255)),
+        (930, 1035, s_pick, f_val, (226, 238, 250, 255)),
+        (1165, 1270, g_pick, f_val, (250, 224, 150, 255)),
+        (1395, 1505, m_pick, f_val, (226, 238, 250, 255)),
     ]
 
-    for start_y, txt, font_use, col_use in boxes:
+    for y_top, y_bot, txt, font_use, col_use in boxes:
+        draw.rectangle([68, y_top, 1012, y_bot], fill=(10, 18, 30, 255))
         lines = _wrap_lines(draw, txt, font_use, 920)
-        cy = start_y
+        cy = y_top + 12
         for ln in lines:
             draw.text((80, cy), ln, fill=col_use, font=font_use)
             cy += 52
@@ -188,3 +191,4 @@ def render_quantedge_card(card_data):
     buf = io.BytesIO()
     img.convert("RGB").save(buf, format="PNG", optimize=True)
     return buf.getvalue()
+
