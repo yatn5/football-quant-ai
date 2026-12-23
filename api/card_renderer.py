@@ -83,45 +83,66 @@ def _clean_en(text, fallback=""):
 
 
 def _draw_anonymous_backdrop(draw, W, H, th):
-    for x in range(0, W, 60):
-        draw.line([(x, 0), (x, H)], fill=th["grid"], width=1)
-    for y in range(0, H, 60):
-        draw.line([(0, y), (W, y)], fill=th["grid"], width=1)
+    import random
+    rng = random.Random(2027)
+    f_code = _load_font(18)
 
-    cx, cy = W // 2, 740
-    hood_fill = th["watermark"]
-    glow_line = th["wm_line"]
+    # 1. Matrix Digital Code Rain (0s, 1s & Hex)
+    for col_x in range(24, W - 20, 44):
+        col_len = rng.randint(10, 26)
+        start_y = rng.randint(40, 320)
+        for step in range(col_len):
+            cy_txt = start_y + (step * 34)
+            if cy_txt > H - 60:
+                break
+            ch = rng.choice(("0", "1", "0", "1", "X", "9", "7", "A", "F"))
+            col_c = th["wm_line"] if step >= col_len - 2 else th["grid"]
+            draw.text((col_x, cy_txt), ch, fill=col_c, font=f_code)
 
-    hood_pts = [
-        (cx, cy - 350),
-        (cx + 285, cy - 135),
-        (cx + 335, cy + 275),
-        (cx, cy + 365),
-        (cx - 335, cy + 275),
-        (cx - 285, cy - 135),
+    # 2. Cyberpunk PCB Circuit Traces on Left & Right Edges
+    for side_x, dir_x in ((35, 1), (W - 35, -1)):
+        for row_y in range(220, H - 150, 140):
+            x1 = side_x
+            x2 = side_x + (dir_x * 95)
+            x3 = x2 + (dir_x * 45)
+            y2 = row_y + 45
+            draw.line([(x1, row_y), (x2, row_y), (x3, y2)], fill=th["wm_line"], width=3)
+            draw.ellipse([x3 - 6, y2 - 6, x3 + 6, y2 + 6], fill=th["accent"])
+
+    # 3. Ambient Neon Aura Behind Hacker Silhouette
+    cx, cy = W // 2, 760
+    for rad, col in ((380, th["watermark"]), (290, th["mask_face"]), (210, th["wm_line"])):
+        draw.ellipse([cx - rad, cy - rad, cx + rad, cy + rad], fill=col)
+
+    # 4. Hooded Hacker Silhouette with Neon Rim Glow
+    hood_outer = [
+        (cx, cy - 340),
+        (cx + 210, cy - 230),
+        (cx + 295, cy + 40),
+        (cx + 390, cy + 360),
+        (cx - 390, cy + 360),
+        (cx - 295, cy + 40),
+        (cx - 210, cy - 230),
     ]
-    draw.polygon(hood_pts, fill=hood_fill, outline=glow_line)
+    draw.polygon(hood_outer, fill=th["bg"], outline=th["accent"])
 
-    mask_pts = [
+    # Inner Shadowed Face & Glowing Cyber Eyes
+    face_shadow = [
         (cx, cy - 235),
-        (cx + 175, cy - 95),
-        (cx + 140, cy + 150),
-        (cx, cy + 265),
-        (cx - 140, cy + 150),
-        (cx - 175, cy - 95),
+        (cx + 135, cy - 120),
+        (cx + 115, cy + 85),
+        (cx, cy + 165),
+        (cx - 115, cy + 85),
+        (cx - 135, cy - 120),
     ]
-    draw.polygon(mask_pts, fill=th["mask_face"], outline=glow_line)
+    draw.polygon(face_shadow, fill=(4, 7, 12), outline=th["wm_line"])
 
-    draw.line([(cx - 130, cy - 75), (cx - 75, cy - 95), (cx - 25, cy - 70)], fill=glow_line, width=6)
-    draw.line([(cx + 130, cy - 75), (cx + 75, cy - 95), (cx + 25, cy - 70)], fill=glow_line, width=6)
-    draw.polygon([(cx - 120, cy - 45), (cx - 35, cy - 55), (cx - 50, cy - 22)], fill=th["bg"])
-    draw.polygon([(cx + 120, cy - 45), (cx + 35, cy - 55), (cx + 50, cy - 22)], fill=th["bg"])
-
-    draw.line([(cx, cy - 40), (cx - 14, cy + 35), (cx + 14, cy + 35)], fill=glow_line, width=4)
-
-    draw.line([(cx - 115, cy + 75), (cx - 55, cy + 95), (cx, cy + 68), (cx + 55, cy + 95), (cx + 115, cy + 75)], fill=glow_line, width=8)
-    draw.line([(cx - 75, cy + 125), (cx, cy + 110), (cx + 75, cy + 125)], fill=glow_line, width=5)
-    draw.polygon([(cx - 22, cy + 140), (cx + 22, cy + 140), (cx, cy + 215)], fill=glow_line)
+    # Glowing Neon Visor / Eyes
+    draw.polygon([(cx - 95, cy - 55), (cx - 28, cy - 68), (cx - 38, cy - 38)], fill=th["accent"])
+    draw.polygon([(cx + 95, cy - 55), (cx + 28, cy - 68), (cx + 38, cy - 38)], fill=th["accent"])
+    # Subtle Mask Contour Lines
+    draw.line([(cx - 85, cy + 45), (cx, cy + 25), (cx + 85, cy + 45)], fill=th["accent"], width=4)
+    draw.polygon([(cx - 16, cy + 85), (cx + 16, cy + 85), (cx, cy + 135)], fill=th["accent"])
 
 
 def _draw_vector_icon(draw, kind, cx, cy, size, color):
@@ -154,41 +175,44 @@ def _wrap_lines(draw, text, font, max_w):
     if cur:
         lines.append(cur)
     return lines[:2]
+
+
 THEMES = {
     "EMERALD": {
-        "bg": (7, 13, 12),
-        "panel": (13, 24, 21),
-        "sub": (19, 35, 31),
-        "grid": (12, 22, 19),
-        "watermark": (14, 30, 26),
-        "mask_face": (18, 38, 33),
-        "wm_line": (26, 68, 56),
+        "bg": (6, 12, 11),
+        "panel": (12, 22, 19),
+        "sub": (18, 34, 30),
+        "grid": (14, 34, 28),
+        "watermark": (11, 26, 22),
+        "mask_face": (16, 42, 35),
+        "wm_line": (24, 72, 58),
         "accent": (16, 185, 129),
         "tag": "SHIELD PROTOCOL",
     },
     "GOLD": {
-        "bg": (14, 11, 7),
-        "panel": (26, 20, 12),
-        "sub": (38, 29, 17),
-        "grid": (22, 18, 11),
-        "watermark": (30, 24, 14),
-        "mask_face": (38, 30, 17),
-        "wm_line": (72, 56, 28),
+        "bg": (13, 10, 6),
+        "panel": (24, 18, 11),
+        "sub": (36, 27, 16),
+        "grid": (34, 26, 14),
+        "watermark": (26, 20, 11),
+        "mask_face": (44, 33, 18),
+        "wm_line": (78, 58, 28),
         "accent": (245, 158, 11),
         "tag": "SWARM DECOUPLED",
     },
     "CYAN": {
-        "bg": (7, 11, 19),
-        "panel": (13, 20, 34),
-        "sub": (19, 30, 50),
-        "grid": (12, 19, 31),
-        "watermark": (14, 24, 42),
-        "mask_face": (18, 32, 55),
-        "wm_line": (28, 56, 94),
+        "bg": (6, 10, 18),
+        "panel": (12, 19, 32),
+        "sub": (18, 29, 48),
+        "grid": (14, 28, 48),
+        "watermark": (11, 22, 40),
+        "mask_face": (17, 36, 64),
+        "wm_line": (26, 62, 105),
         "accent": (6, 182, 212),
         "tag": "QUANT ENGINE",
     },
 }
+
 
 
 def render_quantedge_card(card_data):
