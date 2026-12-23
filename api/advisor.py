@@ -768,6 +768,27 @@ class handler(BaseHTTPRequestHandler):
             msg = update.get("message") or update.get("edited_message") or {}
             chat_id = (msg.get("chat") or {}).get("id")
             text = str(msg.get("text") or "").strip()
+            photos = msg.get("photo") or []
+            cap_txt = str(msg.get("caption") or "").strip()
+            if chat_id and photos and "/template" in cap_txt.lower() and GIST_TOKEN and GIST_ID:
+                best_fid = photos[-1].get("file_id", "")
+                if best_fid:
+                    try:
+                        p_load = {"files": {"quantedge_tpl_id.txt": {"content": best_fid}}}
+                        p_req = urllib.request.Request(
+                            f"{GIST_API_BASE}{GIST_ID}",
+                            data=json.dumps(p_load).encode("utf-8"),
+                            headers={"Authorization": f"Bearer {GIST_TOKEN}", "User-Agent": "QuantEdge2027", "Content-Type": "application/json"},
+                            method="PATCH",
+                        )
+                        with urllib.request.urlopen(p_req, timeout=6) as pr:
+                            pr.read()
+                        send_telegram_reply(chat_id, "✅ تم تثبيت القالب البصري الفاخر بنجاح في السحابة!")
+                    except Exception as te:
+                        send_telegram_reply(chat_id, f"⚠️ خطأ حفظ القالب: {te}")
+                self.send_response(200)
+                self.end_headers()
+                return
 
             if chat_id and text:
                 if text.startswith("/start"):
