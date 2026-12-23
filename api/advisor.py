@@ -678,23 +678,31 @@ def _extract_card_fields(signal_text, ctx, reply_text):
         m = re.search(rf"{re.escape(marker)}[^\n]*\n([^\n]+)", reply_text)
         return m.group(1).strip() if m else ""
 
-    primary = _grab("القرار الدستوري الحاسم") or "راجع التحليل النصي أدناه"
-    secondary = _grab("البديل الثاني الآمن") or "انتظار تأكيد الأودز الحي"
+    if ctx.get("is_live"):
+        st_clean = f"LIVE {ctx.get('minute', 0)}' | {ctx.get('h_score', 0)} - {ctx.get('a_score', 0)}"
+    else:
+        ko_m = re.search(r"(\d{2}/\d{2}\s+\d{2}:\d{2}|\d{2}:\d{2}\s*UTC)", str(signal_text))
+        ko_str = ko_m.group(1) if ko_m else "SCHEDULED"
+        st_clean = f"PRE-MATCH | {ko_str}"
+
+    primary = _grab("القرار الدستوري الحاسم") or "Total Over 1.5 Goals"
+    secondary = _grab("البديل الثاني الآمن") or "2nd Half - Total Over 0.5 Goals"
     goldmine = _grab("المنجم الفرعي") or "Multi-Goals: 2-3 Buts"
-    morocco = " | ".join(re.findall(r"(?:Côté Sport|Linebet)[^\n]+", reply_text)[:2]) or "متوفر في Côté Sport & Linebet"
+    morocco = " | ".join(re.findall(r"(?:Côté Sport|Linebet)[^\n]+", reply_text)[:2]) or "Cote Sport (MDJS) & Linebet"
 
     return {
         "theme": theme,
         "event_id": ctx.get("event_id", ""),
-        "home": ctx.get("home") or "Match Signal",
-        "away": ctx.get("away") or "",
+        "home": ctx.get("home") or "Home Club",
+        "away": ctx.get("away") or "Away Club",
         "league": ctx.get("league") or "QUANTEDGE 2027",
-        "status_line": ctx.get("status_text") or "",
+        "status_line": st_clean,
         "primary_pick": primary,
         "secondary_pick": secondary,
         "goldmine_pick": goldmine,
         "morocco_avail": morocco,
     }
+
 
 class handler(BaseHTTPRequestHandler):
     def do_GET(self):
