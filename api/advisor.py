@@ -624,7 +624,7 @@ PIPELINE_SECRET = os.environ.get("PIPELINE_SECRET", "").strip()
 MY_CHAT_ID = os.environ.get("MY_CHAT_ID", "").strip()
 
 
-def _is_match_already_advised(home_name, away_name, stage="PRE", hours_window=18):
+def _is_match_already_advised(home_name, away_name, stage="PRE", cur_score="", hours_window=18):
     if not (GIST_TOKEN and GIST_ID and home_name and away_name):
         return False
     h_key = _norm_ascii(home_name)[:6]
@@ -641,6 +641,7 @@ def _is_match_already_advised(home_name, away_name, stage="PRE", hours_window=18
             raw_hist = (gdata.get("files") or {}).get("advisor_history.json", {}).get("content", "")
             history = json.loads(raw_hist) if raw_hist else []
             cutoff = datetime.now(timezone.utc) - timedelta(hours=hours_window)
+            live_matches = []
             for item in history[:40]:
                 ts_str = str(item.get("timestamp") or "").replace(" UTC", "")
                 try:
@@ -655,11 +656,22 @@ def _is_match_already_advised(home_name, away_name, stage="PRE", hours_window=18
                 if h_key in blob and a_key in blob:
                     is_prev_live = any(k in sig_txt.lower() for k in ("مباشر", "رادار ذروة", "سرب المباشر", "live", "دقيقة"))
                     prev_stage = "LIVE" if is_prev_live else "PRE"
-                    if prev_stage == stage:
+                    if stage == "PRE" and prev_stage == "PRE":
                         return True
+                    if stage == "LIVE" and prev_stage == "LIVE":
+                        live_matches.append((sig_txt, ver_txt))
+
+            if stage == "LIVE" and live_matches:
+                # Allow up to 2 LIVE cards ONLY if the match score changed since the first LIVE card
+                if len(live_matches) >= 2:
+                    return True
+                prev_blob = f"{live_matches[0][0]} {live_matches[0][1]}"
+                if cur_score and cur_score in prev_blob:
+                    return True
     except Exception:
         pass
     return False
+
 
 
 
@@ -788,8 +800,9 @@ class handler(BaseHTTPRequestHandler):
                                     ctx["home"] = ctx["home"] or pts[0].strip()[:26]
                                     ctx["away"] = ctx["away"] or pts[1].strip()[:26]
                                     break
-                    cur_stage = "LIVE" if (ctx.get("is_live") or "رادار ذروة" in raw_sig or "مباشر" in raw_sig) else "PRE"  
-                    if _is_match_already_advised(ctx["home"], ctx["away"], hours_window=18):
+                    cur_stage = "LIVE" if (ctx.get("is_live") or "رادار ذروة" in raw_sig or "مباشر" in raw_sig) else "PRE"
+                    live_score_str = f"{ctx.get('h_score', 0)}-{ctx.get('a_score', 0)}" if ctx.get("is_live") else ""
+                    if _is_match_already_advised(ctx["home"], ctx["away"], stage=cur_stage, cur_score=live_score_str, hours_window=18):
                         self.send_response(200)
                         self.send_header("Content-Type", "application/json; charset=utf-8")
                         self.end_headers()
