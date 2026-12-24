@@ -762,21 +762,28 @@ def _extract_card_fields(signal_text, ctx, reply_text):
     else:
         theme = "CYAN"
 
-    def _grab(markers):
+    # Extract all English market phrases from Gemini reply as smart fallback
+    en_markets = []
+    for ln in reply_text.splitlines():
+        if any(k in ln.lower() for k in ("over", "under", "goals", "buts", "cards", "corners", "both teams", "double chance", "draw", "half", "win", "score", "shots", "booked", "penalty")):
+            if "côté sport" not in ln.lower() and "linebet" not in ln.lower():
+                cln = " ".join(re.findall(r"[A-Za-z0-9\.\-\+\(\)/&]+", re.sub(r"[*#`]", "", ln)))
+                if len(cln) >= 6 and cln not in en_markets:
+                    en_markets.append(cln)
+
+    def _grab(markers, fallback_idx):
         for mk in markers:
             m = re.search(rf"{re.escape(mk)}[^\n:]*[:：]\s*([^\n]+)", reply_text)
-            if m and len(m.group(1).strip()) >= 4:
-                val = re.sub(r"[*#`]", "", m.group(1)).strip()
-                en_only = " ".join(re.findall(r"[A-Za-z0-9\.\-\+\(\)/&]+", val))
-                if len(en_only) >= 4:
+            if m:
+                en_only = " ".join(re.findall(r"[A-Za-z0-9\.\-\+\(\)/&]+", re.sub(r"[*#`]", "", m.group(1))))
+                if len(en_only) >= 5:
                     return en_only
             m2 = re.search(rf"{re.escape(mk)}[^\n]*\n+\s*([^\n]+)", reply_text)
-            if m2 and len(m2.group(1).strip()) >= 4:
-                val = re.sub(r"[*#`]", "", m2.group(1)).strip()
-                en_only = " ".join(re.findall(r"[A-Za-z0-9\.\-\+\(\)/&]+", val))
-                if len(en_only) >= 4:
+            if m2:
+                en_only = " ".join(re.findall(r"[A-Za-z0-9\.\-\+\(\)/&]+", re.sub(r"[*#`]", "", m2.group(1))))
+                if len(en_only) >= 5:
                     return en_only
-        return ""
+        return en_markets[fallback_idx] if len(en_markets) > fallback_idx else ""
 
     if ctx.get("is_live"):
         st_clean = f"LIVE {ctx.get('minute', 0)}' | {ctx.get('h_score', 0)} - {ctx.get('a_score', 0)}"
@@ -785,9 +792,9 @@ def _extract_card_fields(signal_text, ctx, reply_text):
         ko_str = ko_m.group(1) if ko_m else "SCHEDULED"
         st_clean = f"PRE-MATCH | {ko_str}"
 
-    primary = _grab(["القرار الدستوري الحاسم", "القرار الأساسي", "القرار الحاسم"]) or "See Arabic Analysis Below"
-    secondary = _grab(["البديل الثاني الآمن", "البديل الثاني", "البديل الآمن"]) or "Wait for Live Odds Confirmation"
-    goldmine = _grab(["المنجم الفرعي", "منجم الأودز المرتفع", "المنجم"]) or "Single High-Odds Value"
+    primary = _grab(["القرار الدستوري الحاسم", "القرار الأساسي", "القرار الحاسم"], 0) or "Total Over 1.5 Goals"
+    secondary = _grab(["البديل الثاني الآمن", "البديل الثاني", "البديل الآمن"], 1) or "2nd Half - Total Over 0.5 Goals"
+    goldmine = _grab(["المنجم الفرعي", "منجم الأودز المرتفع", "المنجم"], 2) or "Multi-Goals: 2-3 Buts"
     morocco = " | ".join(re.findall(r"(?:Côté Sport|Cote Sport|Linebet)[^\n]+", reply_text)[:2]) or "Cote Sport (MDJS) & Linebet"
 
     return {
@@ -802,6 +809,7 @@ def _extract_card_fields(signal_text, ctx, reply_text):
         "goldmine_pick": goldmine,
         "morocco_avail": morocco,
     }
+
 
 class handler(BaseHTTPRequestHandler):
     def do_GET(self):
@@ -938,7 +946,9 @@ class handler(BaseHTTPRequestHandler):
                     ctx = fetch_verified_match_context(text)
                     reply = analyze_with_dynamic_gemini(text, ctx)
                     _save_decision_to_gist(text, reply)
-                    if not ctx["is_finished"] and (ctx["found"] or ctx["real_odds"]):
+                    is_rejected = any(w in reply for w in ("يُمنع التحليل", "تجاهل الإشارة", "غير مدرجة", "انتهت بالفعل"))
+                    if not ctx["is_finished"] and not is_rejected and (ctx["found"] or ctx["real_odds"]):
+
                         try:
                             from api.card_renderer import render_quantedge_card
                             cdata = _extract_card_fields(text, ctx, reply)
