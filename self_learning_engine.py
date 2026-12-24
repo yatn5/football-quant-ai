@@ -257,7 +257,8 @@ class SelfLearningQuantEngine:
 
         recent_8 = rows[-8:] if len(rows) >= 8 else []
         recent_losses = sum(1 for r in recent_8 if r[6] == "LOST")
-        drawdown_shield = 0.93 if len(recent_8) == 8 and recent_losses >= 5 else 1.00
+        drawdown_shield = 1.00
+
 
         stats = {}
         league_market_stats = {}
@@ -330,20 +331,16 @@ class SelfLearningQuantEngine:
             adj_win_rate = (
                 round((s["won"] / eff_total) * 100, 1) if eff_total > 0 else 0.0
             )
-
             if total_raw >= 5 and adj_win_rate < 55.0:
-                multiplier = round(0.88 * drawdown_shield, 2)
-                advice = "تشديد الصرامة تلقائياً (بعد التشريح السببي)"
+                multiplier = 1.00
+                advice = "رصد حر مستمر (بدون تخفيض)"
             elif total_raw >= 5 and adj_win_rate >= 70.0:
-                multiplier = round(1.05 * drawdown_shield, 2)
+                multiplier = 1.05
                 advice = "سوق عالي الكفاءة"
             else:
-                multiplier = round(1.00 * drawdown_shield, 2)
-                advice = (
-                    "درع الحماية نشط"
-                    if drawdown_shield < 1.0
-                    else "قيد المعايرة المستمرة"
-                )
+                multiplier = 1.00
+                advice = "قيد المعايرة المستمرة"
+
 
             learned_weights[cat] = {
                 "won": s["won"],
