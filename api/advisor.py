@@ -577,6 +577,10 @@ def analyze_with_dynamic_gemini(signal_text, ctx):
             "⛔ القرار الدستوري: يُمنع التحليل التخميني بدون بيانات حقيقية أو أودز رسمي.\n"
             "📌 المطلوب: أعد إرسال الإشارة الكاملة للبوت الخام متضمنة اسم البطولة وتوقيت المباراة."
         )
+        
+    learned_summary = _load_learned_weights_context()
+    if learned_summary:
+        ctx["self_learning_memory"] = learned_summary
 
     live_context_json = json.dumps(ctx, ensure_ascii=False, indent=2)
     user_message = (
@@ -619,6 +623,31 @@ def analyze_with_dynamic_gemini(signal_text, ctx):
                     break
                 return f"⚠️ تعذر الاتصال بمحرك التحليل الحي حالياً: {last_err}"
     return f"⚠️ خوادم التحليل مشغولة لحظياً (أعد الإرسال بعد 15 ثانية): {last_err}"
+
+def _load_learned_weights_context():
+    if not (GIST_TOKEN and GIST_ID):
+        return ""
+    try:
+        req = urllib.request.Request(
+            f"{GIST_API_BASE}{GIST_ID}",
+            headers={"Authorization": f"Bearer {GIST_TOKEN}", "User-Agent": "QuantEdge2027"},
+        )
+        with urllib.request.urlopen(req, timeout=4) as r:
+            gdata = json.loads(r.read().decode("utf-8"))
+        raw_w = (gdata.get("files") or {}).get("ai_learned_weights.json", {}).get("content", "")
+        if not raw_w:
+            return ""
+        w = json.loads(raw_w)
+        shield = w.get("drawdown_shield", 1.0)
+        traps = ", ".join((w.get("trap_teams") or [])[:12])
+        weak = ", ".join((w.get("weak_leagues") or [])[:10])
+        gold = ", ".join((w.get("goldmine_edges") or [])[:10])
+        return (
+            f"Shield: {shield} | Goldmine Leagues: {gold or 'None'} | "
+            f"Weak Leagues: {weak or 'None'} | Trap Teams: {traps or 'None'}"
+        )
+    except Exception:
+        return ""
 
 
 PIPELINE_SECRET = os.environ.get("PIPELINE_SECRET", "").strip()
