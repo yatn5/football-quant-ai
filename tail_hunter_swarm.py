@@ -77,6 +77,12 @@ class TailHunterSwarmEngine:
             p_draw += self._poisson_pmf(h_xg, g) * self._poisson_pmf(a_xg, g)
         return p_draw
 
+    def _dixon_coles_zero_prob(self, h_xg, a_xg, rho=-0.13):
+        p00_base = self._poisson_pmf(h_xg, 0) * self._poisson_pmf(a_xg, 0)
+        tau_00 = max(0.5, 1.0 - (h_xg * a_xg * rho))
+        return round(min(0.45, p00_base * tau_00) * 100.0, 1)
+
+
     def _prob_both_score_2_plus(self, h_xg, a_xg):
         p_h_under2 = self._poisson_pmf(h_xg, 0) + self._poisson_pmf(h_xg, 1)
         p_a_under2 = self._poisson_pmf(a_xg, 0) + self._poisson_pmf(a_xg, 1)
@@ -257,8 +263,11 @@ class TailHunterSwarmEngine:
             ):
                 continue
 
+            dc_zero = self._dixon_coles_zero_prob(
+                float(fx.get("home_xg", 0)), float(fx.get("away_xg", 0))
+            )
             cap = (
-                f"{c['mkt_ar']}\n"
+                f"{c['mkt_ar']} | مؤشر DC 0-0: {dc_zero}%\n"
                 f"🏆 {fx.get('league', '')} | ⏰ {fx.get('kickoff', '')}\n"
                 f"⚽ {fx.get('home_name', '')} 🆚 {fx.get('away_name', '')}\n"
                 f"📈 أودز Linebet: ~{c['est_odds']} | الاحتمال الرياضي: {c['prob']}%\n"
