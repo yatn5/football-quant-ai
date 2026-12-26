@@ -82,12 +82,19 @@ class AdaptiveLiveQuantEngine:
             "fra.2",
             "fra.coupe_de_france",
             "sco.1",
+            "sco.2",
             "gre.1",
             "aut.1",
             "sui.1",
             "den.1",
             "swe.1",
             "nor.1",
+            "rou.1",
+            "pol.1",
+            "cze.1",
+            "hun.1",
+            "bul.1",
+            "irl.1",
             "aus.1",
             "jpn.1",
             "kor.1",
@@ -98,6 +105,7 @@ class AdaptiveLiveQuantEngine:
             "uae.1",
             "qat.1",
             "afc.champions",
+            "afc.champions_2",
             "afc.cup",
             "usa.1",
             "mex.1",
@@ -106,6 +114,10 @@ class AdaptiveLiveQuantEngine:
             "col.1",
             "chi.1",
             "par.1",
+            "per.1",
+            "ecu.1",
+            "ury.1",
+            "crc.1",
             "egy.1",
             "alg.1",
             "mar.1",
@@ -267,8 +279,10 @@ class AdaptiveLiveQuantEngine:
 
         danger_ratio = sot / max(1.0, float(total_shots))
         is_sterile_possession = total_shots >= 8 and sot <= 1 and danger_ratio < 0.15
+        sot_symmetry = 1.0 - (abs(stats["h_sot"] - stats["a_sot"]) / max(1.0, float(sot)))
+        symmetry_goal_boost = 1.08 if (sot >= 4 and sot_symmetry >= 0.50) else 1.0
 
-        rem_xg = max(0.05, (live_xg_per_min * 90.0) * time_fraction * nash_boost)
+        rem_xg = max(0.05, (live_xg_per_min * 90.0) * time_fraction * nash_boost * symmetry_goal_boost)
         prob_1_plus_more = round((1.0 - poisson.pmf(0, rem_xg)) * 100, 1)
         prob_2_plus_more = round((1.0 - poisson.cdf(1, rem_xg)) * 100, 1)
 
@@ -708,6 +722,12 @@ class AdaptiveLiveQuantEngine:
                     if not quant.get("best_mkt_ar") or quant.get("best_prob", 0) < 48.0:
                         continue
 
+                    live_stats_line = (
+                        f"📊 إحصائيات حية: تسديدات على المرمى ({int(stats['h_sot'])}-{int(stats['a_sot'])}) | "
+                        f"إجمالي التسديدات ({int(stats['h_shots'])}-{int(stats['a_shots'])}) | "
+                        f"ركنيات ({int(stats['h_corners'])}-{int(stats['a_corners'])}) | "
+                        f"بطاقات ({int(stats['h_yellow'])}-{int(stats['a_yellow'])})"
+                    )
                     match_info = {
                         "ev_id": ev_id,
                         "pair_key": pair_key,
@@ -720,7 +740,9 @@ class AdaptiveLiveQuantEngine:
                         "a_score": a_score,
                         "minute": minute,
                         "momentum_note": mom_note,
+                        "live_stats_line": live_stats_line,
                     }
+
                     ai_analysis = self.get_ai_tactical_verdict(match_info, quant)
                     analyzed_matches.append(
                         {"info": match_info, "quant": quant, "ai": ai_analysis}
@@ -759,17 +781,21 @@ class AdaptiveLiveQuantEngine:
             ).fetchone():
                 continue
 
+
             mom_line = f"{t_inf['momentum_note']}\n" if t_inf["momentum_note"] else ""
+            stats_line = f"{t_inf['live_stats_line']}\n" if t_inf.get("live_stats_line") else ""
             live_summary = (
                 f"⚡ رادار ذروة المساء (الدقيقة {t_inf['minute']}')\n"
                 f"🏆 {t_inf['league']}\n"
                 f"⚽ {t_inf['home']} ({t_inf['h_score']}) 🆚 ({t_inf['a_score']}) {t_inf['away']}\n"
+                f"{stats_line}"
                 f"{mom_line}"
                 f"🎯 السوق: {t_q['best_mkt_ar']} | ثقة: {t_q['best_prob']}%\n"
                 f"🎰 Linebet: {t_q['best_mkt_en']} | 🇲🇦 Côté Sport: {t_q['best_mkt_cs']}\n"
                 f"🧠 {item['ai']}\n"
                 f"⚠️ حالة السعر: {t_q.get('odds_status', 'تحقق من السعر المباشر >= 1.50')}"
             )
+
             try:
                 self.card_gen.create_and_send_card(
                     {
