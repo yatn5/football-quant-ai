@@ -167,6 +167,26 @@ class AdaptiveLiveQuantEngine:
                 if parts and parts[0] not in ("match", "game", "all"):
                     return parts[0].replace("-", " ").title()[:28]
         return "International / Cup"
+        
+    def _count_live_big_chances(self, lg_code, ev_id):
+        try:
+            url = f"{self.espn_base}/{lg_code}/summary?event={ev_id}"
+            r = requests.get(url, headers=self.headers, timeout=4)
+            if r.status_code != 200:
+                return 0
+            s_json = r.json()
+            events = (s_json.get("keyEvents") or []) + (s_json.get("plays") or [])
+            hits = 0
+            for item in events:
+                if not isinstance(item, dict):
+                    continue
+                txt = f"{item.get('type', {}).get('text', '')} {item.get('text', '')}".lower()
+                if any(k in txt for k in ("woodwork", "crossbar", "post", "close range", "six yard", "penalty")):
+                    hits += 1
+            return hits
+        except Exception:
+            return 0
+
 
     def _extract_stat(self, stats_list, stat_name):
         for s in stats_list:
@@ -696,10 +716,15 @@ class AdaptiveLiveQuantEngine:
                     tot_sh = stats["h_shots"] + stats["a_shots"]
                     tot_sot = stats["h_sot"] + stats["a_sot"]
                     tot_cor = stats["h_corners"] + stats["a_corners"]
+                    big_chances_cnt = self._count_live_big_chances(lg, ev_id) if tot_sot >= 4 else 0
 
                     hawkes_m, mom_note, delta = self._compute_hawkes_excitation(
                         ev_id, minute, tot_sh, tot_sot, tot_cor
                     )
+                    if big_chances_cnt >= 2:
+                        hawkes_m = round(min(1.45, hawkes_m + 0.08), 2)
+                        mom_note = f"{mom_note} | 🎯 فرص محققة: {big_chances_cnt}".strip(" |")
+
                     quant = self.compute_dynamic_live_probabilities(
                         minute, h_score, a_score, stats, hawkes_m, delta
                     )
