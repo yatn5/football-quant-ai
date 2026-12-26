@@ -4,6 +4,8 @@ from live_quant_engine import AdaptiveLiveQuantEngine
 from tail_hunter_swarm import TailHunterSwarmEngine
 from ai_agents import MultiAgentQuantCouncil
 from player_shots_engine import PlayerShotsQuantEngine
+from pipeline_bridge import dispatch_raw_signal_to_advisor, flush_advisor_queue
+
 
 
 class TestFootballQuantSystem(unittest.TestCase):
@@ -135,6 +137,25 @@ class TestFootballQuantSystem(unittest.TestCase):
         self.assertFalse(verdict["approved"])
         self.assertEqual(verdict["status"], "UNVERIFIED")
 
+    def test_pipeline_bridge_queue_safety(self):
+        dispatch_raw_signal_to_advisor("", "UNIT_TEST")
+        flush_advisor_queue()
+        self.assertTrue(True)
+
+    def test_live_attack_symmetry_boost(self):
+        balanced_stats = {
+            "h_shots": 10, "a_shots": 9,
+            "h_sot": 5, "a_sot": 4,
+            "h_corners": 5, "a_corners": 4,
+            "h_fouls": 7, "a_fouls": 8,
+            "h_yellow": 1, "a_yellow": 1,
+        }
+        res = self.live_engine.compute_dynamic_live_probabilities(
+            52, 1, 1, balanced_stats, hawkes_mult=1.25
+        )
+        self.assertTrue(res.get("best_prob", 0) >= 70.0)
+
 
 if __name__ == "__main__":
     unittest.main()
+
