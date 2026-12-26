@@ -605,7 +605,7 @@ def analyze_with_dynamic_gemini(signal_text, ctx):
     payload = {
         "systemInstruction": {"parts": [{"text": CONSTITUTIONAL_SYSTEM_PROMPT}]},
         "contents": [{"role": "user", "parts": [{"text": user_message}]}],
-        "generationConfig": {"temperature": 0.2, "maxOutputTokens": 1400},
+        "generationConfig": {"temperature": 0.2, "maxOutputTokens": 2400},
     }
     raw_body = json.dumps(payload).encode("utf-8")
     last_err = ""
@@ -803,10 +803,12 @@ def _extract_card_fields(signal_text, ctx, reply_text):
         ko_str = ko_m.group(1) if ko_m else "SCHEDULED"
         st_clean = f"PRE-MATCH | {ko_str}"
 
-    primary = _grab(["القرار الدستوري الحاسم", "القرار الأساسي", "القرار الحاسم"], 0) or "Total Over 1.5 Goals"
+    raw_prim = _grab(["القرار الدستوري الحاسم", "القرار الأساسي", "القرار الحاسم"], 0)
+    primary = raw_prim if len(raw_prim) >= 8 else "Total Over 1.5 Goals"
     secondary = _grab(["البديل الثاني الآمن", "البديل الثاني", "البديل الآمن"], 1) or "2nd Half - Total Over 0.5 Goals"
     goldmine = _grab(["المنجم الفرعي", "منجم الأودز المرتفع", "المنجم"], 2) or "Multi-Goals: 2-3 Buts"
     morocco = " | ".join(re.findall(r"(?:Côté Sport|Cote Sport|Linebet)[^\n]+", reply_text)[:2]) or "Cote Sport (MDJS) & Linebet"
+
 
     return {
         "theme": theme,
