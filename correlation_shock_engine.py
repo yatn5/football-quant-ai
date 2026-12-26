@@ -214,6 +214,35 @@ class CorrelationAndLineupShockEngine:
                                 ):
                                     used_today += 1
                                     break
+                    elif attackers_count <= 2:
+                        lb_data = lb_scanner.get_real_market_odds_for_match(home, away)
+                        for t_item in lb_data.get("totals", []):
+                            if (
+                                t_item["side"] == "Under"
+                                and t_item["line"] == 2.5
+                                and t_item["odds"] >= 1.65
+                            ):
+                                rec_id = f"EXOTIC_ROTATION_{ev_id}"
+                                h_logo = f"{self.logo_cdn}/{h_obj.get('team', {}).get('id', '')}.png"
+                                a_logo = f"{self.logo_cdn}/{a_obj.get('team', {}).get('id', '')}.png"
+                                if self._send_shock_alert(
+                                    rec_id,
+                                    home,
+                                    away,
+                                    lg_name,
+                                    f"ينطلق خلال {int(mins_left)}د",
+                                    h_logo,
+                                    a_logo,
+                                    f"⚠️ صدمة تدوير دفاعي ({attackers_count} مهاجمين فقط!) | منجم 0-0 / 1-0",
+                                    "Total Under 2.5",
+                                    "Moins de 2.5 Buts",
+                                    72.0,
+                                    t_item["odds"],
+                                    today_str,
+                                ):
+                                    used_today += 1
+                                    break
+
             except Exception:
                 continue
 
