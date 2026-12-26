@@ -4,8 +4,10 @@ import base64
 import sqlite3
 import unicodedata
 import requests
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 from visual_card_generator import QuantVisualCardGenerator
+
 
 
 def clean_secret(key_name):
@@ -111,26 +113,50 @@ class DailyQuantAuditor:
             "ind.1",
             "aus.1",
             "jpn.1",
+            "kor.1",
+            "chn.1",
+            "tha.1",
+            "ksa.1",
+            "uae.1",
+            "qat.1",
+            "afc.champions",
+            "afc.champions_2",
+            "afc.cup",
             "mex.1",
             "bra.1",
             "arg.1",
             "chi.1",
             "col.1",
             "bol.1",
+            "per.1",
+            "ecu.1",
+            "ury.1",
+            "crc.1",
             "usa.1",
-            "ksa.1",
             "mar.1",
             "egy.1",
+            "alg.1",
+            "tun.1",
+            "caf.champions",
+            "caf.confed",
             "sco.1",
+            "sco.2",
             "gre.1",
             "den.1",
             "sui.1",
             "aut.1",
             "swe.1",
             "nor.1",
+            "rou.1",
+            "pol.1",
+            "cze.1",
+            "hun.1",
+            "bul.1",
+            "irl.1",
             "rus.1",
             "all",
         ]
+
         self._init_tables()
         self._purge_corrupted_records()
 
@@ -244,7 +270,8 @@ class DailyQuantAuditor:
     def _fetch_espn_matches_state(self):
         matches_by_id = {}
         matches_by_name = []
-        headers = {"User-Agent": "Mozilla/5.0"}
+        session = requests.Session()
+        session.headers.update({"User-Agent": "Mozilla/5.0"})
         now_utc = datetime.now(timezone.utc)
         dates_to_check = [
             (now_utc - timedelta(days=d)).strftime("%Y%m%d") for d in range(0, 3)
@@ -254,7 +281,7 @@ class DailyQuantAuditor:
             for dt_str in dates_to_check:
                 try:
                     url = f"{self.espn_base}/{lg}/scoreboard?dates={dt_str}"
-                    r = requests.get(url, headers=headers, timeout=8)
+                    r = session.get(url, timeout=5)
                     if r.status_code != 200:
                         continue
                     for ev in r.json().get("events") or []:
@@ -316,9 +343,7 @@ class DailyQuantAuditor:
                                     sum_url = (
                                         f"{self.espn_base}/{lg}/summary?event={ev_id}"
                                     )
-                                    sr = requests.get(
-                                        sum_url, headers=headers, timeout=6
-                                    )
+                                    sr = session.get(sum_url, timeout=4)
                                     if sr.status_code == 200:
                                         s_json = sr.json()
                                         all_events = (
