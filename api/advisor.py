@@ -32,14 +32,20 @@ GEMINI_API_BASE = base64.b64decode(
 GIST_API_BASE = base64.b64decode("aHR0cHM6Ly9hcGkuZ2l0aHViLmNvbS9naXN0cy8=").decode()
 ESPN_LEAGUE_SLUGS = (
     "all",
-    "eng.1", "eng.2", "eng.fa", "eng.league_cup",
+    "eng.1", "eng.2", "eng.3", "eng.4", "eng.fa", "eng.league_cup", "eng.trophy",
     "esp.1", "esp.2", "esp.copa_del_rey",
     "ita.1", "ita.2", "ita.coppa_italia",
     "ger.1", "ger.2", "ger.dfb_pokal",
     "fra.1", "fra.2", "fra.coupe_de_france",
-    "ned.1", "ned.2", "por.1", "bel.1", "sco.1", "tur.1",
-    "ksa.1", "uefa.champions", "uefa.europa", "uefa.europa.conf",
+    "ned.1", "ned.2", "ned.cup", "por.1", "bel.1", "tur.1",
+    "sco.1", "sco.2", "gre.1", "aut.1", "sui.1", "den.1", "swe.1", "nor.1",
+    "rou.1", "pol.1", "cze.1", "hun.1", "bul.1", "irl.1",
+    "ksa.1", "uae.1", "qat.1", "afc.champions", "afc.champions_2",
+    "bra.1", "arg.1", "mex.1", "usa.1", "col.1", "chi.1", "per.1", "ecu.1", "ury.1", "crc.1",
+    "mar.1", "egy.1", "alg.1", "tun.1", "caf.champions", "caf.confed",
+    "uefa.champions", "uefa.europa", "uefa.europa.conf",
 )
+
 ESPN_SOCCER_HOST = base64.b64decode(
     "aHR0cHM6Ly9zaXRlLmFwaS5lc3BuLmNvbS9hcGlzL3NpdGUvdjIvc3BvcnRzL3NvY2Nlci8="
 ).decode()
@@ -361,6 +367,11 @@ def fetch_verified_match_context(signal_text):
     min_m = re.search(r"د(\d+)", signal_text) or re.search(r"(\d+)'", signal_text)
     if min_m:
         ctx["minute"] = int(min_m.group(1))
+    for ln in str(signal_text or "").splitlines():
+        if "إحصائيات حية:" in ln or "xG (" in ln:
+            ctx["raw_signal_metrics"] = ln.strip()
+            break
+
 
     date_candidates = [
         now_utc.strftime("%Y%m%d"),
