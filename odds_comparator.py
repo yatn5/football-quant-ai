@@ -437,6 +437,10 @@ class LiveBookieComparator:
                     if rlm_status == "UNVERIFIED":
                         continue
 
+                    steam_vel = round(
+                        (first_seen_price - sharp_cur) / max(1, elapsed_mins), 4
+                    )
+                    steam_tag = " [🔥 STEAM_FAST]" if steam_vel >= 0.004 else ""
                     conf_score = round(
                         min(
                             92.0,
@@ -446,6 +450,7 @@ class LiveBookieComparator:
                         ),
                         1,
                     )
+
                     mkt_en = f"Total {side} {pt_val}"
                     mkt_cs = (
                         f"{'Plus de' if side == 'Over' else 'Moins de'} {pt_val} Buts"
@@ -468,7 +473,8 @@ class LiveBookieComparator:
                             "elapsed_mins": elapsed_mins,
                             "confirmed_sharps": len(sharp_vals),
                             "data_source": f"First-Seen Tracked ({sources_lbl})",
-                            "signal_reason": f"[{rlm_status}] هبوط {drop_pct}% خلال {elapsed_mins}د في {sources_lbl} مقارنة بمتوسط السوق ({market_median})",
+                            "signal_reason": f"[{rlm_status}]{steam_tag} هبوط {drop_pct}% خلال {elapsed_mins}د (سرعة {steam_vel}/د) في {sources_lbl}",
+
                         }
                     )
 
