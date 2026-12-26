@@ -240,11 +240,13 @@ class LiveBookieComparator:
 
                     if money_flows:
                         top_flow = max(money_flows, key=lambda x: x["edge"])
+                        fair_prob = round((1.0 / max(1.05, top_flow["sharp"])) * 96.5, 1)
                         summary = (
                             f"{top_flow['tag']} [{top_flow['data_quality']}] على [{top_flow['market']}] | "
-                            f"السعر العادل {top_flow['sharp']} ومتاح بـ {top_flow['best']} في {top_flow['bookie']} (+{top_flow['edge']}%)"
+                            f"السعر العادل {top_flow['sharp']} (احتمال صافي {fair_prob}%) ومتاح بـ {top_flow['best']} في {top_flow['bookie']} (+{top_flow['edge']}%)"
                         )
                         return top_flow["best"], summary
+
         except Exception as e:
             print(f"Odds comparator warning: {e}")
 
