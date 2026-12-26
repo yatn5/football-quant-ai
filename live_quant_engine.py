@@ -283,6 +283,7 @@ class AdaptiveLiveQuantEngine:
         symmetry_goal_boost = 1.08 if (sot >= 4 and sot_symmetry >= 0.50) else 1.0
 
         rem_xg = max(0.05, (live_xg_per_min * 90.0) * time_fraction * nash_boost * symmetry_goal_boost)
+        cor_dispersion = 1.0 if corners >= 6 else 0.94
         prob_1_plus_more = round((1.0 - poisson.pmf(0, rem_xg)) * 100, 1)
         prob_2_plus_more = round((1.0 - poisson.cdf(1, rem_xg)) * 100, 1)
 
