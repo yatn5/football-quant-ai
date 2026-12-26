@@ -28,6 +28,7 @@ class SportmonksDataFetcher:
         ).decode()
         self.team_stats_cache = {}
         self._cache_lock = threading.Lock()
+        self.elo_ratings = self._load_club_elo_ratings()
         self.banned_keywords = (
             "ncaa",
             "college",
@@ -71,6 +72,36 @@ class SportmonksDataFetcher:
             "egy.1", "alg.1", "mar.1", "tun.1", "caf.champions", "caf.confed",
             "all",
         ]
+
+    def _load_club_elo_ratings(self):
+        elo_map = {}
+        try:
+            today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+            elo_url = base64.b64decode("aHR0cDovL2FwaS5jbHViZWxvLmNvbS8=").decode() + today_str
+            r = requests.get(elo_url, headers={"User-Agent": "Mozilla/5.0"}, timeout=5)
+            if r.status_code == 200:
+                for line in r.text.splitlines()[1:]:
+                    parts = line.split(",")
+                    if len(parts) >= 5:
+                        club = parts[1].strip().lower()
+                        try:
+                            elo_map[club] = float(parts[4])
+                        except ValueError:
+                            continue
+        except Exception:
+            pass
+        return elo_map
+
+    def _get_team_elo(self, team_name):
+        if not self.elo_ratings or not team_name:
+            return 1500.0
+        low = str(team_name).lower().strip()
+        if low in self.elo_ratings:
+            return self.elo_ratings[low]
+        for k, v in self.elo_ratings.items():
+            if len(low) >= 5 and (low in k or k in low):
+                return v
+        return 1500.0
 
 
     def _is_banned(self, league, home, away, h_logo="", a_logo=""):
@@ -485,9 +516,15 @@ class SportmonksDataFetcher:
             corners = round(3.8 + (prob_hint * 3.2) + seed_var * 2.5, 2)
             cards = round(max(1.4, 2.35 - (prob_hint * 0.45) - seed_var), 2)
 
+        t_elo = self._get_team_elo(team_id)
+        opp_elo = self._get_team_elo(opponent_id) if opponent_id else 1500.0
+        elo_diff = max(-250.0, min(250.0, t_elo - opp_elo))
+        elo_mult = round(1.0 + (elo_diff / 1250.0), 3)
         return {
-            "xg": xg,
+            "xg": round(xg * elo_mult, 2),
             "corners": corners,
             "cards": cards,
+            "elo": round(t_elo, 0),
             "hours_rest": 72.0 if prob_hint > 0.45 else 96.0,
         }
+
