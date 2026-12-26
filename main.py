@@ -285,10 +285,12 @@ class UltimateWallStreetFootballAI:
                         _reject("not_today_morocco_date")
                         continue
 
+                
                 lg_low = str(f.get("league", "")).lower().strip()
-                if lg_low in ("", "all", "regular season"):
+                if lg_low in ("", "all"):
                     _reject("unclassified_league")
                     continue
+
 
                 is_cup_match, is_advanced_cup = self._check_cup_status(
                     f.get("league", ""), f["home_name"], f["away_name"]
@@ -528,6 +530,10 @@ class UltimateWallStreetFootballAI:
                     self.mark_sent(f["id"], f["home_name"], f["away_name"], "VETO")
                     continue
 
+                quant_summary = (
+                    f"xG ({adj_h_xg} vs {adj_a_xg}) | ركنيات متوقعة: {exp_corners} | "
+                    f"بطاقات متوقعة: {adj_exp_cards} | {bookie_info or 'تسعير قياسي'}"
+                )
                 qualified_opps.append(
                     {
                         "id": f["id"],
@@ -541,11 +547,12 @@ class UltimateWallStreetFootballAI:
                         "second_market": qualified_list[1]
                         if len(qualified_list) > 1
                         else None,
-                        "council_verdict": council_res.get("council_verdict", ""),
+                        "council_verdict": f"{quant_summary} | {council_res.get('council_verdict', '')}",
                         "cotesport_alert": council_res.get("cotesport_alert", ""),
                         "starting_at_timestamp": f.get("starting_at_timestamp", 0),
                     }
                 )
+
 
             except Exception as match_err:
                 _reject("processing_exception")
@@ -805,6 +812,9 @@ def run_cycle(run_pre_match=True):
     SelfLearningQuantEngine().sync_outcomes_and_learn()
     ClosingLineValueTracker().update_closing_lines()
     export_dashboard_json()
+    from pipeline_bridge import flush_advisor_queue
+    flush_advisor_queue()
+
 
 
 def is_in_active_wave(morocco_hr):
