@@ -1,10 +1,11 @@
 import os
 import re
 import base64
+import threading
 import requests
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
-
 
 class SportmonksDataFetcher:
     def __init__(self, api_token=None):
@@ -55,66 +56,22 @@ class SportmonksDataFetcher:
             "soccer_argentina_primera_division",
         ]
         self.espn_leagues = [
-            "eng.1",
-            "esp.1",
-            "ita.1",
-            "ger.1",
-            "fra.1",
-            "uefa.champions",
-            "uefa.europa",
-            "uefa.europa.conf",
-            "ned.1",
-            "ned.cup",
-            "por.1",
-            "bel.1",
-            "tur.1",
-            "eng.2",
-            "eng.3",
-            "eng.4",
-            "eng.fa",
-            "eng.league_cup",
-            "eng.trophy",
-            "esp.2",
-            "esp.copa_del_rey",
-            "ita.2",
-            "ita.coppa_italia",
-            "ger.2",
-            "ger.dfb_pokal",
-            "fra.2",
-            "fra.coupe_de_france",
-            "sco.1",
-            "gre.1",
-            "aut.1",
-            "sui.1",
-            "den.1",
-            "swe.1",
-            "nor.1",
-            "aus.1",
-            "jpn.1",
-            "kor.1",
-            "chn.1",
-            "ind.1",
-            "tha.1",
-            "ksa.1",
-            "uae.1",
-            "qat.1",
-            "afc.champions",
-            "afc.cup",
-            "mex.1",
-            "bra.1",
-            "arg.1",
-            "usa.1",
-            "col.1",
-            "chi.1",
-            "par.1",
-            "egy.1",
-            "alg.1",
-            "mar.1",
-            "tun.1",
-            "caf.champions",
-            "caf.confed",
+            "eng.1", "esp.1", "ita.1", "ger.1", "fra.1",
+            "uefa.champions", "uefa.europa", "uefa.europa.conf",
+            "ned.1", "ned.cup", "por.1", "bel.1", "tur.1",
+            "eng.2", "eng.3", "eng.4", "eng.fa", "eng.league_cup", "eng.trophy",
+            "esp.2", "esp.copa_del_rey", "ita.2", "ita.coppa_italia",
+            "ger.2", "ger.dfb_pokal", "fra.2", "fra.coupe_de_france",
+            "sco.1", "sco.2", "gre.1", "aut.1", "sui.1", "den.1", "swe.1", "nor.1",
+            "rou.1", "pol.1", "cze.1", "hun.1", "bul.1", "irl.1",
+            "aus.1", "jpn.1", "kor.1", "chn.1", "ind.1", "tha.1",
+            "ksa.1", "uae.1", "qat.1", "afc.champions", "afc.champions_2", "afc.cup",
+            "mex.1", "bra.1", "arg.1", "usa.1", "col.1", "chi.1", "par.1",
+            "per.1", "ecu.1", "ury.1", "crc.1",
+            "egy.1", "alg.1", "mar.1", "tun.1", "caf.champions", "caf.confed",
             "all",
         ]
+
 
     def _is_banned(self, league, home, away, h_logo="", a_logo=""):
         blob = f"{league} {home} {away} {h_logo} {a_logo}".lower()
@@ -507,8 +464,10 @@ class SportmonksDataFetcher:
         return ready_fixtures[:250]
 
     def get_team_metrics(self, team_id, prob_hint=0.40, opponent_id=None):
-        t_data = self.team_stats_cache.get(team_id)
-        opp_data = self.team_stats_cache.get(opponent_id) if opponent_id else None
+        with self._cache_lock:
+            t_data = self.team_stats_cache.get(team_id)
+            opp_data = self.team_stats_cache.get(opponent_id) if opponent_id else None
+
 
         if t_data:
             att = t_data["gf_pg"]
