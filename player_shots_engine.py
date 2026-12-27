@@ -142,12 +142,10 @@ class PlayerShotsQuantEngine:
             elif nm in ("appearances", "gamesplayed"):
                 apps_val = float(st.get("value", 0))
 
-
         if apps_val < 4 or (sot_val <= 0 and shots_val <= 0 and goals_val <= 0):
             if pos in ("F", "FW", "ST", "CF"):
                 return round(1.45 * (1.08 if is_home else 0.94), 2), round(0.55 * (1.08 if is_home else 0.94), 2), 3.10
-                        return 0.0, 0.0, 0.0
-
+            return 0.0, 0.0, 0.0
 
         is_striker = pos in ("F", "FW", "ST", "CF")
         if sot_val > 0:
