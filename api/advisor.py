@@ -156,6 +156,8 @@ CONSTITUTIONAL_SYSTEM_PROMPT = """
      * إذا كان verdict_hint = OMEGA_BURST (omega_ske_index >= 2.35 بدون طرد): الطاقة الحركية المكبوتة في ذروتها؛ ادعم خيار Over بقوة حتى لو كانت النتيجة جامدة.
      * إذا كان verdict_hint = STERILE_TRAP (DCI < 0.22): المباراة فخ استحواذ عقيم؛ اقلبها عكسياً إلى Under أو أصدر قرار [⛔ NO BET].
      * إذا كان red_cards_detected >= 1: اذكر وجود بطاقة حمراء في جرد الواقع وعدّل التوقع فوراً لأن فيزياء 10 لاعبين تلغي الحسابات الطبيعية.
+   - اقرأ أيضاً قاموس apex_oracle_2027 والتزم بتوجيه apex_directive (إذا ظهر HEAVY_FAVORITE_ACTIVE يُحظر Under تماماً، وإذا ظهر APEX_PRICE_EDGE اعتمد السوق المتأخر في Linebet فوراً).
+
 
 ### هيكل الرد الإلزامي (نظيف 100% بدون أي علامات Markdown مثل ** أو ###):
 📊 جرد الواقع الحي:
@@ -362,6 +364,26 @@ def _enrich_from_espn_summary(event_id, ctx):
                 ),
             }
 
+            ro = ctx.get("real_odds") or {}
+            sharp_o25 = float(ro.get("Over_2.5") or ro.get("Over_2.50") or 0.0)
+            lb_live_o25 = float(ro.get("Live_Over_2.5") or ro.get("Live_Over_2.50") or 0.0)
+            price_gap_pct = (
+                round(((lb_live_o25 / sharp_o25) - 1.0) * 100.0, 1)
+                if (sharp_o25 > 1.05 and lb_live_o25 > 1.05)
+                else 0.0
+            )
+            min_1x2 = min([v for k, v in ro.items() if k in ("W1", "W2") and v > 1.01] or [9.99])
+
+            ctx["apex_oracle_2027"] = {
+                "price_gap_pct": price_gap_pct,
+                "heavy_favorite_odds": min_1x2 if min_1x2 < 9.0 else "NONE",
+                "apex_directive": (
+                    f"💎 APEX_PRICE_EDGE (+{price_gap_pct}% في Linebet — أولوية قصوى)" if price_gap_pct >= 7.0
+                    else ("⚡ HEAVY_FAVORITE_ACTIVE (مرشح كاسح <= 1.55 — ممنوع Under)" if min_1x2 <= 1.55
+                    else ("🔒 APEX_UNDER_LOCK (طاقة منخفضة + أودز مرتفع — فعّل Under)" if (omega_ske < 1.30 and cur_m >= 50) else "STANDARD_EXECUTION"))
+                ),
+            }
+   
     except Exception:
         pass
 
