@@ -893,6 +893,16 @@ class DailyQuantAuditor:
         ).fetchall()
 
         for rec_id, day_str, home, away, mkt_ar, mkt_en in pending:
+            if str(rec_id).startswith("PRE_AUTO_") and (
+                "yellow card" in str(mkt_en).lower() or day_str < today_str
+            ):
+                conn.execute(
+                    "UPDATE audit_log SET status = 'VOID' WHERE rec_id = ?",
+                    (rec_id,),
+                )
+                conn.commit()
+                continue
+
             if conn.execute(
                 "SELECT 1 FROM sent WHERE match_id = ?", (f"AUDIT_{rec_id}",)
             ).fetchone():
