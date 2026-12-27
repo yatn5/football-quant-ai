@@ -710,7 +710,7 @@ def run_cycle(run_pre_match=True):
         conn_lag.commit()
         conn_lag.close()
 
-    rlm_alerts = bot.odds_comp.scan_reverse_line_movement(min_drop_pct=6.5)
+    rlm_alerts = bot.odds_comp.scan_reverse_line_movement(min_drop_pct=4.5)
     if rlm_alerts:
         conn_rlm = sqlite3.connect("sent_matches.db")
         for rlm in rlm_alerts:
