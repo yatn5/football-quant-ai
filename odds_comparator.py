@@ -412,11 +412,12 @@ class LiveBookieComparator:
 
                 elapsed_mins = max(0, int((now_ts - first_seen_ts) / 60))
                 if (
-                    15 <= mins_left <= 180
-                    and elapsed_mins >= 30
+                    10 <= mins_left <= 360
+                    and elapsed_mins >= 15
                     and first_seen_price > 1.0
-                    and len(all_vals) >= 4
+                    and len(all_vals) >= 3
                 ):
+
                     drop_pct = round(
                         ((first_seen_price - sharp_cur) / first_seen_price) * 100, 1
                     )
