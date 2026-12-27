@@ -145,6 +145,17 @@ CONSTITUTIONAL_SYSTEM_PROMPT = """
 10. توقيت الدخول الذهبي وتكييف الورقة المغربية (Côté Sport & Linebet):
    - في صفقات ما قبل البث للأهداف، حدّد دائماً نقطة الدخول المثلى: (ادخل مباشرة إذا الأودز >= 1.70، أو انتظر الدقيقة 12'-15' والنتيجة 0-0 ليرتفع السعر فوق 1.80).
    - عند توصية سوق آسيوي أو ركنيات في Linebet غير متاح بنفس الصيغة في Côté Sport (MDJS)، اكتب في سطر Côté Sport البديل الكلاسيكي المتوفر فعلياً في MDJS (مثل Moins de 9.5 Corners أو Plus/Moins 2.5 Buts).
+   
+11. الاستشعار المجهري لآخر 10 دقائق (Micro-Telemetry Pulse):
+   - افحص حقل micro_telemetry_last_10m في البيانات المسحوبة:
+     * إذا كان pulse_state = EXPLOSIVE_PRESSURE (5+ أحداث خطيرة في آخر 10 دقائق): ادعم خيارات Over (أهداف أو ركنيات حسب الإشارة) بقوة.
+     * إذا كان pulse_state = DEAD_TEMPO (5+ ركلات مرمى/تسلل/تبديلات): فعّل الهندسة العكسية (Under) أو ارفض الصفقة حتى لو كانت إحصائيات الشوط الأول مرتفعة.
+
+12. محرك التفرد الحصري (OMEGA-SINGULARITY 2027):
+   - اقرأ قاموس omega_singularity_2027 في البيانات المسحوبة قبل أي قرار:
+     * إذا كان verdict_hint = OMEGA_BURST (omega_ske_index >= 2.35 بدون طرد): الطاقة الحركية المكبوتة في ذروتها؛ ادعم خيار Over بقوة حتى لو كانت النتيجة جامدة.
+     * إذا كان verdict_hint = STERILE_TRAP (DCI < 0.22): المباراة فخ استحواذ عقيم؛ اقلبها عكسياً إلى Under أو أصدر قرار [⛔ NO BET].
+     * إذا كان red_cards_detected >= 1: اذكر وجود بطاقة حمراء في جرد الواقع وعدّل التوقع فوراً لأن فيزياء 10 لاعبين تلغي الحسابات الطبيعية.
 
 ### هيكل الرد الإلزامي (نظيف 100% بدون أي علامات Markdown مثل ** أو ###):
 📊 جرد الواقع الحي:
@@ -290,6 +301,67 @@ def _enrich_from_espn_summary(event_id, ctx):
                     key_events.append(f"[{clk}] {tp}: {txt}")
             if key_events:
                 ctx["key_events"] = key_events[-8:]
+            recent_plays = (sdata.get("plays") or [])[-12:]
+            if recent_plays:
+                danger_words = ("corner", "saved", "blocked", "post", "crossbar", "close", "free kick", "foul")
+                dead_words = ("goal kick", "offside", "substitution", "end ")
+                danger_hits = 0
+                dead_hits = 0
+                for pl in recent_plays:
+                    ptxt = f"{(pl.get('type') or {}).get('text', '')} {pl.get('text', '')}".lower()
+                    if any(w in ptxt for w in danger_words):
+                        danger_hits += 1
+                    if any(w in ptxt for w in dead_words):
+                        dead_hits += 1
+                pulse_state = "EXPLOSIVE_PRESSURE" if danger_hits >= 5 else ("DEAD_TEMPO" if dead_hits >= 5 else "BALANCED")
+                ctx["micro_telemetry_last_10m"] = {
+                    "danger_events": danger_hits,
+                    "dead_events": dead_hits,
+                    "pulse_state": pulse_state,
+                }
+
+            sot_tot, sh_tot, cor_tot, fl_tot, yc_tot, rc_tot = 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
+            for t_map in (ctx.get("detailed_stats") or {}).values():
+                for k_lbl, v_str in t_map.items():
+                    kl = k_lbl.lower()
+                    num_m = re.search(r"\d+(\.\d+)?", str(v_str))
+                    val = float(num_m.group(0)) if num_m else 0.0
+                    if "on target" in kl:
+                        sot_tot += val
+                    elif "total shots" in kl or kl == "shots":
+                        sh_tot += val
+                    elif "corner" in kl:
+                        cor_tot += val
+                    elif "foul" in kl:
+                        fl_tot += val
+                    elif "yellow" in kl:
+                        yc_tot += val
+                    elif "red" in kl:
+                        rc_tot += val
+
+            cur_m = max(1.0, float(ctx.get("minute") or 45))
+            dci_ratio = round(sot_tot / max(1.0, sh_tot), 3)
+            cor_vel = round(cor_tot / cur_m, 3)
+            foul_vel = round(fl_tot / cur_m, 3)
+            d_hits = (ctx.get("micro_telemetry_last_10m") or {}).get("danger_events", 0)
+            score_gap = abs(int(ctx.get("h_score") or 0) - int(ctx.get("a_score") or 0))
+            damping = 1.0 + (rc_tot * 0.65) + (0.45 if (score_gap >= 2 and cur_m >= 58) else 0.0)
+            kinetic_raw = ((sot_tot * 0.45) + (cor_tot * 0.30) + (d_hits * 0.85)) / max(1.0, cur_m / 15.0)
+            omega_ske = round(kinetic_raw / damping, 2)
+
+            ctx["omega_singularity_2027"] = {
+                "omega_ske_index": omega_ske,
+                "danger_conversion_dci": dci_ratio,
+                "corner_velocity": cor_vel,
+                "foul_velocity": foul_vel,
+                "red_cards_detected": int(rc_tot),
+                "verdict_hint": (
+                    "OMEGA_BURST (طاقة مكبوتة عالية — انفجار وشيك)" if (omega_ske >= 2.35 and rc_tot == 0)
+                    else ("STERILE_TRAP (فخ استحواذ عقيم — فعّل Under أو NO BET)" if (dci_ratio < 0.22 and sh_tot >= 7)
+                    else ("RED_CARD_CHAOS (طرد في الملعب — تجنب الثقة المفرطة)" if rc_tot >= 1 else "BALANCED_FLOW"))
+                ),
+            }
+
     except Exception:
         pass
 
