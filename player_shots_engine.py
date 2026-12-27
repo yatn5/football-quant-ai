@@ -463,7 +463,7 @@ class PlayerShotsQuantEngine:
                     ).replace(tzinfo=timezone.utc)
                     mins_left = (kickoff_utc - now_utc).total_seconds() / 60.0
 
-                    if not (1 <= mins_left <= 95):
+                    if not (1 <= mins_left <= 125):
                         continue
 
                     ev_id = str(ev.get("id", ""))
@@ -520,9 +520,13 @@ class PlayerShotsQuantEngine:
                         best_team_scorer = None
                         best_team_sot = None
 
+                        has_confirmed_starters = any(
+                            p.get("starter", False) for p in (team_r.get("roster") or [])
+                        )
                         for p_entry in team_r.get("roster") or []:
-                            if not p_entry.get("starter", False):
+                            if has_confirmed_starters and not p_entry.get("starter", False):
                                 continue
+
 
                             athlete = p_entry.get("athlete") or {}
                             p_name = athlete.get("displayName", "")
