@@ -61,9 +61,11 @@ class ExoticNicheMarketSniper:
 
         lg_low = fixture["league"].lower()
         if any(k in lg_low for k in ("cup", "copa", "pokal", "trophy", "playoff")):
-            return None
-
+           return None
         has_var = any(k in lg_low for k in self.high_var_leagues)
+        if any(nv in lg_low for nv in ("championship", "league one", "league two", "regular season")):
+            has_var = False
+
         med_boost = (
             weather_info.get("med_boost", 1.0)
             if isinstance(weather_info, dict)
@@ -97,7 +99,7 @@ class ExoticNicheMarketSniper:
                 "reason": "مواجهة متنافسة عالية الإيقاع في بطولة معتمدة للـ VAR (أوروبا / السعودية)",
             }
         # 3. سوق الطاقم الطبي + الهندسة العكسية (1H Under 1.5 / Substitute to Score)
-        elif (is_fatigued or med_boost > 1.0) and adj_cards >= 4.2:
+        elif (is_fatigued or med_boost > 1.0) and adj_cards >= 4.2 and xg_gap <= 0.55 and exp_goals <= 2.75:
             pick = {
                 "mkt_ar": "🚑 طاقم طبي (Over 1.5) | 🛡️ العكسي: شوط أول أقل من 1.5 (1H Under 1.5)",
                 "mkt_en": "Medical Staff to Enter Pitch - Over 1.5",
