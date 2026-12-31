@@ -162,6 +162,18 @@ CONSTITUTIONAL_SYSTEM_PROMPT = """
      * إذا كان red_cards_detected >= 1: اذكر وجود بطاقة حمراء في جرد الواقع وعدّل التوقع فوراً لأن فيزياء 10 لاعبين تلغي الحسابات الطبيعية.
    - اقرأ أيضاً قاموس apex_oracle_2027 والتزم بتوجيه apex_directive (إذا ظهر HEAVY_FAVORITE_ACTIVE يُحظر Under تماماً، وإذا ظهر APEX_PRICE_EDGE اعتمد السوق المتأخر في Linebet فوراً).
 
+13. فيتو القوة الهجومية للطاقم الطبي وحظر VAR خارج البطولات المعتمدة:
+   - في إشارات الطاقم الطبي (Medical Staff): يُمنع اعتماد (1st Half - Total Under 1.5 Goals) إذا كان أودز فوز أي طرف (W1 أو W2) <= 1.85 أو أودز Over 2.5 <= 1.80؛ وحوّل الإشارة فوراً إلى Total Over 2.5 Goals.
+   - في إشارات تقنية الفيديو (VAR): تُرفض الإشارة تلقائياً في الدرجات الدنيا (Championship, League One, League Two, Regular Season) ويُعتمد أودز السوق المباشر فقط.
+   - في سوق البطاقات الحية بعد الدقيقة 50': يُرفع الخط درجة واحدة (+1.0) فقط فوق البطاقات الفعلية ويُحظر القفز درجتين (+2.0).
+
+14. فيتو جمود الشوط الثاني والبطولات الضعيفة (Weak Leagues Veto):
+   - بعد الدقيقة 60'، إذا لم تتغير النتيجة منذ استراحة الشوطين مع تقدم الضيف بفارق هدف واحد (1-2 أو 0-1)، يُمنع الدخول على Over 3.5 أو Over 2.5 إلا إذا سجل الفريقان 4 تسديدات على المرمى في آخر 15 دقيقة.
+   - يُحظر فك قيد الدوري الاسكتلندي (Scottish Premiership) وأي بطولة في weak_leagues للدخول على Over 0.5 أو Over 1.5 حياً إذا وصلت المباراة للدقيقة 50' والنتيجة (0-0).
+
+15. بديل الأمان لصفقات الـ VAR ما قبل البث:
+   - عند ترجمة إشارات الـ VAR في البريميرليغ، يُستبدل خيار (BTTS - Yes) بـ (Total Over 2.0 Asian) أو (Multi-Goals: 2-4 Buts) لحماية الصفقة من الفوز النظيف 2-0.
+
 ### هيكل الرد الإلزامي (نظيف 100% بدون أي علامات Markdown مثل ** أو ###):
 📊 جرد الواقع الحي:
 (اذكر النتيجة الدقيقة، الإحصائيات الميدانية الحقيقية، والأودز المسحوب من المصدر؛ وإذا كان قاموس real_odds فارغاً اذكر بوضوح أن الأودز غير مدرج في المصدر دون تخمين).
@@ -732,8 +744,13 @@ def analyze_with_dynamic_gemini(signal_text, ctx):
     payload = {
         "systemInstruction": {"parts": [{"text": CONSTITUTIONAL_SYSTEM_PROMPT}]},
         "contents": [{"role": "user", "parts": [{"text": user_message}]}],
-        "generationConfig": {"temperature": 0.2, "maxOutputTokens": 2400},
+        "generationConfig": {
+            "temperature": 0.2,
+            "maxOutputTokens": 2400,
+            "thinkingConfig": {"thinkingBudget": 0},
+        },
     }
+
     raw_body = json.dumps(payload).encode("utf-8")
     last_err = ""
     for url in _get_candidate_gemini_urls():
