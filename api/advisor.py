@@ -747,9 +747,9 @@ def analyze_with_dynamic_gemini(signal_text, ctx):
         "generationConfig": {
             "temperature": 0.2,
             "maxOutputTokens": 2400,
-            "thinkingConfig": {"thinkingBudget": 0},
         },
     }
+
 
     raw_body = json.dumps(payload).encode("utf-8")
     last_err = ""
@@ -774,7 +774,7 @@ def analyze_with_dynamic_gemini(signal_text, ctx):
                 last_err = str(exc)
                 if "503" in last_err and attempt == 0:
                     continue
-                if "429" in last_err or "404" in last_err or "503" in last_err:
+                if any(code in last_err for code in ("400", "404", "429", "503")):
                     break
                 return f"⚠️ تعذر الاتصال بمحرك التحليل الحي حالياً: {last_err}"
     return f"⚠️ خوادم التحليل مشغولة لحظياً (أعد الإرسال بعد 15 ثانية): {last_err}"
