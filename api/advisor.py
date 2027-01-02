@@ -667,11 +667,9 @@ def _get_candidate_gemini_urls():
         "aHR0cHM6Ly9nZW5lcmF0aXZlbGFuZ3VhZ2UuZ29vZ2xlYXBpcy5jb20vdjFiZXRhLw=="
     ).decode()
     preferred_names = [
-        "models/gemini-3.5-flash-lite",
-        "models/gemini-2.5-flash-lite",
-        "models/gemini-3-flash-preview",
         "models/gemini-2.5-flash",
     ]
+
     discovered = []
     try:
         list_url = f"{host}models?key={GEMINI_KEY}"
@@ -746,7 +744,7 @@ def analyze_with_dynamic_gemini(signal_text, ctx):
         "contents": [{"role": "user", "parts": [{"text": user_message}]}],
         "generationConfig": {
             "temperature": 0.2,
-            "maxOutputTokens": 2400,
+            "maxOutputTokens": 4096,
         },
     }
 
@@ -1029,7 +1027,8 @@ class handler(BaseHTTPRequestHandler):
                                 from api.card_renderer import render_quantedge_card
                                 cdata = _extract_card_fields(raw_sig, ctx, reply)
                                 png = render_quantedge_card(cdata)
-                                send_telegram_photo(MY_CHAT_ID, png, caption=reply)
+                                send_telegram_photo(MY_CHAT_ID, png, caption="")
+                                send_telegram_reply(MY_CHAT_ID, reply)
                             except Exception:
                                 send_telegram_reply(MY_CHAT_ID, reply)
 
@@ -1112,8 +1111,9 @@ class handler(BaseHTTPRequestHandler):
                         try:
                             from api.card_renderer import render_quantedge_card
                             cdata = _extract_card_fields(text, ctx, reply)
-                            png = render_quantedge_card(cdata)
-                            send_telegram_photo(chat_id, png, caption=reply)
+                                png = render_quantedge_card(cdata)
+                                send_telegram_photo(MY_CHAT_ID, png, caption="")
+                                send_telegram_reply(MY_CHAT_ID, reply)
                         except Exception:
                             send_telegram_reply(chat_id, reply)
                     else:
