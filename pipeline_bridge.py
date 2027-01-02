@@ -48,7 +48,7 @@ def _queue_worker():
                 except Exception:
                     pass
                 time.sleep(1.5 * (attempt + 1))
-            time.sleep(0.8)
+            time.sleep(2.5)
         _SIGNAL_QUEUE.task_done()
 
 
