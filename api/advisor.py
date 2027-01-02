@@ -668,7 +668,9 @@ def _get_candidate_gemini_urls():
     ).decode()
     preferred_names = [
         "models/gemini-2.5-flash",
+        "models/gemini-2.5-flash-lite",
     ]
+
 
     discovered = []
     try:
@@ -757,7 +759,7 @@ def analyze_with_dynamic_gemini(signal_text, ctx):
                 url, data=raw_body, headers={"Content-Type": "application/json"}
             )
             try:
-                with urllib.request.urlopen(req, timeout=25) as resp:
+                with urllib.request.urlopen(req, timeout=55) as resp:
                     res = json.loads(resp.read().decode("utf-8"))
                     answer = (
                         res.get("candidates", [{}])[0]
@@ -770,9 +772,9 @@ def analyze_with_dynamic_gemini(signal_text, ctx):
                         return answer
             except Exception as exc:
                 last_err = str(exc)
-                if "503" in last_err and attempt == 0:
+                if ("503" in last_err or "timed out" in last_err.lower()) and attempt == 0:
                     continue
-                if any(code in last_err for code in ("400", "404", "429", "503")):
+                if any(code in last_err for code in ("400", "404", "429", "503")) or "timed out" in last_err.lower():
                     break
                 return f"⚠️ تعذر الاتصال بمحرك التحليل الحي حالياً: {last_err}"
     return f"⚠️ خوادم التحليل مشغولة لحظياً (أعد الإرسال بعد 15 ثانية): {last_err}"
