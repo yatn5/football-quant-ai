@@ -1107,13 +1107,12 @@ class handler(BaseHTTPRequestHandler):
                     _save_decision_to_gist(text, reply)
                     is_rejected = any(w in reply for w in ("يُمنع التحليل", "تجاهل الإشارة", "غير مدرجة", "انتهت بالفعل"))
                     if not ctx["is_finished"] and not is_rejected and (ctx["found"] or ctx["real_odds"]):
-
                         try:
                             from api.card_renderer import render_quantedge_card
                             cdata = _extract_card_fields(text, ctx, reply)
-                                png = render_quantedge_card(cdata)
-                                send_telegram_photo(MY_CHAT_ID, png, caption="")
-                                send_telegram_reply(MY_CHAT_ID, reply)
+                            png = render_quantedge_card(cdata)
+                            send_telegram_photo(chat_id, png, caption="")
+                            send_telegram_reply(chat_id, reply)
                         except Exception:
                             send_telegram_reply(chat_id, reply)
                     else:
