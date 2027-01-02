@@ -124,7 +124,7 @@ def render_quantedge_card(card_data):
     f_league = _load_font(26)
     f_teams = _load_font(36)
     f_status = _load_font(30)
-    f_hero = _load_font(44)
+    f_hero = _load_font(34)
     f_val = _load_font(33)
 
     # 1. Clean Top Subtitle Area Completely & Draw Brand Subtitle
@@ -193,11 +193,12 @@ def render_quantedge_card(card_data):
     ]
     for y_top, y_bot, txt, font_use, col_use in boxes:
         draw.rectangle([68, y_top, 1012, y_bot], fill=(10, 18, 30, 255))
-        lines = _wrap_lines(draw, txt, font_use, 920)
-        cy = y_top + 12
+        lines = _wrap_lines(draw, txt, font_use, 880)
+        cy = y_top + 14
         for ln in lines:
             draw.text((80, cy), ln, fill=col_use, font=font_use)
-            cy += 52
+            cy += 46
+
 
     buf = io.BytesIO()
     img.convert("RGB").save(buf, format="PNG", optimize=True)
