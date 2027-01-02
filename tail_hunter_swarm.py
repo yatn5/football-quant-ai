@@ -105,7 +105,9 @@ class TailHunterSwarmEngine:
 
     def _is_already_sent(self, swarm_id, home="", away=""):
         today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-        pair_key = f"SWARM_{str(home)[:6].lower()}_{str(away)[:6].lower()}"
+        h_s, a_s = str(home)[:6].lower(), str(away)[:6].lower()
+        pair_key = f"SWARM_{h_s}_{a_s}"
+        exotic_key = f"EXOTIC_{h_s}_{a_s}"
         conn = sqlite3.connect(self.db_path)
         exists = conn.execute(
             "SELECT 1 FROM sent WHERE match_id = ?", (swarm_id,)
@@ -114,8 +116,8 @@ class TailHunterSwarmEngine:
         if home and away:
             pair_used = bool(
                 conn.execute(
-                    "SELECT 1 FROM daily_sent_registry WHERE day_str = ? AND match_key = ?",
-                    (today_str, pair_key),
+                    "SELECT 1 FROM daily_sent_registry WHERE day_str = ? AND match_key IN (?, ?)",
+                    (today_str, pair_key, exotic_key),
                 ).fetchone()
             )
         conn.close()
